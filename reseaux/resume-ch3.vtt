@@ -1,0 +1,607 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.030
+Allez, c'est l'heure de la révision.
+
+00:00:02.030 --> 00:00:05.140
+Cette synthèse a été taillée sur mesure pour la filière ILE.
+
+00:00:05.140 --> 00:00:07.310
+Le but ici, c'est d'aller droit à l'essentiel
+
+00:00:07.310 --> 00:00:08.320
+sans perdre de temps
+
+00:00:08.320 --> 00:00:10.360
+pour vraiment maîtriser ce fameux chapitre 3
+
+00:00:10.360 --> 00:00:12.080
+sur les modèles réseaux.
+
+00:00:12.080 --> 00:00:13.800
+Au menu de cette session express,
+
+00:00:13.800 --> 00:00:15.480
+on va commencer par la normalisation
+
+00:00:15.480 --> 00:00:17.190
+et le concept de couche
+
+00:00:17.190 --> 00:00:19.160
+avant de passer au modèle de référence OSI.
+
+00:00:19.160 --> 00:00:22.320
+Ensuite, on enchaînera avec le modèle TCP/IP,
+
+00:00:22.320 --> 00:00:24.560
+les adresses et les classes IPv4,
+
+00:00:24.560 --> 00:00:27.100
+la différence entre le mode connecté et sans connexion
+
+00:00:27.100 --> 00:00:29.210
+et on finira par le plus important,
+
+00:00:29.210 --> 00:00:31.360
+l'essentiel absolu à retenir pour l'examen.
+
+00:00:31.360 --> 00:00:33.640
+Première étape de notre parcours :
+
+00:00:33.640 --> 00:00:35.620
+la normalisation et le concept de couche.
+
+00:00:35.620 --> 00:00:36.750
+Pour bien comprendre,
+
+00:00:36.750 --> 00:00:38.960
+il faut s'imaginer le chaos des communications matérielles
+
+00:00:38.960 --> 00:00:40.320
+dans les années 60.
+
+00:00:40.320 --> 00:00:42.060
+Pour remettre de l'ordre,
+
+00:00:42.060 --> 00:00:43.800
+une distinction clé a été pensée
+
+00:00:43.800 --> 00:00:46.540
+pour structurer toute l'architecture.
+
+00:00:46.540 --> 00:00:48.400
+D'un côté, on a l'aspect vertical
+
+00:00:48.400 --> 00:00:49.920
+qu'on appelle le service.
+
+00:00:49.920 --> 00:00:51.890
+C'est tout simplement ce qu'une couche inférieure
+
+00:00:51.890 --> 00:00:53.980
+fournit à la couche juste au-dessus.
+
+00:00:53.980 --> 00:00:56.180
+De l'autre, on a l'aspect horizontal,
+
+00:00:56.180 --> 00:00:57.450
+le fameux protocole.
+
+00:00:57.450 --> 00:00:59.100
+Ce sont les règles de dialogue,
+
+00:00:59.100 --> 00:01:00.440
+un peu comme un langage commun
+
+00:01:00.440 --> 00:01:01.910
+entre deux couches de même niveau
+
+00:01:01.910 --> 00:01:03.500
+sur des machines différentes.
+
+00:01:03.500 --> 00:01:05.220
+On appelle ça des entités paires.
+
+00:01:05.220 --> 00:01:07.240
+Et c'est exactement cette logique
+
+00:01:07.240 --> 00:01:09.380
+qui construit le chemin de la communication.
+
+00:01:09.380 --> 00:01:11.020
+Au moment d'envoyer un message,
+
+00:01:11.020 --> 00:01:13.040
+les données descendent les différentes couches.
+
+00:01:13.040 --> 00:01:14.120
+À chaque étape,
+
+00:01:14.120 --> 00:01:16.090
+elles s'enveloppent d'informations de contrôle.
+
+00:01:16.090 --> 00:01:18.090
+C'est ce qu'on nomme l'encapsulation.
+
+00:01:18.090 --> 00:01:20.640
+Le paquet voyage ensuite sur le câble physique
+
+00:01:20.640 --> 00:01:22.840
+et à l'arrivée, le chemin s'inverse.
+
+00:01:22.840 --> 00:01:24.170
+Les données remontent
+
+00:01:24.170 --> 00:01:25.940
+et on retire chaque en-tête un par un.
+
+00:01:25.940 --> 00:01:28.280
+C'est la désencapsulation.
+
+00:01:28.280 --> 00:01:30.730
+Le modèle de référence OSI.
+
+00:01:30.730 --> 00:01:31.830
+Ce tableau, il faut le connaître
+
+00:01:31.830 --> 00:01:32.940
+sur le bout des doigts
+
+00:01:32.940 --> 00:01:35.040
+et surtout de bas en haut.
+
+00:01:35.040 --> 00:01:37.020
+On a d'abord la couche 1,
+
+00:01:37.020 --> 00:01:38.600
+physique, qui gère les bits.
+
+00:01:38.600 --> 00:01:39.830
+Ensuite, la couche 2,
+
+00:01:39.830 --> 00:01:41.840
+liaison de données, pour les trames.
+
+00:01:41.840 --> 00:01:43.440
+La couche 3, réseau,
+
+00:01:43.440 --> 00:01:44.940
+qui s'occupe des paquets,
+
+00:01:44.940 --> 00:01:46.530
+et la couche 4, transport,
+
+00:01:46.530 --> 00:01:49.230
+pour les segments ou les messages.
+
+00:01:49.230 --> 00:01:50.700
+Ces associations entre le numéro,
+
+00:01:50.700 --> 00:01:51.810
+le nom de la couche
+
+00:01:51.810 --> 00:01:53.510
+et l'unité de données associée,
+
+00:01:53.510 --> 00:01:54.540
+c'est le grand classique
+
+00:01:54.540 --> 00:01:57.060
+qui tombe systématiquement aux évaluations.
+
+00:01:57.060 --> 00:01:58.820
+Pour mémoriser tout ça d'un coup,
+
+00:01:58.820 --> 00:02:01.400
+il existe une petite astuce mnémotechnique
+
+00:02:01.400 --> 00:02:02.840
+en anglais qui marche à tous les coups :
+
+00:02:02.840 --> 00:02:05.940
+« Please do not throw sausage pizza away ».
+
+00:02:05.940 --> 00:02:07.960
+La première lettre de chaque mot
+
+00:02:07.960 --> 00:02:10.000
+donne l'ordre parfait des couches :
+
+00:02:10.000 --> 00:02:12.200
+Physical, Data Link, Network,
+
+00:02:12.200 --> 00:02:16.000
+Transport, Session, Presentation et Application.
+
+00:02:16.000 --> 00:02:18.560
+Imparable pour ne rien oublier le jour J.
+
+00:02:18.560 --> 00:02:19.830
+Et voici le piège typique des QCM
+
+00:02:19.830 --> 00:02:22.000
+où il ne faut surtout pas tomber.
+
+00:02:22.000 --> 00:02:24.530
+Le contrôle de flux et le contrôle d'erreur
+
+00:02:24.530 --> 00:02:25.840
+apparaissent deux fois dans ce modèle.
+
+00:02:25.840 --> 00:02:26.810
+Oui, deux fois.
+
+00:02:26.810 --> 00:02:28.560
+D'abord à la couche 2,
+
+00:02:28.560 --> 00:02:29.440
+au niveau liaison.
+
+00:02:29.440 --> 00:02:31.940
+Mais là, ça s'effectue saut par saut,
+
+00:02:31.940 --> 00:02:33.200
+c'est-à-dire juste entre un nœud
+
+00:02:33.200 --> 00:02:34.470
+et son voisin direct.
+
+00:02:34.470 --> 00:02:36.200
+Puis on les retrouve à la couche 4,
+
+00:02:36.200 --> 00:02:36.820
+le transport,
+
+00:02:36.820 --> 00:02:37.470
+mais cette fois-ci
+
+00:02:37.470 --> 00:02:39.810
+pour une vérification de bout en bout,
+
+00:02:39.810 --> 00:02:41.000
+directement de la machine source
+
+00:02:41.000 --> 00:02:42.820
+jusqu'à la destination finale.
+
+00:02:42.820 --> 00:02:45.670
+Allez, on avance sur la troisième partie :
+
+00:02:45.670 --> 00:02:47.010
+le modèle TCP/IP.
+
+00:02:47.010 --> 00:02:48.860
+L'avantage du modèle TCP/IP,
+
+00:02:48.860 --> 00:02:50.860
+c'est qu'il simplifie drastiquement la structure
+
+00:02:50.860 --> 00:02:51.600
+par rapport à l'OSI.
+
+00:02:51.600 --> 00:02:53.180
+Les trois couches du sommet fusionnent
+
+00:02:53.180 --> 00:02:55.540
+pour devenir une seule grande couche application.
+
+00:02:55.540 --> 00:02:57.400
+En bas, les deux premières se regroupent
+
+00:02:57.400 --> 00:02:58.940
+pour former l'accès au réseau.
+
+00:02:58.940 --> 00:02:59.360
+Et au milieu,
+
+00:02:59.360 --> 00:03:01.860
+on garde les vrais piliers d'Internet :
+
+00:03:01.860 --> 00:03:03.600
+le protocole IP pour la couche Internet
+
+00:03:03.600 --> 00:03:06.940
+et les fameux TCP ou UDP pour le transport.
+
+00:03:06.940 --> 00:03:08.790
+Là encore, le jour de l'examen,
+
+00:03:08.790 --> 00:03:11.410
+attention à ne pas mélanger ces deux protocoles vitaux
+
+00:03:11.410 --> 00:03:13.830
+de la couche Internet.
+
+00:03:13.830 --> 00:03:15.100
+Le protocole ARP est utilisé
+
+00:03:15.100 --> 00:03:16.940
+quand on a une adresse IP logique
+
+00:03:16.940 --> 00:03:19.200
+et qu'on cherche à découvrir l'adresse MAC physique
+
+00:03:19.200 --> 00:03:19.950
+de la machine.
+
+00:03:19.950 --> 00:03:22.810
+Le RARP, lui, fait exactement l'inverse.
+
+00:03:22.810 --> 00:03:25.520
+On part de l'adresse MAC pour retrouver l'IP.
+
+00:03:25.520 --> 00:03:26.040
+Un détail simple
+
+00:03:26.040 --> 00:03:27.860
+mais qui rapporte des points précieux.
+
+00:03:27.860 --> 00:03:29.530
+4e partie de notre synthèse :
+
+00:03:29.530 --> 00:03:32.440
+les adresses et les classes IPv4.
+
+00:03:32.440 --> 00:03:33.400
+Dans un réseau,
+
+00:03:33.400 --> 00:03:35.610
+chaque adresse a sa place bien précise.
+
+00:03:35.610 --> 00:03:36.360
+L'adresse physique MAC,
+
+00:03:36.360 --> 00:03:38.440
+qui est littéralement ancrée dans le matériel,
+
+00:03:38.440 --> 00:03:41.200
+est indissociable de la couche 2, liaison.
+
+00:03:41.200 --> 00:03:41.940
+L'adresse IP,
+
+00:03:41.940 --> 00:03:44.200
+qui structure logiquement la hiérarchie du réseau,
+
+00:03:44.200 --> 00:03:46.200
+opère uniquement à la couche 3.
+
+00:03:46.200 --> 00:03:48.200
+Et enfin, pour identifier l'application exacte
+
+00:03:48.200 --> 00:03:49.440
+avec laquelle on communique,
+
+00:03:49.440 --> 00:03:49.940
+on utilise un port
+
+00:03:49.940 --> 00:03:51.480
+qui travaille au niveau de la couche 4,
+
+00:03:51.480 --> 00:03:53.440
+le transport.
+
+00:03:53.440 --> 00:03:55.130
+Le découpage des adresses IPv4
+
+00:03:55.130 --> 00:03:56.440
+est un autre nid à pièges.
+
+00:03:56.440 --> 00:03:58.630
+Il faut vraiment retenir que la classe D,
+
+00:03:58.630 --> 00:04:01.440
+qui commence par les bits 1110,
+
+00:04:01.440 --> 00:04:05.200
+est réservée exclusivement à la multidiffusion,
+
+00:04:05.200 --> 00:04:05.540
+le multicast.
+
+00:04:05.540 --> 00:04:06.830
+Et pour la classe E,
+
+00:04:06.830 --> 00:04:08.200
+on garde en tête qu'elle avait été
+
+00:04:08.200 --> 00:04:08.470
+strictement mise de côté
+
+00:04:08.470 --> 00:04:10.860
+pour des technologies futures.
+
+00:04:10.860 --> 00:04:12.200
+5e point de notre parcours :
+
+00:04:12.200 --> 00:04:14.200
+le mode connecté contre le mode sans connexion.
+
+00:04:14.200 --> 00:04:16.200
+Pour visualiser cela,
+
+00:04:16.200 --> 00:04:18.200
+l'analogie du téléphone face au courrier postal
+
+00:04:18.200 --> 00:04:19.200
+est absolument parfaite.
+
+00:04:19.200 --> 00:04:19.870
+Le mode connecté,
+
+00:04:19.870 --> 00:04:21.200
+c'est comme passer un coup de fil.
+
+00:04:21.200 --> 00:04:23.200
+On doit d'abord établir la ligne.
+
+00:04:23.200 --> 00:04:24.200
+C'est très fiable,
+
+00:04:24.200 --> 00:04:25.200
+les données arrivent en ordre,
+
+00:04:25.200 --> 00:04:28.240
+mais ça demande des ressources, c'est lourd.
+
+00:04:28.240 --> 00:04:29.580
+Le mode sans connexion, à l'inverse,
+
+00:04:29.580 --> 00:04:31.440
+c'est comme poster une simple lettre.
+
+00:04:31.440 --> 00:04:33.430
+Le datagramme part instantanément,
+
+00:04:33.430 --> 00:04:34.440
+c'est ultra-rapide,
+
+00:04:34.440 --> 00:04:36.200
+mais il n'y a aucune garantie absolue
+
+00:04:36.200 --> 00:04:38.570
+d'arrivée ni d'ordre de réception.
+
+00:04:38.570 --> 00:04:39.540
+Faisons une petite pause
+
+00:04:39.540 --> 00:04:41.440
+pour un test de mémorisation active.
+
+00:04:41.440 --> 00:04:42.910
+D'après ce qu'on vient de voir,
+
+00:04:42.910 --> 00:04:44.440
+quelles sont les seules couches OSI
+
+00:04:44.440 --> 00:04:47.200
+qui existent physiquement et logiciellement
+
+00:04:47.200 --> 00:04:48.200
+à l'intérieur d'un équipement
+
+00:04:48.200 --> 00:04:48.570
+intermédiaire de transit,
+
+00:04:48.570 --> 00:04:50.940
+comme un routeur par exemple ?
+
+00:04:50.940 --> 00:04:53.470
+La réponse, c'est uniquement les couches 1 à 3.
+
+00:04:53.470 --> 00:04:54.870
+Ce qui nous amène directement
+
+00:04:54.870 --> 00:04:56.240
+à notre 6e et dernière partie :
+
+00:04:56.240 --> 00:04:59.200
+l'essentiel à retenir pour l'examen.
+
+00:04:59.200 --> 00:05:00.600
+Et c'est justement la règle d'or
+
+00:05:00.600 --> 00:05:02.200
+qu'il est impératif de retenir.
+
+00:05:02.200 --> 00:05:04.200
+Les machines terminales, nos ordinateurs,
+
+00:05:04.200 --> 00:05:07.200
+utilisent absolument toutes les couches de 1 à 7
+
+00:05:07.200 --> 00:05:08.200
+pour traiter l'information.
+
+00:05:08.200 --> 00:05:08.800
+En revanche,
+
+00:05:08.800 --> 00:05:11.460
+le travail des nœuds intermédiaires au centre du réseau,
+
+00:05:11.460 --> 00:05:13.340
+c'est uniquement d'acheminer le trafic.
+
+00:05:13.340 --> 00:05:13.960
+Ils n'ont donc besoin
+
+00:05:13.960 --> 00:05:16.060
+que des couches inférieures de routage,
+
+00:05:16.060 --> 00:05:18.560
+c'est-à-dire de la couche 1 à la couche 3.
+
+00:05:18.560 --> 00:05:20.650
+Enfin, voici les chiffres qu'il faut verrouiller
+
+00:05:20.650 --> 00:05:21.450
+dans sa mémoire,
+
+00:05:21.450 --> 00:05:24.810
+car ils constituent la base de tout bon QCM.
+
+00:05:24.810 --> 00:05:27.070
+Une adresse IPv4, c'est 32 bits,
+
+00:05:27.070 --> 00:05:28.960
+soit 4 octets.
+
+00:05:28.960 --> 00:05:31.860
+L'IPv6 monte à 128 bits.
+
+00:05:31.860 --> 00:05:33.860
+Une adresse physique MAC fait 6 octets.
+
+00:05:33.860 --> 00:05:36.200
+Un port, c'est 16 bits.
+
+00:05:36.200 --> 00:05:38.170
+Et la plage de multidiffusion de classe D
+
+00:05:38.170 --> 00:05:42.200
+s'étend précisément de 224.0.0.0
+
+00:05:42.200 --> 00:05:47.200
+jusqu'à 239.255.255.255.
+
+00:05:47.200 --> 00:05:49.200
+Pour clôturer cette session,
+
+00:05:49.200 --> 00:05:51.440
+gardons en tête cette réflexion plus globale.
+
+00:05:51.440 --> 00:05:53.570
+Quand on voit que l'espace historique de l'IPv4
+
+00:05:53.570 --> 00:05:54.880
+est saturé au point que
+
+00:05:54.880 --> 00:05:57.200
+même les anciennes réserves de la classe E
+
+00:05:57.200 --> 00:05:58.200
+n'ont rien pu sauver,
+
+00:05:58.200 --> 00:06:00.200
+on peut se demander comment
+
+00:06:00.200 --> 00:06:02.200
+l'adoption massive de l'espace colossal
+
+00:06:02.200 --> 00:06:04.850
+de 128 bits de l'IPv6
+
+00:06:04.850 --> 00:06:06.200
+va-t-elle faire sauter les verrous
+
+00:06:06.200 --> 00:06:07.200
+et redéfinir l'architecture fondamentale
+
+00:06:07.200 --> 00:06:09.200
+des réseaux de demain ?
+
+00:06:09.200 --> 00:06:11.200
+Une sacrée évolution technologique
+
+00:06:11.200 --> 00:06:13.200
+qui dépasse largement le simple cadre de l'examen.

@@ -1,0 +1,442 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.290
+Allez, on plonge directement dans le vif du sujet.
+
+00:00:03.290 --> 00:00:06.070
+Bienvenue dans cette synthèse de révision intensive.
+
+00:00:06.070 --> 00:00:07.790
+L'objectif ici est simple :
+
+00:00:07.790 --> 00:00:11.330
+maîtriser les fondamentaux des réseaux pour cartonner au TD et à l'examen.
+
+00:00:11.330 --> 00:00:14.160
+Pas de blabla, pas d'introduction à rallonge, on va droit au but.
+
+00:00:14.160 --> 00:00:14.930
+C'est parti !
+
+00:00:14.930 --> 00:00:17.480
+Au menu aujourd'hui, un parcours très clair.
+
+00:00:17.480 --> 00:00:20.440
+D'abord, la définition et les avantages des réseaux.
+
+00:00:20.440 --> 00:00:23.180
+Ensuite, on passe aux échelles, classification et paramètres
+
+00:00:23.180 --> 00:00:25.700
+avant d'aborder les topologies commerciales et les réseaux publics.
+
+00:00:25.700 --> 00:00:29.080
+On enchaînera avec les architectures client-serveur et poste-à-poste,
+
+00:00:29.080 --> 00:00:31.280
+puis les protocoles et modèles de référence.
+
+00:00:31.280 --> 00:00:33.960
+Pour terminer sur la fameuse synthèse parfaite pour réviser l'examen.
+
+00:00:33.960 --> 00:00:37.670
+Section 1 : Définition et avantages.
+
+00:00:37.670 --> 00:00:39.750
+Posons tout de suite les bases.
+
+00:00:39.750 --> 00:00:43.020
+Alors, comment définir un réseau de manière irréprochable ?
+
+00:00:43.020 --> 00:00:47.070
+Selon Latif, c'est un ensemble d'unités de traitement ou de stockage
+
+00:00:47.070 --> 00:00:50.770
+qui doivent être autonomes et reliées par un système de communication.
+
+00:00:50.770 --> 00:00:52.670
+Le mot magique ici, à souligner en rouge,
+
+00:00:52.670 --> 00:00:54.400
+dans les notes, c'est autonome.
+
+00:00:54.400 --> 00:00:56.280
+Ça veut dire quoi en pratique ?
+
+00:00:56.280 --> 00:00:59.390
+Eh bien, un gros ordinateur central qui contrôle de simples terminaux
+
+00:00:59.390 --> 00:01:01.550
+sans intelligence propre, ça ne compte pas.
+
+00:01:01.550 --> 00:01:04.480
+Ce n'est absolument pas un vrai réseau.
+
+00:01:04.480 --> 00:01:06.040
+Avec la chute des prix du matériel,
+
+00:01:06.040 --> 00:01:08.320
+les réseaux se sont imposés partout et pour trois raisons majeures
+
+00:01:08.320 --> 00:01:10.280
+qu'il faut absolument retenir :
+
+00:01:10.280 --> 00:01:14.260
+la répartition, le partage des ressources et la fiabilité.
+
+00:01:14.260 --> 00:01:16.410
+L'astuce pour le partiel, c'est de bien comprendre
+
+00:01:16.410 --> 00:01:20.220
+l'interaction matérielle et logicielle pour chacun de ces points.
+
+00:01:20.220 --> 00:01:21.270
+Prenons la répartition.
+
+00:01:21.270 --> 00:01:23.380
+Côté matériel, ça permet d'accéder au système
+
+00:01:23.380 --> 00:01:25.670
+depuis n'importe quel point géographique.
+
+00:01:25.670 --> 00:01:27.980
+Et côté logiciel, ça fait collaborer toutes les machines
+
+00:01:27.980 --> 00:01:29.660
+autour d'une seule et même application.
+
+00:01:29.660 --> 00:01:31.220
+C'est vraiment le gagnant.
+
+00:01:31.220 --> 00:01:34.880
+Section 2 : Échelle, classification et paramètres.
+
+00:01:34.880 --> 00:01:36.830
+Voyons comment trier tout ça.
+
+00:01:36.830 --> 00:01:38.800
+Il y a une règle d'or hyper simple
+
+00:01:38.800 --> 00:01:40.710
+pour classer la topologie d'un réseau.
+
+00:01:40.710 --> 00:01:42.110
+Ça tient en une seule phrase :
+
+00:01:42.110 --> 00:01:45.170
+un seul nœud de commutation donne un réseau centralisé.
+
+00:01:45.170 --> 00:01:47.990
+Et paf, dès qu'on ajoute un deuxième nœud ou plus,
+
+00:01:47.990 --> 00:01:50.530
+le réseau devient instantanément distribué,
+
+00:01:50.530 --> 00:01:54.210
+ce qu'on appelle aussi décentralisé ou réparti.
+
+00:01:54.210 --> 00:01:56.220
+C'est typiquement le genre de question de cours un peu piège,
+
+00:01:56.220 --> 00:01:57.890
+alors on la garde bien en tête.
+
+00:01:57.890 --> 00:02:00.730
+Ensuite, il faut être capable de faire la différence entre un LAN,
+
+00:02:00.730 --> 00:02:03.830
+le réseau local, et un WAN, le réseau étendu.
+
+00:02:03.830 --> 00:02:06.900
+Bien sûr, la distance, le délai et le débit changent,
+
+00:02:06.900 --> 00:02:11.780
+mais le vrai paramètre décisif, c'est le BER, le taux d'erreur binaire.
+
+00:02:11.780 --> 00:02:13.920
+C'est assez fou : sur un LAN, le BER est de 10^-9,
+
+00:02:13.920 --> 00:02:17.410
+en gros un seul petit bit faux sur 1 milliard.
+
+00:02:17.410 --> 00:02:19.960
+À l'inverse, un WAN s'étire sur des kilomètres
+
+00:02:19.960 --> 00:02:22.670
+avec des délais bien plus longs autour de 100 millisecondes,
+
+00:02:22.670 --> 00:02:26.380
+et donc son BER chute à 10^-6, beaucoup plus d'erreurs potentielles.
+
+00:02:26.380 --> 00:02:28.670
+Allez, un autre grand classique des évaluations :
+
+00:02:28.670 --> 00:02:32.250
+c'est quoi exactement la frontière entre un intranet et un extranet ?
+
+00:02:32.250 --> 00:02:36.130
+En fait, un intranet, c'est comme une forteresse fermée :
+
+00:02:36.130 --> 00:02:39.680
+c'est interne, purement local et strictly invisible depuis l'extérieur.
+
+00:02:39.680 --> 00:02:41.740
+L'extranet, par contre, c'est un peu le pont-levis :
+
+00:02:41.740 --> 00:02:45.030
+il permet un accès depuis l'extérieur, oui, mais attention,
+
+00:02:45.030 --> 00:02:48.140
+il exige obligatoirement une sécurité en béton armé
+
+00:02:48.140 --> 00:02:51.150
+avec des mots de passe et un pare-feu pour bloquer les curieux.
+
+00:02:51.150 --> 00:02:54.950
+Section 3 : Les topologies commerciales et les réseaux publics.
+
+00:02:54.950 --> 00:02:57.280
+La théorie, c'est bien, mais en pratique, ça donne quoi ?
+
+00:02:57.280 --> 00:03:00.070
+Ça donne des standards commerciaux très concrets.
+
+00:03:00.070 --> 00:03:03.140
+On a d'abord Ethernet avec sa fameuse topologie en bus physique.
+
+00:03:03.140 --> 00:03:05.400
+Imaginons un câble qui peut s'étirer sur 500 m,
+
+00:03:05.400 --> 00:03:07.990
+soit l'équivalent de 5 terrains de foot,
+
+00:03:07.990 --> 00:03:09.410
+et ça à 10 Mbit par seconde.
+
+00:03:09.410 --> 00:03:12.120
+IBM a répliqué avec son Token Ring,
+
+00:03:12.120 --> 00:03:15.080
+une architecture en anneau à 16 Mbit par seconde.
+
+00:03:15.080 --> 00:03:18.520
+Puis dans les années 90, pour aller encore plus vite,
+
+00:03:18.520 --> 00:03:22.130
+le FDDI a débarqué avec sa fibre optique propulsant le débit
+
+00:03:22.130 --> 00:03:24.820
+à 100 Mbit par seconde sur 100 km.
+
+00:03:24.820 --> 00:03:29.390
+Et bien sûr, impossible de faire l'impasse sur les réseaux publics historiques
+
+00:03:29.390 --> 00:03:30.690
+comme ARPANET ou Transpac,
+
+00:03:30.690 --> 00:03:33.930
+le vrai pionnier de la commutation de paquets en 1978.
+
+00:03:33.930 --> 00:03:38.690
+Section 4 : On s'attaque aux architectures client-serveur et poste-à-poste.
+
+00:03:38.690 --> 00:03:41.550
+C'est l'heure de parler d'administration.
+
+00:03:41.550 --> 00:03:45.180
+Au cœur du réseau, tout est une question de distribution des rôles.
+
+00:03:45.180 --> 00:03:48.600
+D'un côté, on trouve le poids lourd, le modèle client-serveur :
+
+00:03:48.600 --> 00:03:49.920
+c'est robuste, c'est hiérarchique.
+
+00:03:49.920 --> 00:03:52.400
+Il y a une machine centrale surpuissante dotée d'un vrai système
+
+00:03:52.400 --> 00:03:55.680
+d'exploitation multitâche qui met ses ressources à disposition.
+
+00:03:55.680 --> 00:03:58.960
+De l'autre côté, on a le modèle poste-à-poste ou peer-to-peer.
+
+00:03:58.960 --> 00:04:01.080
+Là, c'est la structure complètement horizontale
+
+00:04:01.080 --> 00:04:03.680
+où chaque station assume les deux rôles en même temps :
+
+00:04:03.680 --> 00:04:06.420
+chaque ordinateur est à la fois client et serveur.
+
+00:04:06.420 --> 00:04:10.400
+Le poste-à-poste, c'est super économique et hyper facile à déployer,
+
+00:04:10.400 --> 00:04:12.460
+mais attention, ça vient avec des contraintes énormes,
+
+00:04:12.460 --> 00:04:15.380
+parfaites pour perdre des points bêtement à l'examen.
+
+00:04:15.380 --> 00:04:17.810
+Il faut absolument retenir ses limites :
+
+00:04:17.810 --> 00:04:20.320
+un plafond strict à 10 stations maximum,
+
+00:04:20.320 --> 00:04:22.240
+une gestion très laborieuse des gros fichiers
+
+00:04:22.240 --> 00:04:24.790
+et une sécurité antivirus fondamentalement faible.
+
+00:04:24.790 --> 00:04:26.070
+Et le coup de grâce :
+
+00:04:26.070 --> 00:04:28.080
+il est impossible de le connecter à d'autres réseaux,
+
+00:04:28.080 --> 00:04:31.270
+ce qui bloque totalement toute évolution à grande échelle.
+
+00:04:31.270 --> 00:04:36.090
+Section 5 : Protocole et modèle de référence, les règles de communication.
+
+00:04:36.090 --> 00:04:39.040
+Faire discuter toutes ces architectures ensemble,
+
+00:04:39.040 --> 00:04:41.800
+ça a demandé de normaliser les règles.
+
+00:04:41.800 --> 00:04:43.730
+Historiquement, on est parti des premiers réseaux Ethernet
+
+00:04:43.730 --> 00:04:45.050
+dans les années 70
+
+00:04:45.050 --> 00:04:47.920
+pour arriver à un standard universel en 1984 :
+
+00:04:47.920 --> 00:04:52.670
+le fameux modèle OSI avec sa structure bien rigide à sept couches.
+
+00:04:52.670 --> 00:04:55.380
+Mais dans la réalité, au début des années 90,
+
+00:04:55.380 --> 00:04:58.810
+c'est le modèle TCP/IP qui s'est imposé massivement.
+
+00:04:58.810 --> 00:05:01.440
+Porté par l'explosion fulgurante d'Internet, il a pris le dessus
+
+00:05:01.440 --> 00:05:05.540
+en se basant sur seulement quatre couches de façon beaucoup plus pragmatique.
+
+00:05:05.540 --> 00:05:09.310
+Et si on pousse les capacités technologiques au maximum,
+
+00:05:09.310 --> 00:05:13.590
+on tombe sur la technologie ATM pour Asynchronous Transfer Mode.
+
+00:05:13.590 --> 00:05:16.380
+Sa particularité radicale : au lieu de découper les données en paquets
+
+00:05:16.380 --> 00:05:19.740
+de tailles différentes, elle utilise des cellules de taille fixe.
+
+00:05:19.740 --> 00:05:22.500
+Ce changement qui a l'air de rien comme ça est vital :
+
+00:05:22.500 --> 00:05:25.850
+ça garantit un temps de latence hyper prévisible pour transférer
+
+00:05:25.850 --> 00:05:28.600
+de la voix, de la vidéo et du texte en temps réel,
+
+00:05:28.600 --> 00:05:31.700
+atteignant des débits de 2,4 Gbit par seconde.
+
+00:05:31.700 --> 00:05:35.540
+Petite pause, on fait un test rapide pour valider les acquis.
+
+00:05:35.540 --> 00:05:40.540
+Qu'est-ce qui détermine spécifiquement si un réseau est centralisé ou réparti ?
+
+00:05:40.540 --> 00:05:41.020
+C'est tout bête :
+
+00:05:41.020 --> 00:05:44.050
+la variable clé se résume à un seul critère,
+
+00:05:44.050 --> 00:05:46.880
+le nombre de nœuds de commutation.
+
+00:05:46.880 --> 00:05:49.740
+Zéro suspense : un seul nœud, c'est centralisé ;
+
+00:05:49.740 --> 00:05:52.590
+plus d'un nœud, c'est réparti. Imparable.
+
+00:05:52.590 --> 00:05:55.990
+Section 6 : La synthèse finale, les fameux points clés à mémoriser.
+
+00:05:55.990 --> 00:05:59.000
+Voici l'anti-sèche ultime pour cartonner à l'examen,
+
+00:05:59.000 --> 00:06:01.210
+le concentré pur de ce chapitre.
+
+00:06:01.210 --> 00:06:03.900
+1. Un vrai réseau exige toujours des unités autonomes.
+
+00:06:03.900 --> 00:06:09.240
+2. La règle des nœuds définit l'architecture centralisée ou répartie.
+
+00:06:09.240 --> 00:06:11.740
+3. Mémoriser les taux d'erreurs binaires :
+
+00:06:11.740 --> 00:06:14.020
+10^-9 pour un LAN et 10^-6 pour un WAN.
+
+00:06:14.020 --> 00:06:16.770
+4. N'oublions pas les couches :
+
+00:06:16.770 --> 00:06:19.530
+7 pour le modèle OSI et 4 pour TCP/IP.
+
+00:06:19.530 --> 00:06:23.800
+5. Et la limite absolue d'un réseau poste-à-poste,
+
+00:06:23.800 --> 00:06:25.800
+c'est strictement 10 stations maximum.
+
+00:06:25.800 --> 00:06:28.140
+Avec ça, la base technique est solide.
+
+00:06:28.140 --> 00:06:31.950
+Voilà qui garantit une préparation en béton pour valider ce module.
+
+00:06:31.950 --> 00:06:35.200
+Mais pour aller un peu plus loin, une réflexion fascinante s'impose
+
+00:06:35.200 --> 00:06:37.450
+avec l'adoption massive des réseaux sans fil,
+
+00:06:37.450 --> 00:06:41.570
+des systèmes multiprocesseurs Unix et de ces fameuses cellules ATM
+
+00:06:41.570 --> 00:06:42.530
+à ultra haut débit.
+
+00:06:42.530 --> 00:06:45.480
+Combien de temps ces fondements historiques vont-ils encore tenir
+
+00:06:45.480 --> 00:06:46.860
+avant d'être totalement réinventés ?
+
+00:06:46.860 --> 00:06:50.320
+C'est une perspective géniale à garder en tête sur l'évolution des réseaux.
+
+00:06:50.320 --> 00:06:52.280
+Bonne révision et bon courage pour l'examen.

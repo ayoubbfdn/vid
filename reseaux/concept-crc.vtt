@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:03.670
+Pas d'introduction, on attaque direct le CRC pas à pas
+
+00:00:03.670 --> 00:00:10.300
+pour cartonner au TD et à l'examen ISIL.
+
+00:00:10.300 --> 00:00:15.020
+1011 et le polynôme générateur G 10011.
+
+00:00:15.020 --> 00:00:17.050
+Son degré, le fameux R, vaut 4.
+
+00:00:17.050 --> 00:00:20.700
+Première étape clé : la préparation côté émetteur.
+
+00:00:20.700 --> 00:00:24.100
+La règle d'or : ajouter R zéros,
+
+00:00:24.100 --> 00:00:27.920
+diviser par G en modulo 2 et accoler le reste.
+
+00:00:27.920 --> 00:00:29.950
+Ici, ça donne notre message initial
+
+00:00:29.950 --> 00:00:32.900
+suivi de quatre beaux zéros à la fin.
+
+00:00:32.900 --> 00:00:36.780
+Prêt pour l'étape 2, le cœur du problème :
+
+00:00:36.780 --> 00:00:38.180
+la division modulo 2.
+
+00:00:38.180 --> 00:00:40.180
+On aligne bien sagement le générateur
+
+00:00:40.180 --> 00:00:44.180
+sous les 5 premiers bits pour lancer le tout premier XOR.
+
+00:00:44.180 --> 00:00:47.130
+Ce calcul donne 01001.
+
+00:00:47.130 --> 00:00:51.020
+Et hop, on abaisse le bit suivant pour continuer la cascade.
+
+00:00:51.020 --> 00:00:52.980
+Ça s'annule avec des zéros.
+
+00:00:52.980 --> 00:00:54.390
+On descend donc les bits suivants
+
+00:00:54.390 --> 00:00:57.290
+pour réégaler la taille du générateur.
+
+00:00:57.290 --> 00:01:02.200
+Nouveau XOR sur 110, ça donne 00101.
+
+00:01:02.200 --> 00:01:03.470
+C'est vraiment mécanique.
+
+00:01:03.470 --> 00:01:05.200
+Il suffit de ne pas s'embrouiller.
+
+00:01:05.200 --> 00:01:08.960
+En abaissant les zéros restants, on a 10100.
+
+00:01:08.960 --> 00:01:13.180
+Aligné avec le générateur, bim, ça donne 00111.
+
+00:01:13.180 --> 00:01:15.470
+Et on descend le tout dernier zéro,
+
+00:01:15.470 --> 00:01:19.180
+ce qui nous laisse un reste final de 1110.
+
+00:01:19.180 --> 00:01:20.170
+Fin de la division.
+
+00:01:20.170 --> 00:01:23.750
+Ce reste de 1110, c'est exactement notre Graal,
+
+00:01:23.750 --> 00:01:25.650
+le fameux CRC.
+
+00:01:25.650 --> 00:01:27.190
+Étape 3 : la trame envoyée
+
+00:01:27.190 --> 00:01:29.480
+et ce qui se passe côté récepteur.
+
+00:01:29.480 --> 00:01:32.840
+On fusionne simplement le message d'origine avec notre reste.
+
+00:01:32.840 --> 00:01:35.480
+Voilà la trame finale qui part sur le réseau.
+
+00:01:35.480 --> 00:01:38.050
+À la réception, on refait la même division,
+
+00:01:38.050 --> 00:01:40.200
+toute la trame par ce même polynôme G.
+
+00:01:40.200 --> 00:01:42.900
+Reste à zéro ? Bingo. Trame acceptée.
+
+00:01:42.900 --> 00:01:45.800
+Le moindre chiffre différent et c'est une erreur directe.
+
+00:01:45.800 --> 00:01:47.070
+4e et dernière partie :
+
+00:01:47.070 --> 00:01:49.840
+ce qu'il faut retenir par cœur pour l'examen.
+
+00:01:49.840 --> 00:01:50.480
+Ça détecte tout :
+
+00:01:50.480 --> 00:01:53.260
+erreur simple, double, impaire
+
+00:01:53.260 --> 00:01:56.260
+et les fameuses rafales plus courtes que R + 1.
+
+00:01:56.260 --> 00:02:01.200
+En pratique, le protocole HDLC utilise le classique CRC CCITT,
+
+00:02:01.200 --> 00:02:04.120
+un polynôme costaud de degré 16.
+
+00:02:04.120 --> 00:02:05.630
+Alors, ce calcul modulo 2,
+
+00:02:05.630 --> 00:02:07.800
+c'est devenu un jeu d'enfant pour tout déchirer à l'épreuve.
