@@ -1,0 +1,565 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:03.000
+Allez, c'est parti pour une session d'explication et de révisions
+
+00:00:03.000 --> 00:00:06.960
+intensives, spécialement taillées pour le programme de L3 EZIL.
+
+00:00:06.960 --> 00:00:10.600
+L'objectif d'aujourd'hui ? Décrocher la note maximale au prochain examen
+
+00:00:10.600 --> 00:00:13.600
+sur l'analyse syntactique descendante. Et pour y arriver,
+
+00:00:13.600 --> 00:00:15.090
+il n'y a pas de secret.
+
+00:00:15.090 --> 00:00:17.040
+Il faut maîtriser sur le bout des doigts la méthodologie
+
+00:00:17.040 --> 00:00:20.340
+ultra-stricte du professeur Nasser. C'est une méthode carré,
+
+00:00:20.340 --> 00:00:22.750
+très précise, et c'est exactement ce qu'on attend sur la
+
+00:00:22.750 --> 00:00:25.840
+copie. Alors, on plonge directement dans le vif du sujet.
+
+00:00:25.840 --> 00:00:27.700
+La règle d'or en analyse descendante,
+
+00:00:27.700 --> 00:00:30.780
+c'est qu'une grammaire brute, telle qu'elle tombe dans un sujet
+
+00:00:30.780 --> 00:00:33.200
+d'examen, n'est pour ainsi dire jamais prête à être analysée
+
+00:00:33.200 --> 00:00:36.440
+telle qu'elle. En fait, ce type d'analyse exige une structure
+
+00:00:36.440 --> 00:00:39.750
+très particulière. Si on ne prépare pas parfaitement le terrain
+
+00:00:39.750 --> 00:00:42.160
+avant, l'analyseur va foncer droit dans un mur,
+
+00:00:42.160 --> 00:00:43.640
+soit en partant dans des boucles infinies,
+
+00:00:43.640 --> 00:00:45.860
+soit en s'obligeant à faire des retours arrière qui coûtent
+
+00:00:45.860 --> 00:00:47.210
+beaucoup trop cher en temps de calcul.
+
+00:00:47.210 --> 00:00:50.880
+Bref, ces préparations structurelles, c'est vraiment la fondation incontournable de
+
+00:00:50.880 --> 00:00:53.220
+tout l'exercice. Au menu de cette révision,
+
+00:00:53.220 --> 00:00:54.530
+on a cinq étapes clés.
+
+00:00:54.530 --> 00:00:57.690
+D'abord, les conditions de l'analyse descendante.
+
+00:00:57.690 --> 00:01:00.640
+Ensuite, comment éliminer la récursivité directe,
+
+00:01:00.640 --> 00:01:03.040
+puis traiter la récursivité indirecte.
+
+00:01:03.040 --> 00:01:06.680
+On passera ensuite à la factorisation des alternatives pour finir
+
+00:01:06.680 --> 00:01:09.270
+avec un grand récapitulatif de l'essentiel à retenir pour le
+
+00:01:09.270 --> 00:01:12.120
+jour de l'examen. On commence donc avec la première partie,
+
+00:01:12.120 --> 00:01:14.440
+les conditions de l'analyse descendante.
+
+00:01:14.440 --> 00:01:17.700
+Concrètement, il y a deux conditions absolument non négociables à
+
+00:01:17.700 --> 00:01:21.840
+vérifier. Premièrement, la grammaire doit être non récursive à gauche.
+
+00:01:21.840 --> 00:01:25.530
+Pourquoi ? Eh bien parce qu'une règle récursive à gauche
+
+00:01:25.530 --> 00:01:28.620
+va forcer l'analyseur à s'appeler lui-même en boucle,
+
+00:01:28.620 --> 00:01:31.350
+indéfiniment, sans jamais lire le moindre caractère de la chaîne
+
+00:01:31.350 --> 00:01:33.800
+source, ce qui provoque un plantage total.
+
+00:01:33.800 --> 00:01:36.400
+Deuxièmement, la grammaire doit être factorisée.
+
+00:01:36.400 --> 00:01:40.100
+Pour les méthodes déterministes, face à une grammaire non factorisée,
+
+00:01:40.100 --> 00:01:43.350
+l'analyseur ne peut tout simplement pas choisir la bonne alternative
+
+00:01:43.350 --> 00:01:45.440
+avec certitude juste en lisant l'unité suivante.
+
+00:01:45.440 --> 00:01:47.870
+Du coup, ça force des retours arrière.
+
+00:01:47.870 --> 00:01:50.800
+Il faut donc impérativement corriger ces deux gros problèmes.
+
+00:01:50.800 --> 00:01:52.660
+Ce qui nous amène à la section 2,
+
+00:01:52.660 --> 00:01:56.520
+éliminer la récursivité directe pour casser cette fameuse boucle.
+
+00:01:56.520 --> 00:01:59.070
+Devant une copie d'examen, le tout premier réflexe,
+
+00:01:59.070 --> 00:02:01.720
+c'est de scanner les règles de production à la recherche
+
+00:02:01.720 --> 00:02:05.480
+d'une récursivité gauche directe. C'est supervisuel et très facile à
+
+00:02:05.480 --> 00:02:08.650
+repérer. Ça arrive dès qu'une règle prend la forme "granta
+
+00:02:08.650 --> 00:02:10.440
+donne granta suivi de alpha".
+
+00:02:10.440 --> 00:02:14.140
+En gros, le symbole non-terminal réapparaît exactement en première position
+
+00:02:14.140 --> 00:02:15.920
+dans son propre membre droit.
+
+00:02:15.920 --> 00:02:18.450
+Si on tombe là-dessus, à l'heure de rouge,
+
+00:02:18.450 --> 00:02:20.240
+il y a un problème immédiat traité.
+
+00:02:20.240 --> 00:02:21.840
+Et là, voilà la solution miracle.
+
+00:02:21.840 --> 00:02:24.720
+Ce tableau, il faut l'avoir gravé dans la mémoire.
+
+00:02:24.720 --> 00:02:27.560
+C'est la fameuse forme de l'algorithme de Nasser avec Epsilon.
+
+00:02:27.560 --> 00:02:30.750
+C'est la notation exacte et obligatoire qui est exigée en
+
+00:02:30.750 --> 00:02:32.400
+TD pour les exercices LL1.
+
+00:02:32.400 --> 00:02:34.420
+Dans la forme malade de départ,
+
+00:02:34.420 --> 00:02:38.260
+on identifie les alphas, c'est-à-dire tout ce qui suit le
+
+00:02:38.260 --> 00:02:39.950
+non-terminal récursif, et les bétas,
+
+00:02:39.950 --> 00:02:41.600
+qui sont les autres alternatives,
+
+00:02:41.600 --> 00:02:43.790
+ne commençant pas par ce non-terminal.
+
+00:02:43.790 --> 00:02:47.400
+Pour réparer ça, on crée un nouveau non-terminal à prime.
+
+00:02:47.400 --> 00:02:50.330
+La règle se transforme alors à « donne les bétas
+
+00:02:50.330 --> 00:02:52.760
+suivis de à prime » et à prime « donne
+
+00:02:52.760 --> 00:02:55.240
+les alphas suivis de à prime » ou bien Epsilon.
+
+00:02:55.240 --> 00:02:57.360
+C'est une transformation complètement mécanique.
+
+00:02:57.360 --> 00:02:59.400
+On va appliquer ça sur le grand classique du cours.
+
+00:02:59.400 --> 00:03:01.360
+La grammaire des expressions arithmétiques.
+
+00:03:01.360 --> 00:03:06.560
+Prenons la règle. E donne E + T ou T.
+
+00:03:06.560 --> 00:03:08.880
+Le non-terminal E s'appelle lui-même.
+
+00:03:08.880 --> 00:03:10.200
+On le voit tout de suite.
+
+00:03:10.200 --> 00:03:12.230
+On identifie nos parties mécaniquement.
+
+00:03:12.230 --> 00:03:14.350
+Alpha, c'est ce qui suit le E récursif,
+
+00:03:14.350 --> 00:03:16.050
+donc + T. Et bétas,
+
+00:03:16.050 --> 00:03:18.800
+c'est l'autre alternative, donc tout simplement T.
+
+00:03:18.800 --> 00:03:21.490
+On applique la formule de l'insert.
+
+00:03:21.490 --> 00:03:23.870
+E devient bétas suivi de E prime,
+
+00:03:23.870 --> 00:03:26.120
+ce qui donne T. Ensuite,
+
+00:03:26.120 --> 00:03:30.410
+la nouvelle règle. E prime devient alpha suivi de E
+
+00:03:30.410 --> 00:03:32.580
+prime ou Epsilon, donc + T,
+
+00:03:32.580 --> 00:03:35.290
+E prime ou Epsilon. Et voilà.
+
+00:03:35.290 --> 00:03:38.280
+La récursivité gauche a été totalement pulvérisée.
+
+00:03:38.280 --> 00:03:40.810
+On passe maintenant à la section 3.
+
+00:03:40.810 --> 00:03:43.480
+Traiter la récursivité indirecte, parce que oui,
+
+00:03:43.480 --> 00:03:44.490
+le problème peut être vicieux.
+
+00:03:44.490 --> 00:03:48.060
+La récursivité indirecte, c'est vraiment le piège par excellence en
+
+00:03:48.060 --> 00:03:50.260
+examen. La boucle ne se voit pas du premier coup
+
+00:03:50.260 --> 00:03:52.690
+d'oeil, elle est planquée derrière un autre non-terminal.
+
+00:03:52.690 --> 00:03:54.160
+Regardons cet exemple de plus près.
+
+00:03:54.160 --> 00:03:57.400
+A donne bx. Là comme ça,
+
+00:03:57.400 --> 00:03:58.510
+A ne s'appelle pas lui-même.
+
+00:03:58.510 --> 00:03:59.360
+Tout est à la cline.
+
+00:03:59.360 --> 00:04:01.500
+Mais si on jette un œil à la règle de
+
+00:04:01.500 --> 00:04:04.240
+b, on s'aperçoit que b donne aY.
+
+00:04:04.240 --> 00:04:07.800
+Du coup, si on remplace b dans la première règle,
+
+00:04:07.800 --> 00:04:10.950
+a donne finalement aYx. Elle était là.
+
+00:04:10.950 --> 00:04:14.040
+La récursivité gauche. Elle était juste bien camoufflée.
+
+00:04:14.040 --> 00:04:16.750
+Il faut donc absolument exposer cette boucle avant d'espérer pouvoir
+
+00:04:16.750 --> 00:04:19.770
+appliquer notre algorithme. Pour s'en sortir à tous les coups
+
+00:04:19.770 --> 00:04:21.740
+en TD, il y a une recette infaillible en trois
+
+00:04:21.740 --> 00:04:24.960
+étapes. Étape 1, on ordonne les non-terminaux.
+
+00:04:24.960 --> 00:04:27.620
+Étape 2, on utilise la substitution.
+
+00:04:27.620 --> 00:04:31.200
+On remplace simplement les non-terminaux précédents au début des règles
+
+00:04:31.200 --> 00:04:33.560
+suivantes. Le seul et unique but de cette manœuvre,
+
+00:04:33.560 --> 00:04:36.400
+c'est de rendre la récursion directe et bien visible.
+
+00:04:36.400 --> 00:04:39.180
+Et enfin, étape 3. Une fois que la récursivité est
+
+00:04:39.180 --> 00:04:41.990
+devenue directe, on sort l'algorithme d'un cercle qu'on vient d'étudier
+
+00:04:41.990 --> 00:04:44.140
+pour la neutraliser définitivement. Concrètement,
+
+00:04:44.140 --> 00:04:45.440
+ça donne quoi sur le papier ?
+
+00:04:45.440 --> 00:04:48.370
+Partons de b donne aY ou z,
+
+00:04:48.370 --> 00:04:52.240
+avec l'information que a donne bX.
+
+00:04:52.240 --> 00:04:56.240
+La récursivité est cachée. On passe à l'étape de substitution.
+
+00:04:56.240 --> 00:04:58.220
+On attrape le bX de la règle a et on
+
+00:04:58.220 --> 00:05:01.610
+l'injecte directe dans la règle de b.
+
+00:05:01.610 --> 00:05:06.530
+Instantanément, la règle devient b donne bXY ou z.
+
+00:05:06.530 --> 00:05:09.770
+Magie, la récursivité indirecte vient se transformer sous nos yeux
+
+00:05:09.770 --> 00:05:11.720
+en un banal problème de récursivité directe.
+
+00:05:11.720 --> 00:05:13.160
+Il ne reste plus qu'à appliquer la méthode.
+
+00:05:13.160 --> 00:05:17.270
+Notre alpha vaut XY et beta vaut z.
+
+00:05:17.270 --> 00:05:21.600
+Ce qui nous donne b donne Zb' et b' donne
+
+00:05:21.600 --> 00:05:25.520
+XYb' ou epsilon. Emballez ces pesées.
+
+00:05:25.520 --> 00:05:29.280
+La factorisation ou comment bien gérer les alternatives sans bloquer
+
+00:05:29.280 --> 00:05:33.560
+l'analyseur. Il faut bien comprendre qu'une grammaire non factorisée,
+
+00:05:33.560 --> 00:05:36.220
+c'est le pire cauchemar d'un analyseur déterministe.
+
+00:05:36.220 --> 00:05:39.020
+La raison est simple. Cet analyseur est un peu myope.
+
+00:05:39.020 --> 00:05:41.730
+Il ne peut regarder que la toute prochaine unité lexicale,
+
+00:05:41.730 --> 00:05:45.800
+le caractère courant. Si jamais deux alternatives pour un même
+
+00:05:45.800 --> 00:05:48.890
+non-terminal démarrent avec le même préfix exacte,
+
+00:05:48.890 --> 00:05:52.410
+disons alpha, et bien l'analyseur bloque complètement.
+
+00:05:52.410 --> 00:05:53.920
+Il lit alpha, très bien,
+
+00:05:53.920 --> 00:05:57.080
+mais après. Il est incapable de deviner s'il doit prendre
+
+00:05:57.080 --> 00:05:59.480
+le chemin de la première alternative ou de la deuxième.
+
+00:05:59.480 --> 00:06:01.240
+C'est à nous de lui mâcher le travail.
+
+00:06:01.240 --> 00:06:04.030
+Et pour débloquer la situation face à ce fameux préfix
+
+00:06:04.030 --> 00:06:06.400
+commun alpha, la logique est implacable.
+
+00:06:06.400 --> 00:06:09.640
+On va tout simplement extraire ce facteur commun comme en
+
+00:06:09.640 --> 00:06:12.890
+maths. On réécrit la règle A en lui disant qu'elle
+
+00:06:12.890 --> 00:06:16.470
+donne alpha suivi directement d'un tout nouveau non-terminal qu'on va
+
+00:06:16.470 --> 00:06:18.500
+appeler b. C'est ce b qui va faire le tri
+
+00:06:18.500 --> 00:06:21.450
+et prend en charge toutes les parties qui divergent les
+
+00:06:21.450 --> 00:06:22.720
+beta 1, beta 2, etc.
+
+00:06:22.720 --> 00:06:25.470
+Un détail hyper important à noter pour l'examen.
+
+00:06:25.470 --> 00:06:28.520
+Si l'une des alternatives de départ se résumait uniquement au
+
+00:06:28.520 --> 00:06:31.940
+préfix alpha, alors le beta correspondant dans la nouvelle règle
+
+00:06:31.940 --> 00:06:34.120
+de b sera tout simplement epsilon.
+
+00:06:34.120 --> 00:06:36.400
+Voyons comment ça règle légendaire problème du if,
+
+00:06:36.400 --> 00:06:39.580
+then, else en programmation. Dans la version initiale,
+
+00:06:39.580 --> 00:06:43.220
+nos deux règles d'instruction commencent par exactement le même énorme
+
+00:06:43.220 --> 00:06:45.140
+bloc, if, c, then, i.
+
+00:06:45.140 --> 00:06:47.460
+Impossible pour l'analyseur de faire un choix la volée.
+
+00:06:47.460 --> 00:06:49.200
+On va donc extraire tout ce bloc d'un coup.
+
+00:06:49.200 --> 00:06:51.570
+L'instruction devient alors if, c,
+
+00:06:51.570 --> 00:06:54.680
+then, i suivi de notre nouveau non-terminal b.
+
+00:06:54.680 --> 00:06:56.970
+Ce b va gérer les différences.
+
+00:06:56.970 --> 00:07:00.140
+Pour la première alternative, il n'y avait plus rien après
+
+00:07:00.140 --> 00:07:02.440
+le then, i, donc b donne epsilon.
+
+00:07:02.440 --> 00:07:05.210
+Pour la deuxième, on avait else,
+
+00:07:05.210 --> 00:07:06.900
+i, donc b donne else,
+
+00:07:06.900 --> 00:07:09.450
+i. Résultat, c'est ultra propre,
+
+00:07:09.450 --> 00:07:13.020
+parfaitement déterministe, et n'y a plus la moindre ambiguïté.
+
+00:07:13.020 --> 00:07:14.940
+Enfin, on arrive à la section 5,
+
+00:07:14.940 --> 00:07:16.880
+le grand résumé de la méthode,
+
+00:07:16.880 --> 00:07:19.050
+l'essentiel pour cartonner à l'examen.
+
+00:07:19.050 --> 00:07:21.710
+Le jour J, face à une grammaire brute sur le
+
+00:07:21.710 --> 00:07:23.840
+sujet, il faut avoir ce réflexe mental de dérouler une
+
+00:07:23.840 --> 00:07:27.220
+checklist stricte. 1. On traquait et on élimine toute recursivité
+
+00:07:27.220 --> 00:07:31.820
+directe, en appliquant rigoureusement la forme avec aprime et epsilon.
+
+00:07:31.820 --> 00:07:35.030
+2. On vérifie qu'aucune boucle indirecte ne se cache en
+
+00:07:35.030 --> 00:07:37.440
+utilisant systématiquement la méthode de substitution.
+
+00:07:37.440 --> 00:07:40.310
+3. On repère les choix multiples qui commencent par les
+
+00:07:40.310 --> 00:07:44.220
+mêmes symboles pour les factoriser en introduisant le non-terminal b.
+
+00:07:44.220 --> 00:07:47.080
+Appliquer scrupuleusement ces trois algorithmes dans cet ordre,
+
+00:07:47.080 --> 00:07:50.080
+c'est la garantie absolue que la grammaire est correctement charpentée.
+
+00:07:50.080 --> 00:07:52.430
+Mais attention, préparer la structure,
+
+00:07:52.430 --> 00:07:55.120
+ce n'est que la première étape de la bataille.
+
+00:07:55.120 --> 00:07:57.820
+La grammaire est transformée, elle n'est plus récursive à gauche,
+
+00:07:57.820 --> 00:08:00.160
+elle est factorisée, c'est un excellent travail.
+
+00:08:00.160 --> 00:08:02.690
+Mais est-ce suffisant pour affirmer qu'elle est LL1 ?
+
+00:08:02.690 --> 00:08:05.330
+C'est ça, la grande question finale.
+
+00:08:05.330 --> 00:08:08.570
+Pour prouver définitivement que l'analyse prédictive va marcher,
+
+00:08:08.570 --> 00:08:10.650
+il faudra passer à l'étape suivante du TD,
+
+00:08:10.650 --> 00:08:13.760
+c'est-à-dire calculer les fameuses ensembles début et suivant,
+
+00:08:13.760 --> 00:08:17.090
+puis vérifier mathématiquement les trois conditions strictes LL1 vues en
+
+00:08:17.090 --> 00:08:19.720
+cours. Tout ça, c'est de leur loge riffine.
+
+00:08:19.720 --> 00:08:22.200
+Et la préparation structurelle qu'on vient de voir aujourd'hui,
+
+00:08:22.200 --> 00:08:24.360
+c'est vraiment le tremplin indispensable pour y arriver.
+
+00:08:24.360 --> 00:08:25.950
+Bonne révision à toutes et tous,
+
+00:08:25.950 --> 00:08:27.360
+et surtout bon courage pour l'examen.

@@ -1,0 +1,433 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:02.000
+Aller, on plonge direct dans le bif du sujet.
+
+00:00:02.000 --> 00:00:04.960
+Cette explication intensive a été pensée sur mesure pour les
+
+00:00:04.960 --> 00:00:07.620
+étudiants de L3Isle. L'objectif d'aujourd'hui,
+
+00:00:07.620 --> 00:00:10.720
+maîtriser à la perfection le passage d'un modèle conceptuel des
+
+00:00:10.720 --> 00:00:14.000
+données, le fameux MCD, vers un modèle logique relationnel,
+
+00:00:14.000 --> 00:00:16.520
+le MLD. Et on vise tout particulièrement le sans faute
+
+00:00:16.520 --> 00:00:18.000
+pour l'examen du professeur Guy Bailey.
+
+00:00:18.000 --> 00:00:20.110
+On va décortiquer la logique ensemble,
+
+00:00:20.110 --> 00:00:22.000
+pas à pas, pour que ça devienne un vrai réflexe.
+
+00:00:22.000 --> 00:00:24.000
+Au menu d'aujourd'hui, six étapes clés.
+
+00:00:24.000 --> 00:00:26.000
+Une petite introduction pour commencer.
+
+00:00:26.000 --> 00:00:28.040
+Suivi de la règle 1 sur les entités.
+
+00:00:28.040 --> 00:00:30.000
+La règle 2 sur les relations perfices.
+
+00:00:30.000 --> 00:00:32.000
+Et la règle 3 pour le reste.
+
+00:00:32.000 --> 00:00:35.570
+On abordera ensuite l'écart particulier un peu tricky pour terminer
+
+00:00:35.570 --> 00:00:37.000
+sur un exemple complet type examen.
+
+00:00:37.000 --> 00:00:39.000
+On commence tout de suite avec la première partie.
+
+00:00:39.000 --> 00:00:43.000
+L'introduction. Ou comment passer du conceptuel au logique.
+
+00:00:43.000 --> 00:00:45.000
+En fait, le but fondamental,
+
+00:00:45.000 --> 00:00:47.360
+c'est vraiment de traduire un schéma abstrait en un modèle
+
+00:00:47.360 --> 00:00:49.000
+qu'une base de données va concrètement utiliser.
+
+00:00:49.000 --> 00:00:52.050
+Et là, attention, c'est ce qui sauve des points précieux
+
+00:00:52.050 --> 00:00:54.520
+sur une copie. Il faut s'en tenir strictement à la
+
+00:00:54.520 --> 00:00:57.480
+notation attendue en cours. On note le nom de la
+
+00:00:57.480 --> 00:01:00.000
+table. On ouvre la parenthèse.
+
+00:01:00.000 --> 00:01:02.000
+On souligne délibérément la clé primaire en premier.
+
+00:01:02.000 --> 00:01:04.000
+Et on marque les clés étrangères avec un asterisque,
+
+00:01:04.000 --> 00:01:06.000
+sous peine de perdre des points bêtements.
+
+00:01:06.000 --> 00:01:08.000
+Ensuite, on ferme la parenthèse.
+
+00:01:08.000 --> 00:01:11.000
+Et c'est propre. On enchaîne avec la deuxième partie.
+
+00:01:11.000 --> 00:01:13.000
+La règle numéro 1 sur les entités.
+
+00:01:13.000 --> 00:01:16.790
+La transformation de base. C'est l'étape la plus simple et
+
+00:01:16.790 --> 00:01:18.560
+la plus universelle. En gros,
+
+00:01:18.560 --> 00:01:21.000
+chaque entité autonome que l'on trouve dans le modèle conceptuel
+
+00:01:21.000 --> 00:01:25.040
+devient, structurellement parlant, sa propre table dans le modèle relationnel.
+
+00:01:25.040 --> 00:01:28.000
+C'est vraiment le point de départ incontournable de tout exercice.
+
+00:01:28.000 --> 00:01:30.000
+Si on regarde la mécanique,
+
+00:01:30.000 --> 00:01:34.860
+c'est hyper logique. L'identifiant du niveau conceptuel se transformant rigoureusement
+
+00:01:34.860 --> 00:01:39.300
+en clé primaire. Ensuite, toutes ces propriétés basculent directement pour
+
+00:01:39.300 --> 00:01:41.000
+devenir les colonnes standards de cette nouvelle table.
+
+00:01:41.000 --> 00:01:43.000
+Rien de bien sorcier jusqu'ici.
+
+00:01:43.000 --> 00:01:46.000
+Faut illustrer ça. Prenons l'entité conceptuelle étudiant.
+
+00:01:46.000 --> 00:01:48.470
+Elle se traduit parfaitement par une table où le numéro
+
+00:01:48.470 --> 00:01:50.000
+de matricule devient la clé primaire.
+
+00:01:50.000 --> 00:01:52.040
+Donc on n'oublie pas de le souvenir.
+
+00:01:52.040 --> 00:01:55.000
+Et il est suivi des colonnes toutes simples pour le
+
+00:01:55.000 --> 00:01:57.000
+nom, le prénom et la date de naissance.
+
+00:01:57.000 --> 00:01:59.000
+Allez, on passe à la troisième partie.
+
+00:01:59.000 --> 00:02:01.610
+La règle numéro 2, le fameux cas "perfice" pour les
+
+00:02:01.610 --> 00:02:04.450
+associations un à plusieurs. Alors là,
+
+00:02:04.450 --> 00:02:06.000
+gros piège classique à l'examen.
+
+00:02:06.000 --> 00:02:09.000
+Le détail fascinant ici, c'est que l'association elle-même,
+
+00:02:09.000 --> 00:02:13.000
+pouf, elle disparaît complètement. Beaucoup d'étudiants tombent dans le panneau
+
+00:02:13.000 --> 00:02:16.000
+et veulent absolument créer une table pour une association "perfille".
+
+00:02:16.000 --> 00:02:17.000
+Or, la règle est formelle,
+
+00:02:17.000 --> 00:02:20.370
+on la fait disparaître. Au lieu d'apprendre ça bêtement par
+
+00:02:20.370 --> 00:02:22.000
+coeur, posons-nous la vraie question.
+
+00:02:22.000 --> 00:02:25.160
+Pourquoi la clé migre-t-elle toujours vers le côté "fice" de
+
+00:02:25.160 --> 00:02:27.800
+la relation ? Le côté avec la cardinalité maximale de
+
+00:02:27.800 --> 00:02:32.000
+1. Et jamais l'inverse. La démonstration est implacable.
+
+00:02:32.000 --> 00:02:34.000
+Le "fice" n'est lié qu'à 1 et 1 seul père.
+
+00:02:34.000 --> 00:02:36.330
+Du coup, une seule petite colonne de clé étrangère suffit
+
+00:02:36.330 --> 00:02:39.000
+pour stocker l'info proprement. A l'inverse,
+
+00:02:39.000 --> 00:02:40.000
+si on mettait la clé chez le père,
+
+00:02:40.000 --> 00:02:42.000
+qui lui a plusieurs fils,
+
+00:02:42.000 --> 00:02:43.000
+on crerait des valeurs répétitives.
+
+00:02:43.000 --> 00:02:45.810
+C'est strictement interdit et ça casse complètement les règles du
+
+00:02:45.810 --> 00:02:50.000
+motel relationnel. Par conséquent, l'identifiant du père migre tout tranquillement
+
+00:02:50.000 --> 00:02:51.000
+dans la table du fils,
+
+00:02:51.000 --> 00:02:53.000
+en tant que clé étrangère.
+
+00:02:53.000 --> 00:02:55.000
+Et un truc hyper important.
+
+00:02:55.000 --> 00:02:57.000
+Si l'association avait des propriétés spécifiques,
+
+00:02:57.000 --> 00:02:59.140
+elle migre elle aussi avec la clé,
+
+00:02:59.140 --> 00:03:01.000
+directement chez le fils. Dans cet exemple,
+
+00:03:01.000 --> 00:03:04.600
+le code de la section "migre" avec son petit astérisque
+
+00:03:04.600 --> 00:03:06.000
+vital, dans la table étudiant.
+
+00:03:06.000 --> 00:03:09.000
+Quatrième partie maintenant, la règle 3.
+
+00:03:09.000 --> 00:03:11.000
+Pour les autres types d'associations.
+
+00:03:11.000 --> 00:03:13.000
+Ici, on gère les associations complexes.
+
+00:03:13.000 --> 00:03:16.300
+Les plusieurs à plusieurs, ou les associations NR.
+
+00:03:16.300 --> 00:03:19.390
+Contrairement au cas perfice, quand on a du N comme
+
+00:03:19.390 --> 00:03:22.000
+cardinalité maximale de tous les côtés,
+
+00:03:22.000 --> 00:03:26.000
+l'association est conservée. Elle se transforme en une toute nouvelle
+
+00:03:26.000 --> 00:03:29.000
+table, à part entière. Et l'astuce technique à retenir absolument,
+
+00:03:29.000 --> 00:03:31.000
+c'est que la clé primaire de cette nouvelle table,
+
+00:03:31.000 --> 00:03:33.000
+c'est la concatenation, la fusion,
+
+00:03:33.000 --> 00:03:36.000
+des identifiants des entités connectées.
+
+00:03:36.000 --> 00:03:38.000
+Puisque ces identifiants viennent d'autres tables,
+
+00:03:38.000 --> 00:03:40.000
+ils jouent un double rôle.
+
+00:03:40.000 --> 00:03:42.000
+Clé primaire, mais aussi clé étrangère.
+
+00:03:42.000 --> 00:03:45.210
+Ils doivent donc pour sûr porter un astérisque.
+
+00:03:45.210 --> 00:03:48.490
+Concrètement, imaginons un étudiant qui obtient une note dans un
+
+00:03:48.490 --> 00:03:51.110
+module. Un étudiant à plusieurs modules,
+
+00:03:51.110 --> 00:03:53.000
+et un module à plusieurs étudiants.
+
+00:03:53.000 --> 00:03:55.000
+Ça nous donne une table spécialisée,
+
+00:03:55.000 --> 00:03:58.000
+obtient. Le matricule de l'étudiant et le code du module
+
+00:03:58.000 --> 00:04:00.000
+se combinent pour former la superclé primaire.
+
+00:04:00.000 --> 00:04:03.000
+Et on y ajoute bien sûr la propriété note.
+
+00:04:03.000 --> 00:04:06.000
+Cinquième partie, les cas particuliers.
+
+00:04:06.000 --> 00:04:08.000
+C'est souvent là que se cachent les pièges de l'examen.
+
+00:04:08.000 --> 00:04:11.620
+C'est vrai, les profs adorent utiliser ces petits cas architecturaux
+
+00:04:11.620 --> 00:04:14.200
+en OMD. Dans un scénario strict de 1 à 1,
+
+00:04:14.200 --> 00:04:17.310
+la pratique académique veut qu'on fasse migrer l'identifiant vers le
+
+00:04:17.310 --> 00:04:19.000
+côté qui a la cardinalité stricte.
+
+00:04:19.000 --> 00:04:21.000
+C'est-à-dire le 1 à 1.
+
+00:04:21.000 --> 00:04:23.000
+On pourrait techniquement fusionner les tables,
+
+00:04:23.000 --> 00:04:26.000
+mais en TD, la migration est largement prévidégiée.
+
+00:04:26.000 --> 00:04:28.000
+Et pour les fameuses associations réflexives,
+
+00:04:28.000 --> 00:04:31.000
+vous savez quand une entité est reliée à elle-même.
+
+00:04:31.000 --> 00:04:33.860
+La table reçoit une clé étrangère qui pointe faire sa
+
+00:04:33.860 --> 00:04:37.000
+propre clé primaire. Le truc indispensable ici,
+
+00:04:37.000 --> 00:04:39.690
+c'est de renommer cette clé étrangère pour qu'on comprenne bien
+
+00:04:39.690 --> 00:04:42.070
+son rôle. Par exemple, matricule déléguée,
+
+00:04:42.070 --> 00:04:44.370
+dans une table étudiant. Dernière ligne droite,
+
+00:04:44.370 --> 00:04:46.240
+partie 6, on met tout ça en pratique avec la
+
+00:04:46.240 --> 00:04:49.000
+méthode guêche à rêve pour un exemple complet.
+
+00:04:49.000 --> 00:04:51.000
+En situation d'examen, avec le chrono qui tourne,
+
+00:04:51.000 --> 00:04:53.000
+il faut une méthode en béton.
+
+00:04:53.000 --> 00:04:56.070
+Étape 1, on traduit d'abord toutes les entités simples,
+
+00:04:56.070 --> 00:04:57.000
+sans se poser de questions.
+
+00:04:57.000 --> 00:05:00.000
+Étape 2, on gère l'immigration de clés perfices.
+
+00:05:00.000 --> 00:05:03.300
+Et enfin, étape 3, on s'occupe des associations complexes qui
+
+00:05:03.300 --> 00:05:06.560
+demandent de nouvelles tables. C'est structuré et ça évite les
+
+00:05:06.560 --> 00:05:10.000
+erreurs d'inattention. Regardez un peu ce résultat final.
+
+00:05:10.000 --> 00:05:13.000
+C'est magnifique. On a appliqué les trois règles en même
+
+00:05:13.000 --> 00:05:15.000
+temps. Les entités de base sont là.
+
+00:05:15.000 --> 00:05:17.000
+La section amiguerée dans l'étudiant.
+
+00:05:17.000 --> 00:05:21.140
+L'enseignant dans le module. Et obtient et devenu une belle
+
+00:05:21.140 --> 00:05:23.000
+table de liaison avec sa clé concaténée.
+
+00:05:23.000 --> 00:05:25.000
+Le tout sans aucune redondance.
+
+00:05:25.000 --> 00:05:29.000
+Un travail d'orfèvre. Mais pour vraiment rafler la note maximale,
+
+00:05:29.000 --> 00:05:32.000
+le respect de la checklist du prof est non négociable.
+
+00:05:32.000 --> 00:05:34.000
+On écrit une seule ligne par table.
+
+00:05:34.000 --> 00:05:36.220
+On met toujours la clé primaire en premier et on
+
+00:05:36.220 --> 00:05:39.040
+la souligne. On n'oublie jamais la stérisque.
+
+00:05:39.040 --> 00:05:41.000
+Et surtout, n'inventez pas de nom.
+
+00:05:41.000 --> 00:05:44.000
+Gardez exactement la terminologie du schéma de départ.
+
+00:05:44.000 --> 00:05:47.000
+Avec ces règles en tête et cette rigueur de notation,
+
+00:05:47.000 --> 00:05:50.000
+vous pouvez maintenant décortiquer n'importe quelle MCD.
+
+00:05:50.000 --> 00:05:53.000
+Même le plus tordu. Les pièges sont aux yeux.
+
+00:05:53.000 --> 00:05:54.940
+La vraie question maintenant, ce n'est plus de savoir si
+
+00:05:54.940 --> 00:05:58.080
+un schéma est traduisible. Mais à quelle vitesse fulgurante on
+
+00:05:58.080 --> 00:06:00.000
+va pouvoir le transformer en un modèle relationnel parfait.
+
+00:06:00.000 --> 00:06:02.000
+À vous de jouer.
