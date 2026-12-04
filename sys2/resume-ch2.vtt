@@ -1,0 +1,571 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.100
+Allez, c'est parti.
+
+00:00:01.100 --> 00:00:03.270
+On plonge directement dans le vif du sujet.
+
+00:00:03.270 --> 00:00:05.210
+Au menu de cette session d'explication,
+
+00:00:05.210 --> 00:00:06.690
+un décryptage express du chapitre 2
+
+00:00:06.690 --> 00:00:08.950
+consacré à la gestion des entrées/sorties.
+
+00:00:08.950 --> 00:00:10.960
+Pour faire simple, une E/S est bêtement
+
+00:00:10.960 --> 00:00:13.330
+un transfert d'information entre le processeur central,
+
+00:00:13.330 --> 00:00:15.840
+la mémoire et le monde extérieur, les périphériques.
+
+00:00:15.840 --> 00:00:17.060
+Pas de blabla aujourd'hui,
+
+00:00:17.060 --> 00:00:18.280
+l'objectif est d'aller droit à l'essentiel
+
+00:00:18.280 --> 00:00:19.880
+pour être au top, que ce soit en TD
+
+00:00:19.880 --> 00:00:20.890
+ou le jour de l'examen.
+
+00:00:20.890 --> 00:00:24.440
+Mais au fait, pourquoi consacrer tout un chapitre à ça ?
+
+00:00:24.440 --> 00:00:27.280
+Eh bien, le problème de base tient en un constat frappant.
+
+00:00:27.280 --> 00:00:30.940
+Les périphériques sont des milliers de fois plus lents que le processeur.
+
+00:00:30.940 --> 00:00:32.310
+Imaginons un peu la scène.
+
+00:00:32.310 --> 00:00:35.820
+Un clavier fournit péniblement quelques petits caractères par seconde,
+
+00:00:35.820 --> 00:00:37.560
+pendant que notre processeur, lui,
+
+00:00:37.560 --> 00:00:40.050
+carbure à des milliards d'instructions dans le même laps de temps.
+
+00:00:40.050 --> 00:00:41.600
+C'est le grand écart.
+
+00:00:41.600 --> 00:00:43.880
+Tout l'enjeu pour le système d'exploitation,
+
+00:00:43.880 --> 00:00:45.000
+ça va être de trouver une stratégie maligne
+
+00:00:45.000 --> 00:00:47.400
+pour piloter ces périphériques ultra-lents
+
+00:00:47.400 --> 00:00:50.230
+sans pour autant gaspiller le temps précieux de notre processeur.
+
+00:00:50.230 --> 00:00:52.800
+Au programme de ce décryptage, six étapes clés.
+
+00:00:52.800 --> 00:00:56.430
+On commence par les périphériques et le contrôleur.
+
+00:00:56.430 --> 00:00:58.330
+Ensuite, l'adressage et les routines SVC.
+
+00:00:58.330 --> 00:01:01.260
+Puis on passera aux trois modes de gestion :
+
+00:01:01.260 --> 00:01:04.800
+E/S synchrone, asynchrone et l'accès DMA.
+
+00:01:04.800 --> 00:01:08.350
+Pour finir en beauté avec l'essentiel à retenir pour l'examen.
+
+00:01:08.350 --> 00:01:12.920
+On avance. Première partie : les périphériques et le contrôleur.
+
+00:01:12.920 --> 00:01:16.700
+Ici, on attaque tout de suite avec une distinction matérielle absolue.
+
+00:01:16.700 --> 00:01:19.050
+D'un côté, on a les périphériques dits caractères,
+
+00:01:19.050 --> 00:01:20.610
+comme le clavier ou une imprimante.
+
+00:01:20.610 --> 00:01:23.010
+Eux, ils traitent les données octet par octet,
+
+00:01:23.010 --> 00:01:24.850
+de façon purement séquentielle.
+
+00:01:24.850 --> 00:01:27.250
+Et de l'autre côté, on a les périphériques bloc,
+
+00:01:27.250 --> 00:01:28.280
+comme les disques durs.
+
+00:01:28.280 --> 00:01:31.120
+Là, on transfère carrément l'information par paquets entiers,
+
+00:01:31.120 --> 00:01:32.470
+avec un accès aléatoire.
+
+00:01:32.470 --> 00:01:34.000
+Pourquoi c'est important de savoir ça ?
+
+00:01:34.000 --> 00:01:36.640
+Eh bien, parce que ça change tout pour l'algorithme.
+
+00:01:36.640 --> 00:01:38.280
+Le code du pilote va devoir boucler
+
+00:01:38.280 --> 00:01:40.270
+une fois par caractère ou une fois par bloc,
+
+00:01:40.270 --> 00:01:41.740
+selon ce qu'on manipule.
+
+00:01:41.740 --> 00:01:43.720
+Et pour que tout ça fonctionne,
+
+00:01:43.720 --> 00:01:46.170
+la mécanique s'appuie sur un trio incontournable :
+
+00:01:46.170 --> 00:01:47.740
+les trois registres du contrôleur.
+
+00:01:47.740 --> 00:01:51.160
+On a RD, qui stocke temporairement la donnée.
+
+00:01:51.160 --> 00:01:53.950
+Ensuite RE, le registre d'état.
+
+00:01:53.950 --> 00:01:56.920
+0 veut dire que c'est occupé, le transfert est en cours,
+
+00:01:56.920 --> 00:01:59.350
+et 1 signifie que c'est libre ou terminé.
+
+00:01:59.350 --> 00:02:01.920
+Et enfin RC, le registre de contrôle,
+
+00:02:01.920 --> 00:02:04.430
+où mettre un 1 va littéralement démarrer le périphérique.
+
+00:02:04.430 --> 00:02:05.520
+C'est la base de la base.
+
+00:02:05.520 --> 00:02:07.400
+Tout le pseudo-code qu'on va croiser
+
+00:02:07.400 --> 00:02:10.500
+ne fait que lire ou écrire dans ces trois registres précis.
+
+00:02:10.500 --> 00:02:13.540
+Ce qui nous amène à notre deuxième partie :
+
+00:02:13.540 --> 00:02:15.320
+l'adressage et les routines SVC.
+
+00:02:15.320 --> 00:02:18.700
+Alors là, attention, c'est le classique des classiques à l'examen.
+
+00:02:18.700 --> 00:02:21.420
+Comment le processeur parle-t-il à ses registres ?
+
+00:02:21.420 --> 00:02:23.220
+On a deux écoles.
+
+00:02:23.220 --> 00:02:27.760
+Le PMIO, qui utilise des instructions spéciales comme IN ou OUT,
+
+00:02:27.760 --> 00:02:29.840
+et qui garde un espace totalement séparé de la mémoire.
+
+00:02:29.840 --> 00:02:32.640
+Et en face, le MMIO.
+
+00:02:32.640 --> 00:02:35.170
+Lui, il fusionne l'espace des registres avec celui de la mémoire,
+
+00:02:35.170 --> 00:02:38.070
+ce qui permet d'utiliser des instructions MOV toutes simples.
+
+00:02:38.070 --> 00:02:40.200
+Le piège à éviter absolument :
+
+00:02:40.200 --> 00:02:43.900
+il faut se rappeler que le MMIO consomme de vraies adresses mémoire,
+
+00:02:43.900 --> 00:02:46.100
+alors que le PMIO préserve la mémoire,
+
+00:02:46.100 --> 00:02:48.300
+mais au prix d'un jeu de commandes spécifique.
+
+00:02:48.300 --> 00:02:53.260
+Maintenant, décortiquons ce qui se passe lors d'un appel superviseur,
+
+00:02:53.260 --> 00:02:53.960
+le fameux SVC.
+
+00:02:53.960 --> 00:02:56.510
+L'ordre des événements est super strict.
+
+00:02:56.510 --> 00:02:58.830
+1. Le programme fait appel à la fonction lire,
+
+00:02:58.830 --> 00:03:01.990
+ce qui déclenche l'interruption SVC.
+
+00:03:01.990 --> 00:03:06.610
+2. Le matériel, de façon automatique, sauvegarde le contexte du programme.
+
+00:03:06.610 --> 00:03:08.460
+3. La routine logicielle du SVC prend le relais
+
+00:03:08.460 --> 00:03:12.150
+et sauvegarde le contexte général, donc l'état des registres.
+
+00:03:12.150 --> 00:03:15.680
+Et 4, c'est seulement maintenant que le pilote du périphérique est appelé.
+
+00:03:15.680 --> 00:03:18.170
+Il faut vraiment l'avoir en tête, cette chronologie.
+
+00:03:18.170 --> 00:03:20.170
+On passe à la troisième partie :
+
+00:03:20.170 --> 00:03:22.800
+le mode 1, les entrées/sorties synchrones.
+
+00:03:22.800 --> 00:03:25.660
+C'est la méthode la plus ancienne, la plus directe.
+
+00:03:25.660 --> 00:03:27.930
+Le truc à bien observer dans ce pseudo-code,
+
+00:03:27.930 --> 00:03:30.680
+c'est l'inversion des étapes entre une entrée et une sortie.
+
+00:03:30.680 --> 00:03:34.000
+En observant la partie gauche, pour une entrée synchrone,
+
+00:03:34.000 --> 00:03:38.220
+on lance le transfert, on attend, puis on range la donnée en mémoire.
+
+00:03:38.220 --> 00:03:40.730
+Facile. Mais à droite, pour une sortie synchrone, c'est l'inverse.
+
+00:03:40.730 --> 00:03:43.690
+Il faut d'abord prendre la donnée en mémoire,
+
+00:03:43.690 --> 00:03:45.720
+la charger dans le registre RD,
+
+00:03:45.720 --> 00:03:48.520
+puis on lance la machine et enfin on attend la fin.
+
+00:03:48.520 --> 00:03:51.010
+Mais en voyant ce fonctionnement ultra-séquentiel,
+
+00:03:51.010 --> 00:03:52.190
+une question nous saute aux yeux.
+
+00:03:52.190 --> 00:03:54.770
+Quel est le gros point noir de cette méthode ?
+
+00:03:54.770 --> 00:03:58.380
+Qu'est-ce qui la rend complètement inexploitable sur des systèmes modernes ?
+
+00:03:58.380 --> 00:04:01.800
+La réponse, c'est l'attente active, le fameux busy wait.
+
+00:04:01.800 --> 00:04:03.350
+C'est cette petite ligne de code
+
+00:04:03.350 --> 00:04:07.040
+où le processeur teste indéfiniment si le registre RE est à zéro.
+
+00:04:07.040 --> 00:04:08.640
+En gros, le processeur tourne à plein régime,
+
+00:04:08.640 --> 00:04:12.080
+répétant des millions de fois le même test sans rien faire d'utile.
+
+00:04:12.080 --> 00:04:14.600
+C'est un peu comme laisser le moteur d'une monoplace
+
+00:04:14.600 --> 00:04:15.690
+hurler dans les embouteillages.
+
+00:04:15.690 --> 00:04:19.090
+Le processeur est occupé à 100 % juste pour attendre.
+
+00:04:19.090 --> 00:04:22.060
+Du coup, ça ne passe que sur de vieux systèmes en monoprogrammation.
+
+00:04:22.060 --> 00:04:25.310
+Heureusement, il y a une évolution.
+
+00:04:25.310 --> 00:04:29.780
+Quatrième partie : le mode 2, les entrées/sorties asynchrones.
+
+00:04:29.780 --> 00:04:31.520
+Pour régler ce souci d'attente,
+
+00:04:31.520 --> 00:04:34.170
+l'architecture asynchrone chamboule tout le code.
+
+00:04:34.170 --> 00:04:38.380
+Le pilote est littéralement coupé en deux morceaux distincts.
+
+00:04:38.380 --> 00:04:40.030
+D'un côté, on a Linit, une procédure lancée une seule
+
+00:04:40.030 --> 00:04:43.670
+et unique fois par le SVC pour démarrer le tout premier transfert.
+
+00:04:43.670 --> 00:04:46.270
+Et de l'autre, on a RIT, la routine d'interruption.
+
+00:04:46.270 --> 00:04:49.810
+Elle, elle va être appelée un paquet de fois, disons n fois,
+
+00:04:49.810 --> 00:04:53.250
+à chaque fois qu'un transfert individuel d'octet ou de bloc se termine.
+
+00:04:53.250 --> 00:04:54.970
+Et là, on note bien ce détail,
+
+00:04:54.970 --> 00:04:57.130
+c'est du pain béni pour les questions d'examen.
+
+00:04:57.130 --> 00:05:00.640
+Quand un processus demande une entrée/sortie asynchrone,
+
+00:05:00.640 --> 00:05:02.800
+il se retrouve bloqué en attendant ses données.
+
+00:05:02.800 --> 00:05:04.260
+Ce qui veut dire que la routine SVC
+
+00:05:04.260 --> 00:05:07.120
+ne va surtout pas restaurer le contexte à la fin.
+
+00:05:07.120 --> 00:05:10.240
+Non, elle se termine carrément par l'instruction LPSW
+
+00:05:10.240 --> 00:05:11.490
+qui pointe vers l'ordonnanceur.
+
+00:05:11.490 --> 00:05:12.720
+Le système passe simplement la main
+
+00:05:12.720 --> 00:05:15.990
+à un autre programme prêt à s'exécuter.
+
+00:05:15.990 --> 00:05:18.040
+C'est génial sur le papier, mais attention,
+
+00:05:18.040 --> 00:05:20.210
+ça crée un nouveau goulot d'étranglement.
+
+00:05:20.210 --> 00:05:23.420
+Déclencher une interruption matérielle pour chaque petit caractère lu,
+
+00:05:23.420 --> 00:05:25.160
+ça plombe complètement le temps de réponse global
+
+00:05:25.160 --> 00:05:26.680
+si on transfère de gros volumes.
+
+00:05:26.680 --> 00:05:28.680
+Le processeur ne fait plus d'attente active, d'accord,
+
+00:05:28.680 --> 00:05:30.080
+mais il est harcelé d'interruptions constantes
+
+00:05:30.080 --> 00:05:32.940
+qui freinent l'exécution des autres programmes.
+
+00:05:32.940 --> 00:05:38.130
+Ce qui nous amène à la solution ultime.
+
+00:05:38.130 --> 00:05:40.040
+Cinquième partie : le mode 3, l'accès DMA.
+
+00:05:40.040 --> 00:05:42.360
+Ici, on fait intervenir un matériel dédié,
+
+00:05:42.360 --> 00:05:45.000
+le contrôleur DMA pour Direct Memory Access.
+
+00:05:45.000 --> 00:05:48.450
+Ce composant prend carrément le relais du processeur principal.
+
+00:05:48.450 --> 00:05:51.210
+Il va lire ou écrire directement en mémoire
+
+00:05:51.210 --> 00:05:53.590
+grâce à deux de ses registres internes.
+
+00:05:53.590 --> 00:05:56.490
+Un compteur, le R_CPT, et une adresse, le R_ADR.
+
+00:05:56.490 --> 00:05:58.080
+Et pour éviter que le DMA et le processeur
+
+00:05:58.080 --> 00:06:01.030
+ne se rentrent dedans en essayant d'accéder à la mémoire,
+
+00:06:01.030 --> 00:06:04.320
+un petit arbitre matériel gère l'accès au bus mémoire.
+
+00:06:04.320 --> 00:06:09.240
+Mais le vrai secret de sa puissance, c'est ce chiffre 1.
+
+00:06:09.240 --> 00:06:10.390
+Une seule et unique interruption.
+
+00:06:10.390 --> 00:06:13.500
+Contrairement au mode asynchrone qui bombardait le processeur
+
+00:06:13.500 --> 00:06:15.550
+à chaque octet, le contrôleur DMA fait tout son transfert
+
+00:06:15.550 --> 00:06:18.360
+tranquillement de son côté et n'envoie qu'une seule interruption
+
+00:06:18.360 --> 00:06:21.440
+au processeur tout à la fin, quand le bloc entier est copié.
+
+00:06:21.440 --> 00:06:24.020
+Le gain de performance est colossal.
+
+00:06:24.020 --> 00:06:25.420
+Allez, dernière ligne droite.
+
+00:06:25.420 --> 00:06:27.560
+Sixième partie : l'essentiel pour l'examen.
+
+00:06:27.560 --> 00:06:31.110
+Si on doit retenir un seul truc, c'est ce tableau comparatif.
+
+00:06:31.110 --> 00:06:33.050
+C'est le cœur du chapitre.
+
+00:06:33.050 --> 00:06:36.330
+En mode synchrone, le processeur boucle à 100 % dans le vide
+
+00:06:36.330 --> 00:06:38.380
+et génère zéro interruption.
+
+00:06:38.380 --> 00:06:42.600
+En asynchrone, le processeur est libre pour d'autres programmes,
+
+00:06:42.600 --> 00:06:45.630
+mais il subit n interruptions, ce qui ralentit tout.
+
+00:06:45.630 --> 00:06:47.270
+Et le Graal, le DMA :
+
+00:06:47.270 --> 00:06:50.130
+le processeur fait sa vie avec d'autres programmes
+
+00:06:50.130 --> 00:06:52.530
+et ne subit qu'une seule interruption finale.
+
+00:06:52.530 --> 00:06:53.330
+C'est sûr et certain, ça,
+
+00:06:53.330 --> 00:06:55.980
+c'est un point de passage obligé des évaluations.
+
+00:06:55.980 --> 00:06:58.400
+Un petit point de détail qui peut faire la différence,
+
+00:06:58.400 --> 00:07:00.270
+c'est le cas spécifique des périphériques bidirectionnels,
+
+00:07:00.270 --> 00:07:02.190
+typiquement les disques durs.
+
+00:07:02.190 --> 00:07:05.440
+Le pilote DMA gère ça en injectant un paramètre appelé SENS
+
+00:07:05.440 --> 00:07:07.440
+pour indiquer l'intention de lecture ou d'écriture.
+
+00:07:07.440 --> 00:07:09.930
+Ce petit paramètre vient se nicher super précisément
+
+00:07:09.930 --> 00:07:12.490
+sur le deuxième bit du registre de contrôle RC.
+
+00:07:12.490 --> 00:07:14.880
+Et pour esquiver les pièges classiques des QCM,
+
+00:07:14.880 --> 00:07:17.020
+il faut bien se rappeler du coût en adresses mémoire
+
+00:07:17.020 --> 00:07:19.760
+du MMIO par rapport aux instructions spéciales du PMIO.
+
+00:07:19.760 --> 00:07:21.410
+Il est indispensable d'être au clair
+
+00:07:21.410 --> 00:07:24.300
+sur l'inversion des étapes entre une entrée et une sortie
+
+00:07:24.300 --> 00:07:25.380
+en mode synchrone.
+
+00:07:25.380 --> 00:07:27.280
+Et surtout, il faut être capable de repérer
+
+00:07:27.280 --> 00:07:29.150
+au premier coup d'œil la boucle d'attente,
+
+00:07:29.150 --> 00:07:31.680
+le fameux GOTO dans un extrait de code.
+
+00:07:31.680 --> 00:07:33.250
+Pour conclure cette session d'explication,
+
+00:07:33.250 --> 00:07:34.360
+la question finale à se poser
+
+00:07:34.360 --> 00:07:36.880
+pour savoir si on est vraiment prêt est la suivante :
+
+00:07:36.880 --> 00:07:40.170
+la différence entre le piège de l'attente active,
+
+00:07:40.170 --> 00:07:41.920
+la ruse de la délégation par interruption
+
+00:07:41.920 --> 00:07:45.000
+et la puissance de l'automatisation totale du DMA
+
+00:07:45.000 --> 00:07:46.790
+est-elle parfaitement claire ?
+
+00:07:46.790 --> 00:07:48.720
+Si la réponse est oui,
+
+00:07:48.720 --> 00:07:50.680
+alors toute l'ingéniosité de la gestion des E/S est assimilée
+
+00:07:50.680 --> 00:07:52.640
+et l'examen devrait être une simple formalité.

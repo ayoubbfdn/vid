@@ -1,0 +1,742 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:01.400
+Allez, pas de temps à perdre.
+
+00:00:01.400 --> 00:00:02.690
+L'examen approche à grand pas,
+
+00:00:02.690 --> 00:00:05.090
+et ce chapitre vaut à lui seul un bon E8.1
+
+00:00:05.090 --> 00:00:06.710
+sur la note finale. C'est le moment de faire une
+
+00:00:06.710 --> 00:00:09.300
+synthète chirurgicale du chapitre 3 sur la gestion de la
+
+00:00:09.300 --> 00:00:11.960
+mémoire centrale, taillée sur mesure pour cartonner en TD et
+
+00:00:11.960 --> 00:00:13.460
+bien sûr le jour de l'épreuve.
+
+00:00:13.460 --> 00:00:15.520
+On va décortiquer la hiérarchie,
+
+00:00:15.520 --> 00:00:18.830
+jongler avec les allocations, percer des mystères de la mémoire
+
+00:00:18.830 --> 00:00:21.420
+virtuelle et dompter ses fameux algorithmes de remplacement.
+
+00:00:21.420 --> 00:00:23.900
+On est bon ? C'est parti.
+
+00:00:23.900 --> 00:00:26.380
+Gardons bien ce chiffre en tête d'entrée de jeu.
+
+00:00:26.380 --> 00:00:29.520
+100 000. C'est tout simplement le gouffre de vitesse entre
+
+00:00:29.520 --> 00:00:31.770
+notre mémoire vive, la RAM et un bon vieux disque
+
+00:00:31.770 --> 00:00:34.090
+dur classique. Pour vous donner une idée,
+
+00:00:34.090 --> 00:00:36.900
+la RAM répond en environ 50 nanosecondes,
+
+00:00:36.900 --> 00:00:39.520
+contre 5 millisecondes pour le disque.
+
+00:00:39.520 --> 00:00:41.430
+C'est 100 000 fois plus lent.
+
+00:00:41.430 --> 00:00:43.700
+Ça illustre parfaitement pourquoi le système doit fuir les axés
+
+00:00:43.700 --> 00:00:45.880
+disques comme la peste. Chaque à les retours,
+
+00:00:45.880 --> 00:00:47.680
+c'est une éternité perdue pour le processeur.
+
+00:00:47.680 --> 00:00:52.040
+Attaquons directement avec la hiérarchie et l'allocation contigu.
+
+00:00:52.040 --> 00:00:53.460
+Il faut savoir que la mémoire,
+
+00:00:53.460 --> 00:00:54.830
+ce n'est pas un puce en fond.
+
+00:00:54.830 --> 00:00:58.060
+C'est une ressource extrêmement précieuse qu'il faut distribuer avec une
+
+00:00:58.060 --> 00:01:01.860
+rigueur militaire. Et là, on tombe sur l'ennemi public n°1
+
+00:01:01.860 --> 00:01:03.940
+de tout système, la fragmentation.
+
+00:01:03.940 --> 00:01:06.360
+C'est un concept à maîtriser absolument pour l'examen.
+
+00:01:06.360 --> 00:01:08.840
+D'un côté, on a la fragmentation interne.
+
+00:01:08.840 --> 00:01:12.000
+Ça, c'est de l'espace bêtement gaspillé à l'intérieur même d'une
+
+00:01:12.000 --> 00:01:13.800
+partition qu'on vient d'allouer. En gros,
+
+00:01:13.800 --> 00:01:15.880
+on a donné un conteneur géant pour toquer un tout
+
+00:01:15.880 --> 00:01:17.840
+petit programme. De l'autre côté,
+
+00:01:17.840 --> 00:01:21.590
+la fragmentation externe. Là, c'est plus vicieux.
+
+00:01:21.590 --> 00:01:24.790
+L'espace total libre sur la mémoire est largement suffisant pour
+
+00:01:24.790 --> 00:01:27.010
+charger un programme, mais il est émieté en plein de
+
+00:01:27.010 --> 00:01:29.520
+petits trous non contigus, inutilisables.
+
+00:01:29.520 --> 00:01:31.330
+Alors, comment on esquive ça,
+
+00:01:31.330 --> 00:01:33.340
+avec l'allocation par partition variable,
+
+00:01:33.340 --> 00:01:34.780
+pour essayer de coller au plus près de la taille
+
+00:01:34.780 --> 00:01:38.180
+du programme ? On a quatre grandes stratégies ici.
+
+00:01:38.180 --> 00:01:39.680
+Le first fit, ultra rapide,
+
+00:01:39.680 --> 00:01:42.150
+qui saute sur le premier trou à la bonne taille.
+
+00:01:42.150 --> 00:01:43.730
+Le next fit, qui fait pareil,
+
+00:01:43.730 --> 00:01:46.010
+mais en reprenant là où il s'était arrêté.
+
+00:01:46.010 --> 00:01:49.040
+Le best fit, qui cherche le trou le plus ajusté
+
+00:01:49.040 --> 00:01:51.560
+possible. Et, curieusement, le worst fit,
+
+00:01:51.560 --> 00:01:53.920
+qui choisit délibérément le trou le plus identesque,
+
+00:01:53.920 --> 00:01:55.620
+pour laisser un reste qui servira plus tard.
+
+00:01:55.620 --> 00:01:58.500
+Bon, ça règle la fragmentation interne,
+
+00:01:58.500 --> 00:02:01.340
+d'accord ? Mais la fragmentation externe reste un vrai casse-tête
+
+00:02:01.340 --> 00:02:03.030
+avec cette méthode. Du coup,
+
+00:02:03.030 --> 00:02:04.880
+comme l'allocation contiguée a ses limites,
+
+00:02:04.880 --> 00:02:06.300
+on passe à la vitesse supérieure.
+
+00:02:06.300 --> 00:02:09.300
+On casse littéralement la structure pour ranger les morceaux un
+
+00:02:09.300 --> 00:02:11.900
+peu partout. Bienvenue dans l'air de la pagination et de
+
+00:02:11.900 --> 00:02:14.950
+la segmentation. Ici, on touche au coeur mathématique de la
+
+00:02:14.950 --> 00:02:17.980
+pagination. C'est vraiment la boîte à outils pour résoudre les
+
+00:02:17.980 --> 00:02:21.980
+exercices. L'idée est simple. Le programme est haché en page
+
+00:02:21.980 --> 00:02:24.030
+et la mémoire en cadre de taille identique.
+
+00:02:24.030 --> 00:02:26.440
+Pour s'y retrouver, trois formules en or.
+
+00:02:26.440 --> 00:02:28.660
+Une adresse logique, qu'on appelle U,
+
+00:02:28.660 --> 00:02:30.930
+est divisée par la taille de la page T.
+
+00:02:30.930 --> 00:02:33.390
+Le quotient de la division entière,
+
+00:02:33.390 --> 00:02:35.140
+P, c'est le numéro de notre page.
+
+00:02:35.140 --> 00:02:38.560
+Le reste, D, c'est le déplacement à l'intérieur.
+
+00:02:38.560 --> 00:02:40.570
+Et pour trouver l'adresse physique finale,
+
+00:02:40.570 --> 00:02:41.860
+on prend le numéro du cadre,
+
+00:02:41.860 --> 00:02:43.110
+on le multiplie par T,
+
+00:02:43.110 --> 00:02:45.260
+et on ajoute le petit bout qui restait,
+
+00:02:45.260 --> 00:02:47.680
+le fameux D. Pour rendre sa plus concrète,
+
+00:02:47.680 --> 00:02:51.410
+reprenons un grand classique. Imaginons une page de 100 octets.
+
+00:02:51.410 --> 00:02:53.170
+Et on a l'adresse logique 73.
+
+00:02:53.170 --> 00:02:55.740
+On fait le calcul. 73,
+
+00:02:55.740 --> 00:02:58.930
+divisé par 100, ça nous donne un quotient de 0.
+
+00:02:58.930 --> 00:03:00.270
+Donc on est dans la page 0.
+
+00:03:00.270 --> 00:03:02.340
+Le reste est de 73,
+
+00:03:02.340 --> 00:03:05.360
+c'est notre déplacement. Ensuite, si notre table des pages nous
+
+00:03:05.360 --> 00:03:08.040
+chuchote que cette page 0 est stockée dans le cadre
+
+00:03:08.040 --> 00:03:10.680
+numéro 4, l'adresse physique devient un âge d'enfant.
+
+00:03:10.680 --> 00:03:13.120
+4 fois 100, plus 73.
+
+00:03:13.120 --> 00:03:18.430
+Résultat des courses, 473. C'est une mécanique purement mathématique,
+
+00:03:18.430 --> 00:03:21.270
+imparable. Maintenant, la segmentation, c'est un peu différent.
+
+00:03:21.270 --> 00:03:23.700
+Ça colle vraiment à la vision du développeur.
+
+00:03:23.700 --> 00:03:25.590
+On a un segment bien distinct pour le code,
+
+00:03:25.590 --> 00:03:26.940
+un autre pour les données,
+
+00:03:26.940 --> 00:03:29.930
+etc. L'adresse se transforme en couple.
+
+00:03:29.930 --> 00:03:31.180
+Un numéro de segment, S,
+
+00:03:31.180 --> 00:03:34.060
+et un déplacement, D. Et là,
+
+00:03:34.060 --> 00:03:35.360
+le système joue au cerberre.
+
+00:03:35.360 --> 00:03:37.780
+Il vérifie à chaque fois que le déplacement ne déborde
+
+00:03:37.780 --> 00:03:39.320
+pas de la limite du segment.
+
+00:03:39.320 --> 00:03:41.050
+Si on dépasse, bam, c'est la trappe,
+
+00:03:41.050 --> 00:03:43.510
+l'erreur d'adresse hache fatale. Niveau sécurité,
+
+00:03:43.510 --> 00:03:46.380
+c'est top. Le hic, c'est que comme les segments ont
+
+00:03:46.380 --> 00:03:49.830
+un détail aléatoire, le fantôme de la fragmentation externe refait
+
+00:03:49.830 --> 00:03:53.630
+surface. L'idée de génie, c'est donc de fusionner les deux
+
+00:03:53.630 --> 00:03:55.200
+mondes avec la segmentation paginée.
+
+00:03:55.200 --> 00:03:58.170
+On prend nos jolis segments et on les découpe eux-mêmes
+
+00:03:58.170 --> 00:03:59.360
+en page de même taille.
+
+00:03:59.360 --> 00:04:03.810
+Le résultat, on pulvérise enfin cette satanée fragmentation externe.
+
+00:04:03.810 --> 00:04:07.510
+Mais attention, la formatique, c'est toujours une histoire de compromis.
+
+00:04:07.510 --> 00:04:10.540
+En faisant ça, on réintroduit une petite dose de fragmentation
+
+00:04:10.540 --> 00:04:13.300
+interne, juste dans la toute dernière page de chaque segment,
+
+00:04:13.300 --> 00:04:15.460
+qui ne sera presque jamais rempli à fond.
+
+00:04:15.460 --> 00:04:18.460
+Ce qui nous amène à une véritable révolution technique.
+
+00:04:18.460 --> 00:04:22.370
+Jusqu'ici, on considérerait que tout le programme devait tenir dans
+
+00:04:22.370 --> 00:04:25.280
+la rame. Eh bien, on va faire exploser cette barrière
+
+00:04:25.280 --> 00:04:26.690
+physique avec la mémoire virtuelle.
+
+00:04:26.690 --> 00:04:30.600
+C'est l'astuce ultime pour faire croire aux applications qu'on a
+
+00:04:30.600 --> 00:04:33.980
+une mémoire illimitée. On indique simplement la rame avec un
+
+00:04:33.980 --> 00:04:35.800
+espace réservé sur le disque dur,
+
+00:04:35.800 --> 00:04:38.020
+le fameux Swap. Et pour orchestrer tout ça,
+
+00:04:38.020 --> 00:04:40.270
+le système utilise un petit espion,
+
+00:04:40.270 --> 00:04:42.650
+le bit de validité, qu'on note V.
+
+00:04:42.650 --> 00:04:43.930
+Si ce bit est à 1,
+
+00:04:43.930 --> 00:04:46.030
+super, la page est bien au chaud dans la rame,
+
+00:04:46.030 --> 00:04:48.280
+l'accès est instantané. Si il est à 0,
+
+00:04:48.280 --> 00:04:50.220
+c'est que la page dort encore sur le disque.
+
+00:04:50.220 --> 00:04:52.170
+C'est grâce à cette magie qu'on peut lancer des tonnes
+
+00:04:52.170 --> 00:04:55.180
+d'applications en même temps. Mais que se passe-t-il quand ce
+
+00:04:55.180 --> 00:04:57.420
+bit vaut 0 au moment où on a besoin de
+
+00:04:57.420 --> 00:05:00.010
+la page ? C'est ce qu'on appelle un défaut de
+
+00:05:00.010 --> 00:05:01.830
+page. Et là, il y a un balai en 6
+
+00:05:01.830 --> 00:05:04.460
+actes qu'il faut connaître sur le bout des doigts pour
+
+00:05:04.460 --> 00:05:09.220
+l'examen. 1. On vérifie que l'adresse est bien légale.
+
+00:05:09.220 --> 00:05:11.760
+2. On constate, désolé, la page est absent de la
+
+00:05:11.760 --> 00:05:14.820
+rame. 3. On part en chasse d'un cadre libre.
+
+00:05:14.820 --> 00:05:17.960
+4. On lance la lecture depuis le disque,
+
+00:05:17.960 --> 00:05:19.160
+ce qui prend un temps fou.
+
+00:05:19.160 --> 00:05:21.360
+5. On met à jour la table pour passer le
+
+00:05:21.360 --> 00:05:22.280
+bit à 1 et 6.
+
+00:05:22.280 --> 00:05:24.500
+On peut enfin relancer l'instruction.
+
+00:05:24.500 --> 00:05:27.060
+C'est le cœur battant du système d'exploitation.
+
+00:05:27.060 --> 00:05:31.000
+Et c'est justement l'étape 3 que ça scores sérieusement.
+
+00:05:31.000 --> 00:05:33.030
+Imaginez, la rame est pleine à craquer.
+
+00:05:33.030 --> 00:05:35.790
+Aucun cadre n'est libre. Il va falloir expulser une page
+
+00:05:35.790 --> 00:05:38.740
+de force. Et c'est là qu'entrent en scène les algorithmes
+
+00:05:38.740 --> 00:05:40.980
+de remplacement. La méthode la plus basique,
+
+00:05:40.980 --> 00:05:43.400
+c'est le FIFO, le fameux premier entré,
+
+00:05:43.400 --> 00:05:45.600
+premier sorti. On ne cherche pas à comprendre,
+
+00:05:45.600 --> 00:05:47.470
+on vire sans pitié la page qui est là depuis
+
+00:05:47.470 --> 00:05:48.840
+le plus longtemps. Même si,
+
+00:05:48.840 --> 00:05:51.480
+ironiquement, c'est une variable que le processeur utilise sans arrêt.
+
+00:05:51.480 --> 00:05:53.660
+Sur une chaîne d'accès classique,
+
+00:05:53.660 --> 00:05:56.180
+cette stratégie aveugle tourne vite à la catastrophe.
+
+00:05:56.180 --> 00:05:58.720
+On grimpe facilement à 15 défauts de page,
+
+00:05:58.720 --> 00:06:01.620
+soit un taux d'échec affligeant de 75%.
+
+00:06:01.620 --> 00:06:04.960
+Attention, terminé. Classique des questions de cours.
+
+00:06:04.960 --> 00:06:07.610
+L'anomalie de Belladie. En toute logique,
+
+00:06:07.610 --> 00:06:09.280
+on se dit que si on rajoute des barrettes de
+
+00:06:09.280 --> 00:06:11.540
+rame, on aura plus d'espace et donc moins de défauts
+
+00:06:11.540 --> 00:06:12.570
+de page, n'est-ce pas ?
+
+00:06:12.570 --> 00:06:14.260
+Et bien avec l'algorithme FIFO,
+
+00:06:14.260 --> 00:06:15.620
+c'est parfois tout le contraire.
+
+00:06:15.620 --> 00:06:17.690
+Sur des séquences très précises,
+
+00:06:17.690 --> 00:06:21.130
+passer de trois cadres à quatre cadres fait grimper le
+
+00:06:21.130 --> 00:06:23.120
+nombre de défauts, disons de 9 à 10.
+
+00:06:23.120 --> 00:06:26.870
+C'est complètement contre-intuitif, mais les maths le prouvent.
+
+00:06:26.870 --> 00:06:30.140
+Ce comportement bizarre est une exclusivité du FIFO.
+
+00:06:30.140 --> 00:06:31.830
+Si on vivait dans un monde magique,
+
+00:06:31.830 --> 00:06:33.880
+on utiliserait tous l'algorithme optimal,
+
+00:06:33.880 --> 00:06:35.200
+dit OPT. Son secret ?
+
+00:06:35.200 --> 00:06:37.810
+Il remplace la page qui sera demandé le plus tard
+
+00:06:37.810 --> 00:06:39.920
+possible dans le futur. Niveau efficacité,
+
+00:06:39.920 --> 00:06:42.760
+c'est le roi incontesté. On tombe à neuf défauts,
+
+00:06:42.760 --> 00:06:46.020
+un petit 45% d'échec. Le seul et unique problème,
+
+00:06:46.020 --> 00:06:48.930
+c'est qu'aucun système d'exploitation n'a de boule de cristal pour
+
+00:06:48.930 --> 00:06:52.040
+lire l'avenir. Il est physiquement impossible à coder tel quel.
+
+00:06:52.040 --> 00:06:54.610
+Mais il sert d'horizon, des talons parfaits pour noter les
+
+00:06:54.610 --> 00:06:56.840
+autres algorithmes. Bon, vu qu'on n'est pas devins,
+
+00:06:56.840 --> 00:06:58.220
+on sera bas sur le passé,
+
+00:06:58.220 --> 00:06:59.660
+avec le LRU. La règle,
+
+00:06:59.660 --> 00:07:01.950
+on vire la page qui n'a pas été utilisée depuis
+
+00:07:01.950 --> 00:07:04.260
+le plus longtemps. C'est brillant parce que les programmes ont
+
+00:07:04.260 --> 00:07:06.700
+cette manie de toujours retaper dans les mêmes données récentes.
+
+00:07:06.700 --> 00:07:08.540
+On arrive à 12 défauts,
+
+00:07:08.540 --> 00:07:11.430
+soit 60% d'échec, un compromis fantastique.
+
+00:07:11.430 --> 00:07:14.370
+Sauf que ça demande de griffler des horloges matérielles hyper
+
+00:07:14.370 --> 00:07:16.940
+complexes pour dater le moindre petit axe et mémoire.
+
+00:07:16.940 --> 00:07:18.580
+Ça coûte très cher en ressources.
+
+00:07:18.580 --> 00:07:22.500
+L'objectif, c'est donc d'avoir l'intelligence du LRU sans s'ruiner.
+
+00:07:22.500 --> 00:07:25.980
+La parade, l'algorithme de l'horloge ou seconde chance.
+
+00:07:25.980 --> 00:07:28.650
+On fait tourner une liste circulaire et on colle un
+
+00:07:28.650 --> 00:07:31.070
+petit bit de référence R sur chaque page.
+
+00:07:31.070 --> 00:07:33.760
+Là, vigilance maximale sur la convention de l'examen,
+
+00:07:33.760 --> 00:07:36.920
+la convention Zenab. Ce bit passe à 1 au chargement,
+
+00:07:36.920 --> 00:07:39.040
+et à chaque fois qu'on lit la page.
+
+00:07:39.040 --> 00:07:41.540
+Quand il faut expulser, on regarde de bit,
+
+00:07:41.540 --> 00:07:43.260
+si c'est un 0, dehors.
+
+00:07:43.260 --> 00:07:45.160
+Si c'est un 1, on le passe à 0,
+
+00:07:45.160 --> 00:07:47.610
+on lui offre une seconde chance et on passe au
+
+00:07:47.610 --> 00:07:49.670
+sur. On s'en sort avec 14 défauts,
+
+00:07:49.670 --> 00:07:51.380
+une solution très réaliste en pratique.
+
+00:07:51.380 --> 00:07:52.590
+On a vu la théorie,
+
+00:07:52.590 --> 00:07:54.420
+passons à la pratique pure.
+
+00:07:54.420 --> 00:07:57.260
+Pour l'examen, on va vous demander d'extraire la chaîne de
+
+00:07:57.260 --> 00:07:59.520
+référence directement depuis un bout de code en C.
+
+00:07:59.520 --> 00:08:01.580
+Et ça, ça demande une méthode précise.
+
+00:08:01.580 --> 00:08:03.630
+La méthode Zeban, c'est du sérieux.
+
+00:08:03.630 --> 00:08:07.570
+Règle numéro 1, les instructions du programme habitent toujours dans
+
+00:08:07.570 --> 00:08:09.370
+la tâche P0. Donc à chaque étape,
+
+00:08:09.370 --> 00:08:11.220
+on commence par lire en P0.
+
+00:08:11.220 --> 00:08:12.760
+Ensuite, face à une équation,
+
+00:08:12.760 --> 00:08:14.680
+on lit les variables de gauche à droite,
+
+00:08:14.680 --> 00:08:16.330
+puis on écrit le résultat final.
+
+00:08:16.330 --> 00:08:17.900
+Prenons une équation toute bête,
+
+00:08:17.900 --> 00:08:19.580
+avec A, K et B.
+
+00:08:19.580 --> 00:08:21.920
+Le processeur va lire une instruction dans P0.
+
+00:08:21.920 --> 00:08:24.580
+Il fait un saut pour récupérer la variable A.
+
+00:08:24.580 --> 00:08:26.640
+Retour à la case départ dans P0,
+
+00:08:26.640 --> 00:08:29.800
+il va chercher K. Retour encore dans P0 et enfin,
+
+00:08:29.800 --> 00:08:31.700
+il va écrire le résultat d'en B.
+
+00:08:31.700 --> 00:08:34.160
+Ensuite, on nettoie en supprimant les doublons qui suivent et
+
+00:08:34.160 --> 00:08:36.020
+boum, on a notre chaîne prête pour les calculs.
+
+00:08:36.020 --> 00:08:38.420
+Allez, on arrive dans la dernière ligne droite.
+
+00:08:38.420 --> 00:08:40.650
+Voici la boîte à outils ultime.
+
+00:08:40.650 --> 00:08:43.460
+Les munitions ont emporté absolument avec soi le jour de
+
+00:08:43.460 --> 00:08:46.230
+l'examen. On commence par ce tableau de synthèse sur les
+
+00:08:46.230 --> 00:08:49.100
+fragmentations. La logique est limpide.
+
+00:08:49.100 --> 00:08:50.310
+Si la taille est bloquée,
+
+00:08:50.310 --> 00:08:53.140
+rigide, comme pour des partitions fixes ou de la pagination
+
+00:08:53.140 --> 00:08:55.700
+pure, c'est la fragmentation interne qui vient nous hanter.
+
+00:08:55.700 --> 00:08:58.840
+A l'inverse, dès qu'on introduit de la flexibilité avec des
+
+00:08:58.840 --> 00:09:02.190
+tailles variables, comme les partitions dynamiques ou la segmentation,
+
+00:09:02.190 --> 00:09:05.420
+on bascule inévitablement dans les bras de la fragmentation externe.
+
+00:09:05.420 --> 00:09:08.180
+C'est une bascule systématique à bien mémoriser.
+
+00:09:08.180 --> 00:09:11.890
+Et enfin, les trois incontournables à gribouiller sur le haut
+
+00:09:11.890 --> 00:09:14.850
+de sa copie de brouillon dès le début de l'épreuve.
+
+00:09:14.850 --> 00:09:19.770
+1. La formule d'or. P=U/T.
+
+00:09:19.770 --> 00:09:23.730
+2. L'anomalie de Belladie. Ce piège contre-intuitif qui est la
+
+00:09:23.730 --> 00:09:25.900
+marque de fabrique exclusive du FIFO.
+
+00:09:25.900 --> 00:09:28.500
+Et 3. La hiérarchie des performances.
+
+00:09:28.500 --> 00:09:32.420
+Peu importe la série, l'optimal écrase toujours tout le monde.
+
+00:09:32.420 --> 00:09:35.060
+Suivi du LRU, puis de la seconde chance,
+
+00:09:35.060 --> 00:09:37.940
+laissant le pauvre FIFO systématiquement bondernier.
+
+00:09:37.940 --> 00:09:41.400
+Pour clôturer cette session, posons-nous une question ouverte assez fascinante.
+
+00:09:41.400 --> 00:09:44.390
+On a bien vu que l'algorithme optimal frôle la perfection,
+
+00:09:44.390 --> 00:09:46.000
+en évitant l'écrage vers le disque,
+
+00:09:46.000 --> 00:09:47.520
+mais qu'il reste physiquement impossible,
+
+00:09:47.520 --> 00:09:49.620
+puisqu'on ne lit pas dans le futur.
+
+00:09:49.620 --> 00:09:52.500
+Aujourd'hui, on commence à voir l'intelligence artificielle débarquer au cœur
+
+00:09:52.500 --> 00:09:54.580
+des processeurs, pour analyser les habitudes des programmes.
+
+00:09:54.580 --> 00:09:57.800
+La vraie question, c'est, jusqu'à quel point ces futures serveurs
+
+00:09:57.800 --> 00:10:01.590
+artificiels pourront-ils anticiper ce futur et transformer ce fantasme mathématique
+
+00:10:01.590 --> 00:10:04.100
+en réalité ? Ça laisse son geur.
+
+00:10:04.100 --> 00:10:06.900
+Sur ce, bonne révision et arrachez tout à cet examen.
