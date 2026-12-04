@@ -1,0 +1,568 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:04.200
+Bienvenue dans cette session d'explication intensive spécialement conçue pour préparer
+
+00:00:04.200 --> 00:00:06.720
+l'examen de modélisation en L3 Isil.
+
+00:00:06.720 --> 00:00:11.120
+Au programme aujourd'hui, démystifier complètement le modèle conceptuel des données,
+
+00:00:11.120 --> 00:00:14.780
+le fameux MCD. C'est vraiment l'étape absolument cruciale car on
+
+00:00:14.780 --> 00:00:16.920
+le sait bien, une bonne modélisation au départ garantit une
+
+00:00:16.920 --> 00:00:18.600
+base de données robustes à l'arrivée.
+
+00:00:18.600 --> 00:00:20.120
+Pour briller le jour de l'examen,
+
+00:00:20.120 --> 00:00:23.160
+particulièrement avec les exigences du professeur Fallèche,
+
+00:00:23.160 --> 00:00:26.000
+il faut impérativement suivre une méthode stricte.
+
+00:00:26.000 --> 00:00:28.270
+Il n'y a littéralement aucune place pour l'improvisation,
+
+00:00:28.270 --> 00:00:30.970
+alors plongeons directement dans le vif du sujet pour maîtriser
+
+00:00:30.970 --> 00:00:33.920
+ensemble ces règles de vérification incontournables.
+
+00:00:33.920 --> 00:00:35.910
+Pour se mettre tout de suite dans le bain,
+
+00:00:35.910 --> 00:00:37.970
+examinons une question super classique,
+
+00:00:37.970 --> 00:00:40.000
+le genre de piège parfait à l'examen.
+
+00:00:40.000 --> 00:00:43.210
+Pourquoi est-ce que la moyenne n'est jamais au grand jamais
+
+00:00:43.210 --> 00:00:44.300
+une propriété du MCD ?
+
+00:00:44.300 --> 00:00:48.000
+Eh bien la réponse réside dans l'ADN même du modèle.
+
+00:00:48.000 --> 00:00:51.550
+La règle d'or, c'est qu'une donnée calculable ou déductible ne
+
+00:00:51.550 --> 00:00:54.080
+doit absolument jamais être stockée.
+
+00:00:54.080 --> 00:00:56.020
+Une moyenne, ça se calcule à la volée à partir
+
+00:00:56.020 --> 00:00:57.640
+des notes et des coefficients.
+
+00:00:57.640 --> 00:00:59.960
+L'inscrire noir sur blanc dans le MCD,
+
+00:00:59.960 --> 00:01:02.310
+c'est une erreur fondamentale qui ne pardonne pas et qui
+
+00:01:02.310 --> 00:01:05.910
+coûte des points précieux. C'est exactement cette logique implacable qu'on
+
+00:01:05.910 --> 00:01:08.280
+va garder en tête tout au long de cette analyse.
+
+00:01:08.280 --> 00:01:11.880
+Voici notre plan d'attaque. On commencera par les bases du
+
+00:01:11.880 --> 00:01:15.140
+MCD, ensuite on détaillera les règles R1 à R5 pour
+
+00:01:15.140 --> 00:01:18.240
+les entités, puis les règles R6 à R10 dédiées aux
+
+00:01:18.240 --> 00:01:21.970
+associations. Après la théorie, on passera à la pratique avec
+
+00:01:21.970 --> 00:01:23.680
+un exemple complet tiré d'ÉTD.
+
+00:01:23.680 --> 00:01:24.900
+Et pour finir en beauté,
+
+00:01:24.900 --> 00:01:28.960
+on compilera l'essentiel les véritables réflexes de survie pour l'examen.
+
+00:01:28.960 --> 00:01:31.840
+À les premières parties, les bases du MCD.
+
+00:01:31.840 --> 00:01:35.200
+Quelques rappels rapides mais absolument nécessaires.
+
+00:01:35.200 --> 00:01:38.300
+Parce qu'utiliser le bon vocabulaire permet d'éviter de perdre bêtement
+
+00:01:38.300 --> 00:01:41.000
+des points, faisons un point rapide sur les termes.
+
+00:01:41.000 --> 00:01:44.120
+D'abord, une propriété, qu'on appelle aussi une rubrique,
+
+00:01:44.120 --> 00:01:47.040
+c'est une information élémentaire. Elle ne peut pas être découpée
+
+00:01:47.040 --> 00:01:48.960
+et ne doit jamais être calculée.
+
+00:01:48.960 --> 00:01:50.770
+Ensuite, l'entité ou l'individu type,
+
+00:01:50.770 --> 00:01:54.240
+ça représente un objet concret ou abstrait de notre domaine.
+
+00:01:54.240 --> 00:01:56.960
+Et attention, la règle incontournable ici,
+
+00:01:56.960 --> 00:01:59.720
+c'est que chaque entité exige un identifiant unique,
+
+00:01:59.720 --> 00:02:03.520
+qu'on souligne toujours. Enfin, l'association ou la relation,
+
+00:02:03.520 --> 00:02:06.840
+c'est tout simplement le lien sémantique entre ces entités.
+
+00:02:06.840 --> 00:02:09.060
+Ces définitions, tirées mot pour mot du cours,
+
+00:02:09.060 --> 00:02:11.320
+c'est vraiment la fondation de tout le reste.
+
+00:02:11.320 --> 00:02:13.200
+On passe à la deuxième partie,
+
+00:02:13.200 --> 00:02:16.240
+les règles R1 à R5 concernant les entités.
+
+00:02:16.240 --> 00:02:18.390
+C'est généralement là que les premières erreurs de TD font
+
+00:02:18.390 --> 00:02:21.360
+leur apparition, donc vigilance maximale.
+
+00:02:21.360 --> 00:02:23.470
+On commence fort avec la règle R2.
+
+00:02:23.470 --> 00:02:25.910
+C'est simple. Pour une occurrence donnée,
+
+00:02:25.910 --> 00:02:29.040
+une propriété ne peut avoir qu'une seule et unique valeur.
+
+00:02:29.040 --> 00:02:31.670
+L'erreur classique en TD, c'est de vouloir aller vite et
+
+00:02:31.670 --> 00:02:34.520
+de créer une propriété au pluriel pour une entité étudiant,
+
+00:02:34.520 --> 00:02:37.570
+genre téléphone. En se disant qu'on va y glisser plusieurs
+
+00:02:37.570 --> 00:02:40.280
+numéros. Et bien non, c'est totalement interdit.
+
+00:02:40.280 --> 00:02:42.430
+Il n'y a pas de groupe répétitif dans un MCD
+
+00:02:42.430 --> 00:02:46.080
+bien normalisé. Chaque attribut doit être strictement atomique.
+
+00:02:46.080 --> 00:02:48.760
+Un étudiant, un numéro de téléphone par propriété.
+
+00:02:48.760 --> 00:02:50.020
+Si on en veut plusieurs,
+
+00:02:50.020 --> 00:02:51.800
+il faut modéliser ça autrement.
+
+00:02:51.800 --> 00:02:54.580
+Ensuite, on a la règle R3 qui impose que les
+
+00:02:54.580 --> 00:02:59.300
+propriétés soient élémentaires. Si le système d'information n'a jamais besoin
+
+00:02:59.300 --> 00:03:02.240
+de décortiquer une adresse, la laisser en un seul bloc,
+
+00:03:02.240 --> 00:03:05.200
+ça peut passer. Mais, et c'est là qu'il faut être
+
+00:03:05.200 --> 00:03:07.850
+très attentif, si le cahier des charges exige de pouvoir
+
+00:03:07.850 --> 00:03:10.280
+faire des requêtes par Willaya ou par ville,
+
+00:03:10.280 --> 00:03:13.560
+la laisser adresse comme une propriété unique devient une grosse
+
+00:03:13.560 --> 00:03:15.160
+violation de la règle R3.
+
+00:03:15.160 --> 00:03:18.320
+Il faut obligatoirement l'assigner, numéro,
+
+00:03:18.320 --> 00:03:20.360
+rue, ville et code postal.
+
+00:03:20.360 --> 00:03:22.560
+Le découpage doit être minutieux.
+
+00:03:22.560 --> 00:03:25.000
+Voici notre erreur assez fatale,
+
+00:03:25.000 --> 00:03:27.080
+en lien avec la règle R4.
+
+00:03:27.080 --> 00:03:30.640
+Cette règle dique que toute propriété non identifiante doit dépendre
+
+00:03:30.640 --> 00:03:34.030
+complètement et directement de l'identifiant de l'entité où elle se
+
+00:03:34.030 --> 00:03:39.110
+trouve. Donc, imaginons une entité étudiant avec son matricule,
+
+00:03:39.110 --> 00:03:41.920
+le code de sa section et le nom de sa
+
+00:03:41.920 --> 00:03:43.880
+section. On voit le souci.
+
+00:03:43.880 --> 00:03:46.360
+Le nom section, il dépend du code de la section,
+
+00:03:46.360 --> 00:03:48.480
+pas du tout du matricule de l'étudiant.
+
+00:03:48.480 --> 00:03:51.240
+Il faut nettoyer sa d'urgence et faire migrer la propriété
+
+00:03:51.240 --> 00:03:53.600
+non-section vers sa propre entité section.
+
+00:03:53.600 --> 00:03:55.600
+C'est une question de logique pure.
+
+00:03:55.600 --> 00:03:56.880
+Troisième partie de notre plan,
+
+00:03:56.880 --> 00:04:00.000
+on attaque les règles R6 à R10 qui servent à
+
+00:04:00.000 --> 00:04:04.520
+normaliser nos associations. La règle R8 est intraitable.
+
+00:04:04.520 --> 00:04:09.130
+Les propriétés d'une association doivent obligatoirement dépendre de l'identifiant complet
+
+00:04:09.130 --> 00:04:12.700
+de cette association. Prenons la relation obtient entre un étudiant
+
+00:04:12.700 --> 00:04:14.000
+et un module. Sa clé,
+
+00:04:14.000 --> 00:04:17.000
+c'est la combinaison du matricule et du code module.
+
+00:04:17.000 --> 00:04:18.660
+Du coup, y placer la propriété note,
+
+00:04:18.660 --> 00:04:21.680
+c'est parfait, puisque la note dépend bien de cet étudiant
+
+00:04:21.680 --> 00:04:23.440
+précis pour ce module précis.
+
+00:04:23.440 --> 00:04:26.200
+Par contre, si on y glisse le "non" enseignant,
+
+00:04:26.200 --> 00:04:28.800
+c'est une erreur monumentale. Le nom du prof ne dépend
+
+00:04:28.800 --> 00:04:31.150
+que du module. Il n'a absolument rien à faire au
+
+00:04:31.150 --> 00:04:35.000
+milieu de l'association obtient. Place maintenant à la règle R9.
+
+00:04:35.000 --> 00:04:38.760
+Son but, traquer et éliminer toute redondance par transitivité,
+
+00:04:38.760 --> 00:04:41.120
+que ce soit dans les relations ou les propriétés.
+
+00:04:41.120 --> 00:04:43.240
+Le cas affiché à l'écran est un grand classique des
+
+00:04:43.240 --> 00:04:46.300
+examens. On a modélisé la date de naissance et l'âge
+
+00:04:46.300 --> 00:04:48.140
+de l'étudiant. Sauf que l'âge,
+
+00:04:48.140 --> 00:04:50.450
+on peut facilement le déduire en en soustrayant la date
+
+00:04:50.450 --> 00:04:51.880
+de naissance de la date du jour.
+
+00:04:51.880 --> 00:04:54.160
+C'est donc une information totalement redondante.
+
+00:04:54.160 --> 00:04:56.660
+La sanction est immédiate et radicale.
+
+00:04:56.660 --> 00:04:59.160
+On aurait complètement l'âge du MCD.
+
+00:04:59.160 --> 00:05:01.480
+Enfin, parlons de la règle R10.
+
+00:05:01.480 --> 00:05:03.200
+Elle fait souvent peur, mais en réalité,
+
+00:05:03.200 --> 00:05:07.280
+c'est très mécanique. Elle cible les associations ternaires ou NR,
+
+00:05:07.280 --> 00:05:09.200
+donc celle à trois dimensions ou plus.
+
+00:05:09.200 --> 00:05:11.820
+La consignée simple, si une seule des pattes de cette
+
+00:05:11.820 --> 00:05:14.680
+association affiche une cardinalité maximale de 1,
+
+00:05:14.680 --> 00:05:17.840
+que ce soit un 0,1 ou un 1,1,
+
+00:05:17.840 --> 00:05:20.120
+c'est que l'association est invalide telle qu'elle.
+
+00:05:20.120 --> 00:05:21.840
+Il faut impérativement la décomposer,
+
+00:05:21.840 --> 00:05:24.080
+c'est-à-dire la syndé en relation plus petite,
+
+00:05:24.080 --> 00:05:27.640
+généralement des binaires, pour que le modèle retrouve sa validité.
+
+00:05:27.640 --> 00:05:31.200
+Quatrième partie. Voyons comment appliquer tout ça concrètement avec un
+
+00:05:31.200 --> 00:05:35.440
+exemple complet TD et une méthode infaillible en cinq étapes.
+
+00:05:35.440 --> 00:05:37.600
+Faut réussir à tous les coups sans perte de temps,
+
+00:05:37.600 --> 00:05:41.160
+on applique cet algorithme de résolution en cinq étapes incontournables.
+
+00:05:41.160 --> 00:05:43.400
+Exactement comme le demande le professeur.
+
+00:05:43.400 --> 00:05:45.520
+Un, on établit le dictionnaire des données,
+
+00:05:45.520 --> 00:05:47.740
+en pensant bien à le nettoyer des synonymes et des
+
+00:05:47.740 --> 00:05:51.600
+propriétés calculables. Deux, on dress le tableau des entités.
+
+00:05:51.600 --> 00:05:54.080
+Trois, le tableau des associations.
+
+00:05:54.080 --> 00:05:55.880
+Quatre, et seulement à ce moment-là,
+
+00:05:55.880 --> 00:05:58.880
+on dessine enfin le schéma graphique du MCD.
+
+00:05:58.880 --> 00:06:01.700
+Et cinq, on repasse une dernière fois avec notre filtre
+
+00:06:01.700 --> 00:06:03.960
+pour vérifier les règles R1 à R10.
+
+00:06:03.960 --> 00:06:06.920
+Vouloir sauter l'étape des tableaux pour gribouiller directement le schéma,
+
+00:06:06.920 --> 00:06:09.760
+c'est vraiment la pire erreur stratégique possible.
+
+00:06:09.760 --> 00:06:11.720
+Regardons de plus près l'étape deux,
+
+00:06:11.720 --> 00:06:16.120
+le tableau des entités. Le formalisme doit être strictement respecté.
+
+00:06:16.120 --> 00:06:17.650
+C'est un tableau à trois colonnes,
+
+00:06:17.650 --> 00:06:19.490
+le nom de l'entité, son identifiant,
+
+00:06:19.490 --> 00:06:23.480
+toujours proprement souligné, et la liste de ses propriétés élémentaires.
+
+00:06:23.480 --> 00:06:26.500
+Sur notre mini-exemple, on distingue bien les entités,
+
+00:06:26.500 --> 00:06:30.440
+étudiants, sections et modules, avec leurs clés primaires respectifs comme
+
+00:06:30.440 --> 00:06:31.760
+le matricule ou le code.
+
+00:06:31.760 --> 00:06:34.770
+Si visuel, c'est carré, et le correcteur voit tout de
+
+00:06:34.770 --> 00:06:36.600
+suite que la structure est mitrisée.
+
+00:06:36.600 --> 00:06:38.720
+Ensuite, on enchaîne avec l'étape trois,
+
+00:06:38.720 --> 00:06:41.080
+le tableau des associations. Pareil,
+
+00:06:41.080 --> 00:06:43.080
+on garde une rigueur absolue.
+
+00:06:43.080 --> 00:06:44.540
+On note le nom de la relation,
+
+00:06:44.540 --> 00:06:46.430
+on indique les entités connectées,
+
+00:06:46.430 --> 00:06:48.200
+avec leur cardinalité entre parenthèses,
+
+00:06:48.200 --> 00:06:51.240
+et on liste les propriétés portées par la relation.
+
+00:06:51.240 --> 00:06:53.550
+Le détail qui fait toute la différence ici,
+
+00:06:53.550 --> 00:06:56.860
+c'est la propriété note. On l'affecte très clairement à la
+
+00:06:56.860 --> 00:07:00.000
+relation obtient, car, comme on l'a vu avec la r/8,
+
+00:07:00.000 --> 00:07:03.360
+elle dépend conjointement de l'étudiant et du module.
+
+00:07:03.360 --> 00:07:06.370
+Allez, dernière ligne droite, cinquième et dernière partie,
+
+00:07:06.370 --> 00:07:09.730
+l'essentiel pour l'examen. Ce sont vraiment les réflexes à acquérir
+
+00:07:09.730 --> 00:07:11.520
+dès la première lecture du sujet.
+
+00:07:11.520 --> 00:07:14.600
+Face à un énoncé, il faut avoir des automatismes fulgurants.
+
+00:07:14.600 --> 00:07:16.560
+Voici les cinq plus importants.
+
+00:07:16.560 --> 00:07:19.620
+1. Si le texte mentionne un total ou une moyenne,
+
+00:07:19.620 --> 00:07:21.210
+on le sait maintenant, c'est du calculable,
+
+00:07:21.210 --> 00:07:22.360
+on ne met rien du tout.
+
+00:07:22.360 --> 00:07:26.570
+2. Si l'énoncé exige de garder l'historique ou mentionne l'expression
+
+00:07:26.570 --> 00:07:28.680
+à une date donnée, à l'ère-de-rouge,
+
+00:07:28.680 --> 00:07:31.030
+on crée tout de suite une entité date reliée par
+
+00:07:31.030 --> 00:07:34.240
+une relation ternerre. 3. Une hiérarchie interne,
+
+00:07:34.240 --> 00:07:37.000
+type, est encadrée par, entre des employés,
+
+00:07:37.000 --> 00:07:40.700
+implique obligatoirement une association réflexive sur la même entité avec
+
+00:07:40.700 --> 00:07:42.380
+deux rôles distincts. Et enfin,
+
+00:07:42.380 --> 00:07:45.310
+à la moindre patte 1,1 qui apparaît dans une association
+
+00:07:45.310 --> 00:07:48.620
+ternerre, on dégaine la règle R10 et on décompose le
+
+00:07:48.620 --> 00:07:50.470
+tout. Pour clôturer cette analyse,
+
+00:07:50.470 --> 00:07:53.570
+posons-nous une dernière question. Une fois nos dix règles d'humains
+
+00:07:53.570 --> 00:07:55.720
+vérifiés et nos tableaux parfaitement dressés,
+
+00:07:55.720 --> 00:07:58.200
+est-ce que notre MCD est enfin prêt à être transformé
+
+00:07:58.200 --> 00:07:59.760
+en modèle logique des données,
+
+00:07:59.760 --> 00:08:01.980
+le fameux MLD, sans aucune erreur ?
+
+00:08:01.980 --> 00:08:05.090
+Eh bien oui, absolument. Métriser le MCD sur le bout
+
+00:08:05.090 --> 00:08:07.760
+des doigts, c'est la seule vraie méthode pour sécuriser tous
+
+00:08:07.760 --> 00:08:10.280
+les points lors de cette traduction imminente.
+
+00:08:10.280 --> 00:08:14.360
+Un modèle conceptuel en béton garantit un modèle logique irréprochable.
+
+00:08:14.360 --> 00:08:16.260
+En appliquant cette méthode des cinq étapes et en gardant
+
+00:08:16.260 --> 00:08:18.840
+ses règles à l'esprit, l'examen se passera sans accro.
+
+00:08:18.840 --> 00:08:20.960
+Bonne révision et plein de succès pour les épreuves à
+
+00:08:20.960 --> 00:08:21.400
+venir.
