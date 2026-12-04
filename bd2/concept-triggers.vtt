@@ -1,0 +1,457 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:02.200
+Allez, on plonge direct dans le vif du sujet !
+
+00:00:02.200 --> 00:00:05.530
+Bienvenue dans cette session de révisions spécialement taillées pour maîtriser
+
+00:00:05.530 --> 00:00:08.560
+l'écriture de déclencheurs oracles en PL/SQL.
+
+00:00:08.560 --> 00:00:11.080
+On se base strictement sur le cours de base de
+
+00:00:11.080 --> 00:00:12.720
+données 2 du professeur Kerkad,
+
+00:00:12.720 --> 00:00:15.040
+parfait pour vos révisions de TD et bien sûr pour
+
+00:00:15.040 --> 00:00:17.700
+l'examen final de L3/ISIL. L'idée aujourd'hui ?
+
+00:00:17.700 --> 00:00:20.760
+Prendre toute cette syntaxe un peu lourde et la transformer
+
+00:00:20.760 --> 00:00:23.070
+en une mécanique superfluide. C'est parti !
+
+00:00:23.070 --> 00:00:24.980
+Alors, pour notre feuille de route,
+
+00:00:24.980 --> 00:00:28.210
+c'est très simple ! On va revoir les contraintes d'intégrité
+
+00:00:28.210 --> 00:00:31.040
+dynamique, décortiquer la structure d'un déclencheur,
+
+00:00:31.040 --> 00:00:34.150
+opposer le niveau ligne au niveau instruction,
+
+00:00:34.150 --> 00:00:37.240
+gérer les erreurs, monter un exemple complet de A à
+
+00:00:37.240 --> 00:00:40.040
+Z et finir sur la méthode infaillible pour le jour
+
+00:00:40.040 --> 00:00:42.280
+J. Première étape, le point de départ,
+
+00:00:42.280 --> 00:00:45.320
+les contraintes d'intégrité dynamique. Avant de coder,
+
+00:00:45.320 --> 00:00:47.380
+il faut comprendre pourquoi on le fait,
+
+00:00:47.380 --> 00:00:49.880
+pas vrai ? Une contrainte d'intégrité dynamique,
+
+00:00:49.880 --> 00:00:51.680
+exactement comme vu en cours,
+
+00:00:51.680 --> 00:00:54.020
+ça sert à comparer un ancien état avec un nouvel
+
+00:00:54.020 --> 00:00:55.410
+état pendant une mise à jour,
+
+00:00:55.410 --> 00:00:57.740
+c'est vraiment une propriété de transition.
+
+00:00:57.740 --> 00:00:59.590
+Prenez l'exemple classique, un salaire,
+
+00:00:59.590 --> 00:01:00.890
+ça doit stagner ou augmenter,
+
+00:01:00.890 --> 00:01:02.580
+mais jamais baisser. Pour vérifier ça,
+
+00:01:02.580 --> 00:01:05.360
+le système a absolument besoin de regarder la valeur d'avant
+
+00:01:05.360 --> 00:01:07.200
+et de la comparer avec la toute nouvelle valeur.
+
+00:01:07.200 --> 00:01:10.260
+Le souci, c'est que le langage SQL classique,
+
+00:01:10.260 --> 00:01:14.520
+il est purement déclaratif, il est tout simplement incapable d'exprimer
+
+00:01:14.520 --> 00:01:16.160
+ces règles de transition temporelle,
+
+00:01:16.160 --> 00:01:18.440
+ou les règles inter-relations complexes.
+
+00:01:18.440 --> 00:01:19.930
+Du coup, pour imposer tout ça,
+
+00:01:19.930 --> 00:01:21.600
+on a besoin de code procédural.
+
+00:01:21.600 --> 00:01:24.850
+Et chez Oracle, notre outil magique pour faire ça,
+
+00:01:24.850 --> 00:01:26.320
+c'est le langage PL SQL.
+
+00:01:26.320 --> 00:01:27.950
+Passons à la deuxième partie,
+
+00:01:27.950 --> 00:01:31.480
+l'architecture et la structure d'un déclencheur Oracle.
+
+00:01:31.480 --> 00:01:33.680
+Voici la définition officielle du prof,
+
+00:01:33.680 --> 00:01:37.040
+celle qu'il faut absolument ressortir à l'examen sans hésiter.
+
+00:01:37.040 --> 00:01:40.330
+Un déclencheur, ou trigger, c'est un programme PL SQL qui
+
+00:01:40.330 --> 00:01:43.040
+est stocké directement dans la base de données.
+
+00:01:43.040 --> 00:01:45.920
+Sa particularité ? Il ne se lance jamais manuellement,
+
+00:01:45.920 --> 00:01:49.210
+il s'exécute tout seul, de façon totalement automatique,
+
+00:01:49.210 --> 00:01:51.760
+dès qu'un événement survient sur une table.
+
+00:01:51.760 --> 00:01:54.800
+Côté mécanique, on a trois options de timing pour agir.
+
+00:01:54.800 --> 00:01:57.770
+Before, le code s'exécute juste avant la modification,
+
+00:01:57.770 --> 00:02:00.440
+after, c'est juste après, et instead of,
+
+00:02:00.440 --> 00:02:01.870
+ça c'est un peu plus radical,
+
+00:02:01.870 --> 00:02:05.010
+ça court-circuit et remplace carrément la modification prévue,
+
+00:02:05.010 --> 00:02:08.080
+et attention, on l'utilise exclusivement sur des vues.
+
+00:02:08.080 --> 00:02:10.810
+Et quelles événements concrèves vont réveiller ce trigger ?
+
+00:02:10.810 --> 00:02:14.090
+Seulement trois instructions de manipulation de données.
+
+00:02:14.090 --> 00:02:17.680
+Inserting pour l'ajout, updating pour la mise à jour,
+
+00:02:17.680 --> 00:02:18.960
+et deleting pour la suppression.
+
+00:02:18.960 --> 00:02:22.250
+Petit conseil au passage, pour optimiser les performances sur un
+
+00:02:22.250 --> 00:02:25.450
+update, c'est hyper recommandé de restreindre l'événement à une colonne
+
+00:02:25.450 --> 00:02:28.520
+bien précise en ajoutant la clause "off colonne".
+
+00:02:28.520 --> 00:02:31.360
+Troisième point, et c'est franchement un concept clé.
+
+00:02:31.360 --> 00:02:33.800
+Niveau ligne entre niveau instruction.
+
+00:02:33.800 --> 00:02:37.090
+Faut vraiment bien capter la différence de comportement ici.
+
+00:02:37.090 --> 00:02:40.260
+Le niveau ligne, c'est quand on active la syntaxe for
+
+00:02:40.260 --> 00:02:43.120
+each row. Là le trigger boucle et s'exécute pour chaque
+
+00:02:43.120 --> 00:02:44.280
+ligne touchée par la requête.
+
+00:02:44.280 --> 00:02:46.680
+A l'inverse, si on ne met pas ce for each
+
+00:02:46.680 --> 00:02:48.550
+row, on est au niveau instruction,
+
+00:02:48.550 --> 00:02:50.190
+le mode par défaut. Dans ce cas,
+
+00:02:50.190 --> 00:02:52.490
+le trigger s'exécute une seule et unique fois pour toute
+
+00:02:52.490 --> 00:02:54.580
+la requête, même si elle modifie un million de lignes
+
+00:02:54.580 --> 00:02:57.640
+d'un coup. C'est ici que se cache le grand classique
+
+00:02:57.640 --> 00:02:59.720
+de l'examen, le truc où il ne faut surtout pas
+
+00:02:59.720 --> 00:03:03.000
+se planter. L'utilisation des variables new et old.
+
+00:03:03.000 --> 00:03:07.240
+Réglot d'or absolu, elles sont disponibles uniquement au niveau ligne.
+
+00:03:07.240 --> 00:03:09.080
+Et la logique derrière est implacable.
+
+00:03:09.080 --> 00:03:12.300
+Lors d'un insert, la donnée d'avant n'existe pas,
+
+00:03:12.300 --> 00:03:14.160
+donc seul new répond à l'appel.
+
+00:03:14.160 --> 00:03:16.000
+Lors d'un delete, il n'y a pas de futur,
+
+00:03:16.000 --> 00:03:17.150
+donc on a accès qu'à old.
+
+00:03:17.150 --> 00:03:19.840
+C'est seulement pendant un update qu'on a accès aux deux
+
+00:03:19.840 --> 00:03:22.520
+en même temps pour pouvoir comparer l'avant et l'après.
+
+00:03:22.520 --> 00:03:25.040
+Quatrième étape de notre révision,
+
+00:03:25.040 --> 00:03:26.980
+la gestion des erreurs. Bon,
+
+00:03:26.980 --> 00:03:29.630
+c'est bien beau de détecter qu'une règle métier n'est pas
+
+00:03:29.630 --> 00:03:32.480
+respectée, mais comment on bloque l'opération en vrai.
+
+00:03:32.480 --> 00:03:34.010
+Avec la commande PL SQL,
+
+00:03:34.010 --> 00:03:38.520
+raise application error. Elle demande deux paramètres précis.
+
+00:03:38.520 --> 00:03:43.380
+D'abord, un code d'erreur numérique obligatoirement choisi entre -20 000
+
+00:03:43.380 --> 00:03:47.680
+et -20999. Et ensuite, votre propre message textuel pour expliquer
+
+00:03:47.680 --> 00:03:50.850
+le rejet. Mais attention, gros point de vigilance.
+
+00:03:50.850 --> 00:03:53.840
+L'impact de cette erreur change du tout au tout selon
+
+00:03:53.840 --> 00:03:56.170
+votre timing. Dans un trigger bifort,
+
+00:03:56.170 --> 00:03:58.720
+l'erreur agit comme un bouclier avant l'impact.
+
+00:03:58.720 --> 00:04:01.060
+Elle bloque l'opération, tout simplement.
+
+00:04:01.060 --> 00:04:02.700
+Par contre, dans un trigger after,
+
+00:04:02.700 --> 00:04:04.780
+la modification est déjà passée en base.
+
+00:04:04.780 --> 00:04:08.280
+L'erreur agit alors comme un bouton de réinitialisation déclenchant un
+
+00:04:08.280 --> 00:04:10.380
+rollback qui annule et détruit toute la transaction.
+
+00:04:10.380 --> 00:04:13.980
+Allez, cinquième partie. On arrête la théorie et on assemble
+
+00:04:13.980 --> 00:04:16.800
+tout ça avec l'exemple complet du cours pas à pas.
+
+00:04:16.800 --> 00:04:19.950
+On va coder le fameux trigger de vérification des types
+
+00:04:19.950 --> 00:04:22.360
+de véhicules. Première étape, l'entête.
+
+00:04:22.360 --> 00:04:24.800
+On ouvre avec Create or Replace Trigger.
+
+00:04:24.800 --> 00:04:27.850
+Comme on veut faire un bilan après la modification,
+
+00:04:27.850 --> 00:04:29.280
+on choisit un timing after.
+
+00:04:29.280 --> 00:04:31.120
+Sur les trois événements Insert,
+
+00:04:31.120 --> 00:04:34.160
+Update ou Delete, appliqué à la table Vehicles.
+
+00:04:34.160 --> 00:04:36.480
+Et vous remarquez, il n'y a pas de For Each
+
+00:04:36.480 --> 00:04:38.480
+Row. On est donc bien au niveau Instruction.
+
+00:04:38.480 --> 00:04:41.020
+Deuxième étape, on prépare le terrain,
+
+00:04:41.020 --> 00:04:43.210
+exactement comme on l'a vu en télé.
+
+00:04:43.210 --> 00:04:46.670
+On ouvre les zones Déclaire et on initialise une variable
+
+00:04:46.670 --> 00:04:49.190
+N de type Number. Ce petit contenant,
+
+00:04:49.190 --> 00:04:51.860
+il est indispensable pour stocker notre futur comptage.
+
+00:04:51.860 --> 00:04:55.080
+Ensuite, le mot-clé Begin donne le coup d'envoi.
+
+00:04:55.080 --> 00:04:56.450
+Au cœur de notre bloc,
+
+00:04:56.450 --> 00:04:59.150
+c'est reparti. La requête prend vie.
+
+00:04:59.150 --> 00:05:01.970
+On exécute un simple comptage global.
+
+00:05:01.970 --> 00:05:04.050
+Un Select Count Distinct type.
+
+00:05:04.050 --> 00:05:06.090
+Et là, magie du PL SQL,
+
+00:05:06.090 --> 00:05:09.400
+la clause Into N, capture ce résultat pour le glisser
+
+00:05:09.400 --> 00:05:13.370
+direct dans notre variable. C'est exactement la même logique fondamentale
+
+00:05:13.370 --> 00:05:15.410
+que vous utilisez en TP pour maintenir à jour un
+
+00:05:15.410 --> 00:05:17.880
+compteur global du style nb-pr.
+
+00:05:17.880 --> 00:05:20.440
+Dernière étape, on rend le verdict.
+
+00:05:20.440 --> 00:05:23.080
+Si la valeur de N est strictement inférieure à 3,
+
+00:05:23.080 --> 00:05:26.200
+on pète une erreur. On balance notre Rise Application Error
+
+00:05:26.200 --> 00:05:27.720
+pour imposer la règle verticale.
+
+00:05:27.720 --> 00:05:30.290
+On referme logiquement notre test avec End If,
+
+00:05:30.290 --> 00:05:33.830
+puis End. Et le petit détail technique incontournable pour que
+
+00:05:33.830 --> 00:05:35.590
+tout compile bien sous l'interface,
+
+00:05:35.590 --> 00:05:37.440
+on n'oublie pas le slash final.
+
+00:05:37.440 --> 00:05:39.330
+Pour conclure cette session en beauté,
+
+00:05:39.330 --> 00:05:42.080
+voici la méthode implacable pour le jour de l'examen.
+
+00:05:42.080 --> 00:05:44.840
+Apprenez par cœur cette checklist en quatre étapes du prof
+
+00:05:44.840 --> 00:05:47.300
+carcade, c'est votre bouée de sauvetage.
+
+00:05:47.300 --> 00:05:50.720
+1. Identifiez les tables et les actions proscrites.
+
+00:05:50.720 --> 00:05:52.620
+2. Choisissez le bon timing,
+
+00:05:52.620 --> 00:05:55.760
+bifort pour intercepter, afteur pour un bilan.
+
+00:05:55.760 --> 00:05:57.640
+3. Tranchez sur la granularité.
+
+00:05:57.640 --> 00:06:00.290
+Est-ce une action ligne par ligne avec for each row
+
+00:06:00.290 --> 00:06:01.420
+ou un comptage global ?
+
+00:06:01.420 --> 00:06:05.330
+Et 4. Rédigez proprement le bloc conditionnel et levez l'erreur
+
+00:06:05.330 --> 00:06:08.790
+si besoin. Et on se quitte sur cette question fondamentale,
+
+00:06:08.790 --> 00:06:11.700
+celle qui doit devenir un réflexe absolu face à n'importe
+
+00:06:11.700 --> 00:06:15.080
+quel énoncé. Est-ce que votre règle nécessite de vérifier les
+
+00:06:15.080 --> 00:06:16.300
+valeurs de chaque ligne modifiée ?
+
+00:06:16.300 --> 00:06:18.430
+Ou est-ce qu'un simple comptage global suffit ?
+
+00:06:18.430 --> 00:06:21.090
+Faire la distinction parfaite entre ces deux besoins,
+
+00:06:21.090 --> 00:06:23.520
+c'est littéralement ce qui fait la différence entre un système
+
+00:06:23.520 --> 00:06:25.720
+robuste et une base de données complètement corrompue.
+
+00:06:25.720 --> 00:06:27.490
+Alors pour le prochain cas pratique,
+
+00:06:27.490 --> 00:06:29.280
+vous choisirez quelle stratégie ?
