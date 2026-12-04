@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:03.180
+Démarrage immédiat des révisions ici,
+
+00:00:03.180 --> 00:00:05.800
+on plonge direct dans les patrons golf pour le MD
+
+00:00:05.800 --> 00:00:08.620
+et le TD. Le patron singletonne,
+
+00:00:08.620 --> 00:00:12.380
+son but ? Garantir une seule et unique instance globale.
+
+00:00:12.380 --> 00:00:14.760
+Parfait pour un module centralisé,
+
+00:00:14.760 --> 00:00:18.240
+pensons à un journal partagé ou une connexion basse de
+
+00:00:18.240 --> 00:00:20.190
+données unique. Pour le codé en Java,
+
+00:00:20.190 --> 00:00:22.860
+trois étapes strictes, constructeur privé,
+
+00:00:22.860 --> 00:00:26.200
+attribut statique privé et méthode get instance.
+
+00:00:26.200 --> 00:00:30.650
+Le secret réside ici. Le constructeur privé empêche formellement l'utilisation
+
+00:00:30.650 --> 00:00:32.280
+du mot clé new depuis l'extérieur.
+
+00:00:32.280 --> 00:00:36.930
+Ensuite, la méthode get instance vient créer l'objet paresseusement,
+
+00:00:36.930 --> 00:00:39.120
+uniquement lors de la toute première roquette.
+
+00:00:39.120 --> 00:00:40.870
+En TD, sur le diagramme UML,
+
+00:00:40.870 --> 00:00:45.680
+il est absolument indispensable de souligner tous les membres statiques.
+
+00:00:45.680 --> 00:00:49.630
+Attention au piège d'examens. Le singleton masque une variable globale
+
+00:00:49.630 --> 00:00:52.240
+et pose souvent des soucis de threat safety.
+
+00:00:52.240 --> 00:00:57.320
+Le patron stratégie ou comment rendre nos algorithmes parfaitement interchangeables.
+
+00:00:57.320 --> 00:01:00.780
+L'idée est de basculer d'une méthode de calcul à l'autre
+
+00:01:00.780 --> 00:01:03.360
+en exécution, sans toucher au code client.
+
+00:01:03.360 --> 00:01:08.010
+L'UML exige un contexte, une interface stratégie principale et les
+
+00:01:08.010 --> 00:01:10.680
+stratégies concrètes comme des primes salariales.
+
+00:01:10.680 --> 00:01:13.470
+En Java, la règle d'or est de toujours commencer par
+
+00:01:13.470 --> 00:01:16.280
+coder cette fameuse interface commune.
+
+00:01:16.280 --> 00:01:19.630
+Chaque classe concrète implément de son calcul spécifique,
+
+00:01:19.630 --> 00:01:22.360
+une prime fixe, d'ancienneté ou de performance.
+
+00:01:22.360 --> 00:01:26.090
+Le contexte stocke simplement une référence vers la stratégie active,
+
+00:01:26.090 --> 00:01:28.440
+facilement modifiable grâce à un secteur.
+
+00:01:28.440 --> 00:01:30.760
+C'est la beauté du principe OCP.
+
+00:01:30.760 --> 00:01:33.780
+Ajouter un nouvel algorithme revient juste à créer une nouvelle
+
+00:01:33.780 --> 00:01:38.160
+classe. Composite et observateur. Faisons une synthèse ultra rapide.
+
+00:01:38.160 --> 00:01:41.030
+Le composite unifie objets simples et groupes,
+
+00:01:41.030 --> 00:01:44.680
+tandis que l'observateur notifie automatiquement ses abonnés.
+
+00:01:44.680 --> 00:01:46.360
+Les mots clés pour l'examen.
+
+00:01:46.360 --> 00:01:48.380
+Savoir reconnaître le bon patron,
+
+00:01:48.380 --> 00:01:52.610
+c'est vital. Mémoriser ce tableau permet de démasquer instantanément le
+
+00:01:52.610 --> 00:01:55.120
+patron ciblé par le docteur Haberbourg.
+
+00:01:55.120 --> 00:01:57.900
+Quel patron utiliser si plusieurs services doivent être mis à
+
+00:01:57.900 --> 00:01:59.080
+jour quand le stock varie ?
+
+00:01:59.080 --> 00:02:04.160
+Exactement. C'est l'observateur. Le produit agit comme sujet.
+
+00:02:04.160 --> 00:02:06.680
+L'écran et les services deviennent les observateurs.
+
+00:02:06.680 --> 00:02:09.680
+Dernière question cruciale pour le MD.
+
+00:02:09.680 --> 00:02:13.190
+Pourquoi le constructeur du singleton doit-il absolument rester privé ?
+
+00:02:13.190 --> 00:02:16.840
+Pour bloquer toute création externe avec Neo.
+
+00:02:16.840 --> 00:02:19.860
+Mais au prochain examen, quel autre patron complexe viendra frapper
+
+00:02:19.860 --> 00:02:19.860
+?

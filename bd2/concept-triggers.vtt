@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:03.150
+Métrisons la création d'un déclencheur oracle pas à pas pour
+
+00:00:03.150 --> 00:00:06.000
+cartonner au prochain examen. On plonge directement.
+
+00:00:06.000 --> 00:00:10.300
+Cette syntaxe précise, c'est la base absolue pour initialiser notre
+
+00:00:10.300 --> 00:00:13.570
+bloc dans la base. Il faut toujours cibler l'événement sur
+
+00:00:13.570 --> 00:00:16.300
+la table et surtout définir le moment exact de son
+
+00:00:16.300 --> 00:00:21.310
+exécution. L'astuce de TP, combinez les mots-clés "for each row"
+
+00:00:21.310 --> 00:00:24.000
+et "when" pour filtrer la logique ligne par ligne.
+
+00:00:24.000 --> 00:00:26.520
+Le gros piège, un déclencheur bifort,
+
+00:00:26.520 --> 00:00:29.040
+bloque l'opération de manière proactive.
+
+00:00:29.040 --> 00:00:32.000
+Lorsqu'un afteur, l'annule après coup.
+
+00:00:32.000 --> 00:00:35.000
+Attention, par défaut, l'exécution est globale.
+
+00:00:35.000 --> 00:00:37.030
+Pour évaluer chaque modification séparément,
+
+00:00:37.030 --> 00:00:40.000
+le fameux niveau "Lignes" est totalement indispensable.
+
+00:00:40.000 --> 00:00:44.000
+C'est vital, la variable "New" capture les données toutes fraîches,
+
+00:00:44.000 --> 00:00:47.000
+tandis que "Hold" conserve jalousement les valeurs précédentes.
+
+00:00:47.000 --> 00:00:51.000
+En coulisses, ces trois prédicats internes permettent d'identifier très exactement
+
+00:00:51.000 --> 00:00:55.210
+quelle action SQL spécifique a réveillé notre déclencheur.
+
+00:00:55.210 --> 00:00:57.520
+Parmultime pour refuser une opération,
+
+00:00:57.520 --> 00:01:01.680
+cette fonction d'erreur avec un code défini entre -20 000
+
+00:01:01.680 --> 00:01:03.870
+et 20 999. Mise en pratique,
+
+00:01:03.870 --> 00:01:07.880
+construisons ensemble un déclencheur complet de type afteur pour maintenir
+
+00:01:07.880 --> 00:01:10.000
+parfaitement un compteur à jour.
+
+00:01:10.000 --> 00:01:13.320
+Dans la partie déclaration, on initialise la logique globale en
+
+00:01:13.320 --> 00:01:16.000
+comptant les types distincts pour les stocker directement.
+
+00:01:16.000 --> 00:01:18.030
+Si le compteur enfreint la règle,
+
+00:01:18.030 --> 00:01:22.270
+on lève immédiatement l'erreur pour garantir une intégrité totale de
+
+00:01:22.270 --> 00:01:25.370
+la base. Pour l'examen, voici la méthode infaillible en quatre
+
+00:01:25.370 --> 00:01:28.310
+étapes simples pour structurer mentalement la résolution de n'importe quel
+
+00:01:28.310 --> 00:01:32.060
+déclencheur. Alors, avec cette méthode en poche,
+
+00:01:32.060 --> 00:01:35.190
+quel événement complexe faudra-t-il sécuriser en tout premier lors du
+
+00:01:35.190 --> 00:01:36.000
+prochain TD ?

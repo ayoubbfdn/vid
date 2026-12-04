@@ -1,0 +1,616 @@
+WEBVTT
+
+00:00:00.190 --> 00:00:02.870
+Bonjour à tous les étudiants de L3 EZIL,
+
+00:00:02.870 --> 00:00:05.790
+on se plonge aujourd'hui dans une explication académique taillée sur
+
+00:00:05.790 --> 00:00:08.860
+mesure pour vos révisions, concentrée à 100% sur le fameux
+
+00:00:08.860 --> 00:00:12.360
+protocole HDLC. L'idée ici c'est d'être ultra efficace,
+
+00:00:12.360 --> 00:00:15.170
+on va décortiquer la mécanique des trames et du contrôle
+
+00:00:15.170 --> 00:00:17.280
+de flux pour que vous soyez paré pour le prochain
+
+00:00:17.280 --> 00:00:19.390
+TD et l'examen final. On va rester collé au note
+
+00:00:19.390 --> 00:00:22.320
+du prof avec les mêmes définitions et les bonnes vieilles
+
+00:00:22.320 --> 00:00:24.180
+méthodes. Bref, pas de super flux,
+
+00:00:24.180 --> 00:00:25.760
+juste ce qu'il faut de précision technique.
+
+00:00:25.760 --> 00:00:30.050
+C'est parti ? D'abord, les types de trames HDLC suivez
+
+00:00:30.050 --> 00:00:32.210
+des compteurs et du bit /f,
+
+00:00:32.210 --> 00:00:34.740
+ensuite on fera un focus sur les 4 trames de
+
+00:00:34.740 --> 00:00:37.760
+supervision, on mettra tous ça en pratique avec un exemple
+
+00:00:37.760 --> 00:00:39.220
+d'échange concret, pas à pas,
+
+00:00:39.220 --> 00:00:41.520
+et on finira par la petite checklist de survie pour
+
+00:00:41.520 --> 00:00:44.880
+le partiel. On commence tout de suite par notre première
+
+00:00:44.880 --> 00:00:46.320
+partie, les types de trames HDLC.
+
+00:00:46.320 --> 00:00:49.560
+Alors, un petit rappel fondamental pour démarrer,
+
+00:00:49.560 --> 00:00:52.350
+le HDLC c'est un protocole orienté bit et qui est
+
+00:00:52.350 --> 00:00:56.060
+strictement synchrone, toutes les infos qui circulent sont bien sagement
+
+00:00:56.060 --> 00:00:58.260
+empactés dans des trames, délimité par ce qu'on appelle des
+
+00:00:58.260 --> 00:01:00.490
+fagnons. Ce qu'on doit vraiment retenir ici,
+
+00:01:00.490 --> 00:01:02.680
+ce sont les 3 grandes familles de trames.
+
+00:01:02.680 --> 00:01:05.100
+D'abord, on a les trames I pour information,
+
+00:01:05.100 --> 00:01:07.280
+c'est un peu les camions de livraison,
+
+00:01:07.280 --> 00:01:08.570
+elles transportent les données bien sûr,
+
+00:01:08.570 --> 00:01:10.440
+mais elles font aussi d'une pierre de cou en embarquant
+
+00:01:10.440 --> 00:01:13.720
+les acquittements, c'est le fameux piggybacking ou acquittement porté.
+
+00:01:13.720 --> 00:01:16.800
+Ensuite, il y a les trames S pour supervision,
+
+00:01:16.800 --> 00:01:20.150
+attention celle-ci ne transporte aucune donnée applicative,
+
+00:01:20.150 --> 00:01:22.480
+leur seul et unique job c'est de gérer le contrôle
+
+00:01:22.480 --> 00:01:25.090
+de flux et de rattraper le cou en cas d'erreur.
+
+00:01:25.090 --> 00:01:26.930
+Et pour finir, on a les trames U,
+
+00:01:26.930 --> 00:01:30.120
+dites non numérotés, qui s'occupent de la gestion ture du
+
+00:01:30.120 --> 00:01:32.360
+lien logique, comme ouvrir ou fermer la liaison.
+
+00:01:32.360 --> 00:01:35.030
+Et là, si on zoom sur l'anatomie de ce champ
+
+00:01:35.030 --> 00:01:37.680
+de contrôle qui fait 8 bits au passage,
+
+00:01:37.680 --> 00:01:39.960
+c'est vraiment bien pensé. La règle est super stricte,
+
+00:01:39.960 --> 00:01:42.160
+ce sont les tout premiers bits qui vendent la mèche
+
+00:01:42.160 --> 00:01:44.640
+au récepteur. En gros, si le premier bit reçu est
+
+00:01:44.640 --> 00:01:47.920
+un 0, hop, le récepteur c'est immédiatement que c'est une
+
+00:01:47.920 --> 00:01:50.930
+trame I. S'il voit un 1 suivi d'un 0,
+
+00:01:50.930 --> 00:01:52.360
+bingo, c'est une trame S.
+
+00:01:52.360 --> 00:01:54.440
+Et s'il voit 2 1 d'affilée,
+
+00:01:54.440 --> 00:01:56.360
+un 1, alors c'est une trame U.
+
+00:01:56.360 --> 00:01:59.560
+Cette simple petite identification change complètement la donne sur la
+
+00:01:59.560 --> 00:02:01.200
+façon dont le reste de l'octet va être lu,
+
+00:02:01.200 --> 00:02:03.770
+que ce soit pour les numéros de séquences ou pour
+
+00:02:03.770 --> 00:02:05.840
+repérer le bit P/F en plein milieu.
+
+00:02:05.840 --> 00:02:08.550
+Ce qui nous amène logiquement à notre deuxième point,
+
+00:02:08.550 --> 00:02:11.520
+la gestion des compteurs et de ce fameux bit P/F.
+
+00:02:11.520 --> 00:02:13.860
+Alors là écoutez bien parce que c'est typiquement ici qu'on
+
+00:02:13.860 --> 00:02:16.280
+gagne ou qu'on perd des points à l'examen.
+
+00:02:16.280 --> 00:02:19.260
+Il faut absolument faire la distinction entre N2S et N2R,
+
+00:02:19.260 --> 00:02:23.280
+c'est crucial. N2S, c'est le numéro de séquence en émission.
+
+00:02:23.280 --> 00:02:25.780
+Il sert juste à dire voici l'identité de la trame
+
+00:02:25.780 --> 00:02:28.310
+que j'envoie moi l'émetteur. Par contre,
+
+00:02:28.310 --> 00:02:31.920
+N2R, c'est le numéro de séquence en réception.
+
+00:02:31.920 --> 00:02:33.200
+Et voici le vrai piège,
+
+00:02:33.200 --> 00:02:36.960
+N2R indique le numéro de la prochaine trame attendue.
+
+00:02:36.960 --> 00:02:39.020
+Donc par pure logique mathématique,
+
+00:02:39.020 --> 00:02:40.330
+si j'attends la trame N2R,
+
+00:02:40.330 --> 00:02:42.500
+ça veut dire formellement que j'ai déjà reçu tout ce
+
+00:02:42.500 --> 00:02:45.480
+qui précède sans erreur. C'est un acquittement cumulatif.
+
+00:02:45.480 --> 00:02:47.600
+Gravez bien cette règle d'or,
+
+00:02:47.600 --> 00:02:50.730
+N2R acquitte tout jusqu'à N2R -1.
+
+00:02:50.730 --> 00:02:53.710
+Bien sûr, ces numéros de séquence ne grainent pas définiment.
+
+00:02:53.710 --> 00:02:57.420
+Le protocole utilise par défaut une numérotation cyclic,
+
+00:02:57.420 --> 00:03:00.170
+modulo 8. En clair, on compte de 0 à 7
+
+00:03:00.170 --> 00:03:01.840
+et paf, on repart à 0.
+
+00:03:01.840 --> 00:03:04.980
+C'est une boucle. Et cette contrainte mathématique nous impose une
+
+00:03:04.980 --> 00:03:08.840
+limite technique incontournable. La taille de la fenêtre d'anticipation glissante
+
+00:03:08.840 --> 00:03:10.640
+ne peut pas dépasser cette trame.
+
+00:03:10.640 --> 00:03:13.800
+Vous vous demandez peut-être pourquoi on ne va pas jusqu'à
+
+00:03:13.800 --> 00:03:16.150
+8 ? Eh bien, imaginez qu'on envoie 8 rames d'un
+
+00:03:16.150 --> 00:03:17.950
+coup, de la numéro 0 à la numéro 7,
+
+00:03:17.950 --> 00:03:20.160
+sans recevoir le moindre acquittement.
+
+00:03:20.160 --> 00:03:23.240
+La trame suivante porterait de nouveau le numéro 0.
+
+00:03:23.240 --> 00:03:25.990
+Si le récepteur voyait arriver ce nouveau 0 alors qu'il
+
+00:03:25.990 --> 00:03:28.350
+n'avait pas encore eu le temps de confirmer les premiers
+
+00:03:28.350 --> 00:03:29.920
+paquets, ce serait la confusion totale.
+
+00:03:29.920 --> 00:03:32.720
+Bonjour l'ambiguïté, le système s'effondrerait.
+
+00:03:32.720 --> 00:03:35.710
+Au beau milieu de notre champ de contrôle,
+
+00:03:35.710 --> 00:03:37.510
+on trouve aussi le beat P/F.
+
+00:03:37.510 --> 00:03:41.600
+Et son nom, Paul/Final, résume parfaitement sa double vie.
+
+00:03:41.600 --> 00:03:44.360
+Quand c'est une station primaire qui aimait une commande,
+
+00:03:44.360 --> 00:03:46.640
+on l'appelle P pour Paul ou Scrutation.
+
+00:03:46.640 --> 00:03:47.490
+Si il est à 1,
+
+00:03:47.490 --> 00:03:49.970
+la station primaire exége une réponse sur le champ,
+
+00:03:49.970 --> 00:03:51.820
+ou bien elle donne formellement le feu vert à une
+
+00:03:51.820 --> 00:03:55.430
+station secondaire pour parler. Mais quand la station secondaire répond,
+
+00:03:55.430 --> 00:03:57.600
+ce même petit beat change de casquette et se lit
+
+00:03:57.600 --> 00:03:59.520
+F pour Final. Si il est à 1 à ce
+
+00:03:59.520 --> 00:04:02.750
+moment-là, ça signifie tout simplement « voici ma réponse à
+
+00:04:02.750 --> 00:04:05.240
+ta Scrutation » ou « j'ai fini mon émission ».
+
+00:04:05.240 --> 00:04:07.190
+Dans un mode semi-duplex classique,
+
+00:04:07.190 --> 00:04:10.010
+c'est littéralement un jeton de prise de parole qu'on se
+
+00:04:10.010 --> 00:04:11.910
+passe demain en main. Allez,
+
+00:04:11.910 --> 00:04:12.980
+on passe à la troisième partie et on s'attaque aux
+
+00:04:12.980 --> 00:04:15.420
+4 trams de supervision, les trams S.
+
+00:04:15.420 --> 00:04:17.840
+C'est assez fascinant de se dire que deux tout petits
+
+00:04:17.840 --> 00:04:20.480
+B, les beats SS dans le champ de contrôle d'une
+
+00:04:20.480 --> 00:04:23.080
+trame S, peuvent gérer absolument toute la dynamique de notre
+
+00:04:23.080 --> 00:04:25.780
+liaison. Il n'y a que 4 possibilités.
+
+00:04:25.780 --> 00:04:27.060
+Si le code est 00,
+
+00:04:27.060 --> 00:04:29.200
+on parle de RR pour Receive Ready.
+
+00:04:29.200 --> 00:04:30.950
+En gros, la station dit « je suis prêt à
+
+00:04:30.950 --> 00:04:34.140
+recevoir de nouvelles trams » et j'acquit tout jusqu'à N
+
+00:04:34.140 --> 00:04:36.370
+entre parenthèse R moins 1.
+
+00:04:36.370 --> 00:04:37.930
+Si le code est 00,
+
+00:04:37.930 --> 00:04:39.800
+c'est RNR Receive Not Ready.
+
+00:04:39.800 --> 00:04:41.880
+Ça acquit aussi les trams précédentes,
+
+00:04:41.880 --> 00:04:44.390
+mais ça crie à l'émetteur de suspendre immédiatement ses envois,
+
+00:04:44.390 --> 00:04:46.700
+souvent parce que la station est surchargée ou que ses
+
+00:04:46.700 --> 00:04:47.600
+tampons sont pleins à craquer.
+
+00:04:47.600 --> 00:04:50.520
+Ensuite, on entre dans la gestion pure des erreurs.
+
+00:04:50.520 --> 00:04:53.600
+Le 01, c'est le ROJ pour reject.
+
+00:04:53.600 --> 00:04:58.040
+Et enfin, le 01 désigne le SRJ pour sélective reject.
+
+00:04:58.040 --> 00:05:00.550
+Et c'est justement sur ces deux derniers qu'on trouve un
+
+00:05:00.550 --> 00:05:02.920
+grand classique des pièges examens.
+
+00:05:02.920 --> 00:05:06.350
+La différence de comportement entre REJ et SRJ doit être
+
+00:05:06.350 --> 00:05:09.950
+limpide. Le REJ, c'est la méthode brutale.
+
+00:05:09.950 --> 00:05:12.200
+Il déclenche une procédure de go back N.
+
+00:05:12.200 --> 00:05:15.440
+Si on reçoit une trame REJ avec un certain numéro
+
+00:05:15.440 --> 00:05:19.950
+NR, l'émetteur doit carrément tout stopper et retransmettre toutes les
+
+00:05:19.950 --> 00:05:21.010
+trames à partir de NR.
+
+00:05:21.010 --> 00:05:24.040
+Peu importe si certaines trames suivantes étaient arrivées sans problème,
+
+00:05:24.040 --> 00:05:25.080
+on jette tout et on recommence.
+
+00:05:25.080 --> 00:05:29.400
+A l'inverse, le SRJ joue la carte de l'optimisation.
+
+00:05:29.400 --> 00:05:32.400
+Il est sélectif. Il demande de renvoyer uniquement la trame
+
+00:05:32.400 --> 00:05:36.280
+erronée spécifiée par NR. Toutes les trames correctes reçues après
+
+00:05:36.280 --> 00:05:38.810
+celle-là seront sagement gardées au chaud dans la mémoire tampon
+
+00:05:38.810 --> 00:05:42.080
+du récepteur. Quatrième étape de notre révision,
+
+00:05:42.080 --> 00:05:43.610
+il est temps de voir tout ça en action avec
+
+00:05:43.610 --> 00:05:47.570
+un exemple concret d'échange. Prenons une petite minute pour décortiquer
+
+00:05:47.570 --> 00:05:50.000
+la chorégraphie d'une communication en mode équilibré,
+
+00:05:50.000 --> 00:05:53.480
+le mode ABM. Imaginez une station A et une station
+
+00:05:53.480 --> 00:05:57.040
+B. Étape 1, A lance les hostilités en ouvrant l'alliéson
+
+00:05:57.040 --> 00:05:59.760
+avec la commande SABM. Elle met son bit PA1,
+
+00:05:59.760 --> 00:06:03.230
+exigeant donc une confirmation. B est d'accord et valide avec
+
+00:06:03.230 --> 00:06:06.920
+une réponse non numérotée, un beau UA en mettant son
+
+00:06:06.920 --> 00:06:09.590
+bit FA1. La ligne est officiellement ouverte.
+
+00:06:09.590 --> 00:06:13.490
+Étape 2, A passe à l'action et émet deux trames
+
+00:06:13.490 --> 00:06:16.290
+d'information à la suite. La trame I,
+
+00:06:16.290 --> 00:06:18.320
+0, 0, puis la trame I,
+
+00:06:18.320 --> 00:06:20.590
+1, 0. Étape 3, et c'est là qu'on voit la
+
+00:06:20.590 --> 00:06:22.350
+magie de l'acquittement porté en plein vol.
+
+00:06:22.350 --> 00:06:25.110
+B veut aussi envoyer sa propre donnée.
+
+00:06:25.110 --> 00:06:26.990
+Elle balance donc une trame I,
+
+00:06:26.990 --> 00:06:28.800
+0,2. En fixant son N,
+
+00:06:28.800 --> 00:06:31.280
+R, 2, B fait passer sa donnée 0 tout en
+
+00:06:31.280 --> 00:06:34.440
+disant discrètement. Au fait, j'ai bien reçu tes trames 0
+
+00:06:34.440 --> 00:06:35.920
+et 1. Malin, non ?
+
+00:06:35.920 --> 00:06:39.040
+Étape 4, A réplique avec sa trame I,
+
+00:06:39.040 --> 00:06:41.760
+2,1, ce qui valide du coup la trame de B.
+
+00:06:41.760 --> 00:06:43.400
+Étape 5, B n'a plus rien à transmettre,
+
+00:06:43.400 --> 00:06:45.720
+mais elle doit quand même confirmer la réception de la
+
+00:06:45.720 --> 00:06:47.820
+trame 2 de A. B envoie donc une trame de
+
+00:06:47.820 --> 00:06:52.000
+supervision, R, R, 3, confirmant silencieusement tout jusqu'à la trame
+
+00:06:52.000 --> 00:06:53.500
+2. Et enfin, étape 6,
+
+00:06:53.500 --> 00:06:56.280
+on ferme la boutique. A lance une commande DISC,
+
+00:06:56.280 --> 00:06:59.770
+PA1, et B confirme la déconnexion avec un ultime UA,
+
+00:06:59.770 --> 00:07:03.200
+FA1. Tout est mathématiquement parfait.
+
+00:07:03.200 --> 00:07:06.200
+On arrive déjà à notre cinquième et dernière partie,
+
+00:07:06.200 --> 00:07:09.080
+la fameuse checklist, ce qu'il faut absolument retenir pour l'examen.
+
+00:07:09.080 --> 00:07:11.990
+C'est le moment de graver l'essentiel dans vos mémoires avec
+
+00:07:11.990 --> 00:07:13.480
+un résumé rapide et percutant.
+
+00:07:13.480 --> 00:07:16.980
+Point numéro 1, le HDLC tourne par défaut en modulo
+
+00:07:16.980 --> 00:07:20.140
+8. Conséquence directe, la fenêtre de transmission est bloquée à
+
+00:07:20.140 --> 00:07:21.640
+un maximum de 7 trames.
+
+00:07:21.640 --> 00:07:24.600
+Point 2, la morce du champ de contrôle est primordiale
+
+00:07:24.600 --> 00:07:27.180
+pour l'identification. 0, c'est de l'information,
+
+00:07:27.180 --> 00:07:28.980
+10, c'est de la supervision,
+
+00:07:28.980 --> 00:07:31.430
+et 11, c'est du non numéroté pour la gestion du
+
+00:07:31.430 --> 00:07:33.840
+lien. Point 3, et c'est sans doute le plus crucial
+
+00:07:33.840 --> 00:07:36.110
+pour ne pas rater vos graves d'échanges en TD,
+
+00:07:36.110 --> 00:07:38.210
+le compteur NR veut toujours dire,
+
+00:07:38.210 --> 00:07:41.160
+j'ai reçu un tact les trames jusqu'à NR-1.
+
+00:07:41.160 --> 00:07:44.400
+Point 4, connaissez les 4 codes S sur le bout
+
+00:07:44.400 --> 00:07:46.300
+des doigts. RR pour après,
+
+00:07:46.300 --> 00:07:48.210
+RNR pour un stop temporaire,
+
+00:07:48.210 --> 00:07:50.500
+RG pour tout reprendre depuis NR,
+
+00:07:50.500 --> 00:07:53.360
+et SRG pour retransmettre une trame spécifique.
+
+00:07:53.360 --> 00:07:56.610
+Et enfin point 5, le mode classique ABM s'ouvre par
+
+00:07:56.610 --> 00:07:58.600
+un SABM et se ferme par un disc,
+
+00:07:58.600 --> 00:08:01.800
+et les deux attendent sagement un acquittement de type UA.
+
+00:08:01.800 --> 00:08:04.190
+Pour conclure cette session, je vous laisse avec une petite
+
+00:08:04.190 --> 00:08:06.830
+réflexion. On a bien vu que tous les diffis se
+
+00:08:06.830 --> 00:08:09.360
+reposent sur l'intégrité de quelques bits seulement.
+
+00:08:09.360 --> 00:08:14.480
+Imaginez qu'une bête perturbation électromagnétique inverse un seul petit bit
+
+00:08:14.480 --> 00:08:16.470
+du champ de contrôle, en plein vol.
+
+00:08:16.470 --> 00:08:19.200
+Une trame d'information pourrait subitement être interprétée comme une trame
+
+00:08:19.200 --> 00:08:21.360
+de supervision par la machine d'état du récepteur.
+
+00:08:21.360 --> 00:08:24.550
+Comment le protocole HDLC évite t-il que ce genre de
+
+00:08:24.550 --> 00:08:26.610
+quac ne finisse par paralyser la liaison tout entière ?
+
+00:08:26.610 --> 00:08:29.920
+Eh bien le secret réside dans les mécanismes de rejet
+
+00:08:29.920 --> 00:08:32.760
+silencieux, et surtout dans le rôle vital des 16 bits
+
+00:08:32.760 --> 00:08:34.580
+du code de détection d'erreur,
+
+00:08:34.580 --> 00:08:36.850
+le fameux FCS, situé à la toute fin de la
+
+00:08:36.850 --> 00:08:40.100
+trame. C'est le filet de sécurité qui garantit la robustesse
+
+00:08:40.100 --> 00:08:41.760
+incroyable de cette couche liaison.
+
+00:08:41.760 --> 00:08:44.200
+Gardez bien cette mécanique globale en tête,
+
+00:08:44.200 --> 00:08:46.370
+entraînez-vous sur ces compteurs et tout se passera très bien
+
+00:08:46.370 --> 00:08:48.680
+pour l'examen. Bonne révision à toutes et à tous.

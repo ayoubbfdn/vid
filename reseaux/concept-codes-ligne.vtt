@@ -1,0 +1,649 @@
+WEBVTT
+
+00:00:00.330 --> 00:00:01.920
+Salut les étudiants de L3Isil,
+
+00:00:01.920 --> 00:00:04.560
+prêts pour une session de révision ultra-concentrée.
+
+00:00:04.560 --> 00:00:07.520
+Cette explication s'appuie strictement sur vos notes de cours,
+
+00:00:07.520 --> 00:00:09.840
+concernant le codage en ligne en bande de base.
+
+00:00:09.840 --> 00:00:11.720
+L'objectif aujourd'hui, c'est d'aller droit au but,
+
+00:00:11.720 --> 00:00:14.320
+en décortiquant la théorie et surtout la pratique,
+
+00:00:14.320 --> 00:00:17.920
+pour que vous maîtrisiez parfaitement ces concepts avant votre épreuve.
+
+00:00:17.920 --> 00:00:20.750
+Au menu aujourd'hui, on attaque les principes des codes en
+
+00:00:20.750 --> 00:00:23.920
+ligne, on enchaîne avec les codes A2 puis A3 niveau,
+
+00:00:23.920 --> 00:00:26.120
+on se fait un vrai exercice type TD pour la
+
+00:00:26.120 --> 00:00:29.940
+pratique, on décortique le fameux cas du HDB3 et on
+
+00:00:29.940 --> 00:00:32.560
+boucle tout ça avec l'essentiel à retenir pour l'examen.
+
+00:00:32.560 --> 00:00:34.960
+C'est parti ! Première étape,
+
+00:00:34.960 --> 00:00:38.340
+les principes de base. Qu'est-ce qui fait concrètement un bon
+
+00:00:38.340 --> 00:00:40.610
+code en ligne ? Alors avant de commencer à tracer
+
+00:00:40.610 --> 00:00:42.240
+des signaux dans tous les sens sur une feuille,
+
+00:00:42.240 --> 00:00:44.340
+il faut comprendre ce que le prof attend d'un code
+
+00:00:44.340 --> 00:00:47.920
+efficace. L'idée principale, c'est que le signal doit absolument transporter
+
+00:00:47.920 --> 00:00:49.540
+sa propre horloge. Pourquoi ?
+
+00:00:49.540 --> 00:00:51.930
+Eh bien pour que le récepteur ne perde jamais le
+
+00:00:51.930 --> 00:00:54.240
+fil et reste parfaitement synchronisé avec l'émetteur.
+
+00:00:54.240 --> 00:00:55.850
+Il faut des transitions régulières,
+
+00:00:55.850 --> 00:00:58.280
+c'est vital. Autre point super important,
+
+00:00:58.280 --> 00:01:01.730
+aucune composante continue. Ça veut dire zéro puissance à la
+
+00:01:01.730 --> 00:01:04.820
+fréquence zéro, tout simplement parce que les transformateurs présents sur
+
+00:01:04.820 --> 00:01:06.880
+les lignes physiques bloquent ses composantes nettes.
+
+00:01:06.880 --> 00:01:09.440
+Et bien sûr, on recherche un spectre de fréquence le
+
+00:01:09.440 --> 00:01:11.840
+plus étroit possible et une excellente résistance au bruit.
+
+00:01:11.840 --> 00:01:14.160
+Allez, on passe à la deuxième partie.
+
+00:01:14.160 --> 00:01:16.080
+Les fameux codes à deux niveaux.
+
+00:01:16.080 --> 00:01:18.960
+C'est-à-dire le NRZ, le NRZi,
+
+00:01:18.960 --> 00:01:20.640
+le Manchester et le Miller.
+
+00:01:20.640 --> 00:01:22.500
+Bon, comme on s'en doute,
+
+00:01:22.500 --> 00:01:24.820
+on joue ici avec seulement deux niveaux de tension,
+
+00:01:24.820 --> 00:01:27.600
+que le cournotre généralement +A et -A.
+
+00:01:27.600 --> 00:01:29.120
+Regardons ça de plus près.
+
+00:01:29.120 --> 00:01:31.120
+Le NRZ, c'est basique de chez Basique.
+
+00:01:31.120 --> 00:01:34.080
+La règle est absolue. Un zéro donne du +A,
+
+00:01:34.080 --> 00:01:35.680
+un un donne du -A.
+
+00:01:35.680 --> 00:01:38.400
+C'est statique. Mais avec le NRZi,
+
+00:01:38.400 --> 00:01:41.040
+attention, la logique change du tout au tout.
+
+00:01:41.040 --> 00:01:43.350
+L'information, c'est la transition. Un un,
+
+00:01:43.350 --> 00:01:45.600
+hop, on inverse le niveau précédent.
+
+00:01:45.600 --> 00:01:47.490
+Un zéro, on touche à rien,
+
+00:01:47.490 --> 00:01:50.310
+on maintient. Ce qui est génial avec le NRZi,
+
+00:01:50.310 --> 00:01:52.080
+c'est qu'on se fiche pas mal de l'attention absolue.
+
+00:01:52.080 --> 00:01:53.880
+On lit juste les changements d'état.
+
+00:01:53.880 --> 00:01:56.860
+Du coup, c'est totalement insensible aux inversions de polarité sur
+
+00:01:56.860 --> 00:01:59.080
+les câbles. Ce qui nous amène au star de la
+
+00:01:59.080 --> 00:02:02.390
+catégorie, la famille Manchester. Le Manchester classique,
+
+00:02:02.390 --> 00:02:04.320
+c'est un peu le dictateur des transitions.
+
+00:02:04.320 --> 00:02:06.420
+Il en force une en plein milieu de chaque bite
+
+00:02:06.420 --> 00:02:08.800
+sans aucune exception. Pour un zéro,
+
+00:02:08.800 --> 00:02:10.800
+on descend de +A vers -A.
+
+00:02:10.800 --> 00:02:12.700
+Pour un un, on fait l'inverse,
+
+00:02:12.700 --> 00:02:14.000
+on monte de -A vers +A.
+
+00:02:14.000 --> 00:02:16.100
+L'horloge est récupéré à tous les coups,
+
+00:02:16.100 --> 00:02:18.450
+c'est infaillible. Le Manchester différentiel,
+
+00:02:18.450 --> 00:02:20.640
+lui, garde cette transition centrale obligatoire,
+
+00:02:20.640 --> 00:02:22.360
+mais il course un peu les choses.
+
+00:02:22.360 --> 00:02:25.460
+Un zéro va rajouter une transition supplémentaire au tout début
+
+00:02:25.460 --> 00:02:27.760
+du bite. Le gros avantage de cette variante,
+
+00:02:27.760 --> 00:02:29.360
+on garde la synchro parfaite de l'horloge,
+
+00:02:29.360 --> 00:02:32.080
+mais en bonus, on gagne l'indépendance à la polarité.
+
+00:02:32.080 --> 00:02:34.860
+Un vrai combo gagnant. Et pour clore cette catégorie à
+
+00:02:34.860 --> 00:02:37.040
+deux niveaux, voici le code de Miller.
+
+00:02:37.040 --> 00:02:38.880
+Là, la logique est un peu plus subtile.
+
+00:02:38.880 --> 00:02:41.280
+Un un va provoquer une transition au milieu du bite,
+
+00:02:41.280 --> 00:02:43.450
+c'est normal. Un zéro, par défaut,
+
+00:02:43.450 --> 00:02:44.720
+ne fait rien du tout.
+
+00:02:44.720 --> 00:02:47.520
+Sauf si le bite précédent était aussi un zéro.
+
+00:02:47.520 --> 00:02:49.980
+Dans ce cas précis, on force une transition au tout
+
+00:02:49.980 --> 00:02:53.100
+début du bite actuel. C'est une logique super élégante parce
+
+00:02:53.100 --> 00:02:54.400
+que c'est un code très dense.
+
+00:02:54.400 --> 00:02:57.200
+Il permet de garder notre précieuse horloge bien synchronisée,
+
+00:02:57.200 --> 00:03:00.180
+mais avec un spectre de fréquence nettement plus étroit qu'avec
+
+00:03:00.180 --> 00:03:02.480
+du Manchester. Troisième partie au programme,
+
+00:03:02.480 --> 00:03:05.040
+on monte d'un cran avec les codes à trois niveaux,
+
+00:03:05.040 --> 00:03:07.680
+et l'entrée en scène du zéro volt.
+
+00:03:07.680 --> 00:03:09.520
+On change complètement de dimension ici,
+
+00:03:09.520 --> 00:03:10.880
+en ajoutant l'état de tension nulle,
+
+00:03:10.880 --> 00:03:14.480
+le zéro volt, au fameux niveau +A et -A.
+
+00:03:14.480 --> 00:03:16.320
+Le grand classique, c'est le code bipolaire,
+
+00:03:16.320 --> 00:03:17.920
+qu'on appelle très souvent l'AMI,
+
+00:03:17.920 --> 00:03:21.600
+pour alternate mark inversion. La règle est limpide.
+
+00:03:21.600 --> 00:03:23.700
+Un zéro, c'est zéro volt,
+
+00:03:23.700 --> 00:03:27.630
+point. Un 1 en revanche doit strictement alterner entre +A
+
+00:03:27.630 --> 00:03:30.200
+et -A. Si le dernier 1 était positif,
+
+00:03:30.200 --> 00:03:32.550
+le prochain sera obligatoirement négatif,
+
+00:03:32.550 --> 00:03:34.660
+et ainsi de suite. L'avantage énorme,
+
+00:03:34.660 --> 00:03:36.960
+c'est que les impulsions s'annulent mathématiquement,
+
+00:03:36.960 --> 00:03:39.120
+donc le signal est parfaitement équilibré.
+
+00:03:39.120 --> 00:03:41.440
+Mais attention, il y a un piège fatal.
+
+00:03:41.440 --> 00:03:43.370
+Si on se retrouve avec une longue série de zéro
+
+00:03:43.370 --> 00:03:46.240
+à transmettre, le signal devient complètement plat.
+
+00:03:46.240 --> 00:03:49.560
+Et signal plat, égal, perte de l'horloge à la réception.
+
+00:03:49.560 --> 00:03:53.360
+La catastrophe. Quatrième étape, on passe aux choses sérieuses.
+
+00:03:53.360 --> 00:03:56.220
+Application type TD. On va dessiner tout ça,
+
+00:03:56.220 --> 00:03:58.240
+pas à pas. Sortez vos feuilles de brouillon,
+
+00:03:58.240 --> 00:03:59.760
+on se met en condition réelle.
+
+00:03:59.760 --> 00:04:01.950
+Prenons la séquence classique, 1,
+
+00:04:01.950 --> 00:04:04.240
+0, 1, 1, 0, 0.
+
+00:04:04.240 --> 00:04:06.890
+Pour le NRZ, on applique bêtement la règle des tensions
+
+00:04:06.890 --> 00:04:09.240
+absolues. Le 1 donne -A,
+
+00:04:09.240 --> 00:04:11.740
+le 0 donne +A. Ce qui nous fait un tracé
+
+00:04:11.740 --> 00:04:16.320
+direct, -A +A, -A -A +A +A.
+
+00:04:16.320 --> 00:04:19.920
+Facile. Maintenant, regardons le NRZ-I.
+
+00:04:19.920 --> 00:04:22.560
+Imaginons qu'on part d'un état +A.
+
+00:04:22.560 --> 00:04:24.160
+Le premier bit est un 1,
+
+00:04:24.160 --> 00:04:27.040
+on inverse la vapeur, on descend à -A.
+
+00:04:27.040 --> 00:04:30.500
+Ensuite arrive un 0, on reste sagement sur place à
+
+00:04:30.500 --> 00:04:32.400
+-A. Puis un 1 se présente,
+
+00:04:32.400 --> 00:04:34.890
+on remonte à +A. Encore un 1,
+
+00:04:34.890 --> 00:04:37.680
+on redescend à -A. Et pour les deux derniers zéro,
+
+00:04:37.680 --> 00:04:40.000
+le signal file tout droit à l'horizontale.
+
+00:04:40.000 --> 00:04:42.640
+Vous voyez, tout le tracé ne réagit qu'au bit A1,
+
+00:04:42.640 --> 00:04:44.720
+qui font l'effet d'un interrupteur.
+
+00:04:44.720 --> 00:04:47.080
+Si on applique le Manchester sur cette même suite,
+
+00:04:47.080 --> 00:04:49.600
+on voit tout de suite comment le signal vient hacher
+
+00:04:49.600 --> 00:04:52.080
+chaque bit en 2/2 parfaitement égal.
+
+00:04:52.080 --> 00:04:55.500
+Le premier 1 entame une transition de -A vers +A
+
+00:04:55.500 --> 00:04:59.280
+en plein milieu. Le 0 qui suit fait le plongeon
+
+00:04:59.280 --> 00:05:01.280
+inverse de +A vers -A.
+
+00:05:01.280 --> 00:05:04.500
+C'est très mécanique. Les deux 1 suivant remontent l'un après
+
+00:05:04.500 --> 00:05:07.850
+l'autre, et les deux derniers zéro entament chacun une chute
+
+00:05:07.850 --> 00:05:10.900
+vers le -A. Cette casse sur obligatoire en plein milieu,
+
+00:05:10.900 --> 00:05:13.200
+c'est vraiment la signature visuelle de ce code.
+
+00:05:13.200 --> 00:05:15.900
+Et maintenant, notre code AMI à 3 niveaux.
+
+00:05:15.900 --> 00:05:17.440
+On a un 1 pour démarrer,
+
+00:05:17.440 --> 00:05:19.760
+disons qu'on l'envoie à +A.
+
+00:05:19.760 --> 00:05:23.180
+Arrive le 0, le signal s'écrase instantanément sur la ligne
+
+00:05:23.180 --> 00:05:25.760
+de tension nulle. Le troisième bit est un 1,
+
+00:05:25.760 --> 00:05:28.240
+et là, on applique la règle de l'alternance strict.
+
+00:05:28.240 --> 00:05:33.120
+L'impulsion précédente était positive, donc celle-ci devient obligatoirement un -A.
+
+00:05:33.120 --> 00:05:34.800
+Le bit suivant est encore un 1,
+
+00:05:34.800 --> 00:05:37.840
+on inverse à nouveau pour remonter à +A.
+
+00:05:37.840 --> 00:05:39.510
+Et on termine par nos 2 zéro,
+
+00:05:39.510 --> 00:05:42.270
+qui viennent scotcher le signal sur la ligne du zéro
+
+00:05:42.270 --> 00:05:45.120
+volt. Partie 5, c'est le moment de s'attaquer au gros
+
+00:05:45.120 --> 00:05:48.100
+morceau du cours, le fameux cas du HDB3 et son
+
+00:05:48.100 --> 00:05:51.150
+algorithme de correction. Alors le HDB3,
+
+00:05:51.150 --> 00:05:53.440
+c'est un peu le boss final de ce chapitre.
+
+00:05:53.440 --> 00:05:55.440
+Il a été créé avec un but très précis.
+
+00:05:55.440 --> 00:05:58.880
+Réparer ce satan et défaut du signal plat de l'AMI.
+
+00:05:58.880 --> 00:06:00.080
+Pour réussir ça en TD,
+
+00:06:00.080 --> 00:06:01.810
+il y a 4 règles d'or à suivre à la
+
+00:06:01.810 --> 00:06:05.200
+lettre. 1, on applique le codage AMI normal.
+
+00:06:05.200 --> 00:06:08.950
+2, on traque les groupes critiques de 4 zéro consécutifs.
+
+00:06:08.950 --> 00:06:10.760
+3, dès qu'on en trouve un,
+
+00:06:10.760 --> 00:06:12.640
+on compte combien il y a eu de bit à
+
+00:06:12.640 --> 00:06:14.880
+1 depuis la toute dernière violation.
+
+00:06:14.880 --> 00:06:16.880
+Et 4, la magie au père.
+
+00:06:16.880 --> 00:06:18.240
+Si ce compte est père,
+
+00:06:18.240 --> 00:06:22.160
+on remplace le bloc de zéro par le motif B00V.
+
+00:06:22.160 --> 00:06:25.680
+S'il est un père, on met 000V.
+
+00:06:25.680 --> 00:06:27.730
+Pour être bien clair, V,
+
+00:06:27.730 --> 00:06:30.720
+c'est une violation qui va volontairement casser l'alternance de l'AMI
+
+00:06:30.720 --> 00:06:32.720
+pour envoyer un signal d'alerte au récepteur.
+
+00:06:32.720 --> 00:06:35.490
+Et B, c'est un bit de bourrage qui lui respecte
+
+00:06:35.490 --> 00:06:39.320
+sagement l'alternance normale. Voyons ça en action sur le début
+
+00:06:39.320 --> 00:06:43.120
+d'une séquence. 1, 1 suivi de 4 zéro d'affilée,
+
+00:06:43.120 --> 00:06:46.560
+puis de 1. Le premier 1 est codé normalement.
+
+00:06:46.560 --> 00:06:48.500
+On lui donne une impulsion positive,
+
+00:06:48.500 --> 00:06:50.960
+un plus. Et paf, 4 zéro d'un coup.
+
+00:06:50.960 --> 00:06:53.920
+On dégagne la règle. Combien de 1 sont passés depuis
+
+00:06:53.920 --> 00:06:55.520
+le début ? Juste un seul.
+
+00:06:55.520 --> 00:06:57.280
+Le chiffre 1, c'est un père.
+
+00:06:57.280 --> 00:07:00.460
+Donc notre bloc de zéro est remplacé par la séquence
+
+00:07:00.460 --> 00:07:03.120
+000V. Le V doit violer la règle,
+
+00:07:03.120 --> 00:07:06.200
+il copie donc la polarité de la dernière impulsion envoyée.
+
+00:07:06.200 --> 00:07:09.360
+C'était un plus, notre V devient lui aussi un plus.
+
+00:07:09.360 --> 00:07:12.730
+Ensuite, on reprend tranquillement. Les deux insuivants font leur boulot
+
+00:07:12.730 --> 00:07:14.560
+d'alternance et deviennent un moins,
+
+00:07:14.560 --> 00:07:17.360
+puis un plus. Mais l'exercice continue.
+
+00:07:17.360 --> 00:07:19.920
+Imaginons que, juste après, à la fin de notre séquence,
+
+00:07:19.920 --> 00:07:21.760
+on retombe sur un bloc de 4 zéro.
+
+00:07:21.760 --> 00:07:24.760
+Robolote. On compte les 1 depuis notre dernier V.
+
+00:07:24.760 --> 00:07:25.530
+On en a eu 2,
+
+00:07:25.530 --> 00:07:26.760
+le moins et le plus.
+
+00:07:26.760 --> 00:07:28.760
+Le chiffre 2, c'est père.
+
+00:07:28.760 --> 00:07:32.400
+Cette fois, la règle impose utiliser le motif B00V.
+
+00:07:32.400 --> 00:07:34.660
+Le B00V agit comme une vraie impulsion normale,
+
+00:07:34.660 --> 00:07:37.360
+donc il doit s'alterner par rapport à notre dernier plus.
+
+00:07:37.360 --> 00:07:39.360
+Du coup, B devient un moins.
+
+00:07:39.360 --> 00:07:41.890
+Et le V final. Il doit tricher et copier la
+
+00:07:41.890 --> 00:07:44.110
+polarité de ce B00V, donc il devient lui aussi un
+
+00:07:44.110 --> 00:07:46.460
+moins. Le résultat de cette petite gymnastique,
+
+00:07:46.460 --> 00:07:48.360
+des violations qui s'alternent de par et d'autres,
+
+00:07:48.360 --> 00:07:51.510
+est un signal qui reste miraculeusement bien équilibré au niveau
+
+00:07:51.510 --> 00:07:54.390
+électrique. Sixième et dernière partie,
+
+00:07:54.390 --> 00:07:55.360
+c'est la dernière ligne droite.
+
+00:07:55.360 --> 00:07:57.720
+Qu'est-ce qu'il faut absolument avoir en tête le jour de
+
+00:07:57.720 --> 00:08:00.820
+l'examen ? Voici la petite antisèche quantale à gravé dans
+
+00:08:00.820 --> 00:08:03.960
+vos méninges, car les questions d'évaluation tournent très souvent autour
+
+00:08:03.960 --> 00:08:06.460
+de ça. Le NRZ, c'est le plus simple,
+
+00:08:06.460 --> 00:08:09.170
+mais son gros défaut, c'est qu'il se traîne une composante
+
+00:08:09.170 --> 00:08:12.360
+continue. Le Manchester, c'est le boss de la synchro horloge.
+
+00:08:12.360 --> 00:08:15.490
+On l'utilise carrément pour l'éternet 10 Mb/s,
+
+00:08:15.490 --> 00:08:17.360
+mais le luxe se paie très cher.
+
+00:08:17.360 --> 00:08:19.920
+Il dévore exactement deux fois plus de bandes passantes que
+
+00:08:19.920 --> 00:08:23.010
+le NRZ. Ensuite, n'oubliez pas que la technique de numérisation
+
+00:08:23.010 --> 00:08:25.360
+PCM, ou MIC en français,
+
+00:08:25.360 --> 00:08:26.530
+s'appuie directement sur le code AMI.
+
+00:08:26.530 --> 00:08:30.790
+Et enfin, le HDB3 n'est rien d'autre qu'un super patch
+
+00:08:30.790 --> 00:08:32.510
+correctif pour empêcher l'AMI de perdre leur loge sur de
+
+00:08:32.510 --> 00:08:33.360
+trop longues suites de zéro.
+
+00:08:33.360 --> 00:08:35.970
+Ce sont des associations qui rapportent des points à coup
+
+00:08:35.970 --> 00:08:39.360
+sûr. Et pour finir, je vous lance un petit défi.
+
+00:08:39.360 --> 00:08:41.360
+Là, tout de suite, sans regarder vos notes.
+
+00:08:41.360 --> 00:08:44.780
+Êtes-vous capables de dessiner à froid le signal HDB3 pour
+
+00:08:44.780 --> 00:08:47.150
+une suite de bits générée totalement au hasard ?
+
+00:08:47.150 --> 00:08:49.360
+Prenez une feuille blanche et testez-vous.
+
+00:08:49.360 --> 00:08:51.810
+C'est littéralement la meilleure façon de vérifier que vous maîtrisiez
+
+00:08:51.810 --> 00:08:54.560
+la mécanique avant de vous retrouver en salle d'examen.
+
+00:08:54.560 --> 00:08:56.070
+Allez, bon courage par vos révisions et à très vite
+
+00:08:56.070 --> 00:08:57.360
+pour une prochaine explication.

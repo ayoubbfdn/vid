@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:03.470
+On attaque direct ce TD SY02 sur le remplacement de
+
+00:00:03.470 --> 00:00:07.040
+page, classique incontournable pour réussir l'examen ici.
+
+00:00:07.040 --> 00:00:10.860
+L'exercice impose une contrainte stricte de 3 cadres physiques pour
+
+00:00:10.860 --> 00:00:13.800
+traiter exactement 20 axes de mémoire à la suite.
+
+00:00:13.800 --> 00:00:16.440
+On commence par FIFO. La règle est super simple.
+
+00:00:16.440 --> 00:00:19.040
+On expulse la page chargée depuis le plus longtemps.
+
+00:00:19.040 --> 00:00:21.060
+En remplissant le tableau colonne par colonne,
+
+00:00:21.060 --> 00:00:22.520
+on voit qu'à la deuxième référence,
+
+00:00:22.520 --> 00:00:25.120
+la page 7 saute impitoyablement.
+
+00:00:25.120 --> 00:00:26.740
+Et en marquant bien chaque échec,
+
+00:00:26.740 --> 00:00:29.450
+la grille finale affiche un total de 15 défauts de
+
+00:00:29.450 --> 00:00:33.520
+page, un taux de défaut massif de 75%.
+
+00:00:33.520 --> 00:00:36.920
+C'est énorme. Place à l'algorithme optimal.
+
+00:00:36.920 --> 00:00:40.150
+Là, la stratégie change. On expulse la page requise le
+
+00:00:40.150 --> 00:00:43.520
+plus tard possible. Regardons la quatrième référence.
+
+00:00:43.520 --> 00:00:46.340
+La page 7 est virée car sa prochaine utilisation est
+
+00:00:46.340 --> 00:00:49.400
+super éloignée. Ce changement d'approche est radical.
+
+00:00:49.400 --> 00:00:52.320
+On tombe à seulement neuf défauts de page au total.
+
+00:00:52.320 --> 00:00:57.480
+L'efficacité est maximale ici. Le taux d'échec chute spectaculairement à
+
+00:00:57.480 --> 00:01:01.160
+45%. Avec LRU, on regarde plutôt vers le passé.
+
+00:01:01.160 --> 00:01:04.040
+Pour ejecter la page, la moins récemment utilisée.
+
+00:01:04.040 --> 00:01:05.760
+À la référence 6, par exemple,
+
+00:01:05.760 --> 00:01:08.750
+la page 1 est ciblée et remplacée sans la moindre
+
+00:01:08.750 --> 00:01:11.960
+hésitation. Entrassant bien toute la séquence par à pas,
+
+00:01:11.960 --> 00:01:14.720
+on obtient exactement 12 défauts de page.
+
+00:01:14.720 --> 00:01:16.760
+Le taux de défaut remonte donc un peu,
+
+00:01:16.760 --> 00:01:19.280
+se fixant à 60% pour LRU.
+
+00:01:19.280 --> 00:01:23.060
+Enfin, l'algorithme de l'horloge ajoute un bit de référence pour
+
+00:01:23.060 --> 00:01:25.580
+donner une seconde chance au page utile.
+
+00:01:25.580 --> 00:01:29.160
+Sur cette liste circulaire, le pointeur saute habilement par-dessus les
+
+00:01:29.160 --> 00:01:31.400
+pages récemment référencées pour les sauver.
+
+00:01:31.400 --> 00:01:33.720
+Au final, avec cette méthode de l'horloge,
+
+00:01:33.720 --> 00:01:36.760
+on attirie sur un total de 14 défauts de page.
+
+00:01:36.760 --> 00:01:39.280
+Ce qui donne un taux d'échec assez haut,
+
+00:01:39.280 --> 00:01:41.120
+de 70% au bout du compte.
+
+00:01:41.120 --> 00:01:45.920
+En comparant tout ça, l'algorithme théorique optimal écrase littéralement toutes
+
+00:01:45.920 --> 00:01:49.580
+les autres implémentations pratiques. Mais attention au piège de l'anomalie
+
+00:01:49.580 --> 00:01:54.320
+de Belladie. Ajouter des cadres peut paradoxalement augmenter les défauts.
+
+00:01:54.320 --> 00:01:57.120
+Pour l'examen, on applique toujours la convention ZEBAN.
+
+00:01:57.120 --> 00:02:00.240
+Le bit vaut 1 au chargement et à l'accès.
+
+00:02:00.240 --> 00:02:03.630
+L'objectif maintenant ? Pouvoir refaire ce tableau entier,
+
+00:02:03.630 --> 00:02:05.700
+colonne par colonne sans la moindre erreur,
+
+00:02:05.700 --> 00:02:06.280
+le jour J.

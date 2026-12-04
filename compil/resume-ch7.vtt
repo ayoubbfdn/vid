@@ -1,0 +1,508 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:03.470
+Allez, on attaque direct, bienvenue dans cette synthèse express spécialement
+
+00:00:03.470 --> 00:00:06.240
+conçue pour le chapitre 6 du module de compilation.
+
+00:00:06.240 --> 00:00:08.160
+L'objectif aujourd'hui est super clair,
+
+00:00:08.160 --> 00:00:10.900
+0 fioriture, on va droite but pour préparer le prochain
+
+00:00:10.900 --> 00:00:13.320
+TD et cartonner à l'examen Isil.
+
+00:00:13.320 --> 00:00:16.480
+Il s'agit d'un module d'explication ultra ciblée sur l'analyse sémantique
+
+00:00:16.480 --> 00:00:19.370
+et le code intermédiaire. On va décortiquer tout ça avec
+
+00:00:19.370 --> 00:00:21.960
+un maximum d'efficacité donc c'est parti.
+
+00:00:21.960 --> 00:00:25.320
+Première partie, le rôle de l'analyse sémantique.
+
+00:00:25.320 --> 00:00:28.060
+Concrètement, ça sert à quoi un analyser sémantique ?
+
+00:00:28.060 --> 00:00:29.670
+Eh bien, pour faire simple,
+
+00:00:29.670 --> 00:00:30.840
+il donne du sens au code.
+
+00:00:30.840 --> 00:00:33.880
+Les étapes d'avant, comme l'analyse syntaxique qu'on voit à gauche,
+
+00:00:33.880 --> 00:00:35.640
+se comptentaient juste de vérifier la forme,
+
+00:00:35.640 --> 00:00:37.920
+la ponctuation, si les mots-clés étaient bien à leur place,
+
+00:00:37.920 --> 00:00:40.410
+bref, la grammaire. L'analyse sémantique,
+
+00:00:40.410 --> 00:00:42.040
+à droite, va beaucoup plus loin.
+
+00:00:42.040 --> 00:00:46.030
+Elle vérifie le sens. Elle s'assure que les identificateurs existent
+
+00:00:46.030 --> 00:00:48.440
+bien, que les arguments des fonctions tiennent la route et
+
+00:00:48.440 --> 00:00:51.080
+surtout, elle vérifie la compatibilité des types.
+
+00:00:51.080 --> 00:00:52.720
+Et le truc le plus fascinant là-dedans,
+
+00:00:52.720 --> 00:00:54.980
+c'est que le compilateur n'attend pas sagement la fin pour
+
+00:00:54.980 --> 00:00:57.090
+bosser. Il fait tout ça à la volée.
+
+00:00:57.090 --> 00:00:59.920
+Il utilise des routines sémantiques attachées aux règles de grammaire
+
+00:00:59.920 --> 00:01:02.230
+et génère le code intermédiaire en même temps qu'il lit
+
+00:01:02.230 --> 00:01:04.520
+le texte. C'est du vrai multitage.
+
+00:01:04.520 --> 00:01:07.480
+Ce qui nous amène naturellement à notre deuxième point.
+
+00:01:07.480 --> 00:01:11.520
+Les fameuses formes intermédiaires. Le but absolu ici,
+
+00:01:11.520 --> 00:01:13.870
+c'est de pondre un code intermédiaire qui soit facile à
+
+00:01:13.870 --> 00:01:16.740
+générer, mais surtout super simple à traduire ensuite en vrai
+
+00:01:16.740 --> 00:01:19.250
+code machine. Pour ça, on a cinq grandes formes qu'on
+
+00:01:19.250 --> 00:01:22.610
+retrouve dans ce tableau, avec le grand classique A+B divisé
+
+00:01:22.610 --> 00:01:24.160
+par C+D. Si on regarde bien,
+
+00:01:24.160 --> 00:01:25.850
+la forme post-fixée, c'est magique,
+
+00:01:25.850 --> 00:01:28.560
+elle élimine carrément le besoin des parenthèses en mettant l'opérateur
+
+00:01:28.560 --> 00:01:29.770
+tout à la fin. La pré-fixée,
+
+00:01:29.770 --> 00:01:31.680
+c'est l'inverse, l'opérateur est devant.
+
+00:01:31.680 --> 00:01:33.000
+Ensuite, on a les quadruplets.
+
+00:01:33.000 --> 00:01:35.750
+Eux, ils sont ultra structurés et utilisent des variables temporaires
+
+00:01:35.750 --> 00:01:38.760
+genre R1 ou R2 pour stocker chaque petit calcul.
+
+00:01:38.760 --> 00:01:40.320
+Les triplets font un peu la même chose,
+
+00:01:40.320 --> 00:01:42.640
+mais en pointant directement sur les numéros de ligne.
+
+00:01:42.640 --> 00:01:44.040
+Et pour finir, l'arbre abstrait,
+
+00:01:44.040 --> 00:01:47.040
+qui garde juste l'essence de l'opération sans les détails inutiles.
+
+00:01:47.040 --> 00:01:49.720
+C'est vraiment la cartographie mémoire parfaite.
+
+00:01:49.720 --> 00:01:51.910
+Et là, on fait une petite post-stratégique sur la forme
+
+00:01:51.910 --> 00:01:54.650
+post-fixée. Parce que ça, c'est une question qui tombe presque
+
+00:01:54.650 --> 00:01:55.960
+à tous les coups à l'examen.
+
+00:01:55.960 --> 00:01:57.720
+Pour évaluer une expression post-fixée,
+
+00:01:57.720 --> 00:02:00.630
+la mécanique est implacable et se fait en trois étapes
+
+00:02:00.630 --> 00:02:02.750
+en utilisant une pile. D'abord,
+
+00:02:02.750 --> 00:02:04.560
+on lit de gauche à droite.
+
+00:02:04.560 --> 00:02:06.280
+Ensuite, dès qu'on croise un opérant,
+
+00:02:06.280 --> 00:02:08.300
+hop, on l'empile. Et enfin,
+
+00:02:08.300 --> 00:02:09.680
+quand on tombe sur un opérateur,
+
+00:02:09.680 --> 00:02:12.450
+la règle est stricte. On dépile les deux derniers éléments,
+
+00:02:12.450 --> 00:02:15.880
+on fait le calcul et on réempile le résultat direct.
+
+00:02:15.880 --> 00:02:17.230
+C'est de la logique pure,
+
+00:02:17.230 --> 00:02:19.280
+impossible de se tromper si on suit le plan.
+
+00:02:19.280 --> 00:02:22.510
+Troisième section, les opérateurs de branchement.
+
+00:02:22.510 --> 00:02:23.640
+Bien sûr, dans la vraie vie,
+
+00:02:23.640 --> 00:02:25.460
+un programme ne fait pas juste des calculs en ligne
+
+00:02:25.460 --> 00:02:27.070
+droite. Il prend des décisions,
+
+00:02:27.070 --> 00:02:29.700
+il fait des boucles. Et c'est là qu'interviennent les opérateurs
+
+00:02:29.700 --> 00:02:31.290
+de branchement. Dans la liste,
+
+00:02:31.290 --> 00:02:34.410
+on a des trucs comme BZ pour sauter si l'expression
+
+00:02:34.410 --> 00:02:35.990
+vaut zéro. Donc si c'est faux,
+
+00:02:35.990 --> 00:02:40.020
+BNZ, c'est l'inverse. On a aussi BM pour strictement inférieur
+
+00:02:40.020 --> 00:02:43.160
+à zéro ou BPZ pour supérieur ou égal.
+
+00:02:43.160 --> 00:02:45.320
+Mais attention, l'opérateur star ici,
+
+00:02:45.320 --> 00:02:47.760
+c'est le BR. C'est le saut inconditionnel.
+
+00:02:47.760 --> 00:02:49.280
+Avec lui, on pose aucune question,
+
+00:02:49.280 --> 00:02:51.520
+on saute directement à l'adresse indiquée,
+
+00:02:51.520 --> 00:02:53.990
+point bar. Et ça, ça nous mène tout droit au
+
+00:02:53.990 --> 00:02:56.360
+fameux piège classique de l'examen.
+
+00:02:56.360 --> 00:02:59.770
+Imaginons qu'on doit tester si A est strictement inférieur à
+
+00:02:59.770 --> 00:03:02.710
+B. Instinctivement, on se dit qu'on va calculer A moins
+
+00:03:02.710 --> 00:03:04.840
+B et vérifier si c'est inférieur à zéro.
+
+00:03:04.840 --> 00:03:08.260
+Logique non ? Sauf que l'astuce du compilateur,
+
+00:03:08.260 --> 00:03:10.560
+c'est de toujours tester la condition de sortie.
+
+00:03:10.560 --> 00:03:12.720
+En gros, il cherche à sauter si c'est faux.
+
+00:03:12.720 --> 00:03:15.700
+Et c'est quoi le contraire de strictement inférieur à zéro
+
+00:03:15.700 --> 00:03:17.520
+? C'est supérieur ou égal à zéro ?
+
+00:03:17.520 --> 00:03:20.170
+Donc pour tester si A est plus petit que B,
+
+00:03:20.170 --> 00:03:23.040
+on va systématiquement utiliser l'opérateur BPZ.
+
+00:03:23.040 --> 00:03:25.090
+Au début, ça semble totalement contre-intuitif,
+
+00:03:25.090 --> 00:03:27.480
+mais en fait, c'est juste brillant.
+
+00:03:27.480 --> 00:03:30.960
+Quatrième étape, on passe à l'application avec les modèles post-fixés
+
+00:03:30.960 --> 00:03:35.170
+et les quadruplets. Alors comment ces fameux opérateurs se rangent-ils
+
+00:03:35.170 --> 00:03:37.680
+dans la mémoire ? Si on prend le premier tableau,
+
+00:03:37.680 --> 00:03:40.290
+qui trace un bon vieux "if then else" en version
+
+00:03:40.290 --> 00:03:43.560
+post-fixée, on peut observer la précision du truc.
+
+00:03:43.560 --> 00:03:45.020
+Des cases 0 à 2,
+
+00:03:45.020 --> 00:03:46.740
+on calcule A moins B.
+
+00:03:46.740 --> 00:03:48.050
+A la case 4, BIM,
+
+00:03:48.050 --> 00:03:51.230
+notre fameux opérateur BPZ, force un saut direct vers la
+
+00:03:51.230 --> 00:03:53.120
+case 12 si la condition est fausse,
+
+00:03:53.120 --> 00:03:55.160
+ce qui nous fait atterrir direct dans le "else".
+
+00:03:55.160 --> 00:03:56.260
+Mais si c'est vrai ?
+
+00:03:56.260 --> 00:03:58.210
+Eh bien, le code continue normalement,
+
+00:03:58.210 --> 00:04:00.520
+fait son addition, et tombe sur un BR à la
+
+00:04:00.520 --> 00:04:03.960
+case 11. Ce BR, il nous catapulte inconditionnellement à la
+
+00:04:03.960 --> 00:04:06.760
+case 17, ce qui permet d'enjamber totalement le bloc "else".
+
+00:04:06.760 --> 00:04:08.320
+C'est de la belle ingénierie.
+
+00:04:08.320 --> 00:04:10.680
+Maintenant, si on étudie un flux similaire,
+
+00:04:10.680 --> 00:04:12.360
+mais pour une boucle "while",
+
+00:04:12.360 --> 00:04:14.050
+et qu'on le traduit en quadruplet,
+
+00:04:14.050 --> 00:04:15.580
+ça donne quoi ? Le format change,
+
+00:04:15.580 --> 00:04:16.990
+c'est un peu plus long à écrire,
+
+00:04:16.990 --> 00:04:19.040
+mais la logique reste la même.
+
+00:04:19.040 --> 00:04:20.520
+Si on observe la ligne 2,
+
+00:04:20.520 --> 00:04:23.580
+on retrouve notre BPZ. Si la condition pour entrer dans
+
+00:04:23.580 --> 00:04:26.000
+la boucle est fausse, on s'éjecte tout de suite.
+
+00:04:26.000 --> 00:04:27.350
+Mais la vraie magie de la boucle,
+
+00:04:27.350 --> 00:04:28.480
+elle est à la ligne 5,
+
+00:04:28.480 --> 00:04:30.790
+avec le saut inconditionnel BR,
+
+00:04:30.790 --> 00:04:32.840
+qui nous force à remonter à la ligne 1 pour
+
+00:04:32.840 --> 00:04:35.520
+refaire le test. La boucle est bouclée.
+
+00:04:35.520 --> 00:04:39.480
+Cinquième concept, la traduction dirigée par la syntaxe.
+
+00:04:39.480 --> 00:04:41.840
+Là, une petite question se pose.
+
+00:04:41.840 --> 00:04:46.040
+Comment le compilateur sait-il où et quand placer ces fameux
+
+00:04:46.040 --> 00:04:47.920
+BPZ ou BR ? La technique,
+
+00:04:47.920 --> 00:04:51.090
+c'est d'insérer des routines sémantiques directement dans les règles de
+
+00:04:51.090 --> 00:04:54.030
+grammaire. Le souci, c'est que le compilateur lit le texte
+
+00:04:54.030 --> 00:04:56.600
+en ligne droite. Quand il crée le saut conditionnel,
+
+00:04:56.600 --> 00:04:59.170
+pour ainsi, il n'a aucune idée de l'endroit où va
+
+00:04:59.170 --> 00:05:01.720
+se trouver le synom, vu qu'il ne l'a pas encore
+
+00:05:01.720 --> 00:05:03.730
+lu. La solution à ce casse-tête,
+
+00:05:03.730 --> 00:05:06.640
+c'est le back-patching. C'est super inlénieux.
+
+00:05:06.640 --> 00:05:09.100
+On crée le saut, mais on laisse l'adresse de destination
+
+00:05:09.100 --> 00:05:12.000
+totalement vide. On mémorise juste qu'il y a un trou.
+
+00:05:12.000 --> 00:05:14.010
+Et plus tard, une fois qu'on connaît enfin la bonne
+
+00:05:14.010 --> 00:05:17.720
+adresse, on revient en arrière pour patcher ou combler ce
+
+00:05:17.720 --> 00:05:20.010
+trou. Il faut savoir que le placement de ces routines
+
+00:05:20.010 --> 00:05:22.720
+change complètement selon le type d'analyseur qu'on utilise.
+
+00:05:22.720 --> 00:05:24.080
+C'est le jour et la nuit.
+
+00:05:24.080 --> 00:05:26.640
+Avec un analyseur descendant, dit top-down,
+
+00:05:26.640 --> 00:05:29.120
+c'est le grand luxe. La flexibilité est totale.
+
+00:05:29.120 --> 00:05:31.940
+On peut placer les routines absolument n'importe où en utilisant
+
+00:05:31.940 --> 00:05:34.030
+des non-terminaux vides. Par contre,
+
+00:05:34.030 --> 00:05:36.160
+avec un analyseur ascendant ou bottom-up,
+
+00:05:36.160 --> 00:05:38.950
+c'est beaucoup plus rigide. Les actions ne se déclenchent qu'au
+
+00:05:38.950 --> 00:05:41.340
+moment de la réduction. C'est-à-dire tout à la fin d'une
+
+00:05:41.340 --> 00:05:45.280
+règle. Consequence, il faut carrément transformer et découper la grammaire
+
+00:05:45.280 --> 00:05:47.160
+pour forcer des réductions en plein milieu,
+
+00:05:47.160 --> 00:05:49.400
+juste pour pouvoir placer sa routine.
+
+00:05:49.400 --> 00:05:51.000
+On arrive à la dernière étape,
+
+00:05:51.000 --> 00:05:53.920
+le résumé de l'essentiel à retenir pour l'examen.
+
+00:05:53.920 --> 00:05:56.560
+C'est le moment de consolider notre arsenal pour le jour
+
+00:05:56.560 --> 00:05:59.680
+J. Voici la checklist des 5 points non négociables.
+
+00:05:59.680 --> 00:06:02.680
+1. Savoir identifier les 5 formes intermédiaires.
+
+00:06:02.680 --> 00:06:06.160
+2. Être capable de dérouler l'évaluation post-fixée avec une pile,
+
+00:06:06.160 --> 00:06:10.220
+sans trembler. 3. Avoir bien en tête la logique inversée
+
+00:06:10.220 --> 00:06:12.920
+du BPZ pour traduire un simple test strict.
+
+00:06:12.920 --> 00:06:15.600
+4. Comprendre ce fameux mécanisme de Rustin,
+
+00:06:15.600 --> 00:06:17.390
+qui est le back-patching. Et 5.
+
+00:06:17.390 --> 00:06:20.640
+Maîtriser la découpe de la grammaire pour un analyseur ascendant.
+
+00:06:20.640 --> 00:06:22.180
+Si ces 5 piliers sont solides,
+
+00:06:22.180 --> 00:06:25.000
+la validation de la matière est quasiment dans la poche.
+
+00:06:25.000 --> 00:06:27.000
+Cette revue expresse touche à sa fin.
+
+00:06:27.000 --> 00:06:29.010
+En revoyant tous ces schémas et ces mécaniques,
+
+00:06:29.010 --> 00:06:32.480
+une question fatidique s'impose. Au-delà de la simple théorie,
+
+00:06:32.480 --> 00:06:35.150
+est-on aujourd'hui capable de prendre une feuille blanche,
+
+00:06:35.150 --> 00:06:37.230
+de tracer ces routines sémantiques à la main,
+
+00:06:37.230 --> 00:06:39.620
+et de valider entièrement un module de compilation ?
+
+00:06:39.620 --> 00:06:42.110
+C'est ce petit saut entre la théorie et la pratique
+
+00:06:42.110 --> 00:06:43.920
+qui fera toute la différence avec Zama.
+
+00:06:43.920 --> 00:06:45.270
+Bon courage pour les révisions,
+
+00:06:45.270 --> 00:06:45.920
+on lâche rien !

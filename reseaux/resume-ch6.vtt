@@ -1,0 +1,706 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:01.850
+Salut à tous ! Pas de temps à perdre avec
+
+00:00:01.850 --> 00:00:04.940
+de longues introductions, on attaque tout de suite cette masterclass
+
+00:00:04.940 --> 00:00:07.460
+de révisions pur et dure dédiée au chapitre 3,
+
+00:00:07.460 --> 00:00:10.830
+la couche liaison donnée. L'objectif d'aujourd'hui est super simple.
+
+00:00:10.830 --> 00:00:13.080
+On va décortiquer la mécanique exacte des trams,
+
+00:00:13.080 --> 00:00:15.480
+de la détection d'erreur et du contrôle de flux.
+
+00:00:15.480 --> 00:00:18.410
+Le but, être blindé pour le prochain TD et surtout
+
+00:00:18.410 --> 00:00:20.480
+cartonner à l'examen. Allez, on y va !
+
+00:00:20.480 --> 00:00:22.290
+Au programme de cette explication,
+
+00:00:22.290 --> 00:00:24.080
+on a un plan d'attaque bien précis.
+
+00:00:24.080 --> 00:00:26.930
+On va passer en revue la délimitation des trams avec
+
+00:00:26.930 --> 00:00:30.530
+le bourrage de bits. Enchaîner sur la détection d'erreur via
+
+00:00:30.530 --> 00:00:33.560
+le CRC. Voir comment corriger tout ça avec les matrices
+
+00:00:33.560 --> 00:00:36.270
+de hamming. Parler un peu de contrôle de flux.
+
+00:00:36.270 --> 00:00:38.800
+Et on terminera par une checklist de survie absolue pour
+
+00:00:38.800 --> 00:00:42.160
+l'examen. Alors, plongeons directement dans le vif du sujet avec
+
+00:00:42.160 --> 00:00:46.170
+notre premier grand concept. Comment fait-on concrètement pour découper un
+
+00:00:46.170 --> 00:00:48.040
+flux continu, un peu chaotique,
+
+00:00:48.040 --> 00:00:50.640
+de bits brut, pour en faire des trams parfaitement délimité
+
+00:00:50.640 --> 00:00:53.770
+? C'est là que le concept de transparence entre en
+
+00:00:53.770 --> 00:00:55.530
+jeu. Dans le protocole HDLC,
+
+00:00:55.530 --> 00:00:58.230
+chaque trame commence et se termine par un motif hyper
+
+00:00:58.230 --> 00:00:59.830
+précis qu'on appelle un fagnon.
+
+00:00:59.830 --> 00:01:01.820
+Ce fagnon, c'est la séquence 0,
+
+00:01:01.820 --> 00:01:03.440
+6 fois le chiffre 1,
+
+00:01:03.440 --> 00:01:06.360
+puis 1, 0. Mais imaginez un instant que les données
+
+00:01:06.360 --> 00:01:08.940
+utiles contiennent par pur hasard ces fameux 6,
+
+00:01:08.940 --> 00:01:10.220
+1 de suite. Eh bien,
+
+00:01:10.220 --> 00:01:12.880
+le récepteur croirait à tort que la trame est terminée.
+
+00:01:12.880 --> 00:01:14.760
+Il perdrait totalement la synchronisation.
+
+00:01:14.760 --> 00:01:17.240
+Pour éviter ça, la solution est ingénieuse.
+
+00:01:17.240 --> 00:01:18.960
+C'est le bourrage de bits.
+
+00:01:18.960 --> 00:01:21.960
+Dès qu'on repère 5 inconsecutifs dans les données utiles,
+
+00:01:21.960 --> 00:01:24.250
+on force carrément l'insertion d'un 0.
+
+00:01:24.250 --> 00:01:26.630
+Regardons exactement comment ça se passe en pratique.
+
+00:01:26.630 --> 00:01:29.060
+Prenons une séquence de données toute simple,
+
+00:01:29.060 --> 00:01:32.050
+disons 10, 1 consécutifs suivis de 2,
+
+00:01:32.050 --> 00:01:35.480
+0. À l'étape 1, l'émetteur compte les bits en direct.
+
+00:01:35.480 --> 00:01:38.080
+Arrivé au 5e 1, clac,
+
+00:01:38.080 --> 00:01:39.650
+il insère un 0 artificiel.
+
+00:01:39.650 --> 00:01:42.520
+Et reprend son compte, atteint de nouveau 5,
+
+00:01:42.520 --> 00:01:44.960
+1 et hop, il insère encore un autre 0.
+
+00:01:44.960 --> 00:01:47.360
+Ensuite, la trame est transmise sur le réseau.
+
+00:01:47.360 --> 00:01:48.840
+À l'arrivée à l'étape 3,
+
+00:01:48.840 --> 00:01:51.260
+le récepteur fait exactement l'inverse.
+
+00:01:51.260 --> 00:01:52.700
+Chaque fois qu'il lit 5,
+
+00:01:52.700 --> 00:01:55.500
+1, suivi d'un 0, il sait pertinemment que ce 0
+
+00:01:55.500 --> 00:01:58.770
+est artificiel. Il l'efface tout simplement.
+
+00:01:58.770 --> 00:02:00.760
+Les données d'origine sont restaurées à la perfection.
+
+00:02:00.760 --> 00:02:03.610
+Et le seul moment où le réseau verra vraiment 6,
+
+00:02:03.610 --> 00:02:05.720
+1 de suite, c'est pour un véritable fagnon.
+
+00:02:05.720 --> 00:02:07.260
+Bon, passons à la suite.
+
+00:02:07.260 --> 00:02:10.600
+Comment tout ça s'articule-t-il avec la détection d'erreur ?
+
+00:02:10.600 --> 00:02:13.120
+C'est le moment de parler du fameux CRC,
+
+00:02:13.120 --> 00:02:15.520
+le contrôle de redondance cyclique.
+
+00:02:15.520 --> 00:02:17.740
+S'il y a bien une question de calcul qui tombe
+
+00:02:17.740 --> 00:02:20.480
+quasiment à chaque examen, c'est celle-là.
+
+00:02:20.480 --> 00:02:22.830
+L'émetteur et le récepteur se mettent d'accord au préalable sur
+
+00:02:22.830 --> 00:02:25.240
+ce qu'on appelle un polynome générateur.
+
+00:02:25.240 --> 00:02:27.640
+On le note G et il est de degré R.
+
+00:02:27.640 --> 00:02:30.900
+L'émetteur va alors suivre trois étapes chirurgicales.
+
+00:02:30.900 --> 00:02:33.390
+D'abord, il prend le message et lui colle R0 à
+
+00:02:33.390 --> 00:02:36.960
+la toute fin. Ensuite, il divise ce grand bloc par
+
+00:02:36.960 --> 00:02:38.720
+notre polynome G. Et pour finir,
+
+00:02:38.720 --> 00:02:41.320
+il remplace les héros ajoutés au début par le reste
+
+00:02:41.320 --> 00:02:43.100
+de cette division. Ce reste,
+
+00:02:43.100 --> 00:02:46.130
+c'est notre CRC prêt à être envoyé sur le réseau.
+
+00:02:46.130 --> 00:02:48.500
+Et là, attention au piège classique.
+
+00:02:48.500 --> 00:02:51.020
+C'est le truc à ne surtout pas rater le jour
+
+00:02:51.020 --> 00:02:54.280
+de l'épreuve. Cette division, c'est une division modulo 2.
+
+00:02:54.280 --> 00:02:55.460
+Qu'est-ce que ça veut dire,
+
+00:02:55.460 --> 00:02:58.200
+concrètement ? Ça veut dire que toute soustraction se fait
+
+00:02:58.200 --> 00:03:00.010
+en utilisant une porte logique xor,
+
+00:03:00.010 --> 00:03:03.360
+1 ou exclusif. Il n'y a absolument aucune retenue.
+
+00:03:03.360 --> 00:03:06.870
+0. 1 - 1 fait 0.
+
+00:03:06.870 --> 00:03:08.620
+0 - 0 fait 0.
+
+00:03:08.620 --> 00:03:10.890
+Mais 1 - 0 ou 0 - 1,
+
+00:03:10.890 --> 00:03:14.660
+ça fait 1. Il faut complètement effacer de son esprit
+
+00:03:14.660 --> 00:03:16.550
+la rythmétique de l'école primaire au moment de faire le
+
+00:03:16.550 --> 00:03:18.720
+brouillon, sinon le reste sera faux sur toute la ligne.
+
+00:03:18.720 --> 00:03:21.840
+Du côté du récepteur, c'est d'une simplicité redoutable.
+
+00:03:21.840 --> 00:03:23.700
+Il reçoit la trame complète,
+
+00:03:23.700 --> 00:03:25.940
+donc le message d'origine + le CRC,
+
+00:03:25.940 --> 00:03:28.190
+et il divise tout ce beau monde par le même
+
+00:03:28.190 --> 00:03:31.100
+polynome G. Si le reste de la division est un
+
+00:03:31.100 --> 00:03:33.830
+0 parfait, super, la trame est validée.
+
+00:03:33.830 --> 00:03:35.780
+En revanche, si le reste est différent de 0,
+
+00:03:35.780 --> 00:03:37.380
+ne serait-ce que d'un seul petit bit,
+
+00:03:37.380 --> 00:03:39.420
+ça veut dire que du bruit ou des interférences ont
+
+00:03:39.420 --> 00:03:42.680
+frappé. Le récepteur sait dans la seconde qu'une erreur s'est
+
+00:03:42.680 --> 00:03:44.310
+produite, et la trame est jetée.
+
+00:03:44.310 --> 00:03:45.730
+Détecter les erreurs, c'est bien,
+
+00:03:45.730 --> 00:03:47.440
+mais parfois, il faut carrément les réparer.
+
+00:03:47.440 --> 00:03:50.770
+On passe maintenant à un gros morceau du cours atif,
+
+00:03:50.770 --> 00:03:54.290
+les codes linéaires, les matrices et le célèbre code de
+
+00:03:54.290 --> 00:03:56.440
+Hamming. Voici la règle d'or,
+
+00:03:56.440 --> 00:03:59.800
+celle qu'il faut absolument avoir en tête pour les problèmes
+
+00:03:59.800 --> 00:04:02.070
+théoriques. La distance de Hamming d'un code,
+
+00:04:02.070 --> 00:04:04.330
+notée petit D, c'est le nombre minimum de bits qui
+
+00:04:04.330 --> 00:04:06.020
+diffère entre deux mots valides.
+
+00:04:06.020 --> 00:04:07.880
+Et la formule est magique.
+
+00:04:07.880 --> 00:04:10.820
+Un code de distance D est capable de détecter D-1
+
+00:04:10.820 --> 00:04:14.500
+erreur. Mieux encore, il peut corriger la partie entière de
+
+00:04:14.500 --> 00:04:16.230
+D-1 divisé par deux erreurs.
+
+00:04:16.230 --> 00:04:19.910
+C'est vraiment l'équation fondamentale qui donne la puissance de protection
+
+00:04:19.910 --> 00:04:23.180
+de n'importe quel code. Pour appliquer cette théorie mathématiquement,
+
+00:04:23.180 --> 00:04:24.940
+on dégaine les matrices. Et là,
+
+00:04:24.940 --> 00:04:27.690
+il faut faire une distinction hyper claire pour les méthodes
+
+00:04:27.690 --> 00:04:31.480
+atifs. D'un côté, les metteurs utilisent la matrice génératrice,
+
+00:04:31.480 --> 00:04:34.100
+la matrice G. Elle est formée d'une matrice identité,
+
+00:04:34.100 --> 00:04:36.040
+collée à une matrice de parité P.
+
+00:04:36.040 --> 00:04:38.120
+Ça, ça sert à créer le mot de code.
+
+00:04:38.120 --> 00:04:41.360
+De l'autre côté, le récepteur utilise la matrice de contrôle,
+
+00:04:41.360 --> 00:04:43.460
+la matrice H. Elle c'est l'inverse.
+
+00:04:43.460 --> 00:04:45.270
+On prend la transposée de la matrice P,
+
+00:04:45.270 --> 00:04:47.470
+et on lui colle la matrice identité ensuite.
+
+00:04:47.470 --> 00:04:48.880
+Ne confondez jamais les deux.
+
+00:04:48.880 --> 00:04:52.520
+Et c'est justement cette matrice H qui va permettre au
+
+00:04:52.520 --> 00:04:55.100
+récepteur de calculer ce qu'on appelle le syndrome,
+
+00:04:55.100 --> 00:04:57.490
+noté D. L'algorithme est ultra direct.
+
+00:04:57.490 --> 00:04:58.670
+On prend le mot reçu,
+
+00:04:58.670 --> 00:05:01.500
+disons W, et on le multiplie par la transposée de
+
+00:05:01.500 --> 00:05:03.060
+la matrice H. Encore une fois,
+
+00:05:03.060 --> 00:05:04.800
+on n'oublie pas la règle d'or.
+
+00:05:04.800 --> 00:05:08.130
+Toute addition ou multiplication dans cette opération matricielle se fait
+
+00:05:08.130 --> 00:05:10.240
+strictement en modulo 2 à coup de XOR.
+
+00:05:10.240 --> 00:05:12.560
+Le vecteur qu'on obtient à la fin de ce calcul,
+
+00:05:12.560 --> 00:05:13.960
+c'est notre fameux syndrome D.
+
+00:05:13.960 --> 00:05:16.700
+Le point crucial de toute cette opération,
+
+00:05:16.700 --> 00:05:19.120
+c'est l'interprétation du fameux syndrome D.
+
+00:05:19.120 --> 00:05:21.250
+Si ce vecteur n'est composé que de zéro,
+
+00:05:21.250 --> 00:05:23.400
+génial, aucune erreur, on passe à la suite.
+
+00:05:23.400 --> 00:05:25.700
+Mais si D est différent de zéro,
+
+00:05:25.700 --> 00:05:27.280
+c'est là que la magie opère.
+
+00:05:27.280 --> 00:05:29.920
+Il suffit de regarder la matrice de contrôle H et
+
+00:05:29.920 --> 00:05:33.180
+de chercher quelle colonne est l'exact copie de notre syndrome
+
+00:05:33.180 --> 00:05:36.890
+D. Imaginez que la troisième colonne de H soit identique
+
+00:05:36.890 --> 00:05:39.480
+à D. Bingo. Ça veut dire que c'est le troisième
+
+00:05:39.480 --> 00:05:41.230
+bit du message reçu qui est faux.
+
+00:05:41.230 --> 00:05:44.560
+Il suffit alors de l'inverser pour réparer la donnée instantanément.
+
+00:05:44.560 --> 00:05:46.020
+C'est quand même brillant. Bon,
+
+00:05:46.020 --> 00:05:49.490
+on monte d'un cran. Que se passe-t-il quand les erreurs
+
+00:05:49.490 --> 00:05:50.910
+sont trop nombreuses pour être corrigées ?
+
+00:05:50.910 --> 00:05:53.260
+Ou quand on veut juste éviter de s'atturer le récepteur
+
+00:05:53.260 --> 00:05:54.520
+sous une avalanche de données ?
+
+00:05:54.520 --> 00:05:57.520
+C'est tout l'enjeu de la retransmission et du contrôle de
+
+00:05:57.520 --> 00:06:00.760
+flux. Ce petit tableau résume les trois grandes stratégies quand
+
+00:06:00.760 --> 00:06:03.050
+un émetteur reçoit un accusé de réception négatif.
+
+00:06:03.050 --> 00:06:05.800
+D'abord, on a arrêt et attente.
+
+00:06:05.800 --> 00:06:07.660
+C'est basique. Le bloc a échoué,
+
+00:06:07.660 --> 00:06:09.340
+on renvoie ce bloc. Point.
+
+00:06:09.340 --> 00:06:11.470
+Ensuite, il y a la stratégie continue,
+
+00:06:11.470 --> 00:06:13.050
+aussi appelée go back n.
+
+00:06:13.050 --> 00:06:15.250
+Là, on ne fait pas dans la dentelle.
+
+00:06:15.250 --> 00:06:16.480
+Si le bloc j échoue,
+
+00:06:16.480 --> 00:06:17.580
+on renvoie le bloc j,
+
+00:06:17.580 --> 00:06:20.640
+mais aussi absolument tous les blocs qui l'ont suivi.
+
+00:06:20.640 --> 00:06:22.690
+Enfin, la stratégie la plus élégante,
+
+00:06:22.690 --> 00:06:25.530
+la répétition sélective. On ne renvoie que le bloc j
+
+00:06:25.530 --> 00:06:27.600
+défectueux. Ça économise la bande passante,
+
+00:06:27.600 --> 00:06:30.520
+c'est sûr. Mais attention, ça demande une sacrée mémoire côté
+
+00:06:30.520 --> 00:06:32.480
+récepteur pour tout remettre dans le bon ordre à la
+
+00:06:32.480 --> 00:06:35.400
+fin. Et pour fluidifier ce trafic de trame,
+
+00:06:35.400 --> 00:06:37.440
+on utilise le principe de la fenêtre glissante.
+
+00:06:37.440 --> 00:06:39.990
+L'idée, c'est que l'émetteur n'a pas besoin d'attendre un accusé
+
+00:06:39.990 --> 00:06:42.680
+après chaque petite trame. Il a un crédit et peut
+
+00:06:42.680 --> 00:06:45.560
+envoyer 4 trames d'avance. Mais il y a une règle
+
+00:06:45.560 --> 00:06:48.740
+mathématique de faire absolue. La taille de cette fenêtre,
+
+00:06:48.740 --> 00:06:51.820
+k, doit toujours toujours être inférieure ou égale à n
+
+00:06:51.820 --> 00:06:54.370
+- 1, ou n est la base de numérotation.
+
+00:06:54.370 --> 00:06:57.350
+Concrètement, si on numérote les trames de 0 à 7,
+
+00:06:57.350 --> 00:06:59.530
+donc en modulo 8, on ne peut envoyer que 7
+
+00:06:59.530 --> 00:07:02.540
+trames d'avance au maximum. Et pour sécuriser tout ça,
+
+00:07:02.540 --> 00:07:04.650
+un temporisateur tourne en tâche de fond.
+
+00:07:04.650 --> 00:07:06.640
+Si un accusé met trop de temps à revenir,
+
+00:07:06.640 --> 00:07:07.910
+le chrono expire et boum,
+
+00:07:07.910 --> 00:07:11.040
+retransmission. D'ailleurs, en parlant de crédit,
+
+00:07:11.040 --> 00:07:14.800
+le formalisme ATIF oppose deux approches bien distinctes qu'il faut
+
+00:07:14.800 --> 00:07:18.300
+connaître. La stratégie sûre, c'est quand le crédit de l'émetteur
+
+00:07:18.300 --> 00:07:21.350
+noter E est strictement égal au crédit du récepteur,
+
+00:07:21.350 --> 00:07:23.870
+noter R. Là, on a la garantie absolue que le
+
+00:07:23.870 --> 00:07:26.170
+récepteur aura toujours la place en mémoire pour absorber les
+
+00:07:26.170 --> 00:07:29.020
+paquets. Face à ça, on a la stratégie optimiste,
+
+00:07:29.020 --> 00:07:31.760
+où l'émetteur envoie plus de données que ce que le
+
+00:07:31.760 --> 00:07:33.120
+récepteur peut stocker à un instant T.
+
+00:07:33.120 --> 00:07:35.340
+On croise les doigts en espérant que le réseau absorbe
+
+00:07:35.340 --> 00:07:38.510
+le délai. À l'examen, s'il y a une question dessus,
+
+00:07:38.510 --> 00:07:41.920
+soyez clair. La stratégie optimiste ne donne aucune garantie et
+
+00:07:41.920 --> 00:07:44.300
+on risque la congestion pure et simple.
+
+00:07:44.300 --> 00:07:47.490
+Allez, on attaque la dernière ligne droite de cette explication.
+
+00:07:47.490 --> 00:07:50.280
+On va condenser toutes ces mécaniques dans un véritable kit
+
+00:07:50.280 --> 00:07:52.640
+de survie pour aller gratter tous les points possibles le
+
+00:07:52.640 --> 00:07:56.100
+jour de l'examen. Faisons un petit test rapide typique de
+
+00:07:56.100 --> 00:07:57.370
+ce qu'on trouve dans les annales.
+
+00:07:57.370 --> 00:08:00.490
+Si on cherche un code capable de détecter trois erreurs
+
+00:08:00.490 --> 00:08:03.440
+simultanées et d'en corriger automatiquement une seule,
+
+00:08:03.440 --> 00:08:05.930
+à votre avis, quelle doit être sa distance minimale de
+
+00:08:05.930 --> 00:08:07.700
+Hamming ? On y réfléchit deux secondes ?
+
+00:08:07.700 --> 00:08:11.800
+Eh bien, la réponse est une distance minimale de quatre.
+
+00:08:11.800 --> 00:08:14.710
+On reprend notre fameuse équation tout à l'heure.
+
+00:08:14.710 --> 00:08:19.560
+Avec une distance d=4, le code détecte 4-1,
+
+00:08:19.560 --> 00:08:20.940
+ce qui donne bien trois erreurs.
+
+00:08:20.940 --> 00:08:23.250
+Et côté correction, on fait 3/2,
+
+00:08:23.250 --> 00:08:24.560
+on prend la partie entière,
+
+00:08:24.560 --> 00:08:26.570
+et ça fait exactement une erreur corrigée.
+
+00:08:26.570 --> 00:08:28.980
+Ce petit calcul mental, il faut qu'il devienne un automatisme
+
+00:08:28.980 --> 00:08:32.440
+total pour les QCM. Voici donc la checklist absolue à
+
+00:08:32.440 --> 00:08:35.530
+mémoriser. 1. Si on voit le mot bourrage de bits,
+
+00:08:35.530 --> 00:08:39.030
+le réflexe c'est "on insère un zéro après 5-1 consécutif".
+
+00:08:39.030 --> 00:08:40.690
+2. Pour le calcul du CRC,
+
+00:08:40.690 --> 00:08:43.560
+le mot d'ordre c'est "division modulo 2",
+
+00:08:43.560 --> 00:08:45.240
+donc XOR, sans aucune retenue.
+
+00:08:45.240 --> 00:08:47.350
+3. Avec les matrices de Hamming,
+
+00:08:47.350 --> 00:08:48.780
+si le syndrome n'est pas nul,
+
+00:08:48.780 --> 00:08:50.640
+c'est la colonne de la matrice H qui nous balance
+
+00:08:50.640 --> 00:08:52.880
+directement la position du bit défectueux.
+
+00:08:52.880 --> 00:08:55.140
+4. Sur le contrôle de flux actifs,
+
+00:08:55.140 --> 00:08:58.150
+la stratégie sûre implique toujours des crédits égaux,
+
+00:08:58.150 --> 00:08:59.480
+E=R. Avec ça en tête,
+
+00:08:59.480 --> 00:09:01.690
+on évite 90 % des pièges.
+
+00:09:01.690 --> 00:09:04.310
+Pour clôturer tout ça, terminons sur cette question piège très
+
+00:09:04.310 --> 00:09:08.020
+fréquente. Pourquoi la fenêtre doit-elle absolument être inférieure ou égale
+
+00:09:08.020 --> 00:09:11.060
+à N-1 ? Imaginez une seconde que K soit égale
+
+00:09:11.060 --> 00:09:12.940
+à N. On en voit 8 trams d'un coup.
+
+00:09:12.940 --> 00:09:15.720
+Le récepteur répond "Super, j'attends la trame 0".
+
+00:09:15.720 --> 00:09:18.560
+Le problème, c'est l'ambiguïté monumentale que ça crée.
+
+00:09:18.560 --> 00:09:20.810
+Est-ce que le récepteur a tout reçu et demande la
+
+00:09:20.810 --> 00:09:22.060
+trame 0 du cycle suivant ?
+
+00:09:22.060 --> 00:09:23.990
+Ou bien, est-ce qu'il n'a rien reçu du tout et
+
+00:09:23.990 --> 00:09:25.570
+réclame la toute première trame ?
+
+00:09:25.570 --> 00:09:29.060
+C'est exactement pour tuer cette ambiguïté qu'on impute la fenêtre
+
+00:09:29.060 --> 00:09:31.460
+d'une unité. Garder cette petite logique en tête,
+
+00:09:31.460 --> 00:09:32.920
+ça prouve une vraie compréhension de fond.
+
+00:09:32.920 --> 00:09:36.080
+Sur ce, excellente révision à tous et on se retrouve
+
+00:09:36.080 --> 00:09:37.680
+très vite pour décortiquer un autre chapitre.

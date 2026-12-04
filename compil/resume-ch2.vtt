@@ -1,0 +1,553 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:01.000
+Il est temps de réviser.
+
+00:00:01.000 --> 00:00:03.030
+Pas d'introduction à rallonge aujourd'hui,
+
+00:00:03.030 --> 00:00:04.040
+on va droit au but.
+
+00:00:04.040 --> 00:00:07.530
+Pour réussir l'examen et les TDs d'analyse lexicale et syntaxique,
+
+00:00:07.530 --> 00:00:09.200
+il y a un passage complètement obligé.
+
+00:00:09.200 --> 00:00:11.040
+La théorie des langages formels.
+
+00:00:11.040 --> 00:00:13.140
+Le but de cette session d'explication,
+
+00:00:13.140 --> 00:00:16.010
+c'est de consolider absolument toutes les notions de base de
+
+00:00:16.010 --> 00:00:18.250
+ce chapitre. On va tout passer en revue,
+
+00:00:18.250 --> 00:00:21.430
+des grammaires jusqu'aux automates, sans oublier les méthodes de résolution
+
+00:00:21.430 --> 00:00:23.140
+qu'il faut connaître sur le bout des doigts.
+
+00:00:23.140 --> 00:00:25.610
+Bref, une mise au point ultra rapide et structurée pour
+
+00:00:25.610 --> 00:00:28.000
+éviter tous les pièges de la feuille d'examen.
+
+00:00:28.000 --> 00:00:30.800
+Allez, c'est parti. On plonge directement dans le vif du
+
+00:00:30.800 --> 00:00:32.680
+sujet avec notre première partie.
+
+00:00:32.680 --> 00:00:34.810
+Les grammaires et la hiérarchie de Chomsky,
+
+00:00:34.810 --> 00:00:37.000
+autrement dit, les bases théoriques.
+
+00:00:37.000 --> 00:00:40.780
+Alors, la fondation absolue, celle introduite par Chomsky dans les
+
+00:00:40.780 --> 00:00:43.280
+années 50, c'est la grammaire formelle.
+
+00:00:43.280 --> 00:00:45.430
+Il faut vraiment voir ça comme un système de réécriture
+
+00:00:45.430 --> 00:00:50.640
+hyper strict. Toute grammaire est définie par un quadruplé,
+
+00:00:50.640 --> 00:00:52.280
+G = T N S P.
+
+00:00:52.280 --> 00:00:53.540
+On décortique ça ensemble ?
+
+00:00:53.540 --> 00:00:55.440
+T, c'est notre alphabet terminal,
+
+00:00:55.440 --> 00:00:58.680
+les petites lettres finales qui vont construire les mots.
+
+00:00:58.680 --> 00:01:00.270
+N, ce sont les non terminaux,
+
+00:01:00.270 --> 00:01:03.240
+souvent écrit en majuscule, nos symboles de travail en quelque
+
+00:01:03.240 --> 00:01:06.960
+sorte. S, c'est l'axiome, le point de départ incontournable.
+
+00:01:06.960 --> 00:01:09.000
+Et P, ce sont les règles de production,
+
+00:01:09.000 --> 00:01:12.260
+celles qui disent exactement comment remplacer un symbole par un
+
+00:01:12.260 --> 00:01:14.500
+autre. Ce quadruplé, c'est la base de la base,
+
+00:01:14.500 --> 00:01:16.200
+à connaître absolument par cœur.
+
+00:01:16.200 --> 00:01:18.720
+Maintenant, ce qui est vraiment fascinant ici,
+
+00:01:18.720 --> 00:01:21.910
+c'est la manière dont Chomsky a classé ses grammaires en
+
+00:01:21.910 --> 00:01:24.720
+quatre niveaux bien emboîtés, du type 0 au type 3.
+
+00:01:24.720 --> 00:01:26.240
+Et la règle d'or, c'est,
+
+00:01:26.240 --> 00:01:27.880
+plus on monte dans les chiffres,
+
+00:01:27.880 --> 00:01:29.440
+plus les règles sont restrictives.
+
+00:01:29.440 --> 00:01:31.650
+Le type 0 n'a aucune restriction,
+
+00:01:31.650 --> 00:01:33.000
+alors que le type 3,
+
+00:01:33.000 --> 00:01:35.230
+à lui, impose une forme ultra stricte,
+
+00:01:35.230 --> 00:01:36.680
+linéaire, à droite ou à gauche.
+
+00:01:36.680 --> 00:01:39.000
+Et pourquoi c'est si crucial pour la compilation ?
+
+00:01:39.000 --> 00:01:43.180
+Eh bien, parce que l'analyse lexicale repose entièrement sur ce
+
+00:01:43.180 --> 00:01:45.640
+type 3, reconnu par nos fameux automates finis.
+
+00:01:45.640 --> 00:01:48.840
+L'analyse syntactique, elle, utilise le type 2,
+
+00:01:48.840 --> 00:01:50.430
+avec les automates à pile.
+
+00:01:50.430 --> 00:01:53.440
+Petit astuce pour l'examen, pour classer une grammaire,
+
+00:01:53.440 --> 00:01:55.730
+on cherche toujours le type le plus restrictif,
+
+00:01:55.730 --> 00:01:57.120
+qui valide toutes ses règles.
+
+00:01:57.120 --> 00:02:01.440
+On enchaîne avec la partie 2 les arbres de dérivation
+
+00:02:01.440 --> 00:02:04.920
+et l'ambiguïté, pour analyser en profondeur les structures des mots.
+
+00:02:04.920 --> 00:02:08.120
+L'arbre de dérivation, c'est tout simplement l'outil visuel qui montre
+
+00:02:08.120 --> 00:02:09.650
+comment on applique les règles,
+
+00:02:09.650 --> 00:02:11.560
+de l'axiome jusqu'au mot final.
+
+00:02:11.560 --> 00:02:14.170
+Mais attention, énorme piège classique en vue,
+
+00:02:14.170 --> 00:02:17.000
+pour prouver qu'un mot n'est pas dans un langage.
+
+00:02:17.000 --> 00:02:18.730
+Il ne suffit surtout pas de montrer un seul chemin
+
+00:02:18.730 --> 00:02:21.900
+qui bloque. Non, il faut impérativement tester et épuiser absolument
+
+00:02:21.900 --> 00:02:25.200
+toutes les dérivations possibles. C'est un vrai travail de détective.
+
+00:02:25.200 --> 00:02:27.960
+Ensuite, parlons de l'ambiguïté. Une grammaire est ambiguë,
+
+00:02:27.960 --> 00:02:30.000
+si elle génère ne serait-ce qu'un seul mot avec plusieurs
+
+00:02:30.000 --> 00:02:35.380
+arbres différents. L'exemple parfait, c'est l'expression mathématique ID + ID
+
+00:02:35.380 --> 00:02:37.550
+x ID. Sans règle de priorité strict,
+
+00:02:37.550 --> 00:02:39.940
+on peut très bien faire l'addition en premier,
+
+00:02:39.940 --> 00:02:41.640
+ou la multiplication en premier.
+
+00:02:41.640 --> 00:02:43.410
+Deux arbres possibles pour le même mot,
+
+00:02:43.410 --> 00:02:46.190
+bam, c'est ambiguë. On passe à la partie 3,
+
+00:02:46.190 --> 00:02:47.960
+les automates de Rabin Scott.
+
+00:02:47.960 --> 00:02:50.020
+On quitte la génération pure pour entrer dans les systèmes
+
+00:02:50.020 --> 00:02:52.480
+de reconnaissance. L'automate de Rabin Scott,
+
+00:02:52.480 --> 00:02:55.240
+c'est un autre modèle mathématique bien carré.
+
+00:02:55.240 --> 00:02:58.440
+Concrètement, c'est une machine qui lit un mot via un
+
+00:02:58.440 --> 00:03:01.280
+alphabet, avec des états, des états finaux pour dire OK,
+
+00:03:01.280 --> 00:03:03.400
+c'est validé, un état initial pour démarrer,
+
+00:03:03.400 --> 00:03:05.440
+et des instructions de transition.
+
+00:03:05.440 --> 00:03:06.820
+Mais la vraie clé de voûte ici,
+
+00:03:06.820 --> 00:03:09.740
+c'est le déterminisme. Un automate et déterministe,
+
+00:03:09.740 --> 00:03:12.550
+si à chaque étape, lire une lettre ne laisse aucun
+
+00:03:12.550 --> 00:03:16.590
+choix. Une lettre lue = une seule destination possible.
+
+00:03:16.590 --> 00:03:19.030
+Point final, dès qu'une même lettre peut nous envoyer vers
+
+00:03:19.030 --> 00:03:21.260
+deux états différents depuis un point donné,
+
+00:03:21.260 --> 00:03:22.880
+on bascule dans le non-déterminisme.
+
+00:03:22.880 --> 00:03:25.680
+Et c'est exactement ça qui nous amène aux manipulations pratiques.
+
+00:03:25.680 --> 00:03:28.400
+Et nous y voilà, le cœur du réacteur.
+
+00:03:28.400 --> 00:03:30.760
+Partie 4, les quatre méthodes pratiques.
+
+00:03:30.760 --> 00:03:33.240
+C'est littéralement la boîte à outils indispensable pour l'examen.
+
+00:03:33.240 --> 00:03:37.900
+Métode 1, comment transformer un automate généralisé en un automate
+
+00:03:37.900 --> 00:03:41.000
+simple. Un automate généralisé utilise des mots entiers sur ses
+
+00:03:41.000 --> 00:03:42.960
+flèches, ou des transitions spontanées,
+
+00:03:42.960 --> 00:03:44.700
+les fameuses epsilon. Étape 1,
+
+00:03:44.700 --> 00:03:46.400
+on casse les longs mots.
+
+00:03:46.400 --> 00:03:48.320
+Une transition avec de lettres ou plus,
+
+00:03:48.320 --> 00:03:49.920
+on coupe ça en ajoutant des états intermédiaires.
+
+00:03:49.920 --> 00:03:51.960
+Étape 2, la chasse aux epsilon.
+
+00:03:51.960 --> 00:03:55.060
+Si un état "s" va vers "t" avec epsilon,
+
+00:03:55.060 --> 00:03:58.440
+"s" doit copier toutes les flèches sortantes de "t".
+
+00:03:58.440 --> 00:04:00.070
+Et petit détail qui change tout,
+
+00:04:00.070 --> 00:04:02.720
+si "t" était final, "s" devient final à son tour.
+
+00:04:02.720 --> 00:04:04.680
+Ensuite, on supprime tranquillement la flèche epsilon.
+
+00:04:04.680 --> 00:04:06.560
+Mais attention, réaction en chaîne.
+
+00:04:06.560 --> 00:04:09.390
+Les cascades d'epsilon, il faut les traiter avec énormément de
+
+00:04:09.390 --> 00:04:11.480
+rigueur en cascade pour ne rien oublier.
+
+00:04:11.480 --> 00:04:13.120
+On enchaîne avec la méthode 2,
+
+00:04:13.120 --> 00:04:16.840
+la déterminisation, via la fameuse construction par sous ensemble.
+
+00:04:16.840 --> 00:04:20.040
+L'idée géniale derrière ça, c'est que nos nouveaux états vont
+
+00:04:20.040 --> 00:04:22.640
+être des ensembles entiers d'anciens états.
+
+00:04:22.640 --> 00:04:24.330
+On démarre avec l'état initial,
+
+00:04:24.330 --> 00:04:27.540
+dans des accolades, ensuite on prend ce nouvel ensemble et
+
+00:04:27.540 --> 00:04:29.620
+on regarde pour chaque lettre de l'alphabet tous les états
+
+00:04:29.620 --> 00:04:31.520
+qu'on peut atteindre au total.
+
+00:04:31.520 --> 00:04:34.290
+Chaque nouvelle combinaison d'états qu'on découvre devient un nouvel ensemble
+
+00:04:34.290 --> 00:04:36.690
+à analyser. On boucle comme ça jusqu'à ce qu'il n'y
+
+00:04:36.690 --> 00:04:39.160
+ait plus aucun nouvel ensemble à l'horizon.
+
+00:04:39.160 --> 00:04:40.280
+Et pour les états finaux,
+
+00:04:40.280 --> 00:04:43.070
+c'est super simple, tout ensemble qui contient au moins un
+
+00:04:43.070 --> 00:04:46.000
+des états finaux d'origine devient automatiquement un état final.
+
+00:04:46.000 --> 00:04:49.160
+Et ce petit tableau illustre la mécanique à la perfection.
+
+00:04:49.160 --> 00:04:51.100
+On part de notre ensemble 0,
+
+00:04:51.100 --> 00:04:53.700
+en lisant un A, on peut aller soit en 0,
+
+00:04:53.700 --> 00:04:56.620
+soit en 1. Hop, ça nous donne le nouvel ensemble
+
+00:04:56.620 --> 00:04:59.020
+0,1. On prend ce groupe 0,1,
+
+00:04:59.020 --> 00:05:01.010
+on regarde ce qui se passe avec un B et
+
+00:05:01.010 --> 00:05:03.200
+ça nous mène en 0,1,2,
+
+00:05:03.200 --> 00:05:04.920
+ce qui crée l'ensemble 0,2.
+
+00:05:04.920 --> 00:05:06.870
+Or, on se souvient que l'état 2 était final dans
+
+00:05:06.870 --> 00:05:08.900
+l'automate de départ, n'est-ce pas ?
+
+00:05:08.900 --> 00:05:11.600
+Donc cet ensemble 0 et 2 héritent directement de ce
+
+00:05:11.600 --> 00:05:14.200
+statut, et devient un état final.
+
+00:05:14.200 --> 00:05:16.040
+C'est une méthode complètement mécanique et infaillible.
+
+00:05:16.040 --> 00:05:19.580
+Allez, méthode 3, comment passer d'un automate à un langage
+
+00:05:19.580 --> 00:05:23.760
+régulier ? C'est là qu'intervient le célébrissime l'Ème d'Ardennes.
+
+00:05:23.760 --> 00:05:27.090
+La technique consiste à poser un système d'équation avec une
+
+00:05:27.090 --> 00:05:29.360
+et une seule équation par état.
+
+00:05:29.360 --> 00:05:31.680
+Le truc absolu à ne surtout pas rater ici,
+
+00:05:31.680 --> 00:05:34.510
+c'est d'ajouter plus epsilon à la fin de l'équation si
+
+00:05:34.510 --> 00:05:37.350
+l'état concerné est final. Une fois le système bien posé,
+
+00:05:37.350 --> 00:05:40.280
+on résout ça tranquillement avec la formule magique.
+
+00:05:40.280 --> 00:05:41.910
+x = αx + β,
+
+00:05:41.910 --> 00:05:44.800
+implique x = α* β.
+
+00:05:44.800 --> 00:05:46.210
+En remplaçant au fur et à mesure,
+
+00:05:46.210 --> 00:05:48.680
+le langage de l'automate se révèle de lui-même à partir
+
+00:05:48.680 --> 00:05:51.850
+de l'état initial. Quatrième et dernière méthode de notre boîte
+
+00:05:51.850 --> 00:05:55.620
+à outils. L'équivalence totale entre une grammaire régulière à droite
+
+00:05:55.620 --> 00:05:58.640
+et un automate. C'est littéralement de la traduction motameau.
+
+00:05:58.640 --> 00:06:02.000
+Chaque non-termina de la grammaire devient un état.
+
+00:06:02.000 --> 00:06:04.810
+L'axiom, ça devient logiquement notre état initial,
+
+00:06:04.810 --> 00:06:07.550
+et une règle de production du genre A donne petit
+
+00:06:07.550 --> 00:06:10.230
+à grand B, se transforme direct en une flèche de
+
+00:06:10.230 --> 00:06:12.650
+l'état A vers l'état B en lisant de la lettre
+
+00:06:12.650 --> 00:06:15.280
+A. C'est un mappage parfait qui prouve une chose,
+
+00:06:15.280 --> 00:06:18.360
+la classe des langages réguliers reste exactement la même,
+
+00:06:18.360 --> 00:06:20.860
+qu'on utilise des grammaires de type 3 ou des automates.
+
+00:06:20.860 --> 00:06:22.010
+Le plus dur est fait,
+
+00:06:22.010 --> 00:06:23.440
+on arrive à la partie 5,
+
+00:06:23.440 --> 00:06:27.070
+l'essentiel pour l'examen. C'est le sprint final pour bien ancrer
+
+00:06:27.070 --> 00:06:30.180
+toutes ces notions. Voici les 5 commandements à gravé dans
+
+00:06:30.180 --> 00:06:35.570
+la roche avant l'épreuve. 1) Analyse lexicale = type 3,
+
+00:06:35.570 --> 00:06:38.040
+Analyse syntactique = type 2.
+
+00:06:38.040 --> 00:06:42.020
+2) L'ambiguïté demande d'explorer toutes les pistes possibles,
+
+00:06:42.020 --> 00:06:43.860
+un seul mot avec deux arbres suffit.
+
+00:06:43.860 --> 00:06:49.120
+3) La structure G = TNSP doit être un vrai
+
+00:06:49.120 --> 00:06:52.780
+réflexe. 4) Et c'est souvent là qu'on perd des points
+
+00:06:52.780 --> 00:06:55.000
+vêtements, avec le lemme d'Ardenne,
+
+00:06:55.000 --> 00:06:57.100
+il ne faut jamais oublier le epsilon pour les état
+
+00:06:57.100 --> 00:07:00.400
+finaux. Et enfin 5) N'oublions pas la stabilité.
+
+00:07:00.400 --> 00:07:02.520
+Les langages réguliers sont super costauds.
+
+00:07:02.520 --> 00:07:04.310
+Il reste régulier avec l'union,
+
+00:07:04.310 --> 00:07:06.800
+la concatenation et l'itération étoile.
+
+00:07:06.800 --> 00:07:08.240
+Et pour clore cette session,
+
+00:07:08.240 --> 00:07:11.020
+un petit défi expresse de TD pour tester les réflexes.
+
+00:07:11.020 --> 00:07:14.800
+Regardons ces règles, S donne AS ou BA,
+
+00:07:14.800 --> 00:07:17.320
+et A donne BA ou epsilon.
+
+00:07:17.320 --> 00:07:20.000
+Si on fait la traduction mentale vers un automate,
+
+00:07:20.000 --> 00:07:23.620
+ça donne quoi ? L'état initial boucle sur A,
+
+00:07:23.620 --> 00:07:25.880
+il s'en va vers A avec un B,
+
+00:07:25.880 --> 00:07:29.000
+et cet état A, qui est final puisqu'il contient epsilon,
+
+00:07:29.000 --> 00:07:32.230
+boucle indéfiniment sur B. La réponse autosieuse,
+
+00:07:32.230 --> 00:07:33.990
+on a A étoile, suivi d'un B,
+
+00:07:33.990 --> 00:07:37.940
+suivi de B étoile. Ce qui se simplifie magnifiquement en
+
+00:07:37.940 --> 00:07:40.520
+A étoile B+. Voilà un super moyen de vérifier que
+
+00:07:40.520 --> 00:07:42.480
+la gymnastique du type 3 est bien maîtrisée.
+
+00:07:42.480 --> 00:07:44.680
+Il n'y a plus qu'à tout donner sur la copie.
+
+00:07:44.680 --> 00:07:45.960
+Excellente révision à toutes et à tous.

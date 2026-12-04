@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:03.080
+Allez, on plonge direct dans la branche fonctionnelle du processus
+
+00:00:03.080 --> 00:00:06.200
+100Y. Objectif, cartonner à l'exercice 1.
+
+00:00:06.200 --> 00:00:07.800
+Le plan d'attaque est simple.
+
+00:00:07.800 --> 00:00:11.710
+Étude préliminaire, catégorie, puis on enchaîne avec les modèles statiques
+
+00:00:11.710 --> 00:00:14.900
+et dynamiques. En TD, la toute première étape,
+
+00:00:14.900 --> 00:00:19.100
+c'est d'identifier absolument chaque entité qui interagit avec le système.
+
+00:00:19.100 --> 00:00:21.710
+Attention au piège classique, les systèmes externes,
+
+00:00:21.710 --> 00:00:23.200
+comme progrès ou les paiements,
+
+00:00:23.200 --> 00:00:25.840
+comptent exactement comme des acteurs humains.
+
+00:00:25.840 --> 00:00:28.850
+Le système tronocentre, autour, on place les acteurs avec leur
+
+00:00:28.850 --> 00:00:32.200
+multiplicité précise, genre 0 ou 1.
+
+00:00:32.200 --> 00:00:34.600
+Ensuite, on regroupe les classes candidates.
+
+00:00:34.600 --> 00:00:38.600
+Le but, former trois ou quatre pactages métiers bien spécifiques.
+
+00:00:38.600 --> 00:00:40.710
+C'est quoi la règle d'or d'une catégorie ?
+
+00:00:40.710 --> 00:00:44.500
+Une forte cohésion interne et presque aucun lien externe.
+
+00:00:44.500 --> 00:00:48.240
+Logique ? Il faut absolument utiliser la notation from catégorie
+
+00:00:48.240 --> 00:00:52.140
+pour les classes empruntées. Faut zéro cycle de dépendance.
+
+00:00:52.140 --> 00:00:55.600
+Bon, voyons les transformations exactes pour affiner ce modèle statique
+
+00:00:55.600 --> 00:00:58.100
+et rafler un maximum de points à l'examen.
+
+00:00:58.100 --> 00:01:00.000
+On vire les associations redondantes,
+
+00:01:00.000 --> 00:01:01.920
+on crée les classes d'associations,
+
+00:01:01.920 --> 00:01:04.400
+et on n'oublie surtout pas les attributs dérivés.
+
+00:01:04.400 --> 00:01:07.430
+C'est super important de voir comment les qualificatifs imposent les
+
+00:01:07.430 --> 00:01:11.100
+multiplicités, tout en gérant contraintes et généralisations.
+
+00:01:11.100 --> 00:01:12.800
+Le grand classique de l'examen,
+
+00:01:12.800 --> 00:01:14.820
+la contrainte add only. En gros,
+
+00:01:14.820 --> 00:01:17.320
+on ajoute, mais on modifie jamais.
+
+00:01:17.320 --> 00:01:19.690
+Maintenant, on passe au comportement du système,
+
+00:01:19.690 --> 00:01:22.400
+avec tous ces cas d'utilisation et cycles de vie.
+
+00:01:22.400 --> 00:01:25.200
+Faut impérativement inclure ces quatre scénarios.
+
+00:01:25.200 --> 00:01:28.280
+Nominal, alternatif, limite et, bien sûr,
+
+00:01:28.280 --> 00:01:32.320
+le scénario d'erreur. Le diagramme de séquence montre le temps
+
+00:01:32.320 --> 00:01:35.600
+qui passe alors que la machine a état détail l'objet.
+
+00:01:35.600 --> 00:01:38.670
+Allez, on résume la checklist ultime pour décrocher la note
+
+00:01:38.670 --> 00:01:40.400
+parfaite sur la copie finale.
+
+00:01:40.400 --> 00:01:43.650
+Qu'est-ce que les correcteurs traquent exactement sur les diagrammes pour
+
+00:01:43.650 --> 00:01:45.100
+donner un maximum de points ?
+
+00:01:45.100 --> 00:01:48.500
+Système externe, barre oblique pour les attributs dérivés,
+
+00:01:48.500 --> 00:01:50.600
+et de belles contraintes UAMEL bien précises.
+
+00:01:50.600 --> 00:01:55.120
+Le cocktail parfait. 2TUP sépare bien métier et technique,
+
+00:01:55.120 --> 00:01:58.520
+mais cette architecture de rêve survivra-t-elle à l'épreuve du vrai
+
+00:01:58.520 --> 00:01:58.800
+code ?

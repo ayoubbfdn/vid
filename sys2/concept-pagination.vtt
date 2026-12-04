@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.160
+Allez, on attaque directement cette révision intensive sur la traduction
+
+00:00:03.160 --> 00:00:07.200
+d'adresse pour péter l'escorps à l'examen SYS02.
+
+00:00:07.200 --> 00:00:09.520
+Formule logique, calcul des cadres,
+
+00:00:09.520 --> 00:00:14.640
+pagination pure, segmentation, exercice pratique de TD et l'essentiel à
+
+00:00:14.640 --> 00:00:19.040
+retenir. Section 1, formule de l'adresse logique et base mathématique.
+
+00:00:19.040 --> 00:00:22.360
+Le grand secret, savoir découper cette adresse.
+
+00:00:22.360 --> 00:00:24.440
+Pour déduire le nombre exact de bits,
+
+00:00:24.440 --> 00:00:27.620
+on calcule simplement le logarithm en base 2 de l'espace
+
+00:00:27.620 --> 00:00:31.340
+total. La division entière donne le numéro de page et
+
+00:00:31.340 --> 00:00:33.800
+le mot du lot livre très précisément le déplacement.
+
+00:00:33.800 --> 00:00:37.600
+Super logique. Section 2, le calcul du nombre de cadres
+
+00:00:37.600 --> 00:00:41.800
+pour l'espace physique. Voyons comment la rame est vraiment structurée.
+
+00:00:41.800 --> 00:00:44.720
+L'espace logique est parfaitement découpé en page,
+
+00:00:44.720 --> 00:00:47.940
+alors que la mémoire physique se divise plutôt en cadre
+
+00:00:47.940 --> 00:00:50.870
+physique. On divise bêtement la taille de la rame par
+
+00:00:50.870 --> 00:00:52.160
+la taille de la page.
+
+00:00:52.160 --> 00:00:56.640
+Section 3, traduction en pagination pure et méthode directe.
+
+00:00:56.640 --> 00:00:59.280
+C'est ici qu'on va trouver l'adresse physique finale.
+
+00:00:59.280 --> 00:01:00.760
+Avec une taille de 100,
+
+00:01:00.760 --> 00:01:03.480
+l'adresse 73 divisé par 100 donne 0.
+
+00:01:03.480 --> 00:01:05.440
+La page est donc 0.
+
+00:01:05.440 --> 00:01:08.080
+Le cadre 4, multiplié par 100,
+
+00:01:08.080 --> 00:01:12.840
+plus notre déplacement 73, ça donne l'adresse physique 473.
+
+00:01:12.840 --> 00:01:17.140
+Facile. Section 4, la segmentation paginée,
+
+00:01:17.140 --> 00:01:19.040
+ou comment ajouter le segment.
+
+00:01:19.040 --> 00:01:22.960
+L'arme ultime pour pulvériser la fragmentation mémoire.
+
+00:01:22.960 --> 00:01:25.800
+L'adresse virtuelle se coupe en trois morceaux bien distinctes.
+
+00:01:25.800 --> 00:01:28.170
+D'abord le segment, ensuite la page,
+
+00:01:28.170 --> 00:01:30.920
+puis le déplacement. Attention au piège.
+
+00:01:30.920 --> 00:01:34.160
+Le déplacement global doit rester strictement inférieur à la taille
+
+00:01:34.160 --> 00:01:36.560
+du segment pour éviter l'erreur fatale.
+
+00:01:36.560 --> 00:01:40.270
+Section 5, place au calcul chiffré de TD et à
+
+00:01:40.270 --> 00:01:44.600
+la pratique. Concentrons-nous sur ce cas hyper-classique.
+
+00:01:44.600 --> 00:01:48.530
+Pour l'adresse 246, la division par 100 donne la page
+
+00:01:48.530 --> 00:01:50.520
+2 et le reste 46.
+
+00:01:50.520 --> 00:01:52.760
+Si la table renvoie le cadre 7,
+
+00:01:52.760 --> 00:01:56.300
+l'adresse physique finale devient 7 fois 100,
+
+00:01:56.300 --> 00:01:59.000
+plus 46, bingo. Autre exemple,
+
+00:01:59.000 --> 00:02:01.400
+300 modulo 100 = 0.
+
+00:02:01.400 --> 00:02:03.070
+Ça pointe vers le cadre 11,
+
+00:02:03.070 --> 00:02:05.540
+donc adresse 1100. Section 6,
+
+00:02:05.540 --> 00:02:09.750
+l'essentiel absolu pour l'examen. Voici l'antisèche mentale qu'il faut graver
+
+00:02:09.750 --> 00:02:11.960
+dans sa mémoire pour réussir.
+
+00:02:11.960 --> 00:02:15.120
+À mémoriser d'urgence, log 2 pour les bits,
+
+00:02:15.120 --> 00:02:18.840
+division pour la page et modulo pour notre déplacement.
+
+00:02:18.840 --> 00:02:21.400
+8 points en normes massives sont en jeu.
+
+00:02:21.400 --> 00:02:24.160
+Attends le niveau pour écraser cet exercice 2 à l'examen.

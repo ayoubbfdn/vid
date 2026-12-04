@@ -1,0 +1,583 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.780
+Bonjour et bienvenue dans cette masterclass de révisions.
+
+00:00:02.780 --> 00:00:05.200
+Ce décryptage est taillé sur mesure pour les étudiants de
+
+00:00:05.200 --> 00:00:08.320
+L3 EZIL en pleine préparation de leur examen réseau.
+
+00:00:08.320 --> 00:00:10.460
+On plonge directement dans le vif du sujet,
+
+00:00:10.460 --> 00:00:12.990
+le protocole HDLC. Le but aujourd'hui,
+
+00:00:12.990 --> 00:00:15.110
+c'est de bétonner les concepts du TD sans perdre une
+
+00:00:15.110 --> 00:00:17.120
+seule seconde en collant à 100% au cours du prof.
+
+00:00:17.120 --> 00:00:19.880
+On va décortiquer tout ça ensemble et tape par étape.
+
+00:00:19.880 --> 00:00:21.800
+Au menu de notre synthèse,
+
+00:00:21.800 --> 00:00:25.680
+les bases du protocole, le mécanisme de beat-stuffing et cette
+
+00:00:25.680 --> 00:00:28.240
+fameuse numérotation NS et NR.
+
+00:00:28.240 --> 00:00:31.000
+Ensuite, on passera la pratique avec un échange complet en
+
+00:00:31.000 --> 00:00:34.110
+mode équilibré, la reprise sur erreur ROG et SRG pour
+
+00:00:34.110 --> 00:00:37.680
+finir sur les vrais incontournables de l'examen.
+
+00:00:37.680 --> 00:00:41.520
+Première partie, les bases du protocole HDLC.
+
+00:00:41.520 --> 00:00:42.920
+Alors le concept central ici,
+
+00:00:42.920 --> 00:00:44.600
+c'est le mode de fonctionnement.
+
+00:00:44.600 --> 00:00:48.920
+En protocole LAPB, HDLC tourne en mode équilibré à synchrone,
+
+00:00:48.920 --> 00:00:50.800
+plus connu sous le sigle ABM.
+
+00:00:50.800 --> 00:00:53.750
+Concrètement, ça veut dire qu'on a deux stations dites combinées,
+
+00:00:53.750 --> 00:00:55.500
+finis le schéma maître esclave.
+
+00:00:55.500 --> 00:00:57.560
+Chaque station a le droit d'émettre des commandes ou des
+
+00:00:57.560 --> 00:00:59.580
+réponses n'importe quand. Et attention,
+
+00:00:59.580 --> 00:01:01.690
+point absolument crucial pour les exercices,
+
+00:01:01.690 --> 00:01:03.980
+la numérotation cyclique. Par défaut,
+
+00:01:03.980 --> 00:01:05.200
+elle est en modulo 8.
+
+00:01:05.200 --> 00:01:09.400
+La conséquence directe, la fenêtre d'anticipation maximale est strictement bloquée
+
+00:01:09.400 --> 00:01:11.370
+à 7. On ne peut avoir que 7 trams en
+
+00:01:11.370 --> 00:01:13.150
+attente d'acquitement en même temps,
+
+00:01:13.150 --> 00:01:15.310
+pas une de plus. Et pour que tout ça tourne
+
+00:01:15.310 --> 00:01:17.840
+rond, la structure de la trame est millimétrée.
+
+00:01:17.840 --> 00:01:20.580
+Ça commence et ça se termine toujours par un fagnon,
+
+00:01:20.580 --> 00:01:22.560
+une petite séquence binaire immuable.
+
+00:01:22.560 --> 00:01:25.440
+0, 1, 1, 1, 0.
+
+00:01:25.440 --> 00:01:27.760
+Entre ces deux fagnons, on retrouve l'adresse,
+
+00:01:27.760 --> 00:01:30.800
+le contrôle, l'information, donc les données utiles,
+
+00:01:30.800 --> 00:01:33.200
+et enfin le FCS. Le FCS,
+
+00:01:33.200 --> 00:01:35.030
+c'est un CRC sur 16 bits,
+
+00:01:35.030 --> 00:01:36.680
+qui vérifie l'intégrité de la trame.
+
+00:01:36.680 --> 00:01:38.900
+Régle d'or du cours, si le calcul du FCS est
+
+00:01:38.900 --> 00:01:42.000
+faux à l'arrivée, la trame part directement à la poubelle.
+
+00:01:42.000 --> 00:01:43.490
+C'est un rejet totalement silencieux,
+
+00:01:43.490 --> 00:01:45.080
+les metteurs n'aient même pas prévenu.
+
+00:01:45.080 --> 00:01:46.620
+On passe à la section 2,
+
+00:01:46.620 --> 00:01:49.750
+le mécanisme de bitstuffing. C'est là qu'entre en jeu la
+
+00:01:49.750 --> 00:01:52.770
+règle de transparence. Vu que le fagnon contient 6,
+
+00:01:52.770 --> 00:01:55.120
+1 de suite, il faut à tout prix éviter que
+
+00:01:55.120 --> 00:01:57.460
+cette même séquence apparaissent par hasard au milieu de nos
+
+00:01:57.460 --> 00:02:00.130
+données. L'appareil s'appelle le bitstuffing,
+
+00:02:00.130 --> 00:02:02.800
+ou bourrage de bits. C'est super ingénieux.
+
+00:02:02.800 --> 00:02:05.310
+À l'émission, dès que le système compte 5,
+
+00:02:05.310 --> 00:02:08.280
+1 consécutif, il intercale automatiquement à 0.
+
+00:02:08.280 --> 00:02:09.600
+À la réception, c'est l'inverse.
+
+00:02:09.600 --> 00:02:12.390
+Le contrôleur retire systématiquement le 0 qui suit 5,
+
+00:02:12.390 --> 00:02:13.700
+1. Le tour est joué,
+
+00:02:13.700 --> 00:02:16.200
+la transparence des données est absolue.
+
+00:02:16.200 --> 00:02:20.520
+Section 3, la numérotation n de S et n de
+
+00:02:20.520 --> 00:02:21.800
+R. S'il y a bien une chose à ne pas
+
+00:02:21.800 --> 00:02:23.830
+confondre dans le champ de contrôle des trames,
+
+00:02:23.830 --> 00:02:25.120
+ce sont ces deux variables.
+
+00:02:25.120 --> 00:02:26.520
+D'un côté, on a le nS,
+
+00:02:26.520 --> 00:02:28.880
+le numéro de séquence en émission.
+
+00:02:28.880 --> 00:02:30.440
+Lui, son boulot est simple.
+
+00:02:30.440 --> 00:02:32.360
+Il numérote la trame qu'on est en train d'envoyer.
+
+00:02:32.360 --> 00:02:34.110
+De l'autre, on a le nR,
+
+00:02:34.110 --> 00:02:36.960
+le numéro de séquence en réception,
+
+00:02:36.960 --> 00:02:40.110
+qui fait office d'acquitement. Quand une station envoie un nR,
+
+00:02:40.110 --> 00:02:43.440
+elle annonce le numéro de la prochaine trame qu'elle s'attend
+
+00:02:43.440 --> 00:02:45.620
+à recevoir. En gros, ça veut dire,
+
+00:02:45.620 --> 00:02:49.220
+c'est bon, j'ai bien reçu toutes les trames jusqu'à l'anr-1.
+
+00:02:49.220 --> 00:02:51.880
+Section 4, on met tout ça en pratique avec un
+
+00:02:51.880 --> 00:02:54.080
+échange complet en mode équilibré.
+
+00:02:54.080 --> 00:02:56.920
+Tout échange commence par une phase d'établissement.
+
+00:02:56.920 --> 00:03:00.160
+La station A lance les hostilités en envoyant la commande
+
+00:03:00.160 --> 00:03:02.200
+SABM pour initialiser la liaison.
+
+00:03:02.200 --> 00:03:04.420
+Le détail qui tue, A met le bit P pour
+
+00:03:04.420 --> 00:03:08.440
+Pôle A1, c'est une invitation très claire à répondre.
+
+00:03:08.440 --> 00:03:10.790
+La station B valide en renvoyant l'acquitement Ua,
+
+00:03:10.790 --> 00:03:12.980
+une trame non numérotée et met le bit F pour
+
+00:03:12.980 --> 00:03:15.150
+final A1 en réponse. Ça y est,
+
+00:03:15.150 --> 00:03:16.800
+la liaison est officiellement ouverte.
+
+00:03:16.800 --> 00:03:18.920
+Place au transfert de données.
+
+00:03:18.920 --> 00:03:21.120
+La station A commence par envoyer sa toute première trame
+
+00:03:21.120 --> 00:03:23.200
+d'information, qu'on va noter I0,0.
+
+00:03:23.200 --> 00:03:25.450
+Le premier zéro, c'est le n de S,
+
+00:03:25.450 --> 00:03:27.200
+c'est la trame 0 de A.
+
+00:03:27.200 --> 00:03:29.280
+Le deuxième zéro, c'est le n de R,
+
+00:03:29.280 --> 00:03:31.080
+A attend la trame 0 de B.
+
+00:03:31.080 --> 00:03:33.090
+Dans la foulée, A envoie la suivante,
+
+00:03:33.090 --> 00:03:35.040
+son n de S s'incrémente et passe A1,
+
+00:03:35.040 --> 00:03:37.480
+mais comme elle n'a encore rien reçu de B,
+
+00:03:37.480 --> 00:03:38.800
+son n de R reste à 0,
+
+00:03:38.800 --> 00:03:40.840
+on a donc la trame I1,0.
+
+00:03:40.840 --> 00:03:43.440
+C'est ici qu'on voit toute l'élégance du protocole.
+
+00:03:43.440 --> 00:03:45.840
+B, A, elle aussi, des données en stock.
+
+00:03:45.840 --> 00:03:49.090
+Elle envoie donc sa propre trame d'information 0 avec un
+
+00:03:49.090 --> 00:03:51.490
+n s à 0. Mais regardez bien le n r,
+
+00:03:51.490 --> 00:03:53.390
+il passe à 2. B se sert de sa trame
+
+00:03:53.390 --> 00:03:55.360
+de données pour transporter l'acquitement.
+
+00:03:55.360 --> 00:03:58.080
+C'est ce qu'on appelle l'acquitement porté ou piggybacking.
+
+00:03:58.080 --> 00:03:59.270
+Avec ce n r à 2,
+
+00:03:59.270 --> 00:04:02.470
+B dit très clairement, voici ma trame 0,
+
+00:04:02.470 --> 00:04:05.470
+et au passage j'ai bien reçu tes données jusqu'à la
+
+00:04:05.470 --> 00:04:07.000
+trame 1, j'attends la 2.
+
+00:04:07.000 --> 00:04:09.310
+A reprend la main, envoie sa trame 2,
+
+00:04:09.310 --> 00:04:11.840
+tout en acquittant la trame 0 de B avec un
+
+00:04:11.840 --> 00:04:12.760
+n de R à 1,
+
+00:04:12.760 --> 00:04:15.680
+ce qui nous donne I parantesse 2.1.
+
+00:04:15.680 --> 00:04:18.160
+Mais imaginons un instant que B n'est plus du tout
+
+00:04:18.160 --> 00:04:20.920
+donné à envoyer, elle ne peut plus faire de piggybacking.
+
+00:04:20.920 --> 00:04:22.040
+Pour acquitter la trame 2,
+
+00:04:22.040 --> 00:04:24.040
+elle va donc utiliser une trame de supervision.
+
+00:04:24.040 --> 00:04:27.150
+Elle dégaine un RR pour Receive Ready,
+
+00:04:27.150 --> 00:04:29.200
+suivi de la valeur 3.
+
+00:04:29.200 --> 00:04:32.300
+RR parantesse 3 signifie j'ai bien reçu la trame 2,
+
+00:04:32.300 --> 00:04:34.910
+je suis prête, j'attends la 3.
+
+00:04:34.910 --> 00:04:37.110
+Une fois que le transfert est totalement achevé des deux
+
+00:04:37.110 --> 00:04:39.600
+côtés, il faut fermer proprement la session.
+
+00:04:39.600 --> 00:04:41.520
+La logique est parfaitement symétrique à l'ouverture.
+
+00:04:41.520 --> 00:04:45.750
+A envoie une commande DISC pour Disconnect avec le bit
+
+00:04:45.750 --> 00:04:49.050
+PA1. De son côté, B confirme cette fin de connexion
+
+00:04:49.050 --> 00:04:51.600
+avec un dernier acquittement UA bit FA1.
+
+00:04:51.600 --> 00:04:53.880
+Le circuit logique est officiellement démantelé.
+
+00:04:53.880 --> 00:04:57.120
+Section 5, un gros morceau de l'examen,
+
+00:04:57.120 --> 00:04:59.600
+la reprise sur erreur, ROJ et SRJ.
+
+00:04:59.600 --> 00:05:02.840
+On le sait, une trame altérée est éliminée en silence
+
+00:05:02.840 --> 00:05:04.600
+à cause d'un FCS invalid.
+
+00:05:04.600 --> 00:05:07.310
+Le récepteur va seulement s'en rendre compte en voyant un
+
+00:05:07.310 --> 00:05:10.120
+trou dans la numérotation des NS des trames suivantes.
+
+00:05:10.120 --> 00:05:12.400
+Pour gérer ça, il a deux stratégies.
+
+00:05:12.400 --> 00:05:14.670
+La commande ROJ, qui est un go back N,
+
+00:05:14.670 --> 00:05:18.560
+là, l'émetteur doit tout reprendre depuis la trame manquante.
+
+00:05:18.560 --> 00:05:20.910
+Et la commande SRJ, le rejet sélectif,
+
+00:05:20.910 --> 00:05:24.510
+une approche beaucoup plus chirurgicale où l'on exige uniquement le
+
+00:05:24.510 --> 00:05:26.440
+renvoi de la trame spécifique qui a disparu.
+
+00:05:26.440 --> 00:05:29.830
+Petit cas d'école avec la chronologie d'un RR,
+
+00:05:29.830 --> 00:05:31.620
+A envoie les trames 2,
+
+00:05:31.620 --> 00:05:33.370
+3 et 4, pas de chance,
+
+00:05:33.370 --> 00:05:34.820
+la 3 se crache en vol.
+
+00:05:34.820 --> 00:05:36.380
+B reçoit la 2, tout va bien,
+
+00:05:36.380 --> 00:05:37.770
+puis elle reçoit la 4,
+
+00:05:37.770 --> 00:05:39.560
+alors qu'elle attendait la 3.
+
+00:05:39.560 --> 00:05:41.960
+B déclenche immédiatement un ROJ 3.
+
+00:05:41.960 --> 00:05:44.770
+C'est un signal clair. Tout était OK jusqu'à la 2,
+
+00:05:44.770 --> 00:05:46.800
+mais on a un problème à partir de la 3.
+
+00:05:46.800 --> 00:05:48.400
+Renvoie-moi tout à partir de là.
+
+00:05:48.400 --> 00:05:50.660
+La station A va donc d'oscilement réémettre la 3,
+
+00:05:50.660 --> 00:05:53.010
+mais aussi la 4, même si elle était bien arrivée
+
+00:05:53.010 --> 00:05:56.060
+la première fois. Prenons exactement le même scénario,
+
+00:05:56.060 --> 00:05:57.620
+mais avec la stratégie SRJ,
+
+00:05:57.620 --> 00:06:00.070
+le rejet sélectif. La 3 est perdue,
+
+00:06:00.070 --> 00:06:02.240
+la 4 arrive hors séquence.
+
+00:06:02.240 --> 00:06:04.800
+Cette fois, B envoie SRJ 3.
+
+00:06:04.800 --> 00:06:07.750
+La grande différence, c'est que A ne va renvoyer que
+
+00:06:07.750 --> 00:06:09.400
+la trame 3. De son côté,
+
+00:06:09.400 --> 00:06:11.460
+B a gardé la trame 4 bien au chaud dans
+
+00:06:11.460 --> 00:06:15.030
+un tampon mémoire. Cette méthode optimise énormément la bande passante,
+
+00:06:15.030 --> 00:06:17.600
+car on ne retransmet pas inutilement des données qui sont
+
+00:06:17.600 --> 00:06:18.840
+déjà arrivées à bon port.
+
+00:06:18.840 --> 00:06:20.560
+Mais un autre problème peut survenir.
+
+00:06:20.560 --> 00:06:23.300
+Et si la trame perdue était la toute dernière de
+
+00:06:23.300 --> 00:06:24.440
+la série ? Ou pire,
+
+00:06:24.440 --> 00:06:26.590
+si c'est l'acquittement lui-même qui disparaît ?
+
+00:06:26.590 --> 00:06:29.360
+Le récepteur ne verra aucun trop de numérotations.
+
+00:06:29.360 --> 00:06:32.880
+C'est pour parer à ça que l'émetteur utilise un temporisateur.
+
+00:06:32.880 --> 00:06:35.560
+C'est un simple comptes arbours déclenché à l'envoi.
+
+00:06:35.560 --> 00:06:38.400
+Si le temps expire avant de recevoir un acquittement valide,
+
+00:06:38.400 --> 00:06:40.960
+le time out s'active. L'émetteur sait qu'il y a un
+
+00:06:40.960 --> 00:06:43.680
+souci et peut forcer la retransmission d'office,
+
+00:06:43.680 --> 00:06:45.800
+ou envoyer une trame avec le bitp A1 pour obliger
+
+00:06:45.800 --> 00:06:47.720
+l'autre bout à donner de ses nouvelles.
+
+00:06:47.720 --> 00:06:51.640
+Section 6 est pour finir l'essentiel pour l'examen.
+
+00:06:51.640 --> 00:06:54.580
+Voici les 4 règles d'or à graver dans le marbre
+
+00:06:54.580 --> 00:06:56.600
+pour gagner un maximum de points.
+
+00:06:56.600 --> 00:07:00.450
+1. La mention Modulo 8 impose strictement une fenêtre maximale
+
+00:07:00.450 --> 00:07:03.980
+de 7. 2. Un numéro NR confirme toujours la bonne
+
+00:07:03.980 --> 00:07:06.280
+réception des trames jusqu'à NR-1.
+
+00:07:06.280 --> 00:07:08.390
+3. Le balai des bits P et F gère le
+
+00:07:08.390 --> 00:07:10.520
+droit et l'invitation à émettre,
+
+00:07:10.520 --> 00:07:13.000
+c'est vital pour les phases de connexion et déconnexion.
+
+00:07:13.000 --> 00:07:16.400
+4. Un mauvais FCS entraîne un rejet totalement silencieux,
+
+00:07:16.400 --> 00:07:19.210
+et c'est le temporisateur ou un désequencement qui viendra déclencher
+
+00:07:19.210 --> 00:07:22.510
+la reprise. On termine sur une vraie piste de réflexion,
+
+00:07:22.510 --> 00:07:25.890
+idéale pour lier la couche liaison à la couche physique.
+
+00:07:25.890 --> 00:07:28.100
+Sachant qu'une fenêtre de 7 trames limite le volume de
+
+00:07:28.100 --> 00:07:31.390
+données en transit. Comment cette taille de fenêtre impacte rétale
+
+00:07:31.390 --> 00:07:34.310
+les performants sur une liaison satellite géostationnaire,
+
+00:07:34.310 --> 00:07:35.830
+là où le temps de propagation est énorme ?
+
+00:07:35.830 --> 00:07:38.570
+Ce format étendu Modulo 128,
+
+00:07:38.570 --> 00:07:41.600
+ne serait-il pas justement la clé pour maintenir un débit
+
+00:07:41.600 --> 00:07:44.440
+optimal ? C'est typiquement le genre de réflexion transverse qu'il
+
+00:07:44.440 --> 00:07:46.240
+faut maîtriser en ingénierie des réseaux.
+
+00:07:46.240 --> 00:07:48.590
+Gardons bien ça en tête et excellente révision à toutes
+
+00:07:48.590 --> 00:07:49.200
+et à tous.

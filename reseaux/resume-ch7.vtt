@@ -1,0 +1,616 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.800
+Allez, on rentre directement dans le vif du sujet.
+
+00:00:02.800 --> 00:00:05.100
+L'objectif de cette explication est simple.
+
+00:00:05.100 --> 00:00:08.960
+Dissequer le protocole HDLC pour être parfaitement préparé pour le
+
+00:00:08.960 --> 00:00:11.060
+TD et l'examen d'Isil. Pas de blabla,
+
+00:00:11.060 --> 00:00:13.200
+on va se concentrer uniquement sur l'essentiel.
+
+00:00:13.200 --> 00:00:15.900
+Toutes les pépites qu'il faut absolument retenir sont ici.
+
+00:00:15.900 --> 00:00:18.200
+C'est parti ! Première partie.
+
+00:00:18.200 --> 00:00:20.880
+Faisons le point sur les principes fondateurs et les modes
+
+00:00:20.880 --> 00:00:22.800
+de fonctionnement. Alors, le HDLC,
+
+00:00:22.800 --> 00:00:25.920
+c'est vraiment le protocole de liaison de données de référence
+
+00:00:25.920 --> 00:00:27.610
+chez LISO. Mais attention pour l'examen,
+
+00:00:27.610 --> 00:00:29.440
+il y a deux mots clés à absolument encadrer.
+
+00:00:29.440 --> 00:00:32.500
+C'est un protocole orienté-bit et synchrone.
+
+00:00:32.500 --> 00:00:34.000
+Ils tournent en mode connecté,
+
+00:00:34.000 --> 00:00:35.200
+donc on a trois phases strictes.
+
+00:00:35.200 --> 00:00:37.610
+On établit la connexion, on transfère les données,
+
+00:00:37.610 --> 00:00:39.040
+et ensuite on libère. Ah,
+
+00:00:39.040 --> 00:00:42.000
+et n'oublions pas la fameuse fenêtre glissante avec une numérotation
+
+00:00:42.000 --> 00:00:44.580
+qui se fait en modulo 8 ou modulo 128 pour
+
+00:00:44.580 --> 00:00:46.200
+la version plus large. En gros,
+
+00:00:46.200 --> 00:00:47.800
+c'est la base absolue. Du coup,
+
+00:00:47.800 --> 00:00:49.160
+au niveau de la communication,
+
+00:00:49.160 --> 00:00:52.100
+comment ça s'organise ? C'est super hiérarchisé.
+
+00:00:52.100 --> 00:00:54.500
+On a une station primaire qui donne les ordres,
+
+00:00:54.500 --> 00:00:57.240
+une station secondaire qui ne fait que répondre,
+
+00:00:57.240 --> 00:00:59.600
+et la station combinée qui fait un peu des deux.
+
+00:00:59.600 --> 00:01:01.400
+Ça nous donne trois modes de fonctionnement.
+
+00:01:01.400 --> 00:01:04.900
+On a les modes NRM et ARM qui sont déséquilibrés,
+
+00:01:04.900 --> 00:01:07.520
+mais honnêtement, s'il faut engraver un seul dans sa mémoire,
+
+00:01:07.520 --> 00:01:11.200
+c'est le mode ABM, le mode équilibré à synchrone.
+
+00:01:11.200 --> 00:01:13.500
+C'est tout simplement la star du protocole LAPB,
+
+00:01:13.500 --> 00:01:16.400
+où deux stations combinées peuvent émettre quand elles veulent.
+
+00:01:16.400 --> 00:01:18.500
+Passons maintenant au format de la trame.
+
+00:01:18.500 --> 00:01:20.700
+Voyons à quoi ça ressemble de l'intérieur.
+
+00:01:20.700 --> 00:01:23.830
+La structure de la trame est franchement super élégante.
+
+00:01:23.830 --> 00:01:25.250
+Si on lit de gauche à droite,
+
+00:01:25.250 --> 00:01:27.850
+ça commence et ça se termine toujours par un fanion
+
+00:01:27.850 --> 00:01:32.400
+bien précis, le fameux 0-1-1-1-1-1-1-0.
+
+00:01:32.400 --> 00:01:33.580
+C'est ce qui délimite tout,
+
+00:01:33.580 --> 00:01:35.660
+avec un petit système de bourrage de bits pour empêcher
+
+00:01:35.660 --> 00:01:37.200
+qu'on le confonde avec des données.
+
+00:01:37.200 --> 00:01:40.200
+Entre ces deux fanions, on trouve l'adresse sur 8 bits,
+
+00:01:40.200 --> 00:01:41.900
+le contrôle sur 8 bits,
+
+00:01:41.900 --> 00:01:44.800
+le champ information qui lui a une taille variable,
+
+00:01:44.800 --> 00:01:47.300
+et enfin le FCS sur 16 bits.
+
+00:01:47.300 --> 00:01:49.300
+C'est un vrai petit puzzle parfait.
+
+00:01:49.300 --> 00:01:52.350
+Faisons un focus sur deux champs qui constituent des pièges
+
+00:01:52.350 --> 00:01:55.000
+classiques à l'examen. D'abord, le champ adresse.
+
+00:01:55.000 --> 00:01:58.120
+Il faut bien retenir qu'il désigne toujours la station secondaire
+
+00:01:58.120 --> 00:02:02.380
+concernée. Ensuite, le FCS, la fameuse séquence de contrôle de
+
+00:02:02.380 --> 00:02:05.400
+trames. C'est un CRC de 16 bits.
+
+00:02:05.400 --> 00:02:07.600
+Et là, attention, c'est le truc à ne surtout pas
+
+00:02:07.600 --> 00:02:10.700
+rater. Si une trame arrive avec un mauvais FCS,
+
+00:02:10.700 --> 00:02:12.000
+elle est tout simplement jetée.
+
+00:02:12.000 --> 00:02:14.300
+En silence, zéro message d'erreur.
+
+00:02:14.300 --> 00:02:16.300
+La trame disparaît dans le néant.
+
+00:02:16.300 --> 00:02:18.110
+Pour faire du débagage, c'est un enfer,
+
+00:02:18.110 --> 00:02:20.100
+mais c'est la règle d'or du protocole.
+
+00:02:20.100 --> 00:02:22.340
+Très bien, on maîtrise le format.
+
+00:02:22.340 --> 00:02:25.700
+Plongeons maintenant dans les différentes catégories de trames HDLC.
+
+00:02:25.700 --> 00:02:28.000
+En fait, le trafic est divisé en trois grandes familles,
+
+00:02:28.000 --> 00:02:29.900
+selon ce qu'on trouve dans le champ de contrôle.
+
+00:02:29.900 --> 00:02:32.500
+D'abord, les trames I pour information.
+
+00:02:32.500 --> 00:02:33.990
+Elles portent les données utiles,
+
+00:02:33.990 --> 00:02:36.700
+mais aussi les acquittements. C'est ce qu'on appelle le piggybacking.
+
+00:02:36.700 --> 00:02:38.100
+On fait d'une pierre de cou.
+
+00:02:38.100 --> 00:02:40.800
+Ensuite, on a les trames S pour supervision.
+
+00:02:40.800 --> 00:02:43.200
+Là, pas de données. C'est purement pour le contrôle de
+
+00:02:43.200 --> 00:02:44.900
+flux et gérer les erreurs.
+
+00:02:44.900 --> 00:02:46.200
+Et enfin, les trames U,
+
+00:02:46.200 --> 00:02:48.800
+non numérotées, qui servent juste à administrer la liaison,
+
+00:02:48.800 --> 00:02:51.140
+comme pour se connecter ou se connecter.
+
+00:02:51.140 --> 00:02:53.400
+Alors là, on arrive à la règle absolue des compteurs.
+
+00:02:53.400 --> 00:02:56.320
+C'est primordial. NS, c'est le numéro d'émission de la trame
+
+00:02:56.320 --> 00:02:58.410
+en cours. Mais le plus important,
+
+00:02:58.410 --> 00:02:59.690
+c'est le NR. Le NR,
+
+00:02:59.690 --> 00:03:02.000
+c'est la prochaine trame qu'on attend.
+
+00:03:02.000 --> 00:03:03.230
+Qu'est-ce que ça veut dire concrètement ?
+
+00:03:03.230 --> 00:03:05.800
+Ça veut dire, j'ai parfaitement reçu tout ce qui précède
+
+00:03:05.800 --> 00:03:09.460
+jusqu'à NR-1. Donc, si on voit une trame avec un
+
+00:03:09.460 --> 00:03:12.170
+NR de 5, ça confirme implicitement que tout a été
+
+00:03:12.170 --> 00:03:14.700
+reçu nickel jusqu'à la trame numéro 4.
+
+00:03:14.700 --> 00:03:17.100
+Il faut vraiment que ça devienne un automatisme.
+
+00:03:17.100 --> 00:03:19.500
+Et du coup, comment on gère le flux avec tout
+
+00:03:19.500 --> 00:03:21.800
+ça ? Avec les trames de supervision.
+
+00:03:21.800 --> 00:03:25.200
+NR ou Receive Ready, c'est le feu vert absolu.
+
+00:03:25.200 --> 00:03:26.970
+La station Akit est dit « vas-y,
+
+00:03:26.970 --> 00:03:28.430
+je suis prête pour la suite ».
+
+00:03:28.430 --> 00:03:31.700
+Par contre, NR ou Receive Not Ready,
+
+00:03:31.700 --> 00:03:32.900
+c'est un peu le feu rouge.
+
+00:03:32.900 --> 00:03:34.700
+On Akit, bien ce qui est déjà passé,
+
+00:03:34.700 --> 00:03:35.600
+mais on dit « stop,
+
+00:03:35.600 --> 00:03:37.400
+arrête de mettre, je suis sous l'eau ».
+
+00:03:37.400 --> 00:03:40.380
+C'est un mécanisme super direct et très utile quand une
+
+00:03:40.380 --> 00:03:44.490
+station est temporairement saturée. Juste une petite parenthèse hyper importante
+
+00:03:44.490 --> 00:03:48.140
+sur le bitp/f, pour Paul ou Final.
+
+00:03:48.140 --> 00:03:50.300
+C'est en quelque sorte le bâton de parole.
+
+00:03:50.300 --> 00:03:52.490
+Si on est dans une commande et que le bitp
+
+00:03:52.490 --> 00:03:54.760
+vaut 1, ça veut dire « répond-moi tout de suite
+
+00:03:54.760 --> 00:03:56.500
+». Et quand l'autre station répond,
+
+00:03:56.500 --> 00:03:59.000
+elle met le bitp/f à 1 pour dire « voilà,
+
+00:03:59.000 --> 00:04:00.650
+c'est bien la réponse à ta demande précise ».
+
+00:04:00.650 --> 00:04:03.010
+C'est vraiment le chef d'orchestre de la conversation,
+
+00:04:03.010 --> 00:04:05.700
+particulièrement quand on est en mode semi-duplex.
+
+00:04:05.700 --> 00:04:07.900
+Bon, on retourne à notre trame de supervision.
+
+00:04:07.900 --> 00:04:10.000
+Côté gestion des erreurs cette fois.
+
+00:04:10.000 --> 00:04:12.700
+On a REG pour reject.
+
+00:04:12.700 --> 00:04:14.750
+Ça, c'est la méthode plutôt radicale,
+
+00:04:14.750 --> 00:04:15.940
+le fameux go back n.
+
+00:04:15.940 --> 00:04:18.610
+On demande à l'émetteur de tout renvoyer à partir d'un
+
+00:04:18.610 --> 00:04:20.630
+point précis. A l'inverse, SREG,
+
+00:04:20.630 --> 00:04:23.300
+c'est l'active reject, c'est la méthode plus douce,
+
+00:04:23.300 --> 00:04:26.360
+vraiment chirurgicale. On dit « renvoie-moi juste la petite trame
+
+00:04:26.360 --> 00:04:28.230
+qui s'est perdue au milieu et on ne touche pas
+
+00:04:28.230 --> 00:04:30.900
+au reste ». C'est quand même beaucoup plus optimisé.
+
+00:04:30.900 --> 00:04:32.840
+Pour boucler sur les types de trames,
+
+00:04:32.840 --> 00:04:34.900
+voici les trames U incontournables.
+
+00:04:34.900 --> 00:04:38.300
+SABM, ça permet d'ouvrir une connexion en mode équilibré.
+
+00:04:38.300 --> 00:04:39.880
+Disque, comme son nom l'indique,
+
+00:04:39.880 --> 00:04:41.630
+c'est pour fermer la connexion.
+
+00:04:41.630 --> 00:04:43.290
+Et la politesse réseau oblige,
+
+00:04:43.290 --> 00:04:45.900
+à chaque fois qu'on envoie un SABM ou un disque,
+
+00:04:45.900 --> 00:04:48.700
+l'autre en phase doit obligatoirement valider avec un UA,
+
+00:04:48.700 --> 00:04:52.370
+un acquittement non numéroté. Il y a aussi FRMR qui
+
+00:04:52.370 --> 00:04:56.150
+est un peu spécial. Elle signale qu'une trame est techniquement
+
+00:04:56.150 --> 00:04:57.400
+correcte au niveau du FCS,
+
+00:04:57.400 --> 00:04:59.800
+mais qu'elle est logiquement impossible à traiter.
+
+00:04:59.800 --> 00:05:02.300
+La théorie s'est faite. Sections suivantes,
+
+00:05:02.300 --> 00:05:06.000
+les échanges et la reprise sur erreur en plein action.
+
+00:05:06.000 --> 00:05:08.540
+Typiquement, voici le scénario en or pour l'examen.
+
+00:05:08.540 --> 00:05:12.320
+Étape 1, la station A lance l'ouverture avec un SABM,
+
+00:05:12.320 --> 00:05:16.480
+BIT P A1. La station B répond OK avec un
+
+00:05:16.480 --> 00:05:18.730
+UA, BIT F A1. Voilà,
+
+00:05:18.730 --> 00:05:20.600
+la ligne est ouverte. Étape 2,
+
+00:05:20.600 --> 00:05:23.030
+c'est l'échange des trames d'information,
+
+00:05:23.030 --> 00:05:25.200
+avec les acquittements bien embarqués dedans.
+
+00:05:25.200 --> 00:05:27.200
+Et étape 3, on ferme la boutique.
+
+00:05:27.200 --> 00:05:30.670
+La station A envoie un DIC et la B valide
+
+00:05:30.670 --> 00:05:33.400
+la fermeture définitive avec un dernier UA.
+
+00:05:33.400 --> 00:05:36.000
+C'est propre, ordonné et rigoureux.
+
+00:05:36.000 --> 00:05:38.320
+Mais bon, en réalité, il y a toujours des imprévus.
+
+00:05:38.320 --> 00:05:40.200
+Si une trame est perdue ou corrompue,
+
+00:05:40.200 --> 00:05:42.400
+le récepteur voit qu'il manque un numéro et dégaine direct
+
+00:05:42.400 --> 00:05:44.700
+à un ROG ou un SRG pour réclamer.
+
+00:05:44.700 --> 00:05:47.690
+Plus vicieux, si c'est le dernier acquittement qui disparaît,
+
+00:05:47.690 --> 00:05:49.200
+le récepteur ne se rend compte de rien.
+
+00:05:49.200 --> 00:05:51.000
+Il n'y a pas trop de numérotations.
+
+00:05:51.000 --> 00:05:53.300
+C'est là que le temporisateur de l'émetteur expire.
+
+00:05:53.300 --> 00:05:56.580
+Il va alors retransmettre ou envoyer une petite trame avec
+
+00:05:56.580 --> 00:05:58.460
+le BIT P A1 pour dire « est en éou
+
+00:05:58.460 --> 00:06:01.680
+là ». C'est vraiment cette anticipation qui rend le protocole
+
+00:06:01.680 --> 00:06:05.470
+si robuste. Faisons un tout petit saut dans l'histoire avec
+
+00:06:05.470 --> 00:06:08.140
+une comparaison rapide entre PPP et SLEEP.
+
+00:06:08.140 --> 00:06:10.780
+Il faut vraiment comprendre pourquoi on a bazaré SLEEP pour
+
+00:06:10.780 --> 00:06:13.000
+mettre PPP à la place sur les liaisons séries.
+
+00:06:13.000 --> 00:06:15.300
+SLEEP, c'était d'une simplicité extrême.
+
+00:06:15.300 --> 00:06:17.400
+Il prenait les paquets IP et bassa.
+
+00:06:17.400 --> 00:06:21.430
+Aucune vérification, zéro sécurité. PPP est arrivé et a tout
+
+00:06:21.430 --> 00:06:24.900
+changé avec une structure fortement inspirée du HDLC.
+
+00:06:24.900 --> 00:06:27.600
+Il ramène le fameux FCS pour bloquer les erreurs.
+
+00:06:27.600 --> 00:06:29.940
+Il rajoute des protocoles LCP et NCP pour que la
+
+00:06:29.940 --> 00:06:32.570
+liaison se configure intelligemment. Et surtout,
+
+00:06:32.570 --> 00:06:34.940
+il amène une vraie authentification.
+
+00:06:34.940 --> 00:06:38.500
+Bref, une évolution technologique majeure et indispensable.
+
+00:06:38.500 --> 00:06:40.200
+Allez, on attaque la dernière ligne droite,
+
+00:06:40.200 --> 00:06:44.000
+l'essentiel pour l'examen. C'est l'heure de la validation.
+
+00:06:44.000 --> 00:06:46.500
+Petit test rapide pour vérifier les réflexes.
+
+00:06:46.500 --> 00:06:50.440
+Première question, que veut dire exactement une trame d'information avec
+
+00:06:50.440 --> 00:06:53.130
+N2S A5 et N2R A2 ?
+
+00:06:53.130 --> 00:06:57.760
+Deuxième question, c'est quoi la différence fondamentale entre un RR4
+
+00:06:57.760 --> 00:07:00.160
+et un RNR4 ? Et enfin,
+
+00:07:00.160 --> 00:07:03.660
+troisième question, quelle trame spécifique ouvre et ferme une connexion
+
+00:07:03.660 --> 00:07:06.390
+en mode équilibré ? Prenons une petite seconde pour y
+
+00:07:06.390 --> 00:07:09.100
+réfléchir. Et voilà les réponses sans détour.
+
+00:07:09.100 --> 00:07:11.700
+Un, ça veut dire, voici ma trame n°5.
+
+00:07:11.700 --> 00:07:14.290
+J'ai bien reçu tes paquets jusqu'au 1 et là j'attends
+
+00:07:14.290 --> 00:07:16.360
+ta trame 2. Deux, dans les deux cas,
+
+00:07:16.360 --> 00:07:18.700
+on acquit tout jusqu'à la trame 3 incluse,
+
+00:07:18.700 --> 00:07:21.380
+mais le RR permet de continuer le flux alors que
+
+00:07:21.380 --> 00:07:24.720
+le RNR indique une saturation et stop l'émission.
+
+00:07:24.720 --> 00:07:27.970
+Trois, SABM pour ouvrir, disque pour fermer et dans les
+
+00:07:27.970 --> 00:07:30.000
+deux cas la réponse exigée est UA.
+
+00:07:30.000 --> 00:07:31.630
+Si cette logique est acquise,
+
+00:07:31.630 --> 00:07:32.900
+le plus dur est fait.
+
+00:07:32.900 --> 00:07:35.720
+Pour consolider tout ça, voici la première partie de la
+
+00:07:35.720 --> 00:07:39.500
+fiche de synthèse ultime. Le HDLC tourne en modulo 8,
+
+00:07:39.500 --> 00:07:41.450
+donc on a une fenêtre de 7,
+
+00:07:41.450 --> 00:07:45.400
+ou bien modulo 128. La structure de base est intouchable.
+
+00:07:45.400 --> 00:07:50.460
+Fagnon, Address, Control, Info et FCS.
+
+00:07:50.460 --> 00:07:52.300
+Le piège absolu à mémoriser,
+
+00:07:52.300 --> 00:07:56.200
+un FCS incorrect entraîne un ROG 100% silencieux.
+
+00:07:56.200 --> 00:07:57.500
+Et au niveau du dialogue,
+
+00:07:57.500 --> 00:08:00.200
+un PA1 exige toujours une réponse,
+
+00:08:00.200 --> 00:08:02.700
+qui portera forcément un FA1.
+
+00:08:02.700 --> 00:08:06.400
+N2R confirme la réception jusqu'à N2R -1.
+
+00:08:06.400 --> 00:08:10.500
+Côté reprise sur erreur, RG déclenche le lourd mécanisme de
+
+00:08:10.500 --> 00:08:13.910
+GO BACK N, tandis que S-RG permet une retransmission ciblée
+
+00:08:13.910 --> 00:08:16.500
+d'une seule trame. Et on n'oublie pas que PPP a
+
+00:08:16.500 --> 00:08:20.700
+écrasé SLEEP en apportant la détection d'erreur et l'authentification.
+
+00:08:20.700 --> 00:08:23.800
+Voilà, toute la matière est condensée ici pour cartonner.
+
+00:08:23.800 --> 00:08:27.280
+Maîtriser le HDLC, c'est vraiment comprendre la base des réseaux
+
+00:08:27.280 --> 00:08:29.700
+modernes. Mais ça amène une vraie question.
+
+00:08:29.700 --> 00:08:31.400
+Une fois qu'on a vu PPP,
+
+00:08:31.400 --> 00:08:34.460
+vers quoi s'est-on tourné pour révolutionner encore plus les liaisons
+
+00:08:34.460 --> 00:08:36.400
+de données ? À creuser pour la suite !

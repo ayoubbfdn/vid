@@ -1,0 +1,484 @@
+WEBVTT
+
+00:00:00.290 --> 00:00:02.640
+Allez, on plonge directement dans le vif du sujet.
+
+00:00:02.640 --> 00:00:06.290
+Voici la synthèse définitive, sans aucun superflu pour maîtriser le
+
+00:00:06.290 --> 00:00:08.480
+chapitre 2 sur les vues en base de données.
+
+00:00:08.480 --> 00:00:10.060
+Que ce soit pour préparer le TD,
+
+00:00:10.060 --> 00:00:12.800
+ou pour réussir brillamment l'examen final en Isile,
+
+00:00:12.800 --> 00:00:14.320
+c'est exactement ce qu'ils font tenir.
+
+00:00:14.320 --> 00:00:17.440
+Pas d'introduction à rallonge, on passe direct à l'essentiel,
+
+00:00:17.440 --> 00:00:19.480
+droit vers les points qui comptent.
+
+00:00:19.480 --> 00:00:22.480
+C'est parti. Concept et création initiale.
+
+00:00:22.480 --> 00:00:26.880
+Alors la clé absolue pour comprendre l'intégralité de ce chapitre,
+
+00:00:26.880 --> 00:00:29.000
+eh bien ça repose sur une distinction vraiment frappante.
+
+00:00:29.000 --> 00:00:31.540
+Le virtuel face au physique.
+
+00:00:31.540 --> 00:00:35.720
+Une vue, c'est une relation purement virtuelle.
+
+00:00:35.720 --> 00:00:38.740
+Il n'y a absolument aucune ligne de données stockée physiquement
+
+00:00:38.740 --> 00:00:39.890
+sur le disque. En fait,
+
+00:00:39.890 --> 00:00:42.070
+seule la recette, le fameux select,
+
+00:00:42.070 --> 00:00:44.720
+est sauvegardée dans le catalogue du système.
+
+00:00:44.720 --> 00:00:46.730
+Ce qui veut dire que les données sont recalculées,
+
+00:00:46.730 --> 00:00:48.840
+reconstruites de zéro à partir des tables de base à
+
+00:00:48.840 --> 00:00:53.040
+chaque utilisation. C'est tout simplement la garantie technique d'avoir des
+
+00:00:53.040 --> 00:00:57.900
+informations perpétuellement à jour. Et ça illustre brillamment l'architecture historique
+
+00:00:57.900 --> 00:00:59.480
+en six parcs de 1975.
+
+00:00:59.480 --> 00:01:02.120
+Les vues incarnent concrètement le niveau externe.
+
+00:01:02.120 --> 00:01:05.320
+Le but, garantir l'indépendance logique des données.
+
+00:01:05.320 --> 00:01:08.410
+Pour faire simple, le niveau interne gère l'axe physique aux
+
+00:01:08.410 --> 00:01:11.130
+fichiers, le conceptuel s'occupe des tables globales,
+
+00:01:11.130 --> 00:01:13.440
+et le niveau externe, eh bien il permet de présenter
+
+00:01:13.440 --> 00:01:16.340
+de manière super sécurisée uniquement ce qui est pertinent,
+
+00:01:16.340 --> 00:01:18.680
+ou autorisé pour un profil utilisateur bien précis.
+
+00:01:18.680 --> 00:01:21.870
+Passons à la pratique. Commence à s'articule dans le code
+
+00:01:21.870 --> 00:01:25.140
+SQL. La syntaxe de création est relativement classique.
+
+00:01:25.140 --> 00:01:27.600
+Mais attention, il y a une astuce extrêmement pratique à
+
+00:01:27.600 --> 00:01:29.400
+retenir pour les travaux dirigés.
+
+00:01:29.400 --> 00:01:31.880
+La clause optionnelle, or replace.
+
+00:01:31.880 --> 00:01:34.500
+C'est génial parce que ça permet d'écraser proprement une vue
+
+00:01:34.500 --> 00:01:36.060
+existante qui portera le même nom,
+
+00:01:36.060 --> 00:01:38.760
+sa vie d'avoir à exécuter laborieusement une commande drop juste
+
+00:01:38.760 --> 00:01:40.700
+avant. Un vrai gain de temps.
+
+00:01:40.700 --> 00:01:43.860
+À l'ère générale, voici les premiers pièges classiques à esquiver
+
+00:01:43.860 --> 00:01:45.800
+le jour de l'épreuve. Règle d'or,
+
+00:01:45.800 --> 00:01:50.040
+chaque colonne d'une vue doit impérativement posséder un nom.
+
+00:01:50.040 --> 00:01:53.120
+Du coup, les colonnes calculées par des fonctions,
+
+00:01:53.120 --> 00:01:57.070
+comme count ou AVG, nécessitent obligatoirement d'être renommées avec un
+
+00:01:57.070 --> 00:02:00.590
+alias az. Autre restriction fondamentale à graver dans le marbre,
+
+00:02:00.590 --> 00:02:03.540
+la clause order by, est généralement proscrite lors de la
+
+00:02:03.540 --> 00:02:06.840
+création. Pourquoi ? Parce que le tric ou très cher
+
+00:02:06.840 --> 00:02:09.030
+en ressources, et qu'une vue ne représente qu'un ensemble de
+
+00:02:09.030 --> 00:02:11.780
+lignes non ordonnées. Seules quelques versions récentes,
+
+00:02:11.780 --> 00:02:14.520
+comme oracle 11G, font exception à cette règle.
+
+00:02:14.520 --> 00:02:18.610
+Composition des requêtes SQL. Puisque rien n'est stocké physiquement,
+
+00:02:18.610 --> 00:02:20.890
+on peut se demander comment ça fonctionne sous le cas
+
+00:02:20.890 --> 00:02:24.280
+pour l'exécution. Et bien le processus s'opère par composition.
+
+00:02:24.280 --> 00:02:26.530
+Quand une requête est lancée sur la vue,
+
+00:02:26.530 --> 00:02:29.960
+le SGBD va carrément fusionner cette requête avec la définition
+
+00:02:29.960 --> 00:02:31.240
+de la vue stockée dans son catalogue.
+
+00:02:31.240 --> 00:02:34.350
+Sur le plan académique, il faut absolument retenir les deux
+
+00:02:34.350 --> 00:02:36.400
+techniques internes employées pour cette fusion.
+
+00:02:36.400 --> 00:02:39.940
+La modification de requêtes, où le texte SQL est astucieusement
+
+00:02:39.940 --> 00:02:42.150
+réécrit, et la concatenation d'arbres,
+
+00:02:42.150 --> 00:02:43.760
+où l'adre relationnel est manipulé.
+
+00:02:43.760 --> 00:02:45.360
+Ce n'est qu'après cette étape,
+
+00:02:45.360 --> 00:02:47.250
+que le résultat final est optimisé,
+
+00:02:47.250 --> 00:02:49.240
+puis exécuté sur les véritables tables de base.
+
+00:02:49.240 --> 00:02:51.280
+Règle de mises à jour.
+
+00:02:51.280 --> 00:02:53.800
+Attention, zone de danger pour l'examen.
+
+00:02:53.800 --> 00:02:56.040
+Les règles qui encadrent la modification des vues,
+
+00:02:56.040 --> 00:02:59.400
+ce sont les concepts les plus rigoureusement testés.
+
+00:02:59.400 --> 00:03:00.400
+Il faut être intraitable là-dessus.
+
+00:03:00.400 --> 00:03:04.240
+Le truc, c'est de bien différencier deux actions fondamentalement opposées.
+
+00:03:04.240 --> 00:03:06.650
+D'un côté, la mise à jour directe des tables de
+
+00:03:06.650 --> 00:03:08.680
+base, ça c'est toujours possible,
+
+00:03:08.680 --> 00:03:10.360
+et la beauté du système fait que ça modifie la
+
+00:03:10.360 --> 00:03:12.640
+vue de manière implicite et 100% automatique.
+
+00:03:12.640 --> 00:03:14.660
+De l'autre côté, on a la mise à jour exécutée
+
+00:03:14.660 --> 00:03:16.720
+directement sur la vue elle-même.
+
+00:03:16.720 --> 00:03:18.520
+Et là, c'est hautement conditionnel.
+
+00:03:18.520 --> 00:03:21.150
+Le système doit être capable de traduire cette opération vers
+
+00:03:21.150 --> 00:03:23.160
+les tables de base sans la moindre ambiguïté.
+
+00:03:23.160 --> 00:03:25.770
+Si c'est mathématiquement impossible, l'opération est tout bon de m'en
+
+00:03:25.770 --> 00:03:28.150
+recader. Et voici la fameuse liste à connaître sur le
+
+00:03:28.150 --> 00:03:31.080
+bout des doigts pour gratter tous les points.
+
+00:03:31.080 --> 00:03:33.730
+Une vue devient instantanément non modifiable,
+
+00:03:33.730 --> 00:03:35.300
+donc Adieu les Insert, Update,
+
+00:03:35.300 --> 00:03:37.920
+Utilite, si sa définition contient une jointure,
+
+00:03:37.920 --> 00:03:41.520
+un opérateur ensembleiste genre Union ou Minus,
+
+00:03:41.520 --> 00:03:43.280
+un groupe Baye, une fonction d'agrégation,
+
+00:03:43.280 --> 00:03:44.920
+ou encore la contrainte distincte.
+
+00:03:44.920 --> 00:03:47.940
+Petite subtilité quand même, sur les SGB déressants,
+
+00:03:47.940 --> 00:03:49.740
+il y a une exception pour les jointures,
+
+00:03:49.740 --> 00:03:51.750
+mais uniquement si la mise à jour touche les colonnes
+
+00:03:51.750 --> 00:03:52.990
+d'une seule et unique table,
+
+00:03:52.990 --> 00:03:54.560
+sans casser les clés de jointure.
+
+00:03:54.560 --> 00:04:00.060
+L'option with check option, ah la close with check option,
+
+00:04:00.060 --> 00:04:02.360
+c'est vraiment la contrainte favorite des profs pour concevoir des
+
+00:04:02.360 --> 00:04:05.730
+sujets d'examen bien tordus. Placé judicieusement à la toute fin
+
+00:04:05.730 --> 00:04:07.230
+de la requête de création,
+
+00:04:07.230 --> 00:04:09.640
+c'est un outil de contrôle redoutable.
+
+00:04:09.640 --> 00:04:12.720
+Concrètement, ça transforme une simple vue de lecture en une
+
+00:04:12.720 --> 00:04:14.880
+barrière stricte pour la saisite donnée.
+
+00:04:14.880 --> 00:04:18.150
+Qui conque et serrait d'insérer ou de modifier des informations
+
+00:04:18.150 --> 00:04:19.500
+en passant par la vue,
+
+00:04:19.500 --> 00:04:20.540
+devra se plier aux règles.
+
+00:04:20.540 --> 00:04:23.800
+Et c'est là qu'intervient le piège d'examen par excellence.
+
+00:04:23.800 --> 00:04:27.010
+Cette option vérifie scrupuleusement chaque insertion ou mise à jour,
+
+00:04:27.010 --> 00:04:29.760
+oui, mais uniquement celle effectuée à travers la vue.
+
+00:04:29.760 --> 00:04:32.400
+Elle va rejeter sans ménagement tout ce qui ne respecte
+
+00:04:32.400 --> 00:04:33.600
+pas la close where initiale.
+
+00:04:33.600 --> 00:04:35.220
+Mais, et c'est un gros mais,
+
+00:04:35.220 --> 00:04:38.960
+ça ne protège absolument pas la table de base sous-jacente.
+
+00:04:38.960 --> 00:04:41.310
+Une mise à jour directe sur la table passera complètement
+
+00:04:41.310 --> 00:04:42.600
+entre les mailles du filet.
+
+00:04:42.600 --> 00:04:44.900
+C'est exactement le genre de petits détails techniques qui fait
+
+00:04:44.900 --> 00:04:46.680
+la différence sur la note finale.
+
+00:04:46.680 --> 00:04:49.900
+Catalogues et gestions. On doit aussi maîtriser ce qui se
+
+00:04:49.900 --> 00:04:53.840
+passe niveau gestion. Les commandes de base sont super classiques,
+
+00:04:53.840 --> 00:04:56.920
+rename pour renommer, drop pour supprimer définitivement.
+
+00:04:56.920 --> 00:04:58.500
+Mais la pépite à retenir,
+
+00:04:58.500 --> 00:05:01.080
+c'est alter view compile. Pourquoi ?
+
+00:05:01.080 --> 00:05:03.230
+Parce que si la structure des tables de base est
+
+00:05:03.230 --> 00:05:05.910
+modifiée, la vue devient techniquement invalide,
+
+00:05:05.910 --> 00:05:08.880
+il est donc indispensable de la recompiler de force pour
+
+00:05:08.880 --> 00:05:11.440
+que le SGPD reconstruise un plan d'exécution valide.
+
+00:05:11.440 --> 00:05:14.560
+Et que se passe-t-il exactement dans les tables internes du
+
+00:05:14.560 --> 00:05:16.560
+SGPD quand on lance un create view ?
+
+00:05:16.560 --> 00:05:19.240
+C'est simple, il y a trois insertions distinctes.
+
+00:05:19.240 --> 00:05:22.120
+1. Une ligne s'ajoute dans le catalogue des relations.
+
+00:05:22.120 --> 00:05:25.880
+Notez bien l'astuce, le type renseigné est V pour vue,
+
+00:05:25.880 --> 00:05:29.240
+et la cardinalité est strictement égal à zéro.
+
+00:05:29.240 --> 00:05:31.280
+Logique puisqu'on ne sauvegarde qu'une ligne.
+
+00:05:31.280 --> 00:05:34.970
+2. De nouvelles entrées sont générées dans le catalogue des
+
+00:05:34.970 --> 00:05:38.160
+colonnes. 3. Une ligne unique vient se loger dans le
+
+00:05:38.160 --> 00:05:41.020
+catalogue spécifique des vues avec pour seul but de stocker
+
+00:05:41.020 --> 00:05:43.360
+le texte brut du select pour les futurs exécutions.
+
+00:05:43.360 --> 00:05:47.930
+L'essentiel pour l'examen. On arrive à l'anti-sèche ultra-concentré,
+
+00:05:47.930 --> 00:05:51.760
+l'effet non négociable pour valider ce chapitre haut la main.
+
+00:05:51.760 --> 00:05:52.880
+Résumons sa vitesse et bien.
+
+00:05:52.880 --> 00:05:56.300
+Les vues, c'est le niveau externe de l'architecture anti-spark,
+
+00:05:56.300 --> 00:05:58.960
+et ça ne stocke physiquement que la définition SQL.
+
+00:05:58.960 --> 00:06:01.600
+Les colonnes calculées exigent un alias,
+
+00:06:01.600 --> 00:06:04.080
+l'order by est globalement banni,
+
+00:06:04.080 --> 00:06:07.410
+une vue est figée, impossible à modifier s'il y a
+
+00:06:07.410 --> 00:06:10.040
+une jointure, une union, un group by,
+
+00:06:10.040 --> 00:06:11.520
+un agréga ou un distanct.
+
+00:06:11.520 --> 00:06:15.320
+Ensuite, le fameux with check option bloque les erreurs via
+
+00:06:15.320 --> 00:06:18.200
+la vue, mais laisse la table de base grande ouverte.
+
+00:06:18.200 --> 00:06:19.990
+Et enfin, tant est catalogue,
+
+00:06:19.990 --> 00:06:23.280
+la cardinalité d'une vue sera inlassablement de zéro.
+
+00:06:23.280 --> 00:06:25.360
+Tout ça, c'est aggravé dans le marbre.
+
+00:06:25.360 --> 00:06:27.950
+Et pour conclure sur une petite réflexion qui va au-delà
+
+00:06:27.950 --> 00:06:31.700
+des simples révisions d'examen. Sachant que les vues classiques imposent
+
+00:06:31.700 --> 00:06:34.610
+un recalcule perpétuel à la volée et ne stocke aucune
+
+00:06:34.610 --> 00:06:36.960
+donnée physique, on peut légitimement se demander.
+
+00:06:36.960 --> 00:06:41.080
+Les vues dites matérialisées, celles qui précalculent et conservent durablement
+
+00:06:41.080 --> 00:06:44.270
+les résultats en mémoire, seraient-elles le futur inévitable pour optimiser
+
+00:06:44.270 --> 00:06:46.160
+les performances des bases de données géantes d'aujourd'hui ?
+
+00:06:46.160 --> 00:06:48.000
+C'est une vraie question d'architecture,
+
+00:06:48.000 --> 00:06:49.000
+écarté dans un coin de la tête.
+
+00:06:49.000 --> 00:06:52.470
+Voilà, cette synthèse intensive sur les vues s'achève ici,
+
+00:06:52.470 --> 00:06:55.170
+de quoi arriver sera le jour de l'épreuve.
+
+00:06:55.170 --> 00:06:56.840
+Merci d'avoir regardé cette vidéo.
+
+00:06:56.840 --> 00:06:58.840
+Je vous remercie d'avoir regardé cette vidéo.

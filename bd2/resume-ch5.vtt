@@ -1,0 +1,616 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.160
+Allez, c'est parti. On entame notre sprint de révision intensif
+
+00:00:03.160 --> 00:00:06.610
+du chapitre 5. Accès strictement sur ce qu'il faut maîtriser
+
+00:00:06.610 --> 00:00:09.000
+pour le TD et l'examen final en SCL.
+
+00:00:09.000 --> 00:00:12.000
+L'objectif de cette explication, c'est d'aller droit au but.
+
+00:00:12.000 --> 00:00:14.000
+On va décortiquer les transactions et le contrôle de concurrence
+
+00:00:14.000 --> 00:00:16.420
+de manière purement stratégique. L'idée,
+
+00:00:16.420 --> 00:00:19.320
+c'est de comprendre exactement ce que les correcteurs attendent sur
+
+00:00:19.320 --> 00:00:21.110
+les copies. Au programme aujourd'hui,
+
+00:00:21.110 --> 00:00:22.420
+un menu très clair. 1.
+
+00:00:22.420 --> 00:00:25.000
+Les transactions et les propriétés acides.
+
+00:00:25.000 --> 00:00:27.240
+2. Les problèmes d'accès concurrent.
+
+00:00:27.240 --> 00:00:30.000
+3. La sérialisabilité et les graffes.
+
+00:00:30.000 --> 00:00:33.000
+4. Le fameux verrouillage de PL.
+
+00:00:33.000 --> 00:00:36.070
+5. L'estampillage. Et en terminera par 6,
+
+00:00:36.070 --> 00:00:38.000
+la checklist de l'essentiel pour l'examen.
+
+00:00:38.000 --> 00:00:43.000
+Transaction et acédée. Alors, le point d'éparation incontournable,
+
+00:00:43.000 --> 00:00:44.000
+c'est la définition même d'une transaction.
+
+00:00:44.000 --> 00:00:46.000
+En gros, c'est une unité logique de travail.
+
+00:00:46.000 --> 00:00:49.000
+Prenons un classique absolu, un virement de cent dinars.
+
+00:00:49.000 --> 00:00:50.600
+On débile le compte A,
+
+00:00:50.600 --> 00:00:52.510
+on crédite le compte B et on inscrit le tout
+
+00:00:52.510 --> 00:00:55.610
+dans le journal. Si le système plante juste après le
+
+00:00:55.610 --> 00:00:58.000
+débit, l'argent ne doit surtout pas s'évaporer.
+
+00:00:58.000 --> 00:01:00.000
+C'est la règle stricte du tout ou rien.
+
+00:01:00.000 --> 00:01:02.910
+Soit on valide définitivement avec un comite,
+
+00:01:02.910 --> 00:01:05.000
+soit on annule tout, avec un rollback.
+
+00:01:05.000 --> 00:01:06.540
+Et attention, il y a un petit piège très classique
+
+00:01:06.540 --> 00:01:09.160
+à retenir. Sous oracle, l'ancienne commande d'EDL,
+
+00:01:09.160 --> 00:01:11.000
+comme un criet ou un halter,
+
+00:01:11.000 --> 00:01:13.000
+ça déclenche automatiquement un comite implicit.
+
+00:01:13.000 --> 00:01:15.000
+Ne vous faites pas avoir.
+
+00:01:15.000 --> 00:01:17.500
+Et tout ça, ça nous amène directement au célèbre acronyme
+
+00:01:17.500 --> 00:01:20.310
+"acide". C'est la base. Il faut connaître sur le bout
+
+00:01:20.310 --> 00:01:23.000
+des doigts. L'atomicité, c'est le tout ou rien.
+
+00:01:23.000 --> 00:01:25.040
+Aucune trace n'est laissée en cas d'échec.
+
+00:01:25.040 --> 00:01:27.660
+La cohérence, ça garantit que notre base passe d'un état
+
+00:01:27.660 --> 00:01:30.000
+valide à un autre état valide.
+
+00:01:30.000 --> 00:01:33.220
+L'isolation, super importante, assure que les transactions s'exécute comme si
+
+00:01:33.220 --> 00:01:35.460
+elles étaient toutes seules, sans jamais voir le brouillon des
+
+00:01:35.460 --> 00:01:38.000
+autres. Et enfin la durabilité,
+
+00:01:38.000 --> 00:01:39.000
+une fois que c'est validé,
+
+00:01:39.000 --> 00:01:42.000
+les changements survivent. Même si le serveur prend feu.
+
+00:01:42.000 --> 00:01:44.140
+En coulisse, c'est le journal de la base de données,
+
+00:01:44.140 --> 00:01:46.000
+avec ces images avant et après,
+
+00:01:46.000 --> 00:01:49.000
+qui garantissent cette atomicité et cette durabilité.
+
+00:01:49.000 --> 00:01:52.820
+Problème d'accès concurrent. Bon, voyons un peu comment le chaos
+
+00:01:52.820 --> 00:01:55.000
+s'installe quand on ne contrôle rien.
+
+00:01:55.000 --> 00:01:56.070
+Avec le pire des scénarios,
+
+00:01:56.070 --> 00:01:57.000
+la mise à jour perdue.
+
+00:01:57.000 --> 00:02:00.000
+Imaginons que notre donnée a vaut 20.
+
+00:02:00.000 --> 00:02:02.000
+La transaction 1 arrive et lit 20.
+
+00:02:02.000 --> 00:02:03.280
+La transaction 2 fait pareil,
+
+00:02:03.280 --> 00:02:07.000
+elle lit 20. Ensuite, la transaction 1 fait son calcul,
+
+00:02:07.000 --> 00:02:10.000
+ajoute 10 et écrit 30 sur le disque.
+
+00:02:10.000 --> 00:02:12.070
+Mais juste après, la transaction 2,
+
+00:02:12.070 --> 00:02:13.540
+qui travaillait dans son coin avec la valeur 20 qu'elle
+
+00:02:13.540 --> 00:02:16.130
+avait gardé en mémoire, soustrait 5 et écrit 15 sur
+
+00:02:16.130 --> 00:02:19.050
+le disque. Bam ! Résultat final,
+
+00:02:19.050 --> 00:02:21.860
+c'est 15. Le travail de la transaction 1 a été
+
+00:02:21.860 --> 00:02:24.000
+purement et simplement écrasé en silence,
+
+00:02:24.000 --> 00:02:27.000
+alors que le vrai résultat mathématique aurait dû être 25.
+
+00:02:27.000 --> 00:02:28.380
+Et il n'y a pas que la mise à jour
+
+00:02:28.380 --> 00:02:31.610
+perdue. Il faut absolument savoir identifier les autres anomalies pour
+
+00:02:31.610 --> 00:02:34.000
+examen. D'abord, la lecture sale.
+
+00:02:34.000 --> 00:02:35.540
+C'est quand on utilise une donnée qui n'a pas encore
+
+00:02:35.540 --> 00:02:37.000
+été validée et qui, pas de chance,
+
+00:02:37.000 --> 00:02:39.000
+finit par subir un rollback.
+
+00:02:39.000 --> 00:02:41.000
+Ensuite, la lecture non reproductible.
+
+00:02:41.000 --> 00:02:44.560
+On lit une ligne, une autre transaction fait un update
+
+00:02:44.560 --> 00:02:46.190
+validé, on relit la même ligne,
+
+00:02:46.190 --> 00:02:48.240
+et pouf, la valeur a changé.
+
+00:02:48.240 --> 00:02:50.000
+Puis, on a la lecture fantôme.
+
+00:02:50.000 --> 00:02:54.000
+Attention la nuance ici. C'est spécifiquement causé par un insert
+
+00:02:54.000 --> 00:02:56.000
+ou un delete d'une autre transaction.
+
+00:02:56.000 --> 00:02:58.610
+Du coup, c'est carrément le nombre de lignes retournées par
+
+00:02:58.610 --> 00:03:00.000
+notre requête qui change soudainement.
+
+00:03:00.000 --> 00:03:02.000
+Et enfin, le résumé incorrect.
+
+00:03:02.000 --> 00:03:04.620
+Ou un calcul global donne un résultat totalement faussé parce
+
+00:03:04.620 --> 00:03:07.000
+que les données bougent pendant le calcul.
+
+00:03:07.000 --> 00:03:09.950
+Cérialisabilité est grave. Alors là,
+
+00:03:09.950 --> 00:03:12.000
+on arrive sur la règle d'or.
+
+00:03:12.000 --> 00:03:14.040
+Le piège ultime des exercices.
+
+00:03:14.040 --> 00:03:16.270
+Obtenir un résultat final qui a l'air correct à la
+
+00:03:16.270 --> 00:03:19.940
+fin d'une exécution concurrentre ne prouve absolument pas que l'exécution
+
+00:03:19.940 --> 00:03:22.360
+est sérialisable. Ça peut juste être un énorme coup de
+
+00:03:22.360 --> 00:03:24.000
+chance avec les valeurs ce jour-là.
+
+00:03:24.000 --> 00:03:26.000
+Pour affirmer qu'une exécution est sérialisable,
+
+00:03:26.000 --> 00:03:29.250
+c'est-à-dire qu'elle est mathématiquement équivalente à une exécution où les
+
+00:03:29.250 --> 00:03:32.000
+transactions passeraient sagement les unes après les autres,
+
+00:03:32.000 --> 00:03:35.000
+il faut le prouver. Et pour apporter cette preuve,
+
+00:03:35.000 --> 00:03:36.000
+on utilise une méthode implacable.
+
+00:03:36.000 --> 00:03:39.000
+Le graphe de précédence. C'est très systématique.
+
+00:03:39.000 --> 00:03:42.160
+Et tape une, on repère les opérations en conflit.
+
+00:03:42.160 --> 00:03:45.000
+Un conflit, c'est simple, c'est deux opérations de transactions différentes
+
+00:03:45.000 --> 00:03:47.770
+qui touchent à la même donnée et dont au moins
+
+00:03:47.770 --> 00:03:50.030
+l'une est une écriture. Et tape deux,
+
+00:03:50.030 --> 00:03:51.000
+à chaque fois qu'on trouve un conflit,
+
+00:03:51.000 --> 00:03:53.610
+on trace une flèche de la première transaction vers la
+
+00:03:53.610 --> 00:03:57.000
+seconde. Et tape trois, on regarde le dessin final.
+
+00:03:57.000 --> 00:03:59.000
+S'il n'y a absolument aucun cycle,
+
+00:03:59.000 --> 00:04:02.000
+c'est parfait. C'est la garantie mathématique que c'est sérialisable.
+
+00:04:02.000 --> 00:04:03.070
+Mais si un cycle apparaît,
+
+00:04:03.070 --> 00:04:06.000
+c'est mort. L'exécution n'est pas sérialisable.
+
+00:04:06.000 --> 00:04:08.610
+Le verrouillage à deux phases,
+
+00:04:08.610 --> 00:04:12.000
+ou 2 PL. Pour forcer la sérialisabilité,
+
+00:04:12.000 --> 00:04:14.050
+on a des algorithmes. Le premier,
+
+00:04:14.050 --> 00:04:16.160
+très pessimiste, c'est le 2 PL,
+
+00:04:16.160 --> 00:04:18.000
+qui utilise deux types de verrou.
+
+00:04:18.000 --> 00:04:19.370
+D'un côté, le verrou S,
+
+00:04:19.370 --> 00:04:22.090
+pour recherche ou partager. On l'utilise juste pour lire et
+
+00:04:22.090 --> 00:04:24.160
+on peut être plusieurs à l'avoir en même temps sur
+
+00:04:24.160 --> 00:04:25.860
+la même donnée. De l'autre côté,
+
+00:04:25.860 --> 00:04:28.070
+l'artillerie lourde. Le verrou X,
+
+00:04:28.070 --> 00:04:31.250
+exclusif, obligatoire pour écrire. Lui,
+
+00:04:31.250 --> 00:04:34.000
+comme son nom l'indique, il ne tolère personne n'autre.
+
+00:04:34.000 --> 00:04:35.070
+Dès qu'un verrou X est posé,
+
+00:04:35.070 --> 00:04:36.610
+impossible de mettre quoi que ce soit d'autre sur cette
+
+00:04:36.610 --> 00:04:40.000
+donnée. Et ça, ça nous donne cette matrice de compatibilité.
+
+00:04:40.000 --> 00:04:42.610
+C'est littéralement l'outil de survie pour ne pas se planter
+
+00:04:42.610 --> 00:04:44.070
+en TD. C'est très logique.
+
+00:04:44.070 --> 00:04:46.160
+On demande un verrou S et la donner à déjà
+
+00:04:46.160 --> 00:04:48.240
+un verrou S. C'est compatible,
+
+00:04:48.240 --> 00:04:50.430
+on passe. Mais dès que le verrou X entre dans
+
+00:04:50.430 --> 00:04:52.510
+l'équation, que ce soit celui qu'on demande ou celui qui
+
+00:04:52.510 --> 00:04:55.000
+est déjà là, c'est le blocage total.
+
+00:04:55.000 --> 00:04:57.620
+Ça force obligatoirement la nouvelle transaction à se mettre en
+
+00:04:57.620 --> 00:04:59.560
+pause en état d'attente. Maintenant,
+
+00:04:59.560 --> 00:05:00.810
+comment on rédige ça proprement ?
+
+00:05:00.810 --> 00:05:04.000
+C'est là qu'il faut appliquer les conventions Kerlok-Rard.
+
+00:05:04.000 --> 00:05:07.440
+La stratégie est millimétrée. Au tout premier accès à une
+
+00:05:07.440 --> 00:05:09.000
+donnée, on regarde ce qu'on va faire avec plus tard.
+
+00:05:09.000 --> 00:05:11.000
+Si on a prévu d'écrire dessus un moment donné,
+
+00:05:11.000 --> 00:05:13.000
+on demande tout de suite un verrou X.
+
+00:05:13.000 --> 00:05:15.000
+Même si pour l'instant, on veut juste la lire.
+
+00:05:15.000 --> 00:05:17.000
+Si on est sûr de ne faire que des lectures,
+
+00:05:17.000 --> 00:05:19.050
+on demande un S. Si le verrou est pris,
+
+00:05:19.050 --> 00:05:22.000
+on s'arrête, on attend et on décale toutes nos opérations.
+
+00:05:22.000 --> 00:05:24.060
+Et la règle d'heure de libération,
+
+00:05:24.060 --> 00:05:25.000
+on lâche tous nos verroues d'un coup,
+
+00:05:25.000 --> 00:05:28.000
+seulement à la fin, au moment du comite.
+
+00:05:28.000 --> 00:05:30.000
+Mais voilà, à force de tout bloquer,
+
+00:05:30.000 --> 00:05:32.000
+ce système d'EPL crée un risque majeur.
+
+00:05:32.000 --> 00:05:35.040
+L'inter blocage, le fameux deadlock.
+
+00:05:35.040 --> 00:05:38.310
+C'est le scénario catastrophe. La transaction 1 attend de lire
+
+00:05:38.310 --> 00:05:40.000
+une donnée bloquée par la transaction 2.
+
+00:05:40.000 --> 00:05:42.110
+Et la transaction 2 attend une donnée bloquée par la
+
+00:05:42.110 --> 00:05:45.000
+transaction 1. Les deux s'attendent mutuellement.
+
+00:05:45.000 --> 00:05:47.000
+Et ça peut durer jusqu'à la fin des temps.
+
+00:05:47.000 --> 00:05:49.000
+Face à ça, l'algorithme n'a qu'une seule solution.
+
+00:05:49.000 --> 00:05:52.030
+Plutôt brutal. Il doit détecter le cycle,
+
+00:05:52.030 --> 00:05:56.260
+choisir une transaction victime, l'annuler complètement pour forcer la libération
+
+00:05:56.260 --> 00:05:58.600
+de ces verroues, et la faire recommencer de zéro plus
+
+00:05:58.600 --> 00:06:02.650
+tard. Laisse-t'en pillage. Alors pour éviter ces fameux deadlocks,
+
+00:06:02.650 --> 00:06:05.000
+on peut utiliser une méthode complètement différente.
+
+00:06:05.000 --> 00:06:07.070
+Laisse-t'en pillage. Là, fini les verroues,
+
+00:06:07.070 --> 00:06:08.000
+on passe en mode optimiste.
+
+00:06:08.000 --> 00:06:10.000
+Et on gère tout par chronologie.
+
+00:06:10.000 --> 00:06:12.000
+Chaque transaction reçoit une estampille temporelle,
+
+00:06:12.000 --> 00:06:14.220
+note et TS. Plus on est vieux,
+
+00:06:14.220 --> 00:06:16.000
+plus notre TS est petit.
+
+00:06:16.000 --> 00:06:18.000
+Du côté des données sur le disque,
+
+00:06:18.000 --> 00:06:20.070
+on garde de traces. E-L,
+
+00:06:20.070 --> 00:06:22.000
+qui mémorise la plus grande estampille parmi toutes les transactions
+
+00:06:22.000 --> 00:06:23.000
+qui ont lui la donnée.
+
+00:06:23.000 --> 00:06:26.000
+Et E-E, qui garde l'estampille de la toute dernière transaction
+
+00:06:26.000 --> 00:06:28.420
+qui l'a modifiée. Tout est basé sur le respect de
+
+00:06:28.420 --> 00:06:32.000
+cette ordre chronologique. Et quand la chronologie n'est pas respectée,
+
+00:06:32.000 --> 00:06:36.000
+ça casse. Regardons le mécanisme d'échecs sur ce tableau.
+
+00:06:36.000 --> 00:06:38.070
+Si une transaction essaye de faire une opération,
+
+00:06:38.070 --> 00:06:40.120
+mais qu'elle se rend compte que son estampille TS est
+
+00:06:40.120 --> 00:06:43.000
+strictement inférieure à l'estampille d'écriture E-E de la donnée,
+
+00:06:43.000 --> 00:06:45.610
+ça veut dire qu'une transaction plus jeune n'est déjà passée
+
+00:06:45.610 --> 00:06:47.070
+par là. Dans le futur en quelque sorte,
+
+00:06:47.070 --> 00:06:50.660
+l'ordre est cassé. Là, il n'y a pas d'attente possible,
+
+00:06:50.660 --> 00:06:53.860
+c'est un abort immédiat. La transaction en tort est tuée,
+
+00:06:53.860 --> 00:06:55.930
+jetée à la poubelle, et on la relance tout à
+
+00:06:55.930 --> 00:06:58.240
+la fin avec une nouvelle estampille toute neuve.
+
+00:06:58.240 --> 00:07:00.000
+Bien sûr, cet optimisme a un prix.
+
+00:07:00.000 --> 00:07:01.470
+Si la base est très sollicité,
+
+00:07:01.470 --> 00:07:05.230
+avec des conflits constants, cette méthode génère une véritable avalanche
+
+00:07:05.230 --> 00:07:08.000
+d'annulation. Et le pire, c'est le risque de famine.
+
+00:07:08.000 --> 00:07:10.000
+Imaginez une vieille transaction très longue.
+
+00:07:10.000 --> 00:07:12.480
+Elle se fait constamment doublée par des transactions plus jeunes
+
+00:07:12.480 --> 00:07:14.210
+et rapides. Elle va se faire annuler,
+
+00:07:14.210 --> 00:07:18.000
+relancer, annuler, relancer, incapable de jamais terminer son travail.
+
+00:07:18.000 --> 00:07:22.070
+L'essentiel pour l'examen. On arrive à la phase tactique,
+
+00:07:22.070 --> 00:07:25.020
+la checklist ultime avant de poser le stylo le jour
+
+00:07:25.020 --> 00:07:28.610
+de l'examen. 1. Gardez bien l'entête qu'un résultat correct en
+
+00:07:28.610 --> 00:07:31.000
+apparence ne prouve jamais la serialisabilité.
+
+00:07:31.000 --> 00:07:34.160
+2. La vraie preuve, c'est un grave de précédence sans
+
+00:07:34.160 --> 00:07:37.800
+aucun cycle. 3. Le verrouillage à deux phases ou de
+
+00:07:37.800 --> 00:07:41.000
+PL, ça marche, mais ça provoque obligatoirement des interbloquages.
+
+00:07:41.000 --> 00:07:44.160
+Et 4. Laisse empillage règle problème des verroues,
+
+00:07:44.160 --> 00:07:46.600
+mais attention, il amène des annulations massives et le risque
+
+00:07:46.600 --> 00:07:49.000
+de famine pour les anciennes transactions.
+
+00:07:49.000 --> 00:07:51.000
+Pour conclure cette explication de révision,
+
+00:07:51.000 --> 00:07:54.070
+prenons juste une seconde de recul sur tous ces algorithmes
+
+00:07:54.070 --> 00:07:56.070
+et ces graves. Imaginez un instant.
+
+00:07:56.070 --> 00:07:59.010
+Sans ces contrôles mathématiques ultra strictes,
+
+00:07:59.010 --> 00:08:02.240
+sans ces verroues, et ces estampilles qui surveillent chaque micro
+
+00:08:02.240 --> 00:08:05.760
+seconde d'accès. À quelle vitesse un réseau bancaire mondial s'effondrerait-il
+
+00:08:05.760 --> 00:08:07.910
+? Anglouti par les mises à jour perdu et les
+
+00:08:07.910 --> 00:08:10.440
+lectures fantômes. C'est ça, la vraie magie de ce que
+
+00:08:10.440 --> 00:08:12.000
+vous êtes en train d'étudier.
+
+00:08:12.000 --> 00:08:15.000
+Allez, bon courage et excellente révision pour cet examen.

@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:03.400
+Métriser ces patrons est la clé absolue pour réussir l'examen
+
+00:00:03.400 --> 00:00:06.000
+du Dr. Erbourg. Allez, on attaque direct.
+
+00:00:06.000 --> 00:00:09.230
+Le patron composite. On l'applique tout de suite sur un
+
+00:00:09.230 --> 00:00:12.030
+exemple de menu. Imaginez un menu avec des plats et
+
+00:00:12.030 --> 00:00:16.000
+sous-menus. L'idée est de calculer le prix total super facilement.
+
+00:00:16.000 --> 00:00:20.490
+Côté diagramme UML, on relie simplement les participants standards du
+
+00:00:20.490 --> 00:00:22.000
+fameux Goff à notre exemple de restaurant.
+
+00:00:22.000 --> 00:00:25.000
+En Java, on démarre avec un composant abstrait.
+
+00:00:25.000 --> 00:00:28.240
+Il définit la méthode de coup commune à tous.
+
+00:00:28.240 --> 00:00:29.680
+Ensuite, on a la feuille.
+
+00:00:29.680 --> 00:00:33.040
+C'est notre plat unique qui va juste retourner son propre
+
+00:00:33.040 --> 00:00:35.260
+prix de base. Et le menu composite,
+
+00:00:35.260 --> 00:00:38.120
+il boucle sur ses enfants et additionne les prix par
+
+00:00:38.120 --> 00:00:41.850
+récursion. Vraiment brillant. Deuxième étape.
+
+00:00:41.850 --> 00:00:45.000
+Le patron observateur. Ici, on gère un stock,
+
+00:00:45.000 --> 00:00:48.000
+une caisse et une alerte d'approvisionnement.
+
+00:00:48.000 --> 00:00:49.190
+Dès que le stock bouge,
+
+00:00:49.190 --> 00:00:52.000
+la caisse et l'alerte s'actualisent toutes seules.
+
+00:00:52.000 --> 00:00:54.210
+Et ça, sans couplage fort.
+
+00:00:54.210 --> 00:00:58.000
+Sur l'UML, ça donne un sujet central connecté aux observateurs.
+
+00:00:58.000 --> 00:01:01.000
+C'est la garantie d'un couplage vraiment faible.
+
+00:01:01.000 --> 00:01:02.500
+Côté code, la base absolue,
+
+00:01:02.500 --> 00:01:06.000
+c'est l'interface de notre observateur avec sa fameuse méthode pour
+
+00:01:06.000 --> 00:01:08.240
+s'actualiser. Le sujet abstrait, lui,
+
+00:01:08.240 --> 00:01:10.550
+gère carrément les abonnements. Ajoutez,
+
+00:01:10.550 --> 00:01:13.000
+retirer et surtout notifier tout le monde.
+
+00:01:13.000 --> 00:01:16.270
+Du coup, notre classe de stock concrète lance une notification
+
+00:01:16.270 --> 00:01:19.170
+à chaque petite modification de son inventaire.
+
+00:01:19.170 --> 00:01:21.950
+Logiquement, les observateurs concrets, comme l'alerte,
+
+00:01:21.950 --> 00:01:25.000
+réagissent instantanément à ce signal et se mettent à jour.
+
+00:01:25.000 --> 00:01:28.480
+Passons aux astuces d'examen. Comment repérer le bon patron du
+
+00:01:28.480 --> 00:01:30.000
+premier coup dans un énoncé ?
+
+00:01:30.000 --> 00:01:32.980
+Chercher les mots magiques. Un total de groupes ?
+
+00:01:32.980 --> 00:01:35.700
+Composites. Une mise à jour automatique ?
+
+00:01:35.700 --> 00:01:38.540
+Observateur. C'est mathématique ? Allez,
+
+00:01:38.540 --> 00:01:41.240
+voici l'essentiel à retenir pour le TD avec les petits
+
+00:01:41.240 --> 00:01:45.420
+pièges à absolument éviter. Retenez bien que ces patrons implémentent
+
+00:01:45.420 --> 00:01:48.850
+les principes solides, comme l'inversion de dépendance.
+
+00:01:48.850 --> 00:01:50.510
+Ne confondez pas tout. Bref,
+
+00:01:50.510 --> 00:01:53.810
+s'il examine le total d'une zone avec des sous-zones,
+
+00:01:53.810 --> 00:01:56.000
+quel patron allez-vous coder ?

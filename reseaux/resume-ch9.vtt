@@ -1,0 +1,436 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:02.690
+Le protocole IP, c'est vraiment le cœur de n'importe quel
+
+00:00:02.690 --> 00:00:06.210
+réseau. C'est sans connexion, ça fait de son mieux sans
+
+00:00:06.210 --> 00:00:08.970
+garantir la moindre livraison, mais aujourd'hui le but ce n'est
+
+00:00:08.970 --> 00:00:12.300
+pas de philosopher. L'objectif, c'est de sécuriser chaque point pour
+
+00:00:12.300 --> 00:00:14.640
+ce fameux examen de réseau ISEL.
+
+00:00:14.640 --> 00:00:16.480
+Au programme, des faits précis,
+
+00:00:16.480 --> 00:00:18.960
+des méthodes infaillibles et zéro blabla.
+
+00:00:18.960 --> 00:00:21.960
+On est parti. Au menu de cette révision Express.
+
+00:00:21.960 --> 00:00:24.120
+D'abord, l'IP et ses classes.
+
+00:00:24.120 --> 00:00:26.760
+Ensuite, on s'attaque à la maîtrise du VLSM.
+
+00:00:26.760 --> 00:00:30.660
+On décorticera l'entête IP. On fera le match TCP contre
+
+00:00:30.660 --> 00:00:34.290
+UDP. On parlera routage et on terminera par la checklist
+
+00:00:34.290 --> 00:00:37.080
+de survie finale. A les premières étapes,
+
+00:00:37.080 --> 00:00:38.950
+l'IP et les classes. Bon,
+
+00:00:38.950 --> 00:00:41.280
+quand on se penche sur ces classes d'adresse pour les
+
+00:00:41.280 --> 00:00:43.200
+calculs, le truc absolument crucial,
+
+00:00:43.200 --> 00:00:45.120
+c'est cette fameuse règle du -2.
+
+00:00:45.120 --> 00:00:46.600
+Il faut vraiment se la graver dans la tête.
+
+00:00:46.600 --> 00:00:49.840
+Pourquoi ? Parce que l'adresse réseau et l'adresse de diffusion,
+
+00:00:49.840 --> 00:00:52.960
+le broadcast, sont toujours réservés par le système.
+
+00:00:52.960 --> 00:00:55.680
+Oubliez ça, c'est littéralement jeté de précieux points par la
+
+00:00:55.680 --> 00:00:57.720
+fenêtre, le jour J. Et là,
+
+00:00:57.720 --> 00:01:00.280
+attention aux pièges classiques de l'examen.
+
+00:01:00.280 --> 00:01:02.000
+Les plages d'adresse IP est privées,
+
+00:01:02.000 --> 00:01:03.720
+celles qui ne routent pas sur le net public,
+
+00:01:03.720 --> 00:01:05.480
+on doit les connaître sur le bout des doigts.
+
+00:01:05.480 --> 00:01:09.740
+Le vrai danger ici, c'est le bloc 172.16.0.0 avec un
+
+00:01:09.740 --> 00:01:12.440
+masque /12. Il est super trompeur parce qu'il est vaste,
+
+00:01:12.440 --> 00:01:17.280
+il va carrément jusqu'à 172.31.255.255.
+
+00:01:17.280 --> 00:01:19.200
+On ne se fait pas avoir là-dessus.
+
+00:01:19.200 --> 00:01:21.700
+On passe à la section 2 et c'est du lourd,
+
+00:01:21.700 --> 00:01:24.910
+la maîtrise du VLSM. Pour le VLSM,
+
+00:01:24.910 --> 00:01:28.280
+si on suit exactement cette méthode d'algorithmique en quatre étapes
+
+00:01:28.280 --> 00:01:30.680
+sur la copie, chaque sous-réseau sera taillé sur mesure sans
+
+00:01:30.680 --> 00:01:33.850
+aucun chevauchement. D'abord, on traite toujours les réseaux du plus
+
+00:01:33.850 --> 00:01:35.720
+grand au plus petit, c'est la base.
+
+00:01:35.720 --> 00:01:37.900
+Ensuite, on cherche le plus petit H pour qu'est-ce qu'il
+
+00:01:37.900 --> 00:01:39.560
+y a le nombre d'autres qui.
+
+00:01:39.560 --> 00:01:42.620
+On alloue les blocs 1 par 1 de façon séquentielle,
+
+00:01:42.620 --> 00:01:45.560
+et boum, on définit les adresses réseau et de diffusion.
+
+00:01:45.560 --> 00:01:48.240
+C'est mécanique, c'est net. Si on applique ça à un
+
+00:01:48.240 --> 00:01:49.680
+cas concret avec plusieurs LAN,
+
+00:01:49.680 --> 00:01:52.160
+tout s'est clair. Remarquez bien un détail important.
+
+00:01:52.160 --> 00:01:53.410
+Les liaisons point à point,
+
+00:01:53.410 --> 00:01:56.460
+de routeur à routeur, ça utilise toujours mais alors toujours
+
+00:01:56.460 --> 00:01:59.610
+un pré fixe /30. Ça donne très exactement deux adresses
+
+00:01:59.610 --> 00:02:01.280
+utilisables, ni plus ni moins.
+
+00:02:01.280 --> 00:02:03.700
+C'est juste parfait pour relier deux équipements sans gaspiller le
+
+00:02:03.700 --> 00:02:05.570
+moindre bout d'adresse. Section 3,
+
+00:02:05.570 --> 00:02:08.800
+plongeons directement dans les rouages de l'antête IP.
+
+00:02:08.800 --> 00:02:12.000
+Alors, voilà l'anatomie complète de notre antète.
+
+00:02:12.000 --> 00:02:15.520
+Les champs comme l'identification, les drapeaux et le décalage de
+
+00:02:15.520 --> 00:02:17.590
+fragments, c'est un peu la trousse de secours pour gérer
+
+00:02:17.590 --> 00:02:20.290
+la fragmentation. En gros, quand un paquet se cogne contre
+
+00:02:20.290 --> 00:02:21.880
+la limite de taille d'un réseau,
+
+00:02:21.880 --> 00:02:24.290
+le fameux MTU, le routeur n'a pas le choix,
+
+00:02:24.290 --> 00:02:25.990
+il le tronçonne. Ces champs-là,
+
+00:02:25.990 --> 00:02:28.230
+c'est ce qui permet aux destinataires finales de recoller les
+
+00:02:28.230 --> 00:02:30.680
+morceaux du puzzle. S'il n'y a qu'une seule règle d'or
+
+00:02:30.680 --> 00:02:32.310
+à écrire en majuscule pour demain,
+
+00:02:32.310 --> 00:02:35.890
+c'est bien celle-ci. Les adresses IP restent totalement intactes,
+
+00:02:35.890 --> 00:02:38.240
+du point de départ à la destination finale.
+
+00:02:38.240 --> 00:02:40.050
+Par contre, les adresses physiques,
+
+00:02:40.050 --> 00:02:43.050
+les adresses MAC, elles sont réécrites à chaque fois contre-avers
+
+00:02:43.050 --> 00:02:44.520
+un routeur. Ah, et au passage,
+
+00:02:44.520 --> 00:02:46.140
+n'oublions pas qu'à chaque saut,
+
+00:02:46.140 --> 00:02:48.080
+le champ de durée de vie du paquet,
+
+00:02:48.080 --> 00:02:49.720
+le TTL perd un point.
+
+00:02:49.720 --> 00:02:52.130
+On avance bien. Section 4,
+
+00:02:52.130 --> 00:02:54.640
+le grand duel TCP contre UDP.
+
+00:02:54.640 --> 00:02:56.570
+Quand on compare les deux frontalement,
+
+00:02:56.570 --> 00:02:59.320
+on comprend vite. TCP, c'est le choix par défaut pour
+
+00:02:59.320 --> 00:03:01.360
+le web ou les transferts de fichiers.
+
+00:03:01.360 --> 00:03:03.290
+Parce qu'il ouvre une vraie connexion,
+
+00:03:03.290 --> 00:03:04.800
+il vérifie que rien ne se perd,
+
+00:03:04.800 --> 00:03:07.240
+et il garde tout bien dans l'ordre grâce aux acquittements.
+
+00:03:07.240 --> 00:03:09.940
+De l'autre côté, UDP, c'est un peu comme envoyer une
+
+00:03:09.940 --> 00:03:12.560
+carte postale sans suivant. C'est ultra rapide,
+
+00:03:12.560 --> 00:03:14.960
+pas de connexion, aucune garantie d'ordre.
+
+00:03:14.960 --> 00:03:17.730
+Ideal pour du streaming vidéo ou lancer une requête DNS
+
+00:03:17.730 --> 00:03:19.230
+vite fait. Et avec ça,
+
+00:03:19.230 --> 00:03:22.660
+on garde absolument en mémoire active ces cinq numéros de
+
+00:03:22.660 --> 00:03:24.750
+port. FTP sur le 21,
+
+00:03:24.750 --> 00:03:26.450
+tel net sur le 23,
+
+00:03:26.450 --> 00:03:29.080
+SMTP pour les mails sur le 25,
+
+00:03:29.080 --> 00:03:31.560
+DNS sur le 53 et bien sûr,
+
+00:03:31.560 --> 00:03:35.130
+HTTP sur le 80. Ça permet d'identifier l'application sur la
+
+00:03:35.130 --> 00:03:37.680
+machine, et ces gens de questions qui tombent à 100%
+
+00:03:37.680 --> 00:03:39.370
+dans les QCM, on les apprend par coeur,
+
+00:03:39.370 --> 00:03:40.920
+un point c'est tout. Allez,
+
+00:03:40.920 --> 00:03:42.950
+section 5, on parle routage.
+
+00:03:42.950 --> 00:03:45.690
+Quand on se retrouve face à des configurations de routeurs
+
+00:03:45.690 --> 00:03:48.680
+Cisco, il faut taper ces commandes à la lettre.
+
+00:03:48.680 --> 00:03:50.410
+Le détail qui tue en TP et qui donne des
+
+00:03:50.410 --> 00:03:53.500
+surfois d'alexamins, c'est d'oublier de taper nos shutdowns,
+
+00:03:53.500 --> 00:03:56.240
+pour allumer physiquement l'interface. Sans ça,
+
+00:03:56.240 --> 00:03:59.840
+rien ne marche. Ensuite, la fameuse commande IP-Route,
+
+00:03:59.840 --> 00:04:02.760
+elle sert tout simplement à indiquer la direction à prendre
+
+00:04:02.760 --> 00:04:04.160
+pour atteindre un réseau précis.
+
+00:04:04.160 --> 00:04:06.810
+Pour comprendre comment un routeur réfléchit,
+
+00:04:06.810 --> 00:04:09.320
+c'est simple. Quand il lit sa table de routage,
+
+00:04:09.320 --> 00:04:12.680
+c'est toujours le préfixe correspondant le plus long qu'il emporte.
+
+00:04:12.680 --> 00:04:14.360
+La route la plus spécifique gagne,
+
+00:04:14.360 --> 00:04:17.090
+point final. La fameuse distance administrative,
+
+00:04:17.090 --> 00:04:19.240
+elle ne sert qu'à départager les ex-écos.
+
+00:04:19.240 --> 00:04:21.170
+Si on apprend exactement la même route,
+
+00:04:21.170 --> 00:04:23.670
+par deux sources différentes, on choisit celle qui a le
+
+00:04:23.670 --> 00:04:25.600
+plus petit chiffre, car le routeur la considère comme plus
+
+00:04:25.600 --> 00:04:28.380
+digne de confiance. C'est l'heure du mini-test express,
+
+00:04:28.380 --> 00:04:30.280
+histoire de voir si ça suit bien.
+
+00:04:30.280 --> 00:04:33.340
+Combien d'autres utilisables y a-t-il dans un sous réseau /27
+
+00:04:33.340 --> 00:04:35.610
+? Et à quoi correspond ce masque,
+
+00:04:35.610 --> 00:04:38.340
+exactement ? La réponse, c'est 30 haute,
+
+00:04:38.340 --> 00:04:40.520
+le calcul de tête est super rapide,
+
+00:04:40.520 --> 00:04:43.290
+32 bits au total, on enlève les 27 bits du
+
+00:04:43.290 --> 00:04:45.560
+réseau, il y reste donc 5 bits pour les hautes,
+
+00:04:45.560 --> 00:04:47.190
+2 puissances 5 ça fait 32,
+
+00:04:47.190 --> 00:04:49.120
+on enlève nos deux adresses réservées,
+
+00:04:49.120 --> 00:04:50.600
+et voilà nos 30 hautes.
+
+00:04:50.600 --> 00:04:54.220
+Pour le masque, ça donne très logiquement 255,
+
+00:04:54.220 --> 00:04:59.120
+255, 255, 224. 2e vérification au vol,
+
+00:04:59.120 --> 00:05:04.960
+est-ce que le réseau 172.31.0.0 avec un masque /16,
+
+00:05:04.960 --> 00:05:06.990
+c'est bien considéré comme une adresse IP privée ?
+
+00:05:06.990 --> 00:05:08.780
+Et la réponse, c'est oui,
+
+00:05:08.780 --> 00:05:11.120
+absolument. On l'a vu tout à l'heure,
+
+00:05:11.120 --> 00:05:15.020
+le grand bloc privé 172.16.0.0 en /12,
+
+00:05:15.020 --> 00:05:20.140
+englobe tout jusqu'à 172.31.255.255, donc cet adresse là,
+
+00:05:20.140 --> 00:05:22.760
+elle est bel et bien coincée à l'intérieur,
+
+00:05:22.760 --> 00:05:25.040
+pas de piège ici. On touche au but,
+
+00:05:25.040 --> 00:05:27.320
+section 6, la checkliste finale.
+
+00:05:27.320 --> 00:05:29.890
+Il est grand temps de verrouiller tout ça pour de
+
+00:05:29.890 --> 00:05:33.420
+bon, on retient les règles de découpage du VLSM,
+
+00:05:33.420 --> 00:05:35.200
+du plus grand au plus petit,
+
+00:05:35.200 --> 00:05:38.270
+le principe absolu de l'IP qui reste fixe pendant que
+
+00:05:38.270 --> 00:05:40.340
+la mac est réécrite à chaque saut,
+
+00:05:40.340 --> 00:05:43.340
+la fiabilité rigide de TCP face à la vitesse du
+
+00:05:43.340 --> 00:05:45.800
+DP, et bien sûr, la règle d'ordre du routage,
+
+00:05:45.800 --> 00:05:48.400
+c'est toujours le préfixe le plus long qu'il emporte.
+
+00:05:48.400 --> 00:05:50.170
+Avec ces mécanismes bien en tête,
+
+00:05:50.170 --> 00:05:52.720
+la voie est libre pour tout casser à l'examen.
+
+00:05:52.720 --> 00:05:55.960
+Les routers n'ont aucune pitié et détruisent les paquets dont
+
+00:05:55.960 --> 00:05:58.440
+le TTL tomba 0. La vraie question maintenant,
+
+00:05:58.440 --> 00:06:00.720
+c'est de savoir si toutes ces notions vont survivre dans
+
+00:06:00.720 --> 00:06:03.120
+la mémoire jusqu'à l'instant fatidique devant la feuille d'examen demain
+
+00:06:03.120 --> 00:06:05.000
+matin. Bon courage pour les révisions.

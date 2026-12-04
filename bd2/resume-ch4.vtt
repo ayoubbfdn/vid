@@ -1,0 +1,550 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:02.470
+Allez, c'est parti pour une révision commandeau pour Isil,
+
+00:00:02.470 --> 00:00:04.480
+chapitre 4, chemins d'accès et index.
+
+00:00:04.480 --> 00:00:06.520
+L'objectif aujourd'hui est clair, à les droits aux buts,
+
+00:00:06.520 --> 00:00:09.400
+pas de bleu-blas. On va décortiquer les mécanismes centraux et
+
+00:00:09.400 --> 00:00:12.400
+les algorithmes absolument indispensables pour réussir l'examen de base de
+
+00:00:12.400 --> 00:00:15.200
+données. On plonge direct dans le vif du sujet.
+
+00:00:15.200 --> 00:00:18.480
+Le coût des requêtes, la différence entre les index creux
+
+00:00:18.480 --> 00:00:21.860
+et danse, la mécanique bien huilée des arbres B+,
+
+00:00:21.860 --> 00:00:23.640
+le hachage et les index bitmap,
+
+00:00:23.640 --> 00:00:26.730
+la syntaxe SQL et bien sûr l'essentiel à retenir pour
+
+00:00:26.730 --> 00:00:30.050
+l'examen. On enchaîne. Première partie,
+
+00:00:30.050 --> 00:00:31.620
+le coût des requêtes. Ou,
+
+00:00:31.620 --> 00:00:34.990
+pour le dire autrement, les mathématiques derrière les performances d'une
+
+00:00:34.990 --> 00:00:37.770
+base de données. Alors quand on regarde la hiérarchie de
+
+00:00:37.770 --> 00:00:40.200
+la mémoire, un constat s'impose tout de suite.
+
+00:00:40.200 --> 00:00:42.360
+Les données, elles dorment tranquillement sur le disque dur,
+
+00:00:42.360 --> 00:00:44.820
+qui est extrêmement lent. Mais pour faire quoi que ce
+
+00:00:44.820 --> 00:00:47.960
+soit, le système doit impérativement les remonter en mémoire vive,
+
+00:00:47.960 --> 00:00:50.600
+la RAM. Le truc, c'est que le disque est environ
+
+00:00:50.600 --> 00:00:52.600
+100 000 fois plus lent que la RAM.
+
+00:00:52.600 --> 00:00:55.880
+100 000 fois, l'écart est juste colossal.
+
+00:00:55.880 --> 00:00:57.820
+Résultat, le temps de calcul en RAM,
+
+00:00:57.820 --> 00:01:00.220
+on l'ignore presque. Le vrai coût d'une requête,
+
+00:01:00.220 --> 00:01:01.120
+le nerf de la guerre,
+
+00:01:01.120 --> 00:01:03.840
+ça se mesure uniquement en nombre de blocs transférés.
+
+00:01:03.840 --> 00:01:06.240
+C'est-à-dire les fameuses entrées sorties.
+
+00:01:06.240 --> 00:01:08.620
+Pour bien comprendre l'urgence de la situation,
+
+00:01:08.620 --> 00:01:11.760
+prenons un exemple concret. Imaginons une table d'un million de
+
+00:01:11.760 --> 00:01:15.080
+films. Sans aucun index, si on cherche un titre précis,
+
+00:01:15.080 --> 00:01:17.920
+le système est obligé de faire un balayage complet.
+
+00:01:17.920 --> 00:01:21.000
+Sachant qu'un bloc de 4 kHz contient 4 enregistrements,
+
+00:01:21.000 --> 00:01:24.070
+on se retrouve à lire physiquement 250 000 blocs depuis
+
+00:01:24.070 --> 00:01:27.420
+ce fameux disque holland. C'est carrément l'équivalent d'un giga-octète donné
+
+00:01:27.420 --> 00:01:31.240
+qu'on déplace, juste pour dénicher une seule malheureuse petite ligne.
+
+00:01:31.240 --> 00:01:33.800
+C'est exactement pour éviter ce cauchemar que les chemins d'accès
+
+00:01:33.800 --> 00:01:37.440
+sont vitaux. Deuxième partie, les index creux et dents.
+
+00:01:37.440 --> 00:01:40.310
+On va voir le contraste entre ces structures primaires et
+
+00:01:40.310 --> 00:01:42.600
+secondaires. C'est là que ça devient intéressant.
+
+00:01:42.600 --> 00:01:45.480
+Le contraste entre ces deux types d'index est flagrant.
+
+00:01:45.480 --> 00:01:48.120
+D'un côté, l'index creux, le primaire.
+
+00:01:48.120 --> 00:01:50.180
+Lui, il exige que le fichier de données soit déjà
+
+00:01:50.180 --> 00:01:53.730
+physiquement trié. Son super-pouvoir, il a besoin d'une seule petite
+
+00:01:53.730 --> 00:01:55.060
+entrée par bloc de données.
+
+00:01:55.060 --> 00:01:57.350
+Super économique. De l'autre côté,
+
+00:01:57.350 --> 00:02:00.320
+l'index dense. Il se greffe sur un fichier non trié.
+
+00:02:00.320 --> 00:02:03.670
+Mais en contrepartie, il réclame une entrée pour chaque enregistrement
+
+00:02:03.670 --> 00:02:06.430
+de la table. Et la limite physique fondamentale à retenir,
+
+00:02:06.430 --> 00:02:08.280
+elle est là. Un fichier sur un disque,
+
+00:02:08.280 --> 00:02:10.030
+ça ne peut être trié que d'une seule façon à
+
+00:02:10.030 --> 00:02:13.030
+la fois. Donc mathématiquement, une table ne peut avoir qu'un
+
+00:02:13.030 --> 00:02:14.480
+et un seul index creux.
+
+00:02:14.480 --> 00:02:17.110
+Par contre, on peut tout à fait empiler plusieurs index
+
+00:02:17.110 --> 00:02:20.760
+dents. Troisième partie, la mécanique des arbres B+.
+
+00:02:20.760 --> 00:02:24.070
+C'est vraiment le cœur algorithmique de l'examen.
+
+00:02:24.070 --> 00:02:26.200
+Et honnêtement, c'est là que la magie opère.
+
+00:02:26.200 --> 00:02:28.670
+Les arbres B+ viennent régler le bazar des mises à
+
+00:02:28.670 --> 00:02:32.440
+jour des anciens index. Leur efficacité est juste redoutable.
+
+00:02:32.440 --> 00:02:35.080
+Toutes les clés sont sagement alignés au niveau des feuilles.
+
+00:02:35.080 --> 00:02:37.170
+Reprenons notre million de films de tout à l'heure qui
+
+00:02:37.170 --> 00:02:39.120
+nous coûtaient 250 000 lectures.
+
+00:02:39.120 --> 00:02:42.010
+Avec un arbre B+, on compresse tout ça sur à
+
+00:02:42.010 --> 00:02:45.810
+peine quatre niveaux. Les quelques 13 300 blocs de feuilles
+
+00:02:45.810 --> 00:02:48.850
+du bas fusionnent pour remonter jusqu'à un seul bloc racine
+
+00:02:48.850 --> 00:02:51.990
+au sommet. Du coup, trouver notre enregistrement,
+
+00:02:51.990 --> 00:02:54.320
+bam ! Ça passe à quatre petites lectures d'index.
+
+00:02:54.320 --> 00:02:56.520
+Un gain de performance hallucinant.
+
+00:02:56.520 --> 00:02:57.720
+Bon, la clé pour l'examen,
+
+00:02:57.720 --> 00:03:00.000
+c'est de connaître la logique d'insertion sur le bout des
+
+00:03:00.000 --> 00:03:02.600
+doigts. Prenons un ordre D=3.
+
+00:03:02.600 --> 00:03:04.370
+On insère la clé dans sa feuille,
+
+00:03:04.370 --> 00:03:06.560
+normal. Mais si on arrive à quatre clés,
+
+00:03:06.560 --> 00:03:08.600
+hop, il y a des bordements et on éclate le
+
+00:03:08.600 --> 00:03:10.320
+noeud. La règle est stricte.
+
+00:03:10.320 --> 00:03:12.600
+La moitié gauche garde les deux premières clés.
+
+00:03:12.600 --> 00:03:14.160
+La droite prend le reste.
+
+00:03:14.160 --> 00:03:16.060
+Et voici la subtilité qui tombe tout le temps à
+
+00:03:16.060 --> 00:03:17.830
+l'examen. Au niveau d'une feuille,
+
+00:03:17.830 --> 00:03:19.740
+la clé médiane est copiée vers le haut,
+
+00:03:19.740 --> 00:03:21.290
+donc elle reste en bas.
+
+00:03:21.290 --> 00:03:23.040
+Mais si le noeud-parent éclate à son tour,
+
+00:03:23.040 --> 00:03:25.920
+là, la clé médiane remonte physiquement et quitte le niveau
+
+00:03:25.920 --> 00:03:27.680
+inférieur. Il ne faut vraiment pas se tromper là-dessus.
+
+00:03:27.680 --> 00:03:29.680
+Et dans l'autre sens, pour la suppression,
+
+00:03:29.680 --> 00:03:32.400
+c'est tout aussi millimétré. Quand on enlève une clé,
+
+00:03:32.400 --> 00:03:35.000
+la feuille peut se retrouver en sous-remplissage,
+
+00:03:35.000 --> 00:03:36.880
+c'est-à-dire avec moins de deux clés.
+
+00:03:36.880 --> 00:03:39.450
+L'algorithme dit quoi ? Il dit qu'il faut regarder le
+
+00:03:39.450 --> 00:03:42.800
+voisin. Et impérativement, commencer par le frère de gauche.
+
+00:03:42.800 --> 00:03:45.370
+Si ce frère a assez de place pour accueillir les
+
+00:03:45.370 --> 00:03:48.450
+clés qui restent, on fusionne et on efface le séparateur
+
+00:03:48.450 --> 00:03:50.030
+dans le parent. Par contre,
+
+00:03:50.030 --> 00:03:51.130
+si ça ne rentre pas,
+
+00:03:51.130 --> 00:03:54.430
+eh bien, on opte pour une redistribution équitable entre les
+
+00:03:54.430 --> 00:03:56.380
+deux feuilles, en n'oubliant pas de mettre à jour la
+
+00:03:56.380 --> 00:03:58.560
+clé du noeud-parent. C'est mécanique.
+
+00:03:58.560 --> 00:04:01.820
+Quatrième partie, le hachage et les index bitmap,
+
+00:04:01.820 --> 00:04:05.400
+des chemins d'accès spécialisés pour des requêtes très spécifiques.
+
+00:04:05.400 --> 00:04:07.870
+Alors, les arbres obé-plus, c'est génial,
+
+00:04:07.870 --> 00:04:10.680
+mais ce n'est pas l'outil parfait pour tout.
+
+00:04:10.680 --> 00:04:12.120
+C'est là qu'intervient l'index de hachage.
+
+00:04:12.120 --> 00:04:15.340
+Le principe est fascinant. Une fonction mathématique prend une clé
+
+00:04:15.340 --> 00:04:18.080
+et la transforme directement en adresse physique.
+
+00:04:18.080 --> 00:04:19.310
+Pour trouver une valeur exacte,
+
+00:04:19.310 --> 00:04:22.320
+c'est fulgurant, souvent une seule petite entrée sortie et c'est
+
+00:04:22.320 --> 00:04:25.090
+plié. Mais, parce qu'il y a toujours un mai,
+
+00:04:25.090 --> 00:04:28.280
+cette fonction pulvérise totalement l'ordre naturel des données.
+
+00:04:28.280 --> 00:04:30.160
+Donc, si le but est de faire une requête sur
+
+00:04:30.160 --> 00:04:32.970
+un intervalle, par exemple chercher des dates entre janvier et
+
+00:04:32.970 --> 00:04:35.700
+mars, c'est mort, le hachage ne sait absolument pas faire
+
+00:04:35.700 --> 00:04:37.760
+ça. Ensuite, on a l'index bitmap,
+
+00:04:37.760 --> 00:04:42.070
+une approche radicalement différente. C'est l'outil sur mesure pour les
+
+00:04:42.070 --> 00:04:44.660
+colonnes qui ont très peu de valeurs distinctes,
+
+00:04:44.660 --> 00:04:47.340
+du genre le sponsor d'une équipe ou le genre d'un
+
+00:04:47.340 --> 00:04:49.460
+film. Au lieu de stocker de grosses valeurs,
+
+00:04:49.460 --> 00:04:51.850
+le système transforme ça en simple tableau de bits,
+
+00:04:51.850 --> 00:04:52.880
+des 1 et des 0.
+
+00:04:52.880 --> 00:04:55.510
+Ce qui est génial, c'est que pour compter des choses,
+
+00:04:55.510 --> 00:04:57.720
+le système va croiser ses chaînes de bits avec des
+
+00:04:57.720 --> 00:05:00.300
+opérations logiques pures, sans jamais mettre les pieds dans la
+
+00:05:00.300 --> 00:05:03.040
+grosse table de données. C'est brillant et ultra rapide.
+
+00:05:03.040 --> 00:05:06.960
+Cinquième partie, la syntaxe et les index SQL.
+
+00:05:06.960 --> 00:05:08.510
+Comment tout ça simplement dans le code ?
+
+00:05:08.510 --> 00:05:12.620
+Pour la pratique, les commandes SQL sont assez classiques.
+
+00:05:12.620 --> 00:05:16.290
+Create unique index, create index tout court pour le secondaire
+
+00:05:16.290 --> 00:05:18.540
+ou create bitmap index. Mais attention,
+
+00:05:18.540 --> 00:05:21.020
+au-delà du code, il y a une règle d'or incontournable
+
+00:05:21.020 --> 00:05:22.870
+en base de données. Oui,
+
+00:05:22.870 --> 00:05:25.190
+chaque index qu'on ajoute va booster la vitesse des requêtes
+
+00:05:25.190 --> 00:05:26.960
+de recherche, les fameux "select".
+
+00:05:26.960 --> 00:05:29.740
+Mais en contrepartie, ça va ralentir toutes les insertions,
+
+00:05:29.740 --> 00:05:32.000
+modifications et suppression. Pourquoi ?
+
+00:05:32.000 --> 00:05:35.310
+Parce qu'en arrière-plan, le système doit s'amuser à maintenir et
+
+00:05:35.310 --> 00:05:37.840
+rééquilibrer chaque index à la moindre modification.
+
+00:05:37.840 --> 00:05:41.250
+C'est un compromis permanent. Sixième et dernière partie,
+
+00:05:41.250 --> 00:05:45.800
+l'essentiel pour l'examen, l'heure de s'auto-évaluer avec un résumé final.
+
+00:05:45.800 --> 00:05:48.440
+On se met en condition réelle d'examen.
+
+00:05:48.440 --> 00:05:50.910
+Voici une question conceptuelle redoutable,
+
+00:05:50.910 --> 00:05:55.180
+un grand classique. Pourquoi est-il strictement impossible d'avoir plus d'un
+
+00:05:55.180 --> 00:05:56.880
+seul index creux sur une même table ?
+
+00:05:56.880 --> 00:05:59.390
+Eh bien la réponse se trouve dans la physique pure
+
+00:05:59.390 --> 00:06:00.760
+du disque dur. On l'a vu,
+
+00:06:00.760 --> 00:06:02.980
+un index creux a besoin que le fichier soit trié
+
+00:06:02.980 --> 00:06:05.200
+physiquement selon la clé de recherche.
+
+00:06:05.200 --> 00:06:07.180
+Et comme un objet physique ne peut être trié que
+
+00:06:07.180 --> 00:06:08.480
+dans un seul ordre à la fois,
+
+00:06:08.480 --> 00:06:09.410
+crée un deuxième index creux,
+
+00:06:09.410 --> 00:06:11.020
+relève tout simplement de la science-fiction.
+
+00:06:11.020 --> 00:06:14.470
+C'est matériellement impossible. Allez, deuxième mise en situation,
+
+00:06:14.470 --> 00:06:18.500
+plus algorithmiques cette fois-ci. On supprime une donnée dans un
+
+00:06:18.500 --> 00:06:21.510
+arbre B+ d'ordre 3. Une des feuilles se retrouve en
+
+00:06:21.510 --> 00:06:24.040
+sous-remplissage, avec une seule clé restante.
+
+00:06:24.040 --> 00:06:25.390
+Son frère de gauche, lui,
+
+00:06:25.390 --> 00:06:27.200
+est plein à craquer avec trois clés.
+
+00:06:27.200 --> 00:06:28.400
+Que doit faire le système ?
+
+00:06:28.400 --> 00:06:30.190
+Une fusion ou une redistribution ?
+
+00:06:30.190 --> 00:06:33.240
+La réponse, ce sont les maths qui nous la donnent.
+
+00:06:33.240 --> 00:06:35.620
+C'est la redistribution. C'est tout bête,
+
+00:06:35.620 --> 00:06:38.010
+une clé d'un côté, plus trois clés de l'autre,
+
+00:06:38.010 --> 00:06:41.070
+ça fait quatre. Sachant que la taille maximale d'une feuille
+
+00:06:41.070 --> 00:06:42.850
+pour un ordre 3 est de trois clés,
+
+00:06:42.850 --> 00:06:44.840
+le frère ne peut physiquement pas tout avaler.
+
+00:06:44.840 --> 00:06:47.260
+La fusion est bloquée, donc la seule porte de sortie,
+
+00:06:47.260 --> 00:06:50.680
+c'est de redistribuer équitablement les clés entre les deux feuilles.
+
+00:06:50.680 --> 00:06:54.220
+Pour bétonner cette révision, voici l'anti-sèche ultime à garder en
+
+00:06:54.220 --> 00:06:56.400
+tête. 1. Le coup d'une requête,
+
+00:06:56.400 --> 00:06:58.360
+c'est toujours le nombre d'entrées sorties.
+
+00:06:58.360 --> 00:07:00.420
+2. Dans les arbres B+,
+
+00:07:00.420 --> 00:07:03.340
+un noeud interne contient au maximum des moins une clé,
+
+00:07:03.340 --> 00:07:05.760
+et une feuille un maximum de des primes clés.
+
+00:07:05.760 --> 00:07:09.540
+3. On sort l'artillerie de l'index Bitmap uniquement pour les
+
+00:07:09.540 --> 00:07:12.150
+colonnes avec très peu de valeur différente pour accélérer les
+
+00:07:12.150 --> 00:07:14.250
+opérations de comptage. Et pour finir,
+
+00:07:14.250 --> 00:07:17.880
+une réflexion plutôt intrigante. Ce fameux disque dur,
+
+00:07:17.880 --> 00:07:20.050
+avec ses dix millis secondes d'accès,
+
+00:07:20.050 --> 00:07:22.000
+reste un énorme goulot d'étranglement.
+
+00:07:22.000 --> 00:07:24.050
+La loi de Mour a dopé nos processeurs à une
+
+00:07:24.050 --> 00:07:27.090
+vitesse folle, mais elle n'a jamais réussi à accélérer la
+
+00:07:27.090 --> 00:07:29.560
+rotation mécanique d'un plateau de disque dur.
+
+00:07:29.560 --> 00:07:33.530
+Alors, quelle devra être la prochaine grande révolution matérielle pour
+
+00:07:33.530 --> 00:07:36.440
+supprimer les imprimés définitivement ce gouffre des entrées sorties.
+
+00:07:36.440 --> 00:07:38.920
+Ça laisse son geur sur le futur des bases de
+
+00:07:38.920 --> 00:07:42.480
+données. Sur ce, bonne révision et bon courage pour l'examen
+
+00:07:42.480 --> 00:07:42.480
+!

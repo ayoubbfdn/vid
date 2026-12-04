@@ -1,0 +1,592 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:00.970
+Salut tout le monde !
+
+00:00:00.970 --> 00:00:03.880
+On est là pour une synthèse ultra ciblée du chapitre
+
+00:00:03.880 --> 00:00:05.700
+3 sur le codage et la transmission.
+
+00:00:05.700 --> 00:00:08.280
+C'est fait sur mesure pour les TD et l'examen de
+
+00:00:08.280 --> 00:00:10.490
+L3-ICIL. On ne va pas y aller par quatre chemins,
+
+00:00:10.490 --> 00:00:11.640
+on prend le cours du prof,
+
+00:00:11.640 --> 00:00:13.300
+on décortique les concepts clés,
+
+00:00:13.300 --> 00:00:16.030
+les formules et surtout les petits pièges classiques où il
+
+00:00:16.030 --> 00:00:17.600
+ne faut absolument pas tomber.
+
+00:00:17.600 --> 00:00:19.550
+Allez, c'est parti ! Alors,
+
+00:00:19.550 --> 00:00:22.400
+au menu d'aujourd'hui, on commence par les bases et le
+
+00:00:22.400 --> 00:00:24.970
+débit maximal, ensuite on passe à la modulation et au
+
+00:00:24.970 --> 00:00:27.980
+rythme, on enchaîne avec les codes en bande de base,
+
+00:00:27.980 --> 00:00:30.500
+on se fera un gros focus pratique sur le HDB3
+
+00:00:30.500 --> 00:00:32.900
+et on boucle tout ça avec la numérisation amissée.
+
+00:00:32.900 --> 00:00:36.220
+Première partie, base et débit maximal,
+
+00:00:36.220 --> 00:00:38.900
+onde, bruit et limite théorique.
+
+00:00:38.900 --> 00:00:40.520
+Bon, avant même de parler de codage,
+
+00:00:40.520 --> 00:00:42.780
+il faut que les limites de la couche physique soient
+
+00:00:42.780 --> 00:00:44.160
+limpides. Le débit, au fond,
+
+00:00:44.160 --> 00:00:46.210
+c'est ce qui dicte combien d'infos on peut faire passer
+
+00:00:46.210 --> 00:00:47.320
+en un temps donné. Et là,
+
+00:00:47.320 --> 00:00:49.490
+attention au piège de l'examen.
+
+00:00:49.490 --> 00:00:51.440
+Le fameux rapport signale sur bruit.
+
+00:00:51.440 --> 00:00:52.860
+La formule stipule que ce rapport,
+
+00:00:52.860 --> 00:00:55.530
+en décibels, c'est 10 fois le logarithm en base 10
+
+00:00:55.530 --> 00:00:57.570
+du rapport de puissance. Concrètement,
+
+00:00:57.570 --> 00:00:59.160
+ça veut dire quoi, le jour de l'épreuve ?
+
+00:00:59.160 --> 00:01:01.400
+Si l'énoncé donne un rapport de 30 décibels,
+
+00:01:01.400 --> 00:01:04.200
+boum, ça équivaut directement à un rapport de puissance de
+
+00:01:04.200 --> 00:01:06.470
+1000. Bah oui, 30 divisé par 10,
+
+00:01:06.470 --> 00:01:08.040
+ça fait 3 et 10 puissance 3,
+
+00:01:08.040 --> 00:01:10.680
+1000. Il faut avoir ce réflexe instantané pour gagner un
+
+00:01:10.680 --> 00:01:11.900
+temps précieux sur la copie.
+
+00:01:11.900 --> 00:01:13.730
+Et justement, avoir ce chiffre en tête,
+
+00:01:13.730 --> 00:01:15.430
+c'est ce qui aide à faire le bon choix de
+
+00:01:15.430 --> 00:01:18.060
+formule. Parce que c'est là que ça scorce un peu,
+
+00:01:18.060 --> 00:01:19.970
+Nyquist ou Shannon. En fait,
+
+00:01:19.970 --> 00:01:22.930
+c'est super simple. L'énoncé parle d'un canal parfait,
+
+00:01:22.930 --> 00:01:25.400
+sans aucun bruit, bam, on sort Nyquist.
+
+00:01:25.400 --> 00:01:28.410
+Le débit max, c'est 2 fois la bande passante H,
+
+00:01:28.410 --> 00:01:31.010
+multiplié par le log en base 2 de la valence
+
+00:01:31.010 --> 00:01:33.390
+V. Par contre, s'il y a la moindre mention de
+
+00:01:33.390 --> 00:01:35.610
+bruit sur la ligne, on oublie Nyquist et on sort
+
+00:01:35.610 --> 00:01:38.910
+Shannon. La capacité C = la bande passante W,
+
+00:01:38.910 --> 00:01:40.630
+multiplié par le log en base 2 de 1 +
+
+00:01:40.630 --> 00:01:42.400
+le fameux rapport de puissance.
+
+00:01:42.400 --> 00:01:45.050
+Bref, il faut bien lire chaque mot de l'énoncé,
+
+00:01:45.050 --> 00:01:46.940
+le choix de l'équation dépend.
+
+00:01:46.940 --> 00:01:48.620
+On passe à la section 2,
+
+00:01:48.620 --> 00:01:51.900
+modulation et rythme, beau et convention atif.
+
+00:01:51.900 --> 00:01:54.490
+Ok, maintenant qu'on a vu les limites théoriques,
+
+00:01:54.490 --> 00:01:56.530
+comment on manipule concrètement ce signal ?
+
+00:01:56.530 --> 00:01:59.490
+Première règle d'or, il ne faut jamais confondre le débit
+
+00:01:59.490 --> 00:02:01.400
+binaire et la rapidité de modulation.
+
+00:02:01.400 --> 00:02:02.800
+Le débit binaire, le D,
+
+00:02:02.800 --> 00:02:06.400
+c'est l'information pure, ça se compte en bits par seconde.
+
+00:02:06.400 --> 00:02:07.890
+La rapidité de modulation, R,
+
+00:02:07.890 --> 00:02:10.280
+c'est le nombre de symboles balancés sur la ligne par
+
+00:02:10.280 --> 00:02:12.440
+seconde, et ça, c'est en beau.
+
+00:02:12.440 --> 00:02:13.800
+Qu'est-ce qui relie les deux ?
+
+00:02:13.800 --> 00:02:15.080
+C'est la valence, le V,
+
+00:02:15.080 --> 00:02:18.400
+c'est-à-dire le nombre d'étapes possibles de notre signal.
+
+00:02:18.400 --> 00:02:21.750
+La formule à retenir, c'est D = R fois le
+
+00:02:21.750 --> 00:02:23.400
+log en base 2 de V.
+
+00:02:23.400 --> 00:02:26.250
+Donc petit exemple, avec un signal à 16 niveaux,
+
+00:02:26.250 --> 00:02:29.000
+chaque symbole transporte carrément 4 bits.
+
+00:02:29.000 --> 00:02:30.480
+Magique non ? Alors là,
+
+00:02:30.480 --> 00:02:32.900
+on arrive sur un point crucial pour les TD.
+
+00:02:32.900 --> 00:02:34.350
+Pour tracer les signaux modulés,
+
+00:02:34.350 --> 00:02:36.430
+il y a des conventions bien précises du cours,
+
+00:02:36.430 --> 00:02:38.650
+les conventions atip. Il n'y a pas de place à
+
+00:02:38.650 --> 00:02:41.130
+l'improvisation, il faut les appliquer à la lettre.
+
+00:02:41.130 --> 00:02:43.490
+Pour faire simple, en modulation d'amplitude,
+
+00:02:43.490 --> 00:02:46.530
+un bit à 1 donne l'amplitude max à 0,
+
+00:02:46.530 --> 00:02:47.360
+et un bit à 0,
+
+00:02:47.360 --> 00:02:48.900
+il n'y a rien, c'est 0.
+
+00:02:48.900 --> 00:02:51.970
+En phase, le bit à 1 inverse carrément long d'en
+
+00:02:51.970 --> 00:02:54.100
+rajoutant pi à la phase initiale,
+
+00:02:54.100 --> 00:02:56.400
+alors que le 0 ne touche à rien.
+
+00:02:56.400 --> 00:02:57.950
+Et enfin pour la fréquence,
+
+00:02:57.950 --> 00:03:00.600
+le bit à 1 garde la fréquence de base F0,
+
+00:03:00.600 --> 00:03:03.400
+tandis que le 0, il la double à 2 F0.
+
+00:03:03.400 --> 00:03:05.990
+Un conseil, il faut prendre ce tableau en photo dans
+
+00:03:05.990 --> 00:03:08.720
+sa tête, c'est des points assurés à l'examen.
+
+00:03:08.720 --> 00:03:10.020
+Code en bande de base,
+
+00:03:10.020 --> 00:03:13.400
+représentation du signal sur courte distance.
+
+00:03:13.400 --> 00:03:15.990
+La modulation, c'est parfait pour les longues distances,
+
+00:03:15.990 --> 00:03:18.370
+mais pour les courtes, genre moins de 10 km dans
+
+00:03:18.370 --> 00:03:20.890
+un réseau local, on utilise le codage en bande de
+
+00:03:20.890 --> 00:03:23.870
+base. En gros, on pose le signal numérique directement sur
+
+00:03:23.870 --> 00:03:25.900
+le support, et là, il va falloir savoir dessiner.
+
+00:03:25.900 --> 00:03:27.900
+Le code NRZ, c'est le grand classique.
+
+00:03:27.900 --> 00:03:30.060
+Le 0 donne une tension positive,
+
+00:03:30.060 --> 00:03:31.900
+le 1 une tension négative,
+
+00:03:31.900 --> 00:03:33.530
+et ça ne bouge pas pendant toute la durée du
+
+00:03:33.530 --> 00:03:35.710
+bit. Le Manchester, c'est celui qui ne tient pas en
+
+00:03:35.710 --> 00:03:38.070
+place, il force une transition en plein milieu de chaque
+
+00:03:38.070 --> 00:03:39.400
+bit, ce qui est génial pour caler leur loge.
+
+00:03:39.400 --> 00:03:40.800
+Et puis à l'AMI, lui,
+
+00:03:40.800 --> 00:03:43.540
+il est malin, il tourne sur 3 niveaux,
+
+00:03:43.540 --> 00:03:45.400
+le 0 reste sagement à 0 volt,
+
+00:03:45.400 --> 00:03:46.900
+mais le 1 va alterner.
+
+00:03:46.900 --> 00:03:48.440
+Un coup positif, un coup négatif,
+
+00:03:48.440 --> 00:03:51.400
+ça permet de garder un équilibre électrique vraiment nickel.
+
+00:03:51.400 --> 00:03:54.410
+Mais attention, le Manchester a un gros défaut,
+
+00:03:54.410 --> 00:03:57.060
+puisqu'il s'oblige à faire une transition au milieu de chaque
+
+00:03:57.060 --> 00:03:58.940
+bit, sa fréquence monte en flèche.
+
+00:03:58.940 --> 00:04:02.430
+Résultat des courses, il consomme exactement deux fois plus de
+
+00:04:02.430 --> 00:04:05.400
+mandes passantes qu'un code basique comme le NRZ.
+
+00:04:05.400 --> 00:04:07.590
+C'est le lourd tribut à payer pour résoudre brillamment ce
+
+00:04:07.590 --> 00:04:10.400
+problème de synchronisation d'horloge, c'est donnant donnant.
+
+00:04:10.400 --> 00:04:13.210
+Allez, on rentre dans le vif du sujet avec la
+
+00:04:13.210 --> 00:04:17.730
+section 4, pratique HDB3, application pas à pas et correction
+
+00:04:17.730 --> 00:04:20.410
+de l'AMI. On disait tout à l'heure que l'AMI était
+
+00:04:20.410 --> 00:04:21.840
+malin, oui sauf quand il y a des dizaines de
+
+00:04:21.840 --> 00:04:22.680
+0 à la suite. Là,
+
+00:04:22.680 --> 00:04:25.440
+le signal reste à plat et on perd la synchro.
+
+00:04:25.440 --> 00:04:28.100
+C'est exactement pour ça qu'on a inventé le code HDB3,
+
+00:04:28.100 --> 00:04:30.900
+c'est en quelque sorte le patch correctif de l'AMI.
+
+00:04:30.900 --> 00:04:32.520
+Sur la copie, pour le réussir,
+
+00:04:32.520 --> 00:04:34.900
+c'est une recette stricte en quatre étapes.
+
+00:04:34.900 --> 00:04:38.900
+Étape 1, on repère tout de suite de 4-0 consécutifs.
+
+00:04:38.900 --> 00:04:40.930
+Étape 2, on compte le nombre de bits à 1
+
+00:04:40.930 --> 00:04:43.400
+transmis depuis la toute dernière violation.
+
+00:04:43.400 --> 00:04:45.990
+Étape 3, si ce compte est un père,
+
+00:04:45.990 --> 00:04:48.900
+on remplace nos 4-0 par 0-0-0-V.
+
+00:04:48.900 --> 00:04:51.410
+Étape 4, si c'est père,
+
+00:04:51.410 --> 00:04:53.500
+on met B-0-0-V. La violation,
+
+00:04:53.500 --> 00:04:56.020
+le V, brise volontairement la règle d'alternance de l'AMI en
+
+00:04:56.020 --> 00:04:58.900
+prenant la même polarité que l'impulsion précédente.
+
+00:04:58.900 --> 00:04:59.870
+Et le bit de bourrage,
+
+00:04:59.870 --> 00:05:02.080
+le B, sert juste à rattraper le coup pour maintenir
+
+00:05:02.080 --> 00:05:04.720
+l'équilibre. Voyons ça sur un exemple type du TD pour
+
+00:05:04.720 --> 00:05:08.930
+que ce soit limpide. Prenons la séquence 1-1 suivi de
+
+00:05:08.930 --> 00:05:11.900
+4-0, 2-1 puis encore 4-0.
+
+00:05:11.900 --> 00:05:14.900
+Le tout premier 1, on le met en positif.
+
+00:05:14.900 --> 00:05:17.430
+Ensuite, paf, nos 4 premiers 0,
+
+00:05:17.430 --> 00:05:19.880
+on regarde en arrière. Il n'y a eu qu'un seul
+
+00:05:19.880 --> 00:05:21.450
+1 depuis le début. 1,
+
+00:05:21.450 --> 00:05:23.460
+c'est un père. Du coup,
+
+00:05:23.460 --> 00:05:26.900
+on applique 0-0-0-V. Comme le dernier signal était un plus,
+
+00:05:26.900 --> 00:05:29.900
+notre violation V sera un plus aussi.
+
+00:05:29.900 --> 00:05:34.900
+Donc on écrit 0-0-0-+. On continue.
+
+00:05:34.900 --> 00:05:37.840
+Le 1 suivant devient un moins et le 1 d'après,
+
+00:05:37.840 --> 00:05:39.900
+un plus pour respecter l'alternance.
+
+00:05:39.900 --> 00:05:42.900
+Et là, de nouveau 4-0.
+
+00:05:42.900 --> 00:05:44.900
+On reconte les 1 depuis la dernière violation.
+
+00:05:44.900 --> 00:05:46.160
+Il y en a eu 2.
+
+00:05:46.160 --> 00:05:48.730
+2, c'est père. La règle change.
+
+00:05:48.730 --> 00:05:52.300
+On applique B-0-0-V. Le B doit s'inverser par rapport au
+
+00:05:52.300 --> 00:05:53.910
+signal précédent qui était un plus,
+
+00:05:53.910 --> 00:05:55.900
+donc le B devient moins.
+
+00:05:55.900 --> 00:05:58.190
+Et la violation V copie ce B,
+
+00:05:58.190 --> 00:06:02.900
+donc moins aussi. Résultat, une ligne parfaitement équilibrée.
+
+00:06:02.900 --> 00:06:04.900
+Si on pose ça au propre jour de l'exame,
+
+00:06:04.900 --> 00:06:06.900
+c'est exactement la rigueur que le prof attend.
+
+00:06:06.900 --> 00:06:09.910
+Dernière ligne droite avec la section 5,
+
+00:06:09.910 --> 00:06:14.110
+numérisation emissée et synthèse. Les 3 étapes fondamentales.
+
+00:06:14.110 --> 00:06:16.210
+Dans la vraie vie, la voix sur un réseau téléphonique
+
+00:06:16.210 --> 00:06:17.900
+ou une vidéo, c'est de l'analogique pure.
+
+00:06:17.900 --> 00:06:19.530
+Pour qu'un ordinateur digère ça,
+
+00:06:19.530 --> 00:06:23.330
+il faut tout numériser. Et c'est là qu'intervient le système
+
+00:06:23.330 --> 00:06:25.010
+M-I-C, Modulation par impulsion et codage,
+
+00:06:25.010 --> 00:06:27.900
+ou PCM en anglais. C'est une recette en trois temps.
+
+00:06:27.900 --> 00:06:31.160
+D'abord, les chantillonnages. On prend le temps continu et on
+
+00:06:31.160 --> 00:06:33.900
+le hache menu en prenant des mesures à intervalle régulier.
+
+00:06:33.900 --> 00:06:37.900
+Ensuite, la quantification. Les valeurs qu'on vient de mesurer,
+
+00:06:37.900 --> 00:06:39.290
+on les arrondit au niveau le plus proche pour avoir
+
+00:06:39.290 --> 00:06:40.940
+des valeurs bien précises et discrètes.
+
+00:06:40.940 --> 00:06:43.910
+Et enfin, le codage. C'est tout bête.
+
+00:06:43.910 --> 00:06:45.260
+On attribue un code binaire de longueur fixe à chaque
+
+00:06:45.260 --> 00:06:47.900
+niveau quantiqué. Et voilà, le tour est joué.
+
+00:06:47.900 --> 00:06:49.900
+Allez, on fait le bilan.
+
+00:06:49.900 --> 00:06:51.620
+Avant d'entrer dans la salle d'examen,
+
+00:06:51.620 --> 00:06:53.900
+il faut absolument avoir sécurisé ces 6 points.
+
+00:06:53.900 --> 00:06:55.900
+La différence entre Nyquist et Shannon.
+
+00:06:55.900 --> 00:06:58.120
+La petite astuce du 30 décibel qui donne un ratio
+
+00:06:58.120 --> 00:07:01.900
+de 1000. Les conventions atifs par coeur pour la modulation.
+
+00:07:01.900 --> 00:07:04.900
+Le coût doublé de la bande passante pour le Manchester.
+
+00:07:04.900 --> 00:07:07.940
+La gymnastique des parités pour le HDB3.
+
+00:07:07.940 --> 00:07:10.490
+Et enfin, les 3 étapes du mic qu'on vient de
+
+00:07:10.490 --> 00:07:11.870
+voir. Avec ça en tête,
+
+00:07:11.870 --> 00:07:13.900
+l'essentiel de la théorie et béton.
+
+00:07:13.900 --> 00:07:16.480
+Et juste pour cogiter un peu avant de refermer le
+
+00:07:16.480 --> 00:07:18.010
+cours. La limite de Shannon,
+
+00:07:18.010 --> 00:07:19.900
+c'est un mur mathématique absolu.
+
+00:07:19.900 --> 00:07:21.900
+Quoi qu'on invente comme astuce de codage,
+
+00:07:21.900 --> 00:07:23.230
+on ne peut pas envoyer plus de données que ce
+
+00:07:23.230 --> 00:07:24.900
+que permet le canal bruité.
+
+00:07:24.900 --> 00:07:26.900
+Mais la technologie ne s'arrête jamais.
+
+00:07:26.900 --> 00:07:28.900
+Entre l'informatique quantique et les nouveaux matériaux,
+
+00:07:28.900 --> 00:07:31.490
+quel futur découvert physique pourrait un jour nous permettre de
+
+00:07:31.490 --> 00:07:33.650
+faire sauter cette barrière en apparence infranchissable ?
+
+00:07:33.650 --> 00:07:37.200
+C'est une excellente question sur laquelle méditer pour Chlor ce
+
+00:07:37.200 --> 00:07:39.290
+chapitre 3. Bon courage pour les révisions et on donne
+
+00:07:39.290 --> 00:07:39.900
+tout à l'examen.

@@ -1,0 +1,532 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:02.800
+Bon, la période départielle approche à grand pas pour les
+
+00:00:02.800 --> 00:00:06.400
+L3 Isil. L'objectif d'aujourd'hui, c'est de plier une bonne fois
+
+00:00:06.400 --> 00:00:08.990
+pour tout ce chapitre sur la couche liaison de données,
+
+00:00:08.990 --> 00:00:11.240
+et surtout de maîtriser les codes linéaires et le code
+
+00:00:11.240 --> 00:00:13.790
+de Hamming. On va prendre ça comme une session de
+
+00:00:13.790 --> 00:00:16.150
+révision ultra ciblée. La mission est simple,
+
+00:00:16.150 --> 00:00:19.040
+on applique la méthode du professeur actif à la lettre.
+
+00:00:19.040 --> 00:00:21.150
+Pas de blabla inutile, juste les formules,
+
+00:00:21.150 --> 00:00:24.050
+les notations exactes et les astuces pour gratter le maximum
+
+00:00:24.050 --> 00:00:25.350
+de points. Allez, on cimé !
+
+00:00:25.350 --> 00:00:28.690
+D'abord, on revoit les codes linéaires et les matrices,
+
+00:00:28.690 --> 00:00:31.420
+ensuite, petit point sur la distance minimale,
+
+00:00:31.420 --> 00:00:34.200
+troisièmement, le principe du code de Hamming,
+
+00:00:34.200 --> 00:00:36.690
+quatrièmement, on passe au concret avec un exemple de codage
+
+00:00:36.690 --> 00:00:39.000
+chiffré, puis on verra le calcul du syndrome et la
+
+00:00:39.000 --> 00:00:42.160
+correction d'erreur, et on finira avec l'essentiel à retenir pour
+
+00:00:42.160 --> 00:00:44.360
+le jour de l'examen. Première partie,
+
+00:00:44.360 --> 00:00:47.200
+codes linéaires et matrices, les outils de base.
+
+00:00:47.200 --> 00:00:51.150
+En fait, tout repose sur une distinction toute bête entre
+
+00:00:51.150 --> 00:00:55.720
+ce qu'utilise l'émetteur et ce qu'utilise le récepteur.
+
+00:00:55.720 --> 00:00:56.920
+Du côté de l'émetteur, on a la matrice génératrice,
+
+00:00:56.920 --> 00:01:00.530
+le grand G. Sa structure est hyper stricte,
+
+00:01:00.530 --> 00:01:01.850
+IK suivi de P. IK,
+
+00:01:01.850 --> 00:01:04.050
+c'est la matrice identité pour nos bits utiles,
+
+00:01:04.050 --> 00:01:05.800
+et P, c'est pour les bits de contrôle.
+
+00:01:05.800 --> 00:01:07.700
+Maintenant, du côté du récepteur,
+
+00:01:07.700 --> 00:01:09.160
+on a la matrice de contrôle,
+
+00:01:09.160 --> 00:01:10.840
+le grand H. Et là,
+
+00:01:10.840 --> 00:01:13.800
+attention à la forme, c'est la transposée de P suivi
+
+00:01:13.800 --> 00:01:17.680
+de l'identité IR. C'est absolument crucial de respecter cette notation.
+
+00:01:17.680 --> 00:01:21.570
+Sur la copie, le correcteur cherchera exactement cette écriture formale.
+
+00:01:21.570 --> 00:01:23.200
+Faut surtout pas mélanger les deux.
+
+00:01:23.200 --> 00:01:26.560
+Deuxième partie, la distance minimale pour la détection et la
+
+00:01:26.560 --> 00:01:30.160
+correction. Alors, la distance de hamming,
+
+00:01:30.160 --> 00:01:32.120
+le fameux petit D, c'est ni plus ni moins que
+
+00:01:32.120 --> 00:01:34.340
+le nombre de positions ou deux mots de codes sont
+
+00:01:34.340 --> 00:01:36.460
+différents. Mais la règle d'or pour l'examen,
+
+00:01:36.460 --> 00:01:38.320
+celle qui rapporte des points coups sûrs,
+
+00:01:38.320 --> 00:01:41.280
+c'est celle-là. Un code avec une distance D peut détecter
+
+00:01:41.280 --> 00:01:42.970
+jusqu'à des moins un erreur.
+
+00:01:42.970 --> 00:01:46.180
+Et pour la correction, il corrige la partie entière de
+
+00:01:46.180 --> 00:01:47.640
+des moins un divisé par deux.
+
+00:01:47.640 --> 00:01:49.770
+Faut vraiment retenir ces bornes.
+
+00:01:49.770 --> 00:01:51.850
+Par exemple, si on tombe sur une distance de cinq
+
+00:01:51.850 --> 00:01:53.810
+à l'examen, on applique machinalement,
+
+00:01:53.810 --> 00:01:56.410
+ça détecte quatre erreurs et s'en corrige deux.
+
+00:01:56.410 --> 00:01:58.160
+Simple, net et sans bavure.
+
+00:01:58.160 --> 00:02:00.680
+Troisième partie, code de hamming.
+
+00:02:00.680 --> 00:02:03.360
+Son principe, le placement et la parité.
+
+00:02:03.360 --> 00:02:06.500
+Bon, pour construire un code de hamming parfait le jour
+
+00:02:06.500 --> 00:02:09.090
+de l'épreuve, il y a trois étapes obligatoires.
+
+00:02:09.090 --> 00:02:10.170
+On ne saute jamais une étape,
+
+00:02:10.170 --> 00:02:13.010
+d'accord ? Étape 1, on trouve le nombre de bits
+
+00:02:13.010 --> 00:02:16.940
+de contrôle R avec l'inéquation de puissance R supérieur au
+
+00:02:16.940 --> 00:02:19.240
+égal à K + R + 1.
+
+00:02:19.240 --> 00:02:21.960
+Étape 2, on place ces bits de contrôle très précisément
+
+00:02:21.960 --> 00:02:23.290
+sur les puissances de 2.
+
+00:02:23.290 --> 00:02:25.400
+Et enfin étape 3, on calque les parités.
+
+00:02:25.400 --> 00:02:27.690
+Voyons un peu à quoi ça ressemble visuellement.
+
+00:02:27.690 --> 00:02:30.320
+On a ici notre squelette de mot de code sur
+
+00:02:30.320 --> 00:02:32.480
+cette bit. Les positions vont de 1 à 7 de
+
+00:02:32.480 --> 00:02:35.430
+gauche à droite. On repère direct les puissances de 2,
+
+00:02:35.430 --> 00:02:37.000
+positions 1, 2 et 4.
+
+00:02:37.000 --> 00:02:38.410
+Ça, c'est les places VIP,
+
+00:02:38.410 --> 00:02:41.060
+strictement réservées à nos bits de parité.
+
+00:02:41.060 --> 00:02:43.280
+P1, P2 et P4. Tout le reste,
+
+00:02:43.280 --> 00:02:45.310
+donc les positions 3, 5,
+
+00:02:45.310 --> 00:02:47.370
+6 et 7, c'est pour les bits de données,
+
+00:02:47.370 --> 00:02:49.480
+les dés. Si on se plante dès le début dans
+
+00:02:49.480 --> 00:02:51.820
+ce placement, tout le reste de l'exercice tombe à l'eau.
+
+00:02:51.820 --> 00:02:54.480
+Un petit conseil, faut toujours griffonner ce tableau au brouillon.
+
+00:02:54.480 --> 00:02:57.400
+Quatrième partie, codage l'exemple chiffré.
+
+00:02:57.400 --> 00:03:02.660
+On va appliquer ça sur la donnée B = 1011.
+
+00:03:02.660 --> 00:03:05.360
+Première chose à faire, on glisse prudemment nos données dans
+
+00:03:05.360 --> 00:03:08.160
+le tableau. B vaut 1011,
+
+00:03:08.160 --> 00:03:09.520
+donc D3 prend le 1,
+
+00:03:09.520 --> 00:03:13.110
+D5 prend le 0, D6 le 1 et D7 le
+
+00:03:13.110 --> 00:03:16.010
+1. Et là, on remarque que les cases P1,
+
+00:03:16.010 --> 00:03:17.280
+P2 et P4 sont vides.
+
+00:03:17.280 --> 00:03:19.300
+C'est normal, c'est ce qu'on va calculer.
+
+00:03:19.300 --> 00:03:21.820
+Surtout, la règle absolue, c'est de ne jamais écraser nos
+
+00:03:21.820 --> 00:03:23.250
+positions de parité avec nos données.
+
+00:03:23.250 --> 00:03:26.240
+C'est là que la petite magie opère.
+
+00:03:26.240 --> 00:03:29.000
+Toute la rythmétique se fait en modulo 2,
+
+00:03:29.000 --> 00:03:30.750
+avec le fameux ou exclusif,
+
+00:03:30.750 --> 00:03:33.180
+le XOR. On y va tranquillement.
+
+00:03:33.180 --> 00:03:35.840
+Pour P1, qui gère les positions impères,
+
+00:03:35.840 --> 00:03:37.580
+on fait D3, XOR, D5,
+
+00:03:37.580 --> 00:03:40.110
+XOR, D7. Ce qui donne 1,
+
+00:03:40.110 --> 00:03:42.840
+XOR 0, XOR 1. Et on n'oublie pas la règle
+
+00:03:42.840 --> 00:03:46.040
+de base. Un nombre paire de 1 donne 0.
+
+00:03:46.040 --> 00:03:48.480
+Donc 1 et 1, ça donne bien 0.
+
+00:03:48.480 --> 00:03:50.780
+Pour P2, sur les positions 3,
+
+00:03:50.780 --> 00:03:52.440
+6 et 7, on a 1,
+
+00:03:52.440 --> 00:03:55.500
+XOR 1, XOR 1. Un nombre 1 paire de 1,
+
+00:03:55.500 --> 00:03:57.310
+ça donne 1. Et enfin P4,
+
+00:03:57.310 --> 00:03:59.630
+pour les positions 5, 6 et 7,
+
+00:03:59.630 --> 00:04:00.950
+0, XOR 1, XOR 1.
+
+00:04:00.950 --> 00:04:02.370
+Deux fois le chiffre 1,
+
+00:04:02.370 --> 00:04:04.370
+ça s'annule et paf, ça donne 0.
+
+00:04:04.370 --> 00:04:07.120
+En remettant ces petits calculs de parité à leur bonne
+
+00:04:07.120 --> 00:04:09.570
+place, on obtient notre mot de code final,
+
+00:04:09.570 --> 00:04:11.490
+celui qui va voyager sur la ligne.
+
+00:04:11.490 --> 00:04:13.500
+0, 1, 1, 0, 0,
+
+00:04:13.500 --> 00:04:16.490
+1, 1. Ce résultat, il faut le mettre bien en
+
+00:04:16.490 --> 00:04:17.900
+évidence, l'encadré sur la copie.
+
+00:04:17.900 --> 00:04:19.480
+C'est la réponse parfaite attendue.
+
+00:04:19.480 --> 00:04:22.700
+Cinquième partie, syndrome et correction d'erreur.
+
+00:04:22.700 --> 00:04:24.480
+Comment on trouve le bitfaux ?
+
+00:04:24.480 --> 00:04:27.300
+Alors scénario super classique de partiel.
+
+00:04:27.300 --> 00:04:30.520
+Le récepteur vient de recevoir un mot corrompu.
+
+00:04:30.520 --> 00:04:31.950
+W = 0, 1, 1,
+
+00:04:31.950 --> 00:04:35.450
+0, 0, 0, 1. Rappelons qu'en vrai,
+
+00:04:35.450 --> 00:04:37.710
+le bit numéro 6 a été inversé par le bruit.
+
+00:04:37.710 --> 00:04:38.890
+Il est passé de 1 à 0.
+
+00:04:38.890 --> 00:04:42.190
+Evidemment, dans la réalité, le récepteur n'en a aucune idée.
+
+00:04:42.190 --> 00:04:44.140
+Alors comment on fait pour débusquer cet erreur ?
+
+00:04:44.140 --> 00:04:47.110
+En fait, le récepteur va juste refaire les vérifications de
+
+00:04:47.110 --> 00:04:49.560
+parité de son côté. On On recalcule tout.
+
+00:04:49.560 --> 00:04:52.150
+Pour ces 1, sur les positions 1,
+
+00:04:52.150 --> 00:04:54.400
+3, 5 et 7, ça donne 0,
+
+00:04:54.400 --> 00:04:56.270
+xor 1, xor 0, xor 1,
+
+00:04:56.270 --> 00:04:59.080
+résultat 0. Tout va bien.
+
+00:04:59.080 --> 00:05:01.860
+Pour ces 2, sur les positions 2,
+
+00:05:01.860 --> 00:05:04.340
+3, 6, 7, 1, xor 1,
+
+00:05:04.340 --> 00:05:06.030
+xor 0, xor 1, aïe,
+
+00:05:06.030 --> 00:05:08.400
+ça fait 1. Là, on a une erreur.
+
+00:05:08.400 --> 00:05:10.570
+Et pour ces 4, position 4,
+
+00:05:10.570 --> 00:05:12.810
+5, 6, 7, 0, xor 0,
+
+00:05:12.810 --> 00:05:15.380
+xor 0, xor 1, ça fait 1 aussi,
+
+00:05:15.380 --> 00:05:19.200
+deuxième alerte. C'est direct quel groupe de contrôles on plantait.
+
+00:05:19.200 --> 00:05:21.800
+Et c'est là toute l'élégance de la méthode.
+
+00:05:21.800 --> 00:05:24.200
+Pour trouver la position exacte du bit corrompu,
+
+00:05:24.200 --> 00:05:26.580
+on fait juste la somme des poids des contrôles en
+
+00:05:26.580 --> 00:05:28.970
+erreur. Ces 4 et ces 2 ont échoué,
+
+00:05:28.970 --> 00:05:30.060
+du coup, 4 + 2,
+
+00:05:30.060 --> 00:05:32.770
+ça fait 6. Le syndrome pointe direct sur la position
+
+00:05:32.770 --> 00:05:34.640
+6, l'erreur est là, tout simplement.
+
+00:05:34.640 --> 00:05:36.450
+Il n'y a plus qu'à inverser ce 6e bit pour
+
+00:05:36.450 --> 00:05:39.350
+retrouver le mot d'origine. C'est quand même super bien fichu,
+
+00:05:39.350 --> 00:05:42.120
+non ? Mais attention, on peut aller encore plus loin.
+
+00:05:42.120 --> 00:05:44.990
+Comment on trouve cette même erreur en utilisant la méthode
+
+00:05:44.990 --> 00:05:47.500
+matriciale du prophatif, avec le fameux syndrome d ?
+
+00:05:47.500 --> 00:05:51.760
+La réponse vraiment académique, celle qui montre qu'on gère totalement
+
+00:05:51.760 --> 00:05:53.680
+le sujet, c'est d'utiliser cette formule.
+
+00:05:53.680 --> 00:05:56.670
+Le syndrome d se calcule en multipliant W par la
+
+00:05:56.670 --> 00:05:59.580
+transposée de H. La règle est implacable,
+
+00:05:59.580 --> 00:06:00.700
+si d n'est pas nul,
+
+00:06:00.700 --> 00:06:01.920
+il y a une erreur.
+
+00:06:01.920 --> 00:06:03.390
+Et pour trouver le bit coupable,
+
+00:06:03.390 --> 00:06:06.700
+on regarde simplement quelles colonnes dans la matrice de contrôles
+
+00:06:06.700 --> 00:06:09.280
+H correspondent exactement à la valeur de d.
+
+00:06:09.280 --> 00:06:11.010
+C'est une vérification en béton armé,
+
+00:06:11.010 --> 00:06:13.400
+impossible de se tromper avec sa aljorgie.
+
+00:06:13.400 --> 00:06:17.600
+6e et dernière partie, l'essentiel pour l'examen,
+
+00:06:17.600 --> 00:06:21.900
+notre antisèche. Allez, récapitulatif expresse des trucs à graver dans
+
+00:06:21.900 --> 00:06:25.810
+sa mémoire. 1. La forme exacte des matrices G et
+
+00:06:25.810 --> 00:06:28.070
+H. 2. Le syndrome d,
+
+00:06:28.070 --> 00:06:29.260
+c'est le mot reçu W,
+
+00:06:29.260 --> 00:06:31.320
+multiplié par la transposée de H,
+
+00:06:31.320 --> 00:06:34.000
+toujours en modulo 2. 3.
+
+00:06:34.000 --> 00:06:36.290
+La taille de hamming avec 2 puissances R,
+
+00:06:36.290 --> 00:06:38.000
+supérieure ou égale à K + R + 1.
+
+00:06:38.000 --> 00:06:40.040
+Et 4. Les bornes de distance.
+
+00:06:40.040 --> 00:06:42.520
+Ça détecte d - 1 et corrige la partie entière
+
+00:06:42.520 --> 00:06:43.560
+de d - 1 sur 2.
+
+00:06:43.560 --> 00:06:45.690
+Si on maîtrise ces 4 piliers avec la bonne notation,
+
+00:06:45.690 --> 00:06:47.440
+on a déjà fait la moitié du chemin vers une
+
+00:06:47.440 --> 00:06:49.810
+supernote. Du coup, pour finir là-dessus,
+
+00:06:49.810 --> 00:06:53.300
+est-on vraiment capable là tout de suite d'appliquer toutes ces
+
+00:06:53.300 --> 00:06:55.570
+règles et de calculer ces XOR sans s'emmêler les pinceaux
+
+00:06:55.570 --> 00:06:58.530
+? Parce qu'en examen, la moindre petite erreur de calcul
+
+00:06:58.530 --> 00:07:01.160
+fait tout planter. L'astuce, c'est la pratique.
+
+00:07:01.160 --> 00:07:03.440
+Le mieux, c'est de prendre un bout de papier,
+
+00:07:03.440 --> 00:07:05.940
+d'inventer un mot de 4 bits et de dérouler la
+
+00:07:05.940 --> 00:07:07.820
+méthode atif de A à Z.
+
+00:07:07.820 --> 00:07:10.240
+Alors, prêts à relever le défi ?

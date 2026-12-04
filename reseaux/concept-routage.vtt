@@ -1,0 +1,574 @@
+WEBVTT
+
+00:00:00.330 --> 00:00:02.460
+Salut aux étudiants de L3Y Seal,
+
+00:00:02.460 --> 00:00:06.020
+bienvenue dans cette synthèse express spécialement conçue pour préparer l'examen.
+
+00:00:06.020 --> 00:00:08.870
+Aujourd'hui, l'objectif est clair, net et précis.
+
+00:00:08.870 --> 00:00:11.730
+On va décortiquer la couche réseau et le routage,
+
+00:00:11.730 --> 00:00:14.480
+pour que tout soit parfaitement fluide le jour de l'épreuve.
+
+00:00:14.480 --> 00:00:16.240
+Il y a pas mal de matière dans les notes
+
+00:00:16.240 --> 00:00:18.310
+du prof, c'est vrai, mais on va structurer tout ça.
+
+00:00:18.310 --> 00:00:21.060
+L'idée c'est de transformer ces gros concepts théoriques en une
+
+00:00:21.060 --> 00:00:22.620
+vraie mécanique logique. Comme ça,
+
+00:00:22.620 --> 00:00:25.330
+devant la copie, les réponses viendront tout seul.
+
+00:00:25.330 --> 00:00:28.410
+Au menu aujourd'hui, on fait très efficace.
+
+00:00:28.410 --> 00:00:30.080
+Un, le rôle du routeur.
+
+00:00:30.080 --> 00:00:33.200
+Deux, vecteur versus état des liens.
+
+00:00:33.200 --> 00:00:36.680
+Trois, un exemple concret avec la table autif.
+
+00:00:36.680 --> 00:00:38.700
+Et quatre, l'essentiel pour l'examen.
+
+00:00:38.700 --> 00:00:41.070
+Allez, on s'y met. Première partie,
+
+00:00:41.070 --> 00:00:43.700
+le rôle du routeur. Voyons de plus près la mécanique
+
+00:00:43.700 --> 00:00:45.310
+de la couche réseau. Bon,
+
+00:00:45.310 --> 00:00:47.640
+pour situer le contexte, avant l'examen,
+
+00:00:47.640 --> 00:00:49.210
+il faut bien comprendre où on se trouve.
+
+00:00:49.210 --> 00:00:50.590
+On laisse de côté la couche liaison,
+
+00:00:50.590 --> 00:00:53.020
+qui gère seulement le trafic avec les voisins immédiats.
+
+00:00:53.020 --> 00:00:54.620
+Là, on s'attaque à la vue d'ensemble,
+
+00:00:54.620 --> 00:00:56.560
+au voyage à travers tout le réseau.
+
+00:00:56.560 --> 00:00:58.330
+Et la définition exacte du prof,
+
+00:00:58.330 --> 00:01:00.020
+celle qui rapporte des points,
+
+00:01:00.020 --> 00:01:03.240
+c'est celle-ci. Le routage, c'est l'action de choisir le chemin
+
+00:01:03.240 --> 00:01:06.980
+que suit chaque paquet, de l'autre source à l'autre destinataire,
+
+00:01:06.980 --> 00:01:09.350
+à travers de nombre nœuds intermédiaires.
+
+00:01:09.350 --> 00:01:11.920
+Le mot-clé ici, c'est vraiment de nombre nœuds.
+
+00:01:11.920 --> 00:01:14.860
+C'est le routeur qui prend les décisions à chaque intersection,
+
+00:01:14.860 --> 00:01:16.780
+pour s'assurer que le paquet arrive bien à un bon
+
+00:01:16.780 --> 00:01:19.620
+port. Et en pratique, comment ça se passe sous le
+
+00:01:19.620 --> 00:01:21.940
+capot, quand un datagram débarque ?
+
+00:01:21.940 --> 00:01:23.720
+C'est une séquence implacable en quatre étapes.
+
+00:01:23.720 --> 00:01:27.240
+Étape 1, le routeur extrait l'adresse IP destination.
+
+00:01:27.240 --> 00:01:30.960
+Jusque-là, logique. Étape 2, et là c'est un point clé,
+
+00:01:30.960 --> 00:01:33.030
+il cherche cette adresse dans sa table de routage,
+
+00:01:33.030 --> 00:01:35.590
+en appliquant la règle du plus long préfix correspondant.
+
+00:01:35.590 --> 00:01:37.350
+En gros, s'il y a plusieurs routes possibles,
+
+00:01:37.350 --> 00:01:39.670
+ils prendront toujours la plus spécifique.
+
+00:01:39.670 --> 00:01:41.730
+Étape 3, il décrémente le TTL,
+
+00:01:41.730 --> 00:01:43.130
+le fameux Time to Live.
+
+00:01:43.130 --> 00:01:45.010
+On va en reparler dans un instant.
+
+00:01:45.010 --> 00:01:46.850
+Et enfin, étape 4, il balance le paquet sur la
+
+00:01:46.850 --> 00:01:49.290
+bonne interface de sortie. C'est une boucle,
+
+00:01:49.290 --> 00:01:52.000
+répétée individuellement pour absolument chaque paquet.
+
+00:01:52.000 --> 00:01:53.800
+Mais imaginons un instant que,
+
+00:01:53.800 --> 00:01:56.770
+pendant l'étape 2, le routeur fasse chou blanc.
+
+00:01:56.770 --> 00:02:00.050
+Aucune correspondance spécifique dans la table pour ce fameux plus
+
+00:02:00.050 --> 00:02:01.070
+long préfix. Que fait-il ?
+
+00:02:01.070 --> 00:02:04.410
+Eh bien, il utilise la route 0.0.0.0.
+
+00:02:04.410 --> 00:02:06.090
+C'est la route par défaut.
+
+00:02:06.090 --> 00:02:08.240
+C'est un peu la porte de sortie de secours qui
+
+00:02:08.240 --> 00:02:10.370
+dit, si on ne connaît pas la destination exacte,
+
+00:02:10.370 --> 00:02:11.420
+on envoie le paquet par ici,
+
+00:02:11.420 --> 00:02:13.950
+vers un routeur supérieur qui en saura peut-être plus.
+
+00:02:13.950 --> 00:02:17.000
+C'est une astuce absolument géniale pour éviter d'avoir d'étapes de
+
+00:02:17.000 --> 00:02:19.890
+routage gigantesques, en canalisant tout le trafic inconnu vers une
+
+00:02:19.890 --> 00:02:22.620
+seule issue. Un petit retour sur l'étape 3,
+
+00:02:22.620 --> 00:02:25.310
+parce que c'est le genre de détail que les correcteurs
+
+00:02:25.310 --> 00:02:27.200
+adorent, la décrémentation du TTL.
+
+00:02:27.200 --> 00:02:29.830
+C'est littéralement le comptard-bourg de la vie du paquet.
+
+00:02:29.830 --> 00:02:32.090
+Si ce TTL tombe à zéro,
+
+00:02:32.090 --> 00:02:33.770
+boum, le routeur détruit le paquet,
+
+00:02:33.770 --> 00:02:35.440
+sans paquet. Et c'est indispensable.
+
+00:02:35.440 --> 00:02:38.810
+Ça empêche un paquet victime d'une erreur de routage,
+
+00:02:38.810 --> 00:02:41.460
+de tourner en rond à l'infini et de s'atturer le
+
+00:02:41.460 --> 00:02:43.150
+réseau. Une fois détruit, le routeur a quand même la
+
+00:02:43.150 --> 00:02:46.240
+polyteste de renvoyer un message d'erreur ICMP à l'expéditeur.
+
+00:02:46.240 --> 00:02:47.960
+A ne pas oublier pour Jurgie.
+
+00:02:47.960 --> 00:02:50.080
+On passe à la partie 2.
+
+00:02:50.080 --> 00:02:52.960
+Vecteur versus état des liens.
+
+00:02:52.960 --> 00:02:55.440
+Place à la comparaison des algorithmes de routage.
+
+00:02:55.440 --> 00:02:57.740
+Avant même de comparer les gros protocoles dynamiques,
+
+00:02:57.740 --> 00:03:00.110
+il faut avoir en tête cette séparation fondamentale pour n'importe
+
+00:03:00.110 --> 00:03:01.890
+quel étudiant en L3. D'un côté,
+
+00:03:01.890 --> 00:03:04.480
+on a le routage déterministe ou statique,
+
+00:03:04.480 --> 00:03:06.080
+là les routes sont calculées à l'avance,
+
+00:03:06.080 --> 00:03:08.020
+rentrées à la main. C'est super stable,
+
+00:03:08.020 --> 00:03:10.670
+mais zéro flexibilité. Si un câble coupe,
+
+00:03:10.670 --> 00:03:12.000
+le routeur ne s'adapte pas,
+
+00:03:12.000 --> 00:03:13.200
+il fonce dans le mur.
+
+00:03:13.200 --> 00:03:17.080
+De l'autre côté, le routage adaptatif ou dynamique.
+
+00:03:17.080 --> 00:03:18.840
+Ici, les tables sont vivantes.
+
+00:03:18.840 --> 00:03:21.980
+Elles se recalculent automatiquement selon l'état du réseau,
+
+00:03:21.980 --> 00:03:23.400
+les pannes ou la charge.
+
+00:03:23.400 --> 00:03:25.850
+Et c'est justement dans cette famille adaptative qu'on trouve deux
+
+00:03:25.850 --> 00:03:27.510
+écoles qui s'affrontent. Ce tableau,
+
+00:03:27.510 --> 00:03:29.680
+c'est vraiment le cœur de la révision.
+
+00:03:29.680 --> 00:03:32.470
+D'une part, on a l'algorithme vecteur de distance,
+
+00:03:32.470 --> 00:03:35.170
+utilisé par exemple par le protocole de type,
+
+00:03:35.170 --> 00:03:38.160
+et de l'autre, l'état des liens avec OSPF.
+
+00:03:38.160 --> 00:03:41.430
+Ils sont radicalement différents. Dans le facteur de distance,
+
+00:03:41.430 --> 00:03:44.760
+le routeur partage seulement ses meilleures distances,
+
+00:03:44.760 --> 00:03:46.510
+et il ne discute qu'avec ses voisins directs,
+
+00:03:46.510 --> 00:03:48.400
+en utilisant l'algorithme de Bellman Ford.
+
+00:03:48.400 --> 00:03:50.370
+Le hic, quand il y a une panne,
+
+00:03:50.370 --> 00:03:52.650
+ça met un temps fou à s'ajuster.
+
+00:03:52.650 --> 00:03:54.730
+C'est le fameux problème du comptage à l'infini.
+
+00:03:54.730 --> 00:03:57.840
+A l'inverse, l'état des liens est beaucoup plus bavard.
+
+00:03:57.840 --> 00:04:00.340
+Le routeur partage l'état de ses propres liaisons,
+
+00:04:00.340 --> 00:04:03.370
+mais il inonde l'information à tous les routeurs du réseau.
+
+00:04:03.370 --> 00:04:05.800
+Du coup, chaque ne récupère une carte complète de la
+
+00:04:05.800 --> 00:04:08.120
+topologie et calcule son chemin avec d'extras.
+
+00:04:08.120 --> 00:04:09.690
+Ça converge super vite, c'est vrai,
+
+00:04:09.690 --> 00:04:11.000
+mais ça consomme carrément plus de mémoire.
+
+00:04:11.000 --> 00:04:13.660
+Ce duel, il faut le connaître sur le bout des
+
+00:04:13.660 --> 00:04:16.490
+doigts. D'ailleurs, vu qu'on parle d'innombres de la réseau,
+
+00:04:16.490 --> 00:04:19.350
+l'innondation, ou le floating, c'est une technique de routage à
+
+00:04:19.350 --> 00:04:21.490
+part entière. Très basique, mais redoutable.
+
+00:04:21.490 --> 00:04:24.160
+L'idée est simple. Le routeur reçoit un paquet,
+
+00:04:24.160 --> 00:04:26.840
+et bam, il le renvoie sur toutes ses autres lignes,
+
+00:04:26.840 --> 00:04:29.000
+sans réfléchir. C'est hyper robuste,
+
+00:04:29.000 --> 00:04:30.880
+on s'en sert pas mal dans les réseaux militaires,
+
+00:04:30.880 --> 00:04:32.320
+et on est sûr à 100% de trouver le chemin
+
+00:04:32.320 --> 00:04:34.020
+le plus court. Le gros bémol,
+
+00:04:34.020 --> 00:04:36.200
+bien sûr, c'est que ça génère un trafic monstre,
+
+00:04:36.200 --> 00:04:37.680
+et ça sature le réseau en un rien de temps,
+
+00:04:37.680 --> 00:04:38.960
+si on n'impose pas de limites très strictes.
+
+00:04:38.960 --> 00:04:41.810
+Troisième partie, l'exemple de la table à Tiff.
+
+00:04:41.810 --> 00:04:44.700
+On va décortiquer le fonctionnement du neuf ray,
+
+00:04:44.700 --> 00:04:46.870
+pas à pas. Prenons un vrai cas d'école,
+
+00:04:46.870 --> 00:04:50.050
+tirer directement des TD. Le réseau à Tiff,
+
+00:04:50.050 --> 00:04:52.080
+avec ses 7 nœuds de A à G.
+
+00:04:52.080 --> 00:04:55.470
+Ici, on est en plein dans du routage fixe déterministe.
+
+00:04:55.470 --> 00:04:57.710
+Les routes sont imposées, gravées dans le marbre.
+
+00:04:57.710 --> 00:04:59.550
+On ne s'occupe ni de la charge du réseau,
+
+00:04:59.550 --> 00:05:02.110
+ni des éventuels pannes. C'est le niveau le plus basique
+
+00:05:02.110 --> 00:05:04.400
+du routage, mais parfait pour comprendre comment un routeur réagit
+
+00:05:04.400 --> 00:05:07.470
+mécaniquement devant un paquet. Regardons la table du neuf F.
+
+00:05:07.470 --> 00:05:10.840
+Une fois configuré, c'est d'une simplicité en fontine.
+
+00:05:10.840 --> 00:05:13.660
+Si le neuf F reçoit un paquet pour le neuf
+
+00:05:13.660 --> 00:05:16.240
+A, sa table lui dit de l'envoyer au voisin C.
+
+00:05:16.240 --> 00:05:18.740
+Et hop, c'est fait. Si c'est pour B,
+
+00:05:18.740 --> 00:05:21.450
+il l'envoie à B. Si c'est pour D,
+
+00:05:21.450 --> 00:05:23.080
+il l'envoie à nouveau via C.
+
+00:05:23.080 --> 00:05:24.770
+Et pour la destination E,
+
+00:05:24.770 --> 00:05:26.290
+le saut suivant est E,
+
+00:05:26.290 --> 00:05:28.760
+ce qui veut dire que c'est une connexion directe.
+
+00:05:28.760 --> 00:05:30.640
+C'est l'essence même du routage statique.
+
+00:05:30.640 --> 00:05:32.510
+Une simple lecture ligne par ligne.
+
+00:05:32.510 --> 00:05:34.780
+On regarde la destination finale et on transmet au prochain
+
+00:05:34.780 --> 00:05:36.470
+saut immédiat. Rien de plus.
+
+00:05:36.470 --> 00:05:40.060
+Rien de moins. Dernière ligne droite avec la quatrième partie.
+
+00:05:40.060 --> 00:05:43.610
+L'essentiel pour l'examen. Les points clés à mémoriser absolument.
+
+00:05:43.610 --> 00:05:46.400
+Voici l'une des grosses oppositions à maîtriser.
+
+00:05:46.400 --> 00:05:49.820
+Le mode datagram contre le mode circuit virtuel.
+
+00:05:49.820 --> 00:05:51.800
+En mode datagram comme avec IP,
+
+00:05:51.800 --> 00:05:53.610
+c'est du routage sans connexion.
+
+00:05:53.610 --> 00:05:54.900
+Chaque paquet fait sa vie,
+
+00:05:54.900 --> 00:05:56.160
+routé un par un selon la table.
+
+00:05:56.160 --> 00:05:58.680
+C'est très souple, mais attention les paquets peuvent totalement arriver
+
+00:05:58.680 --> 00:06:00.860
+dans le désordre. En face,
+
+00:06:00.860 --> 00:06:03.140
+le circuit virtuel, comme X.25,
+
+00:06:03.140 --> 00:06:06.910
+est orienté connexion. Un chemin est figé dès le départ.
+
+00:06:06.910 --> 00:06:09.570
+Les routeurs se basent juste sur le numéro de voie
+
+00:06:09.570 --> 00:06:13.020
+logique, le NVL. L'avantage, c'est que les paquets arrivent dans
+
+00:06:13.020 --> 00:06:16.220
+l'ordre parfait. L'inconvénient ? Si un seul ne plante,
+
+00:06:16.220 --> 00:06:17.990
+toute la connexion s'effondre. Allez,
+
+00:06:17.990 --> 00:06:20.240
+rafale de concept à avoir en tête.
+
+00:06:20.240 --> 00:06:22.400
+L'adresse à J.P. Il est hiérarchique,
+
+00:06:22.400 --> 00:06:24.940
+coupé en une partie réseau et une partie haute grâce
+
+00:06:24.940 --> 00:06:27.300
+au masque de sous-réseau. L'adressage MAC,
+
+00:06:27.300 --> 00:06:29.600
+c'est un adressage plat de 6 octets,
+
+00:06:29.600 --> 00:06:32.040
+sans structure, et l'adresse de diffusion est remplie de F.
+
+00:06:32.040 --> 00:06:34.020
+On suit le contrôle de congestion.
+
+00:06:34.020 --> 00:06:35.210
+Il y a deux approches,
+
+00:06:35.210 --> 00:06:38.800
+la prévention, par exemple avec les fameux jetons isarithmiques pour
+
+00:06:38.800 --> 00:06:40.550
+limiter le nombre total de paquets,
+
+00:06:40.550 --> 00:06:43.260
+ou la régulation, où l'on envoie des paquets d'étranglement pour
+
+00:06:43.260 --> 00:06:44.480
+dire à la source de freiner un peu.
+
+00:06:44.480 --> 00:06:46.630
+Et enfin, le routage hiérarchique,
+
+00:06:46.630 --> 00:06:49.680
+qui est l'appareil ultime pour diviser les réseaux en région
+
+00:06:49.680 --> 00:06:52.320
+et éviter que nos tables de routage n'explosent en taille.
+
+00:06:52.320 --> 00:06:54.780
+On termine avec une vraie question de fond du cours.
+
+00:06:54.780 --> 00:06:56.790
+Pourquoi s'embêter avec des adresses IP hiérarchiques,
+
+00:06:56.790 --> 00:06:58.280
+alors qu'on a déjà des adresses MAC ?
+
+00:06:58.280 --> 00:07:00.640
+C'est tout l'enjeu du réseau mondial.
+
+00:07:00.640 --> 00:07:02.320
+L'adresse hiérarchique, c'est ce qui permet à un router d'atteindre
+
+00:07:02.320 --> 00:07:04.520
+des milliers de machines avec une seule petite ligne dans
+
+00:07:04.520 --> 00:07:05.960
+sa table. L'adresse MAC, elle,
+
+00:07:05.960 --> 00:07:08.460
+est totalement plate. Si on routait avec des MACs,
+
+00:07:08.460 --> 00:07:10.920
+chaque router sur la planète devrait mémoriser l'adresse individuelle de
+
+00:07:10.920 --> 00:07:13.960
+chaque carte réseau existante. C'est matériellement impossible.
+
+00:07:13.960 --> 00:07:16.560
+Mais la vraie question, avec l'explosion des objets connectés d'aujourd'hui,
+
+00:07:16.560 --> 00:07:19.590
+et l'épuisement d'IPv4, c'est est-ce que cette structure hiérarchique va
+
+00:07:19.590 --> 00:07:22.240
+suffire pour demain ? Ou devra-t-on repenser toute la logique
+
+00:07:22.240 --> 00:07:23.250
+de nos tables avec IPv6 ?
+
+00:07:23.250 --> 00:07:25.640
+C'est là-dessus qu'on clôture cette révision.
+
+00:07:25.640 --> 00:07:26.480
+Bonne révision pour l'examen.

@@ -1,0 +1,124 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:02.080
+Allez, voici la méthode Xpress,
+
+00:00:02.080 --> 00:00:06.040
+cours plier l'examen d'analyse 101 sans perdre une seule seconde.
+
+00:00:06.040 --> 00:00:09.120
+Première partie, les ensembles d'item et transition.
+
+00:00:09.120 --> 00:00:12.160
+On pose les bases de l'analyseur avec la grammaire augmentée.
+
+00:00:12.160 --> 00:00:15.660
+Règle d'or, on commence toujours par ajouter un nouvel axiom
+
+00:00:15.660 --> 00:00:17.680
+Z qui pointe vers l'original.
+
+00:00:17.680 --> 00:00:20.880
+Pour la fermeture, dès que le point précède un non-terminal,
+
+00:00:20.880 --> 00:00:23.360
+on développe toutes ces règles récursivement.
+
+00:00:23.360 --> 00:00:27.200
+Ensuite, la fameuse fonction "go to" crée les transitions.
+
+00:00:27.200 --> 00:00:30.000
+On décale simplement le point d'une seule position.
+
+00:00:30.000 --> 00:00:32.080
+On calcule ça pour chaque symbole.
+
+00:00:32.080 --> 00:00:36.160
+Résultat, on obtient la collection canonique et l'automate complet.
+
+00:00:36.160 --> 00:00:39.880
+Repérez les conflits d'analyse. C'est le moment de diagnostiquer les
+
+00:00:39.880 --> 00:00:42.880
+pièges de notre automate. Le grand classique.
+
+00:00:42.880 --> 00:00:46.770
+Une case devient multidéfinie s'il y a conflit décalage-réduction ou
+
+00:00:46.770 --> 00:00:49.840
+réduction-réduction. Une seule case avec deux actions.
+
+00:00:49.840 --> 00:00:53.220
+C'est mort, ça prouve l'échec direct de cette méthode.
+
+00:00:53.220 --> 00:00:57.120
+Troisième partie, table SLR1 et ensemble suivant.
+
+00:00:57.120 --> 00:00:59.960
+Optimisons un peu pour résoudre ces fameux conflits.
+
+00:00:59.960 --> 00:01:01.760
+Finis de réduire à la veugle,
+
+00:01:01.760 --> 00:01:04.660
+on place les réductions uniquement sous les terminaux de l'ensemble
+
+00:01:04.660 --> 00:01:06.840
+suivant. Ça affine bien la table,
+
+00:01:06.840 --> 00:01:10.720
+mais attention, des conflits persistent parfois avec les grammaires complexes.
+
+00:01:10.720 --> 00:01:13.100
+La LR1, via la méthode Nasser,
+
+00:01:13.100 --> 00:01:16.400
+c'est l'outil ultime quand le SLR plante.
+
+00:01:16.400 --> 00:01:19.120
+Si la table SLR n'a vraiment aucun conflit,
+
+00:01:19.120 --> 00:01:22.330
+la grammaire est automatiquement LALR.
+
+00:01:22.330 --> 00:01:25.830
+Attention à l'examen. Un conflit réduction-réduction prouve tout de suite
+
+00:01:25.830 --> 00:01:28.040
+que la grammaire n'est pas LALR.
+
+00:01:28.040 --> 00:01:30.480
+Pour un conflit décalage-réduction, pas le choix.
+
+00:01:30.480 --> 00:01:33.480
+On remonte la piste en traçant depuis l'état-zero.
+
+00:01:33.480 --> 00:01:35.280
+On analyse le contexte gauche.
+
+00:01:35.280 --> 00:01:37.320
+C'est ça qui va nous dire si la réduction est
+
+00:01:37.320 --> 00:01:41.240
+vraiment valide. Dernière partie, l'essentiel pour l'examen.
+
+00:01:41.240 --> 00:01:45.320
+Voici l'anti-sèche absolue qu'il faut absolument mémoriser pour cartonner.
+
+00:01:45.320 --> 00:01:47.320
+On retient la hiérarchie. Et surtout,
+
+00:01:47.320 --> 00:01:49.800
+les conflits décalage-décalage ou go-to-go-to,
+
+00:01:49.800 --> 00:01:52.000
+ça n'existe tout simplement jamais.
+
+00:01:52.000 --> 00:01:54.280
+Si la table est totalement monodéfinie,
+
+00:01:54.280 --> 00:01:57.540
+c'est gagné. L'examen TD passera comme une lettre à la
+
+00:01:57.540 --> 00:01:58.160
+poste.

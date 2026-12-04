@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:02.000
+On attaque direct le TD de compilations.
+
+00:00:02.000 --> 00:00:06.000
+Objectif, maîtriser l'analyse LL1 et ses ensembles.
+
+00:00:06.000 --> 00:00:08.290
+La grammaire, les ensembles premiers,
+
+00:00:08.290 --> 00:00:11.000
+les ensembles suivants et les pièges d'examen.
+
+00:00:11.000 --> 00:00:14.000
+Première étape, on regarde la grammaire des expressions.
+
+00:00:14.000 --> 00:00:16.000
+C'est notre point de départ.
+
+00:00:16.000 --> 00:00:18.000
+Voici nos cinq règles classiques.
+
+00:00:18.000 --> 00:00:20.000
+L'action de base, c'est le grand E.
+
+00:00:20.000 --> 00:00:22.000
+C'est crucial de le repérer.
+
+00:00:22.000 --> 00:00:24.000
+Deuxième point, les ensembles premiers.
+
+00:00:24.000 --> 00:00:28.170
+Astuce, on calcule toujours ça de bas en haut.
+
+00:00:28.170 --> 00:00:32.000
+En regardant F, on voit I et parenthèses ouvrantes.
+
+00:00:32.000 --> 00:00:35.000
+Pour des primes, c'est L'Étoile et Epsilon.
+
+00:00:35.000 --> 00:00:36.980
+Comme F ne dérive jamais en Epsilon,
+
+00:00:36.980 --> 00:00:40.000
+l'ensemble premier de T est exactement le même.
+
+00:00:40.000 --> 00:00:42.000
+Pour Eprime, la lecture est directe.
+
+00:00:42.000 --> 00:00:45.000
+On prend juste le signe + et Epsilon.
+
+00:00:45.000 --> 00:00:48.140
+Et pour finir, premier de Ecopité,
+
+00:00:48.140 --> 00:00:49.790
+car T n'est pas annulable,
+
+00:00:49.790 --> 00:00:54.150
+tout simplement. Troisième partie, les ensembles.
+
+00:00:54.150 --> 00:00:57.120
+Suivant, attention, la logique s'inverse,
+
+00:00:57.120 --> 00:00:59.000
+on part du haut vers le bas.
+
+00:00:59.000 --> 00:01:01.000
+Règle vitale, si le reste est annulable,
+
+00:01:01.000 --> 00:01:04.000
+l'ensemble du parent se propage à l'enfant.
+
+00:01:04.000 --> 00:01:07.000
+L'action E gagne d'office le dièse.
+
+00:01:07.000 --> 00:01:10.000
+Il récupère aussi la parenthèse fermante via la règle F.
+
+00:01:10.000 --> 00:01:12.210
+Eprime étant à la fin de sa règle,
+
+00:01:12.210 --> 00:01:16.000
+il irrite automatiquement du suivant de E.
+
+00:01:16.000 --> 00:01:20.000
+T'attrape le plus. Mais vu que Eprime peut être Epsilon,
+
+00:01:20.000 --> 00:01:22.260
+le suivant de E s'ajoute.
+
+00:01:22.260 --> 00:01:25.150
+Même logique pour T'Eprime. Placer enfin de règle,
+
+00:01:25.150 --> 00:01:27.000
+il irrite de tout l'ensemble de T.
+
+00:01:27.000 --> 00:01:30.640
+F prend l'étoile. Puis, à cause de l'Epsilon,
+
+00:01:30.640 --> 00:01:33.000
+l'ensemble de T cascade jusqu'à lui.
+
+00:01:33.000 --> 00:01:36.000
+C'est mécanique. Voilà le tableau final.
+
+00:01:36.000 --> 00:01:40.000
+Étape indispensable avant de pouvoir construire la table d'analyse LL1.
+
+00:01:40.000 --> 00:01:43.270
+Dernière ligne droite. Voici nos trois règles d'or absolues pour
+
+00:01:43.270 --> 00:01:45.000
+ne jamais perdre de points.
+
+00:01:45.000 --> 00:01:47.000
+Premier, c'est bas en haut.
+
+00:01:47.000 --> 00:01:51.260
+Jamais d'Epsilon dans suivant. Et le dièse va sur l'action.
+
+00:01:51.260 --> 00:01:54.120
+Avec ça en poche, construire la table d'analyse devient un
+
+00:01:54.120 --> 00:01:57.000
+jeu d'enfant. Bon courage pour l'examen.

@@ -1,0 +1,451 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:01.990
+Allez, c'est parti pour cette explication.
+
+00:00:01.990 --> 00:00:03.840
+On plonge directement dans le vif du sujet.
+
+00:00:03.840 --> 00:00:05.840
+Maîtriser de bout en bout le chapitre 2 sur la
+
+00:00:05.840 --> 00:00:09.040
+vue matérielle d'un réseau, spécialement pour le prochain examen de
+
+00:00:09.040 --> 00:00:11.310
+L3Isil. Tout ce qu'on va voir ici est strictement tiré
+
+00:00:11.310 --> 00:00:13.040
+du cours du professeur. Pas de superflu,
+
+00:00:13.040 --> 00:00:15.480
+juste l'essentiel pour réussir aux mains.
+
+00:00:15.480 --> 00:00:20.110
+Au programme d'aujourd'hui, premièrement, la connexion avec les ETTD et
+
+00:00:20.110 --> 00:00:24.840
+ETCD. Deuxièmement, les concentrateurs, commutateurs et l'interconnexion.
+
+00:00:24.840 --> 00:00:27.700
+Troisièmement, on passe au support de transmission.
+
+00:00:27.700 --> 00:00:30.720
+Quatrièmement, les topologies et modes de liaison.
+
+00:00:30.720 --> 00:00:32.610
+Et on termine avec un point crucial,
+
+00:00:32.610 --> 00:00:34.680
+ce qu'il faut absolument retenir.
+
+00:00:34.680 --> 00:00:39.480
+Section 1, connexion, ETTD et ETCD.
+
+00:00:39.480 --> 00:00:40.480
+À la base de tout réseau,
+
+00:00:40.480 --> 00:00:43.840
+on trouve le TTD, ou Equipement Terminal de traitement de
+
+00:00:43.840 --> 00:00:45.760
+données. Son rôle est hyper simple,
+
+00:00:45.760 --> 00:00:48.240
+il collecte les données qu'on veut transmettre.
+
+00:00:48.240 --> 00:00:50.780
+Alors, le point absolument crucial à mémoriser pour l'examen,
+
+00:00:50.780 --> 00:00:53.320
+c'est qu'il en existe quatre types bien distincts.
+
+00:00:53.320 --> 00:00:56.350
+D'abord, le TTD lourd, typiquement un serveur,
+
+00:00:56.350 --> 00:00:59.120
+ensuite le léger, qui se résume littéralement à un simple
+
+00:00:59.120 --> 00:01:00.920
+écran et un clavier. Puis,
+
+00:01:00.920 --> 00:01:02.410
+on a le TTD intelligent,
+
+00:01:02.410 --> 00:01:04.880
+qui fait un tri et n'envoie que l'essentiel.
+
+00:01:04.880 --> 00:01:06.760
+Et enfin, le poste de travail,
+
+00:01:06.760 --> 00:01:08.460
+qui fait un peu le pont entre le lourd et
+
+00:01:08.460 --> 00:01:11.040
+l'intelligent, avec ses propres processeurs.
+
+00:01:11.040 --> 00:01:14.200
+Et ce signal, il suit un chemin super strict.
+
+00:01:14.200 --> 00:01:16.420
+Le TTD communique en binaire,
+
+00:01:16.420 --> 00:01:18.720
+en bande de base. Sauf que voilà,
+
+00:01:18.720 --> 00:01:21.870
+la ligne de transmission a très souvent besoin d'un signal
+
+00:01:21.870 --> 00:01:25.280
+analogique. Et c'est exactement là qu'intervient le TCD,
+
+00:01:25.280 --> 00:01:28.160
+l'équipement terminal de circuit de données.
+
+00:01:28.160 --> 00:01:29.280
+Un peu comme un modem,
+
+00:01:29.280 --> 00:01:32.150
+il se place entre le TTD et la ligne pour
+
+00:01:32.150 --> 00:01:34.880
+transformer les signaux binaire en signaux analogiques à l'aller.
+
+00:01:34.880 --> 00:01:37.560
+Et il fait très exactement l'inverse à la réception.
+
+00:01:37.560 --> 00:01:42.310
+Maintenant, parlons branchement. Chaque connecteur demande une manipulation physique très
+
+00:01:42.310 --> 00:01:45.180
+spécifique. Par exemple, pour le connecteur BNC en forme de
+
+00:01:45.180 --> 00:01:47.900
+T, il faut littéralement couper le câble.
+
+00:01:47.900 --> 00:01:50.080
+Plus radical encore, le connecteur vampire,
+
+00:01:50.080 --> 00:01:52.000
+qui porte vraiment très bien son nom,
+
+00:01:52.000 --> 00:01:55.080
+vient mordre et percer directement le câble coaxial épée.
+
+00:01:55.080 --> 00:01:57.200
+Bon, on retrouve aussi le grand classique,
+
+00:01:57.200 --> 00:01:59.600
+le fameux RG45 pour les réseaux en étoiles,
+
+00:01:59.600 --> 00:02:01.780
+et l'AUI, qui est dédié à la fibre optique,
+
+00:02:01.780 --> 00:02:04.470
+ou au transceiver. Section 2,
+
+00:02:04.470 --> 00:02:08.590
+Concentrateur, Commutateur et Interconnection. Alors là,
+
+00:02:08.590 --> 00:02:11.360
+on a sous les yeux l'anti-sèche ultime pour l'examen.
+
+00:02:11.360 --> 00:02:14.860
+Ça catégorise strictement chaque équipement d'interconnection.
+
+00:02:14.860 --> 00:02:18.500
+Le Commutateur, ou Switch, gère les livraisons ciblés au sein
+
+00:02:18.500 --> 00:02:20.520
+d'un même LAN au niveau OSI 2.
+
+00:02:20.520 --> 00:02:23.600
+Le pont, lui, relit de l'AN de la même famille.
+
+00:02:23.600 --> 00:02:27.600
+Le routeur passe à l'étape supérieure en interconnectant des réseaux
+
+00:02:27.600 --> 00:02:29.200
+entiers au niveau OSI 3.
+
+00:02:29.200 --> 00:02:30.670
+Et pour finir, la passerelle,
+
+00:02:30.670 --> 00:02:33.720
+c'est un peu la traductrice indispensable pour faire dialoguer des
+
+00:02:33.720 --> 00:02:35.720
+réseaux de familles totalement différentes.
+
+00:02:35.720 --> 00:02:37.610
+Il y a un piège hyper classique à l'examen sur
+
+00:02:37.610 --> 00:02:40.440
+ce point, la différence d'adaptabilité.
+
+00:02:40.440 --> 00:02:43.030
+Le pont fonctionne avec un routage statique.
+
+00:02:43.030 --> 00:02:44.800
+Ça veut dire que, si un chemin change,
+
+00:02:44.800 --> 00:02:47.080
+il faut absolument tout reconfigurer à la main.
+
+00:02:47.080 --> 00:02:49.440
+Par contre, le routeur, que le cours qualifie souvent de
+
+00:02:49.440 --> 00:02:52.040
+modèmes intelligents, utilise un routage dynamique.
+
+00:02:52.040 --> 00:02:53.200
+Si une panne survient, hop,
+
+00:02:53.200 --> 00:02:56.570
+il recalcule les routes automatiquement pour trouver le meilleur chemin
+
+00:02:56.570 --> 00:03:00.640
+alternatif. Section 3, Les supports de transmission.
+
+00:03:00.640 --> 00:03:02.640
+Il faut savoir qu'un signal n'arrive jamais,
+
+00:03:02.640 --> 00:03:05.480
+mais alors jamais, dans l'état exact où il a été
+
+00:03:05.480 --> 00:03:08.480
+envoyé. Le cours identifie trois facteurs précis de dégradation,
+
+00:03:08.480 --> 00:03:10.080
+qu'il faut connaître sur le bout des doigts.
+
+00:03:10.080 --> 00:03:12.810
+D'abord, l'affaiblissement du signal avec la distance,
+
+00:03:12.810 --> 00:03:14.920
+ce qui oblige à utiliser des répéteurs.
+
+00:03:14.920 --> 00:03:18.590
+Ensuite, les perturbations électromagnétiques, comme le bruit blanc,
+
+00:03:18.590 --> 00:03:21.400
+le bruit impulsif, l'écho ou la diaphonie,
+
+00:03:21.400 --> 00:03:23.640
+quand un câble voisin crée des interférences.
+
+00:03:23.640 --> 00:03:26.680
+Et troisièmement, le défasage, où la forme du signal est
+
+00:03:26.680 --> 00:03:28.950
+carrément altérée parce que les différentes fréquences ne voyagent pas
+
+00:03:28.950 --> 00:03:31.160
+tout exactement à la même vitesse.
+
+00:03:31.160 --> 00:03:33.020
+Et ça nous amène à une règle d'or,
+
+00:03:33.020 --> 00:03:34.920
+tirée directement des notes du prof.
+
+00:03:34.920 --> 00:03:38.920
+L'affaiblissement et le défasage sont directement proportionnelles à la fréquence
+
+00:03:38.920 --> 00:03:41.450
+du signal. C'est une relation super importante,
+
+00:03:41.450 --> 00:03:43.000
+hyper propice aux questions d'examen,
+
+00:03:43.000 --> 00:03:46.750
+donc à mémoriser impérativement. Si on compare tous les supports
+
+00:03:46.750 --> 00:03:49.560
+physiques, il y a une technologie qui écrase complètement le
+
+00:03:49.560 --> 00:03:52.750
+reste. La fibre optique, elle offre des bandes passantes en
+
+00:03:52.750 --> 00:03:55.480
+gigahertz et des débits en gigabit par seconde.
+
+00:03:55.480 --> 00:03:56.920
+Mais le vrai détail qui tue,
+
+00:03:56.920 --> 00:03:58.600
+c'est qu'elle est le seul et unique support à être
+
+00:03:58.600 --> 00:04:01.480
+totalement insensible aux interférences électromagnétiques,
+
+00:04:01.480 --> 00:04:04.120
+les fameuses EMI. Section 4,
+
+00:04:04.120 --> 00:04:05.990
+topologie et mode de liaison.
+
+00:04:05.990 --> 00:04:09.160
+Comprendre les points faibles de chaque configuration,
+
+00:04:09.160 --> 00:04:12.220
+c'est fondamental. Anthopologie étoile, par exemple,
+
+00:04:12.220 --> 00:04:13.720
+si le concentrateur central lâche,
+
+00:04:13.720 --> 00:04:15.800
+c'est terminé, tout le réseau s'arrête.
+
+00:04:15.800 --> 00:04:19.770
+Anthopologie bus, une simple petite coupure sur le câble principal,
+
+00:04:19.770 --> 00:04:22.040
+et boum, tout le système est paralysé.
+
+00:04:22.040 --> 00:04:24.490
+Et pour l'anneau, il suffit qu'une seule station tombe en
+
+00:04:24.490 --> 00:04:25.960
+panne pour rompre toute la chaîne,
+
+00:04:25.960 --> 00:04:28.790
+à moins d'utiliser un répartiteur bien spécifique,
+
+00:04:28.790 --> 00:04:31.320
+le fameux MSI. L'histoire des réseaux locaux,
+
+00:04:31.320 --> 00:04:33.040
+c'est aussi marqué par un gros duel.
+
+00:04:33.040 --> 00:04:35.000
+D'un côté on a Ethernet,
+
+00:04:35.000 --> 00:04:38.310
+organisé en bus avec la méthode d'accès CSMA/CD,
+
+00:04:38.310 --> 00:04:42.000
+sous la norme 802.3, tournant historiquement à 10 megabit par
+
+00:04:42.000 --> 00:04:44.630
+seconde. De l'autre, le Token Ring d'IBM,
+
+00:04:44.630 --> 00:04:48.380
+qui tourne en anneau, fonctionne avec un passage de jeton,
+
+00:04:48.380 --> 00:04:51.190
+sous la norme 802.5. C'est un grand classique,
+
+00:04:51.190 --> 00:04:53.270
+le genre de face-à-face qui tombe à l'examen presque à
+
+00:04:53.270 --> 00:04:56.320
+coup sûr. D'ailleurs, il est vraiment vital de ne pas
+
+00:04:56.320 --> 00:04:58.560
+confondre le matériel et le conceptuel.
+
+00:04:58.560 --> 00:05:01.430
+La topologie physique, c'est l'agencement qu'on peut voir avec les
+
+00:05:01.430 --> 00:05:03.880
+yeux. L'endroit précis, on a branché les câbles.
+
+00:05:03.880 --> 00:05:05.620
+La topologie logique, par contre,
+
+00:05:05.620 --> 00:05:08.120
+c'est le chemin que le signal emprunte réellement.
+
+00:05:08.120 --> 00:05:10.150
+Pour donner un exemple, on peut très bien avoir des
+
+00:05:10.150 --> 00:05:12.440
+câbles disposés en étoiles autour d'un concentrateur,
+
+00:05:12.440 --> 00:05:15.200
+mais le signal, lui, va se comporter logiquement,
+
+00:05:15.200 --> 00:05:17.080
+comme s'il circulait sur un bus.
+
+00:05:17.080 --> 00:05:20.040
+Section 5, ce qu'il faut retenir.
+
+00:05:20.040 --> 00:05:22.140
+Allez, testons un peu la mémorisation immédiate,
+
+00:05:22.140 --> 00:05:25.090
+avec une question directe, tiré mot pour mot des exercices
+
+00:05:25.090 --> 00:05:28.790
+de TD. Quelle topologie s'arrête complètement quand son équipement s'entraide
+
+00:05:28.790 --> 00:05:31.190
+en panne ? Et quand c'est une station qui tombe
+
+00:05:31.190 --> 00:05:34.080
+en panne ? Voici exactement ce qu'il faut répondre pour
+
+00:05:34.080 --> 00:05:36.380
+rafler un maximum de points si ça tombe le jour
+
+00:05:36.380 --> 00:05:38.160
+J. L'équipement central en panne,
+
+00:05:38.160 --> 00:05:40.420
+ça paralyse l'étoile. Une station en panne,
+
+00:05:40.420 --> 00:05:42.610
+ça paralyse l'anneau. Mais attention,
+
+00:05:42.610 --> 00:05:45.510
+il est absolument impératif de mentionner l'exception du MSAU pour
+
+00:05:45.510 --> 00:05:48.420
+l'anneau. C'est le détail absolu qui va prouver au prof
+
+00:05:48.420 --> 00:05:50.760
+que le cours est maîtrisé à la perfection.
+
+00:05:50.760 --> 00:05:52.640
+Il faut avoir gravé dans le marbre les trois modes
+
+00:05:52.640 --> 00:05:56.200
+de transmission. Le simplex, c'est un seul sens de communication,
+
+00:05:56.200 --> 00:05:57.960
+point bar. Le half du plexe,
+
+00:05:57.960 --> 00:05:59.400
+ça va dans les deux sens,
+
+00:05:59.400 --> 00:06:02.920
+mais chacun son tour, exactement comme avec un talky walkie.
+
+00:06:02.920 --> 00:06:05.770
+Et enfin le full du plexe permet une communication simultanée
+
+00:06:05.770 --> 00:06:08.920
+dans les deux sens, comme lors d'un appel téléphonique classique.
+
+00:06:08.920 --> 00:06:12.680
+Pour clôturer cette synthèse, posons-nous une vraie question concrète.
+
+00:06:12.680 --> 00:06:16.670
+Imaginons que le réseau de l'université plante complètement à la
+
+00:06:16.670 --> 00:06:18.520
+seconde même où l'examen commence.
+
+00:06:18.520 --> 00:06:20.850
+Avec les concepts combien juste de verrouillés,
+
+00:06:20.850 --> 00:06:24.440
+est-ce que l'équipement ou la topologie responsable sauterait aux yeux
+
+00:06:24.440 --> 00:06:26.800
+? Une fois cette mécanique d'analyse bien intégrée,
+
+00:06:26.800 --> 00:06:29.640
+la prochaine épreuve ne sera vraiment plus qu'une simple formalité.

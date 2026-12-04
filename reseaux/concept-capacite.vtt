@@ -1,0 +1,511 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:03.430
+Bienvenue dans ce module d'explication conçu spécifiquement pour la préparation
+
+00:00:03.430 --> 00:00:05.690
+du TD et de l'examen final de réseau,
+
+00:00:05.690 --> 00:00:07.960
+avec un focus absolu sur la couche physique.
+
+00:00:07.960 --> 00:00:10.960
+C'est la synthèse idéale pour le Niveau L3 Hicile.
+
+00:00:10.960 --> 00:00:13.080
+On plonge directement dans le vif du sujet,
+
+00:00:13.080 --> 00:00:15.480
+en reprenant très exactement le vocabulaire,
+
+00:00:15.480 --> 00:00:18.600
+les notations et les méthodes du cours pour s'assurer qu'aucun
+
+00:00:18.600 --> 00:00:20.700
+point ne passe à l'attrape le jour de l'épreuve.
+
+00:00:20.700 --> 00:00:24.650
+C'est parti ! 1. La bande passante est des décibels.
+
+00:00:24.650 --> 00:00:27.280
+2. Les limites de Nickwist et Shannon.
+
+00:00:27.280 --> 00:00:30.690
+3. Le fameux match entre débit binaire et beau.
+
+00:00:30.690 --> 00:00:33.920
+4. Un exercice pratique type TD pour s'entraîner.
+
+00:00:33.920 --> 00:00:37.420
+Et 5. L'essentiel absolu à retenir pour l'examen.
+
+00:00:37.420 --> 00:00:40.920
+Première partie donc, bande passante et décibels.
+
+00:00:40.920 --> 00:00:44.660
+Tout commence par définir l'environnement physique de base du réseau.
+
+00:00:44.660 --> 00:00:47.020
+Tout part de notre support de transmission,
+
+00:00:47.020 --> 00:00:48.800
+le câble ou l'onde. Et là,
+
+00:00:48.800 --> 00:00:51.760
+comprendre la bande passante, c'est juste crucial.
+
+00:00:51.760 --> 00:00:54.900
+En fait, cela représente la plage de fréquence réellement disponible
+
+00:00:54.900 --> 00:00:57.320
+pour transmettre les données. Dans le cours,
+
+00:00:57.320 --> 00:00:59.530
+on la note très souvent avec un grand H,
+
+00:00:59.530 --> 00:01:01.560
+parfois W, et ça se calcule très simplement,
+
+00:01:01.560 --> 00:01:04.460
+en soustrayant la fréquence minimale à la fréquence maximale.
+
+00:01:04.460 --> 00:01:05.960
+Le tout exprimé en hertz.
+
+00:01:05.960 --> 00:01:09.260
+Concrètement, c'est l'espace dont le signal dispose pour voyager.
+
+00:01:09.260 --> 00:01:11.500
+C'est notre tuyau de communication.
+
+00:01:11.500 --> 00:01:14.020
+Et bien sûr, ce tuyau n'est jamais parfait.
+
+00:01:14.020 --> 00:01:16.560
+Donc la qualité du support doit être évaluée.
+
+00:01:16.560 --> 00:01:19.350
+Pour ça, on utilise le rapport signal sur bruit.
+
+00:01:19.350 --> 00:01:21.290
+Très souvent exprimé en décibels,
+
+00:01:21.290 --> 00:01:23.010
+ou DB. Et voici une règle d'or,
+
+00:01:23.010 --> 00:01:25.960
+un vrai raccourcimental redoutable pour les calculs rapides.
+
+00:01:25.960 --> 00:01:29.320
+Une augmentation de 3 décibels correspond environ à multiplier la
+
+00:01:29.320 --> 00:01:30.960
+puissance du signal par 2.
+
+00:01:30.960 --> 00:01:32.050
+Et pour aller plus loin,
+
+00:01:32.050 --> 00:01:35.520
+voilà comment exécuter tes conversions de décibels visuellement sans aucune
+
+00:01:35.520 --> 00:01:38.500
+calculatrice. C'est super intuitif en fait.
+
+00:01:38.500 --> 00:01:40.920
+La formule de base indique que le rapport signal sur
+
+00:01:40.920 --> 00:01:43.260
+bruit est égal à 10 puissance la valeur en DB
+
+00:01:43.260 --> 00:01:45.820
+divisé par 10. Ce qui veut dire que 10 DB,
+
+00:01:45.820 --> 00:01:47.460
+ça multiplie le ratio par 10.
+
+00:01:47.460 --> 00:01:49.460
+20 DB, ça le multiplie par 100.
+
+00:01:49.460 --> 00:01:50.820
+Et 30 DB, par mille,
+
+00:01:50.820 --> 00:01:54.430
+c'est purement mécanique. Et il faut absolument garder cette échelle
+
+00:01:54.430 --> 00:01:56.460
+en tête, on va en avoir besoin très vite.
+
+00:01:56.460 --> 00:01:58.460
+On enchaîne avec notre deuxième partie,
+
+00:01:58.460 --> 00:02:00.460
+les fameuses limites de Nyquist et Shannon.
+
+00:02:00.460 --> 00:02:03.460
+Avançons maintenant vers le cœur théorique de tout ça.
+
+00:02:03.460 --> 00:02:06.200
+Quelles sont les capacités maximales de nos supports ?
+
+00:02:06.200 --> 00:02:08.460
+Avant même de calculer cette limite,
+
+00:02:08.460 --> 00:02:11.460
+il est impératif d'identifier si le support subit des interférences.
+
+00:02:11.460 --> 00:02:13.200
+En d'autres termes, il y a-t-il du bruit ?
+
+00:02:13.200 --> 00:02:15.460
+Ce qu'on reçoit à l'arrivée,
+
+00:02:15.460 --> 00:02:16.460
+notez petit z de thé,
+
+00:02:16.460 --> 00:02:19.460
+est égal au signal emi Y de thé.
+
+00:02:19.460 --> 00:02:20.810
+Plus ce fameux b de thé,
+
+00:02:20.810 --> 00:02:23.490
+qui représente le bruit. Ça peut être un bruit blanc
+
+00:02:23.490 --> 00:02:25.460
+continu, à cause de l'échauffement thermique,
+
+00:02:25.460 --> 00:02:28.460
+ou un bruit impulsif, comme des petites microcoupures.
+
+00:02:28.460 --> 00:02:30.610
+Ce qui nous amène à cette comparaison qui est juste
+
+00:02:30.610 --> 00:02:32.070
+le pilier du cours. On a mis côte à côte
+
+00:02:32.070 --> 00:02:35.500
+les deux théorèmes fondamentaux, avec les notations exactes du professeur.
+
+00:02:35.500 --> 00:02:37.460
+À gauche, la formule de Nyquist.
+
+00:02:37.460 --> 00:02:39.190
+Elle s'applique à un support idéal,
+
+00:02:39.190 --> 00:02:42.360
+totalement son bruit. Le débit maximal grand D est égal
+
+00:02:42.360 --> 00:02:44.600
+à 2 fois la bande passante grand H,
+
+00:02:44.600 --> 00:02:47.460
+multiplié par le logarithm en base 2 de grand V.
+
+00:02:47.460 --> 00:02:49.570
+Mais à droite, dans le monde réel,
+
+00:02:49.570 --> 00:02:51.460
+avec du bruit, on utilise Shannon.
+
+00:02:51.460 --> 00:02:54.350
+La capacité grand C est égal à la bande passante
+
+00:02:54.350 --> 00:02:56.610
+H, multiplié par le logarithm en base 2 de 1,
+
+00:02:56.610 --> 00:02:59.460
+plus le rapport signal sur bruit brut.
+
+00:02:59.460 --> 00:03:01.910
+Du coup, le premier réflexe devant l'énoncé du partiel,
+
+00:03:01.910 --> 00:03:04.500
+c'est ça. Identifier la présence ou l'absence de bruit.
+
+00:03:04.500 --> 00:03:06.570
+Et il y a une affirmation stricte du cours qui
+
+00:03:06.570 --> 00:03:08.460
+est vraiment fascinante à ce sujet.
+
+00:03:08.460 --> 00:03:11.460
+La formule de Shannon, ce n'est pas juste une recommandation,
+
+00:03:11.460 --> 00:03:13.460
+c'est une frontière physique absolue.
+
+00:03:13.460 --> 00:03:16.380
+On pourrait logiquement se dire qu'en augmentant le nombre de
+
+00:03:16.380 --> 00:03:17.560
+niveaux du signal à l'infini,
+
+00:03:17.560 --> 00:03:19.460
+on ferait grimper le débit indéfiniment.
+
+00:03:19.460 --> 00:03:21.310
+Eh bien, c'est faux. À un certain point,
+
+00:03:21.310 --> 00:03:24.600
+le bruit rend les différents niveaux de tension totalement indissernables
+
+00:03:24.600 --> 00:03:27.760
+pour le récepteur. Absolument aucun codeur au monde ne peut
+
+00:03:27.760 --> 00:03:29.460
+briser ce plafond de verre.
+
+00:03:29.460 --> 00:03:33.500
+Troisième point au programme, le débit binaire face au beau.
+
+00:03:33.500 --> 00:03:36.460
+C'est le moment de dissiper une confusion ultraclassique,
+
+00:03:36.460 --> 00:03:39.460
+le fameux piège qui fait perdre des points bêtement.
+
+00:03:39.460 --> 00:03:43.460
+La distinction entre bit est beau et vitale.
+
+00:03:43.460 --> 00:03:45.760
+Le débit binaire, noté grand D,
+
+00:03:45.760 --> 00:03:48.460
+mesure le flux réel de l'information.
+
+00:03:48.460 --> 00:03:52.460
+C'est-à-dire combien de 0 et de 1 arrivent chaque seconde.
+
+00:03:52.460 --> 00:03:55.240
+En revanche, la rapidité de modulation,
+
+00:03:55.240 --> 00:03:57.460
+noté grand R et exprimé en beau,
+
+00:03:57.460 --> 00:03:59.500
+mesure la vitesse physique du signal.
+
+00:03:59.500 --> 00:04:02.350
+C'est indiqué combien de fois l'onde change d'état électrique par
+
+00:04:02.350 --> 00:04:05.460
+seconde sur le câble. Ce n'est pas la même chose.
+
+00:04:05.460 --> 00:04:07.360
+Et qu'est-ce qui relie ces deux concepts ?
+
+00:04:07.360 --> 00:04:09.460
+C'est la valence, noté grand V.
+
+00:04:09.460 --> 00:04:11.570
+C'est tout bêtement le nombre de niveaux différents que le
+
+00:04:11.570 --> 00:04:14.580
+signal peut prendre. Elle agit comme un pont mathématique car
+
+00:04:14.580 --> 00:04:18.380
+chaque symbole physique va transporter le logaritme en base 2
+
+00:04:18.380 --> 00:04:21.000
+de V en bit. On arrive donc à cette fameuse
+
+00:04:21.000 --> 00:04:24.500
+règle d'or de conversion, la formule exacte à connaître.
+
+00:04:24.500 --> 00:04:27.260
+Le débit binaire D est égal à la rapidité de
+
+00:04:27.260 --> 00:04:31.040
+modulation R, multiplié par le logaritme en base 2 de
+
+00:04:31.040 --> 00:04:33.050
+V. Si on utilise deux niveaux,
+
+00:04:33.050 --> 00:04:34.460
+un symbole vaut un bit,
+
+00:04:34.460 --> 00:04:36.460
+donc les bits et les beaux sont identiques.
+
+00:04:36.460 --> 00:04:39.460
+Mais imaginons un instant qu'on utilise 16 niveaux.
+
+00:04:39.460 --> 00:04:41.460
+Un seul changement de signal,
+
+00:04:41.460 --> 00:04:44.460
+un seul beau, va transporter 4 bits d'un coup.
+
+00:04:44.460 --> 00:04:47.460
+Car le logaritme en base 2 de 16 vaut 4.
+
+00:04:47.460 --> 00:04:50.810
+Quatrième partie, on passe à l'action avec un exercice pratique
+
+00:04:50.810 --> 00:04:52.710
+type TD. La théorie est solide,
+
+00:04:52.710 --> 00:04:56.460
+appliquons ça concrètement. Premier cas d'école,
+
+00:04:56.460 --> 00:04:59.550
+les non-sets donnent une bande passante H de 4000 Hz,
+
+00:04:59.550 --> 00:05:01.600
+un signal à 8 niveaux et précise bien qu'il n'y
+
+00:05:01.600 --> 00:05:03.730
+a pas de bruit. En isolant ces variables,
+
+00:05:03.730 --> 00:05:05.460
+le choix du théorème est évident.
+
+00:05:05.460 --> 00:05:07.460
+Pas de bruit, on appelle Nyquist.
+
+00:05:07.460 --> 00:05:10.150
+Le débit maximal D, égal 2 fois H,
+
+00:05:10.150 --> 00:05:14.170
+donc 2 fois 4000, fois le log base 2 de
+
+00:05:14.170 --> 00:05:16.630
+8. Puisque 2 puissance 3 fait 8,
+
+00:05:16.630 --> 00:05:18.500
+le log base 2 de 8 est 3.
+
+00:05:18.500 --> 00:05:20.580
+Le calcul devient purement mécanique,
+
+00:05:20.580 --> 00:05:23.550
+on multiplie 8000 par 3 et on obtient un résultat
+
+00:05:23.550 --> 00:05:25.460
+de 24000 bits par seconde.
+
+00:05:25.460 --> 00:05:28.460
+Deuxième cas, et attention c'est beaucoup plus subtile.
+
+00:05:28.460 --> 00:05:31.460
+Les non-sets donnent une bande passante H de 3000 Hz
+
+00:05:31.460 --> 00:05:34.460
+et un rapport signal surbruit de 20 décibels.
+
+00:05:34.460 --> 00:05:36.910
+L'erreur fatale serait de mettre ce 20 directement dans la
+
+00:05:36.910 --> 00:05:40.040
+formule. Les 20 décibels doivent d'abord être convertis en ratio
+
+00:05:40.040 --> 00:05:42.920
+brut. On s'en souvient, 20 décibels correspond à un ratio
+
+00:05:42.920 --> 00:05:46.570
+multiplicateur de 100. Donc notre S sur B brut vaut
+
+00:05:46.570 --> 00:05:49.460
+100. Maintenant on applique Shannon.
+
+00:05:49.460 --> 00:05:52.560
+Capacité égale 3000, multiplié par le logarithm en base 2
+
+00:05:52.560 --> 00:05:55.460
+de 1 + 100, donc log base 2 de 101.
+
+00:05:55.460 --> 00:05:57.460
+Sur une calculatrice à l'examen,
+
+00:05:57.460 --> 00:06:00.460
+le log base 2 de 101 est d'environ 6,66.
+
+00:06:00.460 --> 00:06:03.460
+Ce qui nous amène à un résultat d'environ 20 kb/s.
+
+00:06:03.460 --> 00:06:05.460
+Et pour boucler cette pratique,
+
+00:06:05.460 --> 00:06:07.460
+une petite conversion beau verbite.
+
+00:06:07.460 --> 00:06:09.920
+Avec une donnée de 1200 beau et 4 niveaux de
+
+00:06:09.920 --> 00:06:12.460
+signal. La valence V est de 4.
+
+00:06:12.460 --> 00:06:14.760
+Le logarithm en base 2 de 4,
+
+00:06:14.760 --> 00:06:17.360
+c'est 2. Il suffit de multiplier les 1200 beau par
+
+00:06:17.360 --> 00:06:19.600
+2 et on tombe directement sur un débit de 2400
+
+00:06:19.600 --> 00:06:22.220
+bits par seconde. Rapide, propre,
+
+00:06:22.220 --> 00:06:25.460
+efficace. Cinquième et dernière partie,
+
+00:06:25.460 --> 00:06:28.460
+l'essentiel pour l'examen. Pour résumer de façon claire,
+
+00:06:28.460 --> 00:06:30.600
+il est indispensable de connaître ces 3 formules par coeur
+
+00:06:30.600 --> 00:06:32.460
+avec exactement les notations du cours.
+
+00:06:32.460 --> 00:06:34.460
+Nyquist pour les canaux parfaits.
+
+00:06:34.460 --> 00:06:36.460
+Shannon pour les canaux avec du bruit.
+
+00:06:36.460 --> 00:06:39.460
+Et la relation entre le débit binaire et les beaux.
+
+00:06:39.460 --> 00:06:41.890
+Il ne faut surtout pas oublier le petit piège des
+
+00:06:41.890 --> 00:06:44.500
+décibels à convertir en ratio brut avant de calculer Shannon.
+
+00:06:44.500 --> 00:06:48.740
+Maîtriser cette différence entre information numérique pure et signal physique
+
+00:06:48.740 --> 00:06:51.440
+sur le câble, c'est vraiment la garantie d'avoir une excellente
+
+00:06:51.440 --> 00:06:54.460
+note sur cette partie. En guise de conclusion.
+
+00:06:54.460 --> 00:06:57.410
+Puisque la limite de Shannon nous prouve que l'optimisation mathématique
+
+00:06:57.410 --> 00:06:59.460
+du signal trouve une fin absolue à cause du bruit,
+
+00:06:59.460 --> 00:07:01.460
+il est vraiment fascinant de se projeter un peu.
+
+00:07:01.460 --> 00:07:04.460
+On pourrait se demander quel perc est scientifique.
+
+00:07:04.460 --> 00:07:07.460
+Peut-être dans les nouveaux matériaux quantiques ou supraconducteurs,
+
+00:07:07.460 --> 00:07:11.320
+permettront un jour de contourner ou repousser cette barrière théorique
+
+00:07:11.320 --> 00:07:14.460
+réputée indépassable. De quoi donner matière à réfléchir.
+
+00:07:14.460 --> 00:07:17.120
+Bonne révision pour l'examen. Il y a très bientôt pour
+
+00:07:17.120 --> 00:07:18.460
+décrypter d'autres concepts de réseau.

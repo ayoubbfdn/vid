@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:02.680
+On attaque direct le pseudocode de l'ordre de lanceur pour
+
+00:00:02.680 --> 00:00:05.100
+l'examen sy02, pas de temps à perdre.
+
+00:00:05.100 --> 00:00:07.760
+Première partie, la routine principale,
+
+00:00:07.760 --> 00:00:11.400
+skéduleur, c'est elle qui choisit le processus à exécuter.
+
+00:00:11.400 --> 00:00:14.390
+Voici le fameux bloc préemptif qui tombe à l'examen,
+
+00:00:14.390 --> 00:00:16.600
+on va le décortiquer complètement.
+
+00:00:16.600 --> 00:00:19.070
+Tout commence en vérifiant si la file des prêts,
+
+00:00:19.070 --> 00:00:20.800
+FP n'est pas complètement vide.
+
+00:00:20.800 --> 00:00:22.690
+Si c'est bon, l'instruction défilée,
+
+00:00:22.690 --> 00:00:25.640
+extrait le tout premier processus pour le rendre actif.
+
+00:00:25.640 --> 00:00:28.590
+Logiquement, on met ensuite à jour son statut à actif,
+
+00:00:28.590 --> 00:00:30.400
+direct dans son bloc de contrôle.
+
+00:00:30.400 --> 00:00:32.870
+Etapes super cruciales pour le tourniquer.
+
+00:00:32.870 --> 00:00:35.900
+On arme l'horloge matériel avec le canton de temps.
+
+00:00:35.900 --> 00:00:39.500
+Et enfin, l'instruction LPSW charge le mot d'état.
+
+00:00:39.500 --> 00:00:42.200
+Le processus prend officiellement le processeur.
+
+00:00:42.200 --> 00:00:47.100
+Deuxième partie, l'interruption d'horloge. Elle s'active automatiquement à chaque fin
+
+00:00:47.100 --> 00:00:51.820
+de comptome. Cette routine replace le processus interrompu dans FPE
+
+00:00:51.820 --> 00:00:54.840
+via Enfilé, puis rappelle le fameux skéduleur.
+
+00:00:54.840 --> 00:00:58.000
+Troisième partie, la routine de fin d'entrée sortie.
+
+00:00:58.000 --> 00:01:00.600
+C'est le grand retour vers la file filtrée.
+
+00:01:00.600 --> 00:01:03.590
+Fin de l'opération, le processus quitte le périphérique,
+
+00:01:03.590 --> 00:01:06.400
+retourne dans FPE et relance lors de lanceurs.
+
+00:01:06.400 --> 00:01:09.390
+Quatrième partie, l'essentiel pour l'examen.
+
+00:01:09.390 --> 00:01:12.000
+C'est le moment de voir les calculs et les pièges.
+
+00:01:12.000 --> 00:01:17.010
+À retenir, le temps de réponse égale fin moins arrivé.
+
+00:01:17.010 --> 00:01:20.930
+La tente égale réponse moins exécution.
+
+00:01:20.930 --> 00:01:24.620
+Attention au gros piège. Quantum terminé et nouveau processus arrivait
+
+00:01:24.620 --> 00:01:27.500
+exactement en même temps. La règle est stricte.
+
+00:01:27.500 --> 00:01:30.800
+Le nouveau s'insère avant le processus préempté.
+
+00:01:30.800 --> 00:01:32.200
+Finis les erreurs fatales ?

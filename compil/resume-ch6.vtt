@@ -1,0 +1,511 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:02.480
+Allez, on plonge directement dans le vif du sujet.
+
+00:00:02.480 --> 00:00:04.280
+Pas d'introduction à ralonge aujourd'hui.
+
+00:00:04.280 --> 00:00:07.230
+On est là pour une session de révision intensive spéciale
+
+00:00:07.230 --> 00:00:11.720
+ici. L'objectif ? Décrypter l'analyse LR ascendante et maîtriser sur
+
+00:00:11.720 --> 00:00:14.300
+le bout des doigts la mécanique technique pour tout exploser
+
+00:00:14.300 --> 00:00:15.640
+en TD et à l'examen.
+
+00:00:15.640 --> 00:00:18.600
+C'est parti ! Au programme de ce décryptage,
+
+00:00:18.600 --> 00:00:20.840
+d'abord le principe de l'analyse LR,
+
+00:00:20.840 --> 00:00:23.520
+ensuite on s'attaque au contexte et aux items,
+
+00:00:23.520 --> 00:00:25.680
+on passe à la construction de la table et de
+
+00:00:25.680 --> 00:00:29.260
+l'agorithme, puis on gère les conflits avec le SLR,
+
+00:00:29.260 --> 00:00:32.200
+le LALR et la fameuse méthode nassère.
+
+00:00:32.200 --> 00:00:35.280
+Et on terminera par la checklist de survie pour l'examen.
+
+00:00:35.280 --> 00:00:38.320
+Première étape, le principe de l'analyse LR.
+
+00:00:38.320 --> 00:00:40.160
+En gros, c'est la mécanique de base,
+
+00:00:40.160 --> 00:00:41.880
+le moteur de tout le reste.
+
+00:00:41.880 --> 00:00:44.140
+Alors que veut dire ce fameux LR ?
+
+00:00:44.140 --> 00:00:46.880
+C'est simple, la lecture se fait de gauche à droite
+
+00:00:46.880 --> 00:00:48.960
+pour construire ce qu'on appelle une dérivation,
+
+00:00:48.960 --> 00:00:51.040
+la plus à droite, mais à l'envers.
+
+00:00:51.040 --> 00:00:52.880
+Et là, le concept clé,
+
+00:00:52.880 --> 00:00:54.320
+le truc à retenir absolument,
+
+00:00:54.320 --> 00:00:57.040
+c'est la poignée. C'est tout bêtement le membre au droit
+
+00:00:57.040 --> 00:00:59.280
+d'une règle qui se retrouve au sommet de la pile
+
+00:00:59.280 --> 00:01:01.240
+et qu'on doit réduire. Tout le jeu,
+
+00:01:01.240 --> 00:01:02.680
+la seule vraie difficulté en fait,
+
+00:01:02.680 --> 00:01:05.420
+c'est de savoir à quel moment exact on doit déclencher
+
+00:01:05.420 --> 00:01:07.400
+cette réduction. Pour faire ce choix,
+
+00:01:07.400 --> 00:01:08.880
+l'algorithme n'a pas le droit d'hésiter,
+
+00:01:08.880 --> 00:01:11.760
+c'est du pur déterminisme. Il a deux options,
+
+00:01:11.760 --> 00:01:14.200
+soit l'action de décalage, le fameux D,
+
+00:01:14.200 --> 00:01:16.320
+où on empile l'unité suivante de l'entrée,
+
+00:01:16.320 --> 00:01:18.320
+soit l'action de réduction, le R,
+
+00:01:18.320 --> 00:01:21.060
+où on dépile notre poignée pour la remplacer par l'axiome
+
+00:01:21.060 --> 00:01:23.200
+correspondant. Et quand est-ce qu'on gagne ?
+
+00:01:23.200 --> 00:01:25.200
+Quand la pile ne contient plus que l'axiome de départ
+
+00:01:25.200 --> 00:01:27.120
+et que l'entrée est complètement vide.
+
+00:01:27.120 --> 00:01:28.800
+L'énorme avantage de cette méthode,
+
+00:01:28.800 --> 00:01:31.540
+c'est qu'elle détecte les erreurs de syntaxe de manière ultra
+
+00:01:31.540 --> 00:01:33.600
+précoce. Passons à la section 2.
+
+00:01:33.600 --> 00:01:35.600
+On va parler des contextes et des items,
+
+00:01:35.600 --> 00:01:40.030
+notre véritable arsenal théorique. On a deux approches qui s'affrontent
+
+00:01:40.030 --> 00:01:41.680
+ici pour prendre la bonne décision.
+
+00:01:41.680 --> 00:01:43.880
+D'un côté, la méthode des contextes.
+
+00:01:43.880 --> 00:01:45.520
+Elle regarde l'environnement de la règle,
+
+00:01:45.520 --> 00:01:47.640
+ce qui est déjà empilé à gauche et ce qui
+
+00:01:47.640 --> 00:01:48.720
+reste à lire à droite.
+
+00:01:48.720 --> 00:01:51.080
+Le but est de s'assurer qu'aucun contexte d'une règle ne
+
+00:01:51.080 --> 00:01:53.360
+chevauche celui d'une autre. Et de l'autre côté,
+
+00:01:53.360 --> 00:01:54.840
+on a la star des feuilles d'examen,
+
+00:01:54.840 --> 00:01:57.770
+la méthode des items. C'est cette technique qui place un
+
+00:01:57.770 --> 00:01:59.680
+petit point à l'intérieur de la règle.
+
+00:01:59.680 --> 00:02:01.910
+La logique est limpide. Tout ce qui est avant le
+
+00:02:01.910 --> 00:02:03.640
+point est déjà lu et validé.
+
+00:02:03.640 --> 00:02:04.640
+Et ce qui est après,
+
+00:02:04.640 --> 00:02:05.800
+c'est ce qu'on a dit.
+
+00:02:05.800 --> 00:02:07.220
+Dès que ce point arrive tout à la fin de
+
+00:02:07.220 --> 00:02:10.400
+la règle, BIM, ça indique formellement une réduction.
+
+00:02:10.400 --> 00:02:13.200
+En exercice, il va falloir calculer la fermeture d'un ensemble
+
+00:02:13.200 --> 00:02:15.000
+d'items LR par anthase 1.
+
+00:02:15.000 --> 00:02:16.930
+Et pour ça, il y a une boucle algorithmique à
+
+00:02:16.930 --> 00:02:19.910
+appliquer sans trembler. Dès qu'on voit le point juste devant
+
+00:02:19.910 --> 00:02:22.210
+un non-terminal, on doit ajouter toutes les règles de ce
+
+00:02:22.210 --> 00:02:24.820
+non-terminal avec le point au tout début.
+
+00:02:24.820 --> 00:02:27.240
+Mais attention, le détail qui sauve des points est là.
+
+00:02:27.240 --> 00:02:30.970
+Il faut absolument recalculer le nouveau terminal d'anticipation en utilisant
+
+00:02:30.970 --> 00:02:32.840
+l'ensemble first de ce qui suit.
+
+00:02:32.840 --> 00:02:34.630
+On répète ça, encore et encore,
+
+00:02:34.630 --> 00:02:38.400
+jusqu'à stabilisation complète. Une fois cette fermeture maîtrisée,
+
+00:02:38.400 --> 00:02:40.190
+on passe à la transition de l'automate,
+
+00:02:40.190 --> 00:02:43.970
+le fameux Gotoo. Concrètement, on rassemble tous les items où
+
+00:02:43.970 --> 00:02:46.400
+le point est juste avant un symbole X.
+
+00:02:46.400 --> 00:02:48.690
+On fait sauter ce point par deux u'le symbole et
+
+00:02:48.690 --> 00:02:51.040
+on recalcule une nouvelle fermeture.
+
+00:02:51.040 --> 00:02:54.600
+C'est exactement cette combinaison systématique qui va permettre de construire,
+
+00:02:54.600 --> 00:02:58.120
+état après état, la collection canonique complète.
+
+00:02:58.120 --> 00:03:00.360
+Ce qui nous amène à la troisième section,
+
+00:03:00.360 --> 00:03:02.040
+le cœur absolu du sujet,
+
+00:03:02.040 --> 00:03:04.520
+la table et l'algorithme d'analyse.
+
+00:03:04.520 --> 00:03:07.120
+Notre collection canonique prend maintenant vie sous la forme de
+
+00:03:07.120 --> 00:03:09.920
+cette table d'analyse. Les états deviennent les lignes.
+
+00:03:09.920 --> 00:03:11.760
+On remarque deux grandes zones.
+
+00:03:11.760 --> 00:03:14.920
+D'abord, la partie action, qui dicte le comportement face au
+
+00:03:14.920 --> 00:03:18.350
+terminaux. Un point suivi d'un terminal impose un décalage vers
+
+00:03:18.350 --> 00:03:21.020
+un nouvel état, tandis qu'un point en fin de règle
+
+00:03:21.020 --> 00:03:24.240
+impose une réduction. Ensuite, on a la zone Gotoo,
+
+00:03:24.240 --> 00:03:26.760
+qui s'occupe des transitions pour les non-terminaux.
+
+00:03:26.760 --> 00:03:29.640
+Le but ultime, obtenir une table mono-définie,
+
+00:03:29.640 --> 00:03:32.400
+c'est-à-dire avec une seule action par case.
+
+00:03:32.400 --> 00:03:34.530
+Savoir dérouler la trace d'un mot pas à pas,
+
+00:03:34.530 --> 00:03:36.600
+c'est ce qui va rapporter un maximum de points.
+
+00:03:36.600 --> 00:03:37.990
+La règle d'or pour gérer la pile,
+
+00:03:37.990 --> 00:03:39.930
+c'est l'alternance stricte. Un symbole,
+
+00:03:39.930 --> 00:03:42.400
+puis un état. Et on commence par l'état zéro.
+
+00:03:42.400 --> 00:03:43.510
+Lors d'un décalage, c'est facile,
+
+00:03:43.510 --> 00:03:45.680
+on ajoute le symbole et le nouvel état.
+
+00:03:45.680 --> 00:03:48.000
+Mais lors d'une réduction, vigilance totale.
+
+00:03:48.000 --> 00:03:50.200
+Si la règle contient n symbole,
+
+00:03:50.200 --> 00:03:52.600
+il faut dépiler deux fois n éléments.
+
+00:03:52.600 --> 00:03:54.560
+Ça purge les symboles et leurs états de la pile,
+
+00:03:54.560 --> 00:03:57.550
+pour qu'on puisse ensuite consulter la colonne Gotoo et réempiler
+
+00:03:57.550 --> 00:03:59.120
+le bon état de retour.
+
+00:03:59.120 --> 00:04:02.360
+Allez, section 4. On monte en niveau avec le SLR,
+
+00:04:02.360 --> 00:04:05.560
+le LALR et la méthode NASR.
+
+00:04:05.560 --> 00:04:07.440
+À mesure que les grammaires se complexifient,
+
+00:04:07.440 --> 00:04:11.680
+l'ambiguïté fait son apparition. Que se passe-t-il quand la table
+
+00:04:11.680 --> 00:04:13.560
+est multi-définie ? Autrement dit,
+
+00:04:13.560 --> 00:04:16.130
+c'est le moment fatidique où une même case reçoit des
+
+00:04:16.130 --> 00:04:19.210
+ordres totalement contradictoires. Ce qui fait voler en éclat le
+
+00:04:19.210 --> 00:04:23.110
+déterminisme de l'analyseur. Il est indispensable de savoir catégoriser ces
+
+00:04:23.110 --> 00:04:25.720
+conflits. Une petite astuce en or pour gagner du temps.
+
+00:04:25.720 --> 00:04:29.640
+Les conflits Gotoo-Gotoo ou décalage-décalage n'existent tout simplement pas.
+
+00:04:29.640 --> 00:04:33.360
+C'est mathématiquement impossible. Les seules véritables menaces,
+
+00:04:33.360 --> 00:04:35.520
+ce sont les conflits décalage-réduction.
+
+00:04:35.520 --> 00:04:38.480
+Quand l'automate hésite entre avancer et réduire.
+
+00:04:38.480 --> 00:04:41.760
+Et les conflits réduction-réduction. Quand deux règles différentes se terminent
+
+00:04:41.760 --> 00:04:43.890
+en même temps et se battent pour le même terminal
+
+00:04:43.890 --> 00:04:46.950
+d'anticipation. Générer des tables LR1 pur,
+
+00:04:46.950 --> 00:04:49.120
+ça prend une place monumentale.
+
+00:04:49.120 --> 00:04:53.040
+Pour alléger tout ça, on a l'alternative de l'analyse SLR1.
+
+00:04:53.040 --> 00:04:55.880
+L'astuce, c'est d'utiliser des items LR0 simples,
+
+00:04:55.880 --> 00:04:59.000
+sans anticipation. Et pour savoir où placer les réduction,
+
+00:04:59.000 --> 00:05:02.640
+on regarde simplement l'ensemble follow du non-terminal.
+
+00:05:02.640 --> 00:05:03.680
+Le gain de place est immense,
+
+00:05:03.680 --> 00:05:06.000
+oui, mais la précision en souffre lourdement.
+
+00:05:06.000 --> 00:05:09.440
+Pourquoi ? Parce que l'ensemble follow est beaucoup trop permissif.
+
+00:05:09.440 --> 00:05:12.200
+Il regarde partout sans tenir compte du contexte précis de
+
+00:05:12.200 --> 00:05:14.840
+l'état en cours. Et c'est là qu'intervient l'arme ultime pour
+
+00:05:14.840 --> 00:05:19.270
+l'examen, la méthode Nasser. Elle sert à prouver qu'une grammaire
+
+00:05:19.270 --> 00:05:23.080
+est LALR sans avoir à construire l'interminable automate LR1.
+
+00:05:23.080 --> 00:05:25.800
+Première étape, on génère la table SLR.
+
+00:05:25.800 --> 00:05:27.750
+Si elle est nette sans conflit,
+
+00:05:27.750 --> 00:05:30.420
+bingo, c'est valider LALR. Par contre,
+
+00:05:30.420 --> 00:05:33.000
+si on tombe sur un conflit réduction-réduction,
+
+00:05:33.000 --> 00:05:34.400
+le verdict est sans appel.
+
+00:05:34.400 --> 00:05:36.880
+La grammaire n'est pas LALR.
+
+00:05:36.880 --> 00:05:39.560
+Enfin, en cas de conflit décalage-réduction,
+
+00:05:39.560 --> 00:05:42.880
+il faut retracer manuellement le chemin depuis l'état zéro.
+
+00:05:42.880 --> 00:05:44.830
+Si on prouve que la réduction est de toute façon
+
+00:05:44.830 --> 00:05:46.800
+impossible dans ce contexte spécifique,
+
+00:05:46.800 --> 00:05:50.480
+le décalage l'emporte, l'ambiguïté est levé et la grammaire est
+
+00:05:50.480 --> 00:05:53.800
+validée. Section 5, la dernière ligne droite.
+
+00:05:53.800 --> 00:05:57.680
+Voici l'essentiel pour l'examen. La checkliste finale a gravé en
+
+00:05:57.680 --> 00:06:00.720
+mémoire. La hiérarchie d'inclusion est un grand classique.
+
+00:06:00.720 --> 00:06:03.230
+La puissance d'analyse, tout comme la taille de la table,
+
+00:06:03.230 --> 00:06:06.880
+augmente inexorablement. On part du LR0 basique,
+
+00:06:06.880 --> 00:06:11.800
+inclus dans le SLR1, lui-même inclus dans le LALR1,
+
+00:06:11.800 --> 00:06:14.360
+pour culminer avec le redoutable LR1.
+
+00:06:14.360 --> 00:06:15.950
+Ce qui est fascinant, c'est que le code du programme
+
+00:06:15.950 --> 00:06:18.400
+d'analyse reste strictement identique pour tous.
+
+00:06:18.400 --> 00:06:21.420
+C'est uniquement l'intelligence stockée dans la table qui fait la
+
+00:06:21.420 --> 00:06:23.310
+différence. Pour verrouiller les connaissances,
+
+00:06:23.310 --> 00:06:26.200
+voici quelques codes de triche mentaux à bien mémoriser.
+
+00:06:26.200 --> 00:06:28.780
+Numéro 1, la poignée trône toujours,
+
+00:06:28.780 --> 00:06:30.760
+sans exception, au sommet de la pile.
+
+00:06:30.760 --> 00:06:34.510
+Numéro 2, un conflit réduction-réduction avec la méthode nacer,
+
+00:06:34.510 --> 00:06:36.630
+c'est un arrêt immédiat des calculs.
+
+00:06:36.630 --> 00:06:39.180
+Numéro 3, inutile de chasser les fantômes,
+
+00:06:39.180 --> 00:06:41.560
+les conflits go-to-go-to n'existent pas.
+
+00:06:41.560 --> 00:06:43.160
+Et enfin, pour la culture informatique,
+
+00:06:43.160 --> 00:06:45.360
+il faut garder en tête que le LALR1 est le
+
+00:06:45.360 --> 00:06:48.910
+standard absolu de l'industrie, propulsant des outils professionnels mythiques,
+
+00:06:48.910 --> 00:06:53.140
+comme YACC et Bizon. Une ultime réflexion pour conclure ce
+
+00:06:53.140 --> 00:06:57.040
+décryptage. Puisque la compasité du LALR est déjà amplement suffisante
+
+00:06:57.040 --> 00:07:00.480
+pour modéliser la quasi-totalité de nos langages de programmation moderne,
+
+00:07:00.480 --> 00:07:03.670
+à quel point un langage devrait-il être volontairement ordu et
+
+00:07:03.670 --> 00:07:06.120
+ambigu pour forcer l'usage d'une table LR1,
+
+00:07:06.120 --> 00:07:09.590
+pure et monumentale ? C'est une limite théorique vraiment fascinante
+
+00:07:09.590 --> 00:07:11.680
+à explorer pour la suite des études en conception de
+
+00:07:11.680 --> 00:07:12.440
+compilateurs.

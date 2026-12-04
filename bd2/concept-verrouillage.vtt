@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.290 --> 00:00:02.700
+Allez, on t'écrit ensemble le verrouillage à deux phases pour
+
+00:00:02.700 --> 00:00:05.430
+cartonner à l'examen ici. Les verroux,
+
+00:00:05.430 --> 00:00:09.440
+les règles, l'exécution complète, les interblocages et l'essentiel pour le
+
+00:00:09.440 --> 00:00:12.490
+partiel. D'abord, on s'attaque à la base absolue de notre
+
+00:00:12.490 --> 00:00:15.800
+protocole, les fameux verroux S et X.
+
+00:00:15.800 --> 00:00:18.790
+Regardez cette matrice, les verroux partagés s'entendent bien,
+
+00:00:18.790 --> 00:00:21.400
+mais l'exclusif bloque absolument toute autre demande.
+
+00:00:21.400 --> 00:00:23.660
+En bref, S c'est pour lire,
+
+00:00:23.660 --> 00:00:27.680
+X c'est pour écrire et ça verrouille tout le reste,
+
+00:00:27.680 --> 00:00:30.650
+crucial. Allez, on passe au Règle du V2P,
+
+00:00:30.650 --> 00:00:33.920
+voici exactement les conventions à appliquer le jour J.
+
+00:00:33.920 --> 00:00:36.860
+Il y a trois phases hyper strictes à respecter pour
+
+00:00:36.860 --> 00:00:40.760
+chaque transaction, anticipation, attente puis libération.
+
+00:00:40.760 --> 00:00:45.420
+Règle n°1, prendre directement un verrou exclusif dès la première
+
+00:00:45.420 --> 00:00:46.880
+lecture, s'il y a écriture après.
+
+00:00:46.880 --> 00:00:49.580
+Deuxième Règle, si une transaction patiente,
+
+00:00:49.580 --> 00:00:53.320
+eh bien toutes ces opérations suivantes sont obligatoirement repoussées.
+
+00:00:53.320 --> 00:00:57.400
+Place à la pratique, on va exécuter un ordonnancement complet,
+
+00:00:57.400 --> 00:01:01.700
+étape par étape ensemble. On va dérouler cet ordonnancement précis,
+
+00:01:01.700 --> 00:01:05.040
+opération par opération, exactement comme sur une copie.
+
+00:01:05.040 --> 00:01:07.190
+La transaction en lit, mais va écrire ensuite,
+
+00:01:07.190 --> 00:01:09.160
+hop, elle prend tout de suite l'exclusif.
+
+00:01:09.160 --> 00:01:11.840
+Et là, la transaction 2 veut accéder,
+
+00:01:11.840 --> 00:01:15.120
+l'exclusif bloque tout, alors elle se met en attente.
+
+00:01:15.120 --> 00:01:18.730
+Attention au piège, puisque la transaction 2 attend,
+
+00:01:18.730 --> 00:01:21.720
+sa future écriture est aussi mise en pause.
+
+00:01:21.720 --> 00:01:24.450
+La transaction 1 termine enfin son écriture,
+
+00:01:24.450 --> 00:01:28.720
+valide tout ça, et libère son précieux verrou exclusif.
+
+00:01:28.720 --> 00:01:31.420
+Parfait, la transaction 2 récupère ce verrou,
+
+00:01:31.420 --> 00:01:33.590
+effectue sa lecture, puis son écriture,
+
+00:01:33.590 --> 00:01:38.120
+ordonnancement bouclet. Quatrième partie, les interbloquages et les graves d'attente.
+
+00:01:38.120 --> 00:01:39.930
+Que faire quand tout fiche complètement ?
+
+00:01:39.930 --> 00:01:44.990
+Imaginez un peu, et si deux transactions s'attendaient mutuellement pour
+
+00:01:44.990 --> 00:01:47.280
+toujours, sans jamais pouvoir avancer.
+
+00:01:47.280 --> 00:01:49.790
+C'est l'interbloquage fatal, personne n'avance,
+
+00:01:49.790 --> 00:01:53.080
+car chacun possède exactement le verrou qu'on voitait par l'autre.
+
+00:01:53.080 --> 00:01:56.000
+Pour le détecter, on modélise un grave d'attente.
+
+00:01:56.000 --> 00:01:56.990
+Si on trouve un cycle,
+
+00:01:56.990 --> 00:01:59.620
+c'est l'interbloquage assuré. La seule issue,
+
+00:01:59.620 --> 00:02:03.680
+c'est radical, il faut annuler une transaction victime pour libérer
+
+00:02:03.680 --> 00:02:06.080
+les autres. Dernière ligne droite,
+
+00:02:06.080 --> 00:02:09.710
+voici l'essentiel absolu qu'il faut vraiment garder en tête pour
+
+00:02:09.710 --> 00:02:12.350
+le partiel. Il faut mémoriser la matrice,
+
+00:02:12.350 --> 00:02:17.400
+anticiper l'exclusif, tout suspendre en attente et traquer les cycles.
+
+00:02:17.400 --> 00:02:19.190
+Ces algorithmes n'ont plus de secret,
+
+00:02:19.190 --> 00:02:21.620
+mais comment réagirait ces verrou face à une pas de
+
+00:02:21.620 --> 00:02:22.380
+matériel brutal.

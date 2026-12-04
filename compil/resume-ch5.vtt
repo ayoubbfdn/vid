@@ -1,0 +1,616 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:02.310
+Salut à tous les étudiants en Isile et bienvenue dans
+
+00:00:02.310 --> 00:00:05.140
+cette session de révision taillée sur mesure pour les examens.
+
+00:00:05.140 --> 00:00:07.060
+Zéro blabla, on va droit au but.
+
+00:00:07.060 --> 00:00:09.410
+Aujourd'hui, on s'attaque à un gros morceau du cours de
+
+00:00:09.410 --> 00:00:13.260
+compilation, j'ai nommé l'analyse syntaxique LL1 et LLK.
+
+00:00:13.260 --> 00:00:14.760
+Le but de cette explication,
+
+00:00:14.760 --> 00:00:19.020
+transforme ces concepts théoriques en une méthode d'examen absolument infaillible.
+
+00:00:19.020 --> 00:00:23.280
+Allez, c'est parti. Alors, la question qui tombe systématiquement au
+
+00:00:23.280 --> 00:00:28.460
+partiel, la voici. Comment prouver mathématiquement qu'une grammaire est LL1
+
+00:00:28.460 --> 00:00:31.180
+? Et surtout, comment dérouler son algorithme d'analyse,
+
+00:00:31.180 --> 00:00:32.660
+sans se mélanger les pinceaux dans la pile ?
+
+00:00:32.660 --> 00:00:35.160
+Eh bien, on plonge direct dans le moteur pour décortiquer
+
+00:00:35.160 --> 00:00:37.340
+toute cette mécanique. On attaque tout de suite,
+
+00:00:37.340 --> 00:00:39.140
+avec la première étape incontournable,
+
+00:00:39.140 --> 00:00:41.730
+le calcul des ensembles début et suivant,
+
+00:00:41.730 --> 00:00:44.260
+ou first et follow pour les intimes.
+
+00:00:44.260 --> 00:00:47.420
+Donc, on commence par les règles de l'ensemble first.
+
+00:00:47.420 --> 00:00:51.200
+En grosso modo, c'est l'ensemble des terminaux qui peuvent commencer
+
+00:00:51.200 --> 00:00:53.220
+à un mot dérivé. La règle de base est hyper
+
+00:00:53.220 --> 00:00:55.080
+simple. Le first d'un terminal,
+
+00:00:55.080 --> 00:00:58.780
+c'est lui-même, tout simplement. Pour un non-terminal,
+
+00:00:58.780 --> 00:01:02.560
+on fait juste l'union des firsts de ces différentes alternatives.
+
+00:01:02.560 --> 00:01:04.460
+Mais attention, là où ça se course,
+
+00:01:04.460 --> 00:01:05.320
+c'est avec le mot vide,
+
+00:01:05.320 --> 00:01:08.490
+le fameux epsilon. Epsilon, c'est un peu le fantôme de
+
+00:01:08.490 --> 00:01:11.810
+la grammaire. Si une séquence contient un non-terminal qui peut
+
+00:01:11.810 --> 00:01:14.040
+dériver epsilon, bref qui est annulable,
+
+00:01:14.040 --> 00:01:16.660
+il faut impérativement continuer à chercher vers la droite.
+
+00:01:16.660 --> 00:01:19.700
+Et retenez bien ça, epsilon n'apparaît dans le first final
+
+00:01:19.700 --> 00:01:22.480
+que si absolument tous les symboles de la séquence sont
+
+00:01:22.480 --> 00:01:24.690
+annulables. Pour rendre ça plus concret,
+
+00:01:24.690 --> 00:01:28.100
+regardons la grammaire super classique des expressions arithmétiques.
+
+00:01:28.100 --> 00:01:30.640
+En appliquant ces règles, on remarque un truc super pratique.
+
+00:01:30.640 --> 00:01:32.920
+Il faut toujours partir du bas de la grammaire et
+
+00:01:32.920 --> 00:01:35.390
+remonter. Par exemple, le first de f,
+
+00:01:35.390 --> 00:01:38.400
+c'est simplement i et l'apparentesse ouvrante.
+
+00:01:38.400 --> 00:01:40.830
+Et vu que t dérive vers f suivi de t
+
+00:01:40.830 --> 00:01:42.680
+prime, et que f n'est pas annulable,
+
+00:01:42.680 --> 00:01:45.810
+eh bien le first de t érite directement de celui
+
+00:01:45.810 --> 00:01:48.170
+de f. C'est vraiment de la propagation pure et dure
+
+00:01:48.170 --> 00:01:49.790
+une mécanique bien huilée. Ok,
+
+00:01:49.790 --> 00:01:53.280
+on passe maintenant à l'ensemble follow ou suivant.
+
+00:01:53.280 --> 00:01:56.020
+Là, on cherche les terminaux qui ont le droit d'apparaître
+
+00:01:56.020 --> 00:01:58.810
+juste après un non-terminal. Règle numéro 1,
+
+00:01:58.810 --> 00:02:01.220
+on ajoute toujours le symbole dièse de fin de chaîne
+
+00:02:01.220 --> 00:02:03.560
+au follow de l'axiome. Ensuite,
+
+00:02:03.560 --> 00:02:05.510
+si on a une règle du genre A,
+
+00:02:05.510 --> 00:02:08.490
+donne alpha, B, beta, tout le first de beta tombe
+
+00:02:08.490 --> 00:02:09.980
+direct dans le follow de B.
+
+00:02:09.980 --> 00:02:11.820
+Mais alors là, gros gérophare rouge,
+
+00:02:11.820 --> 00:02:13.400
+attention aux pièces de les amens.
+
+00:02:13.400 --> 00:02:16.380
+Epsilon n'appartient jamais, au grand jamais,
+
+00:02:16.380 --> 00:02:18.560
+un ensemble follow. C'est interdit,
+
+00:02:18.560 --> 00:02:20.900
+on le dégage systématiquement. Et pour finir,
+
+00:02:20.900 --> 00:02:22.800
+si B est à la toute fin d'une règle,
+
+00:02:22.800 --> 00:02:25.540
+il hérit tout simplement du follow de son parent A.
+
+00:02:25.540 --> 00:02:29.340
+Passons à la suite, les fameuses trois conditions LL1.
+
+00:02:29.340 --> 00:02:30.880
+C'est ici que ça se joue.
+
+00:02:30.880 --> 00:02:33.180
+Pour qu'une grammaire mérite le label LL1,
+
+00:02:33.180 --> 00:02:36.470
+chaque paire d'alternatives d'une même règle doit obligatoirement valider trois
+
+00:02:36.470 --> 00:02:38.780
+conditions très strictes. Petit 1,
+
+00:02:38.780 --> 00:02:41.640
+l'intersection de leur ensemble first doit être complètement vide.
+
+00:02:41.640 --> 00:02:43.740
+En gros, le prochain caractère lui doit imposer un choix
+
+00:02:43.740 --> 00:02:46.540
+unique, pas d'ambiguïté possible. Petit 2,
+
+00:02:46.540 --> 00:02:49.980
+les deux alternatives ne peuvent absolument pas être annulables en
+
+00:02:49.980 --> 00:02:51.560
+même temps. Et petit 3,
+
+00:02:51.560 --> 00:02:56.150
+la gestion d'Epsilon. Si l'une des alternatives peut dériver Epsilon,
+
+00:02:56.150 --> 00:02:59.240
+alors le first de l'autre alternative ne doit avoir strictement
+
+00:02:59.240 --> 00:03:02.100
+aucun point commun avec le follow du non-terminal parent.
+
+00:03:02.100 --> 00:03:04.260
+Si cette condition saute, le parser bug.
+
+00:03:04.260 --> 00:03:06.230
+Il ne saura pas s'il doit consommer l'entrée ou vous
+
+00:03:06.230 --> 00:03:08.710
+appelez le non-terminal. D'ailleurs, à l'examen,
+
+00:03:08.710 --> 00:03:10.600
+il faut repérer les pièges en un clin d'œil.
+
+00:03:10.600 --> 00:03:12.220
+Il y a des échecs automatiques.
+
+00:03:12.220 --> 00:03:13.840
+Une grammaire récursive à gauche,
+
+00:03:13.840 --> 00:03:16.440
+non factorisée ou ambigu, c'est mort d'avance.
+
+00:03:16.440 --> 00:03:18.240
+Ça ne sera jamais du LL1.
+
+00:03:18.240 --> 00:03:19.940
+Ça, c'est pour les cas évidents.
+
+00:03:19.940 --> 00:03:22.990
+De l'autre côté, prenez l'exemple du cours avec la règle
+
+00:03:22.990 --> 00:03:24.970
+S qui donne A, S,
+
+00:03:24.970 --> 00:03:27.310
+B ou A. La première condition,
+
+00:03:27.310 --> 00:03:29.340
+c'est bon. La deuxième, c'est bon.
+
+00:03:29.340 --> 00:03:32.040
+Mais vu que A peut dériver Epsilon,
+
+00:03:32.040 --> 00:03:33.740
+on regarde la condition 3.
+
+00:03:33.740 --> 00:03:35.210
+Le first de A, S,
+
+00:03:35.210 --> 00:03:37.050
+B, c'est A. Le problème,
+
+00:03:37.050 --> 00:03:38.160
+c'est que le follow de S,
+
+00:03:38.160 --> 00:03:39.340
+à cause des autres règles,
+
+00:03:39.340 --> 00:03:42.950
+contient aussi A. L'intersection n'est donc pas vide,
+
+00:03:42.950 --> 00:03:46.640
+bam, échec mathématique. La grammaire n'est pas LL1.
+
+00:03:46.640 --> 00:03:48.340
+Étape suivante et non démoindre.
+
+00:03:48.340 --> 00:03:51.640
+La construction de la table est la descente récursive.
+
+00:03:51.640 --> 00:03:55.040
+La table d'analyse, c'est véritablement le cerveau du parceur.
+
+00:03:55.040 --> 00:03:58.340
+Pour la construire, on applique un algorithme totalement mécanique.
+
+00:03:58.340 --> 00:04:00.540
+Pour chaque règle A donne alpha,
+
+00:04:00.540 --> 00:04:02.440
+on regarde le first de alpha.
+
+00:04:02.440 --> 00:04:04.040
+Et pour chaque terminal qu'on y trouve,
+
+00:04:04.040 --> 00:04:06.040
+on place la règle dans la case correspondante.
+
+00:04:06.040 --> 00:04:07.510
+C'est aussi bête que ça.
+
+00:04:07.510 --> 00:04:09.860
+Ensuite, si Epsilon est dans ce first,
+
+00:04:09.860 --> 00:04:12.330
+on prend le follow du parent A et on copie
+
+00:04:12.330 --> 00:04:14.440
+la règle sous chaque terminal de ce follow.
+
+00:04:14.440 --> 00:04:16.200
+Attention, toute case vide qui reste,
+
+00:04:16.200 --> 00:04:17.540
+c'est une erreur de syntaxe.
+
+00:04:17.540 --> 00:04:20.140
+Et le point critique, c'est que si deux règles différentes
+
+00:04:20.140 --> 00:04:21.640
+essaient de squatter la même case,
+
+00:04:21.640 --> 00:04:25.140
+c'est la preuve définitive que la grammaire n'est pas LL1.
+
+00:04:25.140 --> 00:04:26.900
+Maintenant, si on veut se passer de la table,
+
+00:04:26.900 --> 00:04:30.140
+on peut coder directement ce qu'on appelle une descente récursive.
+
+00:04:30.140 --> 00:04:31.990
+En fait, c'est le reflet exact de la table,
+
+00:04:31.990 --> 00:04:34.800
+mais en version code. Chaque non-terminal se transforme en une
+
+00:04:34.800 --> 00:04:37.080
+procédure ou une fonction à part entière.
+
+00:04:37.080 --> 00:04:39.340
+Les terminaux qu'on avait dans le first deviennent de simples
+
+00:04:39.340 --> 00:04:42.240
+conditions if, basés sur le caractère en cours de lecture.
+
+00:04:42.240 --> 00:04:44.300
+C'est super élégant. Et honnêtement,
+
+00:04:44.300 --> 00:04:45.740
+ça simplement t'en a rien de temps.
+
+00:04:45.740 --> 00:04:47.540
+Et on arrive au coeur de l'action.
+
+00:04:47.540 --> 00:04:50.640
+L'algorithme d'analyse en pleine exécution.
+
+00:04:50.640 --> 00:04:53.240
+Toute la magie de l'algorithme repose sur une pile.
+
+00:04:53.240 --> 00:04:54.640
+La mise en place est basique.
+
+00:04:54.640 --> 00:04:57.030
+On met un DS tout au fond et l'action de
+
+00:04:57.030 --> 00:04:59.840
+départ au sommet. Ensuite, c'est une boucle.
+
+00:04:59.840 --> 00:05:01.870
+On observe le sommet de la pile d'un côté et
+
+00:05:01.870 --> 00:05:04.810
+l'unité d'entrée de l'autre. Si on a un non-terminal au
+
+00:05:04.810 --> 00:05:07.540
+sommet, on cherche la bonne règle dans notre table,
+
+00:05:07.540 --> 00:05:10.120
+on le dépile et on empile la partie droite de
+
+00:05:10.120 --> 00:05:11.240
+la règle à sa place.
+
+00:05:11.240 --> 00:05:13.640
+Mais là, règle d'or incontournable.
+
+00:05:13.640 --> 00:05:16.740
+Il faut toujours, toujours empiler à l'envers.
+
+00:05:16.740 --> 00:05:19.350
+Pourquoi ? Pour que le propre symbole se retrouve tout
+
+00:05:19.350 --> 00:05:20.940
+en haut, prêt à être traité.
+
+00:05:20.940 --> 00:05:23.350
+Au final, l'analyse est un succès si on a le
+
+00:05:23.350 --> 00:05:25.070
+diaise en haut de la pile en même temps que
+
+00:05:25.070 --> 00:05:27.540
+le diaise en entrée. Pour bien visualiser le truc,
+
+00:05:27.540 --> 00:05:29.900
+faisons une petite trace concrète avec la chaîne d'entrée i
+
+00:05:29.900 --> 00:05:32.100
++ i étoile i dièse.
+
+00:05:32.100 --> 00:05:34.900
+Au départ, e est au sommet et notre entrée,
+
+00:05:34.900 --> 00:05:36.680
+c'est i. On consulte la table,
+
+00:05:36.680 --> 00:05:38.040
+elle nous dit que pour e et i,
+
+00:05:38.040 --> 00:05:40.640
+on applique e donne t e prime.
+
+00:05:40.640 --> 00:05:42.960
+Donc, on dépile e et on empile t et e
+
+00:05:42.960 --> 00:05:45.890
+prime. Mais à l'envers. Résultat,
+
+00:05:45.890 --> 00:05:48.070
+e prime va au fond et t se retrouve au
+
+00:05:48.070 --> 00:05:50.240
+sommet. On continue la boucle,
+
+00:05:50.240 --> 00:05:52.640
+t avec i, ça donne f t prime,
+
+00:05:52.640 --> 00:05:55.120
+on empile à l'envers. Ensuite,
+
+00:05:55.120 --> 00:05:57.240
+f donne i, on empile i.
+
+00:05:57.240 --> 00:06:00.280
+Et c'est là qu'on vit le moment clé de l'algorithme.
+
+00:06:00.280 --> 00:06:02.740
+Le sommet de la pile est maintenant le terminal i.
+
+00:06:02.740 --> 00:06:06.240
+Et devinez quoi ? L'entrée est aussi le terminal i.
+
+00:06:06.240 --> 00:06:08.440
+C'est le match parfait. Qu'est-ce qu'on fait ?
+
+00:06:08.440 --> 00:06:11.340
+On dit qu'on consomme ou qu'on reconnaît l'entrée.
+
+00:06:11.340 --> 00:06:13.730
+On dépile ce vi et surtout,
+
+00:06:13.730 --> 00:06:16.140
+on n'oublie pas d'avancer notre pointeur de lecture sur l'entrée.
+
+00:06:16.140 --> 00:06:18.120
+Qui passe au caractère suivant,
+
+00:06:18.120 --> 00:06:21.340
+le plus. Et voilà, la machine avance.
+
+00:06:21.340 --> 00:06:23.670
+Parfois, une unité d'avance ne suffit pas,
+
+00:06:23.670 --> 00:06:26.240
+ce qui nous amène au grammaire de type LLK.
+
+00:06:26.240 --> 00:06:28.680
+Alors, on se pose forcément cette question cruciale.
+
+00:06:28.680 --> 00:06:31.220
+Si en lisant un seul malheureux caractère,
+
+00:06:31.220 --> 00:06:33.340
+les intersections ne sont pas vides et qu'on bloque,
+
+00:06:33.340 --> 00:06:35.420
+est-ce qu'on doit jeter l'analyse descendante à la poubelle ?
+
+00:06:35.420 --> 00:06:36.840
+Eh bien non, pas du tout.
+
+00:06:36.840 --> 00:06:39.330
+On va juste tricher un peu en élargissant notre champ
+
+00:06:39.330 --> 00:06:42.440
+de vision. C'est le passage au LLK.
+
+00:06:42.440 --> 00:06:46.240
+C'est-à-dire qu'on s'autorise à regarder K unité d'avance pour trancher.
+
+00:06:46.240 --> 00:06:47.640
+Regardez cet exemple du cours.
+
+00:06:47.640 --> 00:06:50.300
+Il est super parlant. Si on essaie de calculer les
+
+00:06:50.300 --> 00:06:53.460
+firsts en regardant une seule lettre pour les alternatives B
+
+00:06:53.460 --> 00:06:56.140
+et Epsilon, on obtient B des deux côtés.
+
+00:06:56.140 --> 00:06:57.880
+C'est mort pour le LL1.
+
+00:06:57.880 --> 00:06:59.940
+Si on pousse à un préfix de longueur 2,
+
+00:06:59.940 --> 00:07:02.740
+on tombe sur la chaîne BA dans les deux camps.
+
+00:07:02.740 --> 00:07:05.240
+Encore raté, pas de LL2.
+
+00:07:05.240 --> 00:07:07.580
+Mais si on regarde avec une fenêtre de 3 lettres
+
+00:07:07.580 --> 00:07:13.140
+d'avance, là c'est magique. L'alternative B génère les séquences BA
+
+00:07:13.140 --> 00:07:17.020
+ou BBA. L'alternative Epsilon donne A à 10 ou B
+
+00:07:17.020 --> 00:07:20.940
+à 10. Les ensembles n'ont absolument plus rien d'en commun.
+
+00:07:20.940 --> 00:07:23.900
+La grammaire est sauvée. Elle est officiellement LL3,
+
+00:07:23.900 --> 00:07:25.780
+ce qui veut juste dire qu'on construit une table avec
+
+00:07:25.780 --> 00:07:27.380
+des colonnes de 3 lettres.
+
+00:07:27.380 --> 00:07:28.540
+Et pour finir cette session,
+
+00:07:28.540 --> 00:07:31.540
+voici l'essentiel absolu à retenir pour l'examen.
+
+00:07:31.540 --> 00:07:33.040
+Mettez bien ça en gras dans vos esprits.
+
+00:07:33.040 --> 00:07:34.930
+Ce sont les règles d'or pour ne pas perdre d'êtement
+
+00:07:34.930 --> 00:07:38.040
+des points. 1. Epsilon n'est jamais,
+
+00:07:38.040 --> 00:07:40.040
+au grand jamais, dans un ensemble follow.
+
+00:07:40.040 --> 00:07:42.040
+C'est l'erreur numéro 1 dans les copies.
+
+00:07:42.040 --> 00:07:45.470
+2. Si une grammaire est récurcive à gauche ou non
+
+00:07:45.470 --> 00:07:47.640
+factorisée, ne lancez même pas les calculs.
+
+00:07:47.640 --> 00:07:50.240
+Ce n'est jamais du LL1.
+
+00:07:50.240 --> 00:07:52.540
+3. Pendant l'algorithme avec la pile,
+
+00:07:52.540 --> 00:07:55.250
+on empile systématiquement la partie droite de la règle à
+
+00:07:55.250 --> 00:07:58.460
+l'envers. Et 4. Si lors du remplissage de votre table
+
+00:07:58.460 --> 00:08:00.640
+d'analyse, deux règles se battent pour la même case,
+
+00:08:00.640 --> 00:08:03.440
+on arrête tout. La grammaire n'est pas LL1.
+
+00:08:03.440 --> 00:08:05.440
+Voilà, la théorie est en place.
+
+00:08:05.440 --> 00:08:06.940
+L'algorithme n'a plus de secret.
+
+00:08:06.940 --> 00:08:08.700
+Et la mécanique de la pile est claire comme de
+
+00:08:08.700 --> 00:08:11.170
+l'eau de roche. La vraie question qui se pose maintenant,
+
+00:08:11.170 --> 00:08:13.750
+c'est... Serez-vous déroulé cette méthode infaillible,
+
+00:08:13.750 --> 00:08:16.420
+sans la moindre hésitation, face à la grammaire la plus
+
+00:08:16.420 --> 00:08:17.610
+tordu de votre prochain TD ?
+
+00:08:17.610 --> 00:08:19.640
+Eh bien, il ne reste plus qu'à pratiquer.
+
+00:08:19.640 --> 00:08:21.640
+Bonne révision à toutes et à tous.

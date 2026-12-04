@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:02.430
+Allez, on plonge direct dans cette synthèse sur la gestion
+
+00:00:02.430 --> 00:00:05.500
+des entrées sorties. Idéal pour préparer le TD et l'examen.
+
+00:00:05.500 --> 00:00:08.000
+Comment piloter un périphérique lent,
+
+00:00:08.000 --> 00:00:11.500
+sans gaspiller bêtement les précieux cycles de notre processeur ?
+
+00:00:11.500 --> 00:00:16.340
+Première mode, le Synchron. C'est l'attentative où le processeur s'occupe
+
+00:00:16.340 --> 00:00:19.000
+vraiment de tout. C'est l'initialisation.
+
+00:00:19.000 --> 00:00:21.860
+En pseudo-code, on lance le transfert d'un caractère avec la
+
+00:00:21.860 --> 00:00:24.500
+fameuse commande STC, vu en TD.
+
+00:00:24.500 --> 00:00:27.000
+Ici, place à l'instruction SFS.
+
+00:00:27.000 --> 00:00:29.190
+Le processeur boucle sur l'état,
+
+00:00:29.190 --> 00:00:32.000
+bloqué dans une attente active totalement stérile.
+
+00:00:32.000 --> 00:00:34.450
+Une fois prêt, hop, on transfert la donnée vers la
+
+00:00:34.450 --> 00:00:38.000
+mémoire avec les instructions LIA ou OTA.
+
+00:00:38.000 --> 00:00:41.000
+Bilan, le processeur est monopolisé à 100%,
+
+00:00:41.000 --> 00:00:43.600
+juste pour attendre. C'est très optimal,
+
+00:00:43.600 --> 00:00:46.000
+n'est-ce pas ? Passons en mode Asynchron,
+
+00:00:46.000 --> 00:00:50.000
+qui introduit l'interruption logicielle pour éviter ce gaspillage.
+
+00:00:50.000 --> 00:00:53.000
+On fait un enfilé pour bloquer le processus actif,
+
+00:00:53.000 --> 00:00:56.500
+puis on lance l'entrée sortie avant d'appeler l'ordonnanceur.
+
+00:00:56.500 --> 00:01:00.500
+Regardons ce LPSW. On saute direct vers l'ordonnanceur.
+
+00:01:00.500 --> 00:01:03.500
+Aucun contexte n'est restauré à cette étape précise.
+
+00:01:03.500 --> 00:01:06.000
+Ensuite, la routine RID traite la donnée,
+
+00:01:06.000 --> 00:01:09.860
+relance l'opération et finit par réveiller le processus avec un
+
+00:01:09.860 --> 00:01:14.500
+défilé. Le week, 1000 caractères lus signifie 1000 interruptions.
+
+00:01:14.500 --> 00:01:17.500
+Ça ralentit énormément l'ensemble du système.
+
+00:01:17.500 --> 00:01:20.500
+Heureusement, la troisième méthode change la donne,
+
+00:01:20.500 --> 00:01:23.500
+le mode DMA, ou accès direct à la mémoire.
+
+00:01:23.500 --> 00:01:27.180
+Le contrôleur DMA est un matériel indépendant à la mémoire
+
+00:01:27.180 --> 00:01:29.500
+grâce à ses propres registres d'adresses et compteurs.
+
+00:01:29.500 --> 00:01:33.500
+La différence est flagrante. Une interruption par caractère en asynchronous
+
+00:01:33.500 --> 00:01:36.500
+contre une seule au total avec le DMA.
+
+00:01:36.500 --> 00:01:39.500
+Pour l'initialiser, on charge le registre d'opération RHO,
+
+00:01:39.500 --> 00:01:41.520
+l'adresse RA et bien sûr,
+
+00:01:41.520 --> 00:01:45.500
+le compteur RC. La magie opère ici.
+
+00:01:45.500 --> 00:01:48.180
+La routine RID ne s'exécute qu'une seule fois quand RC
+
+00:01:48.180 --> 00:01:50.540
+atteint fin zéro. Mais alors,
+
+00:01:50.540 --> 00:01:54.240
+qui décrémente ce compteur et incrémente l'adresse pendant le transfert
+
+00:01:54.240 --> 00:01:56.200
+? Une idée de la réponse ?
+
+00:01:56.200 --> 00:02:00.500
+Le piège d'examins. C'est le matériel DMA lui-même qui s'en
+
+00:02:00.500 --> 00:02:02.500
+charge. Le processeur est totalement libéré.
+
+00:02:02.500 --> 00:02:06.190
+Synthétisons maintenant ce qu'il faut absolument retenir pour exéler à
+
+00:02:06.190 --> 00:02:08.540
+ce fameux examen ISL. Attention,
+
+00:02:08.540 --> 00:02:11.540
+le MMIO consomme des adresses et en sortie synchrone,
+
+00:02:11.540 --> 00:02:14.500
+on charge toujours la donnée avant de lancer l'opération.
+
+00:02:14.500 --> 00:02:17.500
+Ce tableau récapitule l'implication du processeur.
+
+00:02:17.500 --> 00:02:21.830
+Attente active, interruption multiple, ou une seule interruption magique avec
+
+00:02:21.830 --> 00:02:24.500
+le DMA. ULTIME défi pour conclure.
+
+00:02:24.500 --> 00:02:28.210
+Serait-il possible d'écrire le pseudo-cote parfait de la sortie synchrone
+
+00:02:28.210 --> 00:02:28.500
+? Là, tout de suite !

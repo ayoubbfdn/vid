@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.320
+Allez, on attaque directement l'analyse LR ascendante,
+
+00:00:03.320 --> 00:00:05.430
+on va tracer l'exécution pour le mot A,
+
+00:00:05.430 --> 00:00:08.940
+B, B, Diez. L'initialisation c'est simple,
+
+00:00:08.940 --> 00:00:11.360
+notre pile démarre avec l'état 0,
+
+00:00:11.360 --> 00:00:13.300
+et en entrée, on a notre mot.
+
+00:00:13.300 --> 00:00:16.360
+On lit le terminal A depuis l'état 0,
+
+00:00:16.360 --> 00:00:19.700
+la table nous dit décalage vers l'état 3.
+
+00:00:19.700 --> 00:00:22.000
+On empile A, puis 3,
+
+00:00:22.000 --> 00:00:25.280
+ensuite la lecture du B déclenche un décalage vers l'état
+
+00:00:25.280 --> 00:00:28.450
+4. Place aux réductions, on empile B et 4,
+
+00:00:28.450 --> 00:00:32.200
+et là, ça déclenche notre toute première réduction.
+
+00:00:32.200 --> 00:00:35.280
+L'action R3 nous dit de réduire la poignée avec la
+
+00:00:35.280 --> 00:00:37.900
+règle 3, ou A donne B.
+
+00:00:37.900 --> 00:00:41.270
+On dépile 2 éléments, le sommet révélé est 3,
+
+00:00:41.270 --> 00:00:44.200
+et le goto de A nous donne 8.
+
+00:00:44.200 --> 00:00:45.800
+On empile A, puis 8,
+
+00:00:45.800 --> 00:00:47.570
+en lisant le prochain B,
+
+00:00:47.570 --> 00:00:50.000
+bam, on réduit avec la règle 2.
+
+00:00:50.000 --> 00:00:51.750
+Cette règle a une longueur de 2,
+
+00:00:51.750 --> 00:00:53.400
+donc on dépile 4 éléments,
+
+00:00:53.400 --> 00:00:56.480
+le sommet redevient 0. On empile A,
+
+00:00:56.480 --> 00:00:59.340
+puis l'état 2, l'entrée est toujours B,
+
+00:00:59.340 --> 00:01:01.500
+ce qui force un décalage vers 7.
+
+00:01:01.500 --> 00:01:02.770
+On empile B et 7,
+
+00:01:02.770 --> 00:01:04.900
+il ne reste que le dias en entrée,
+
+00:01:04.900 --> 00:01:08.130
+provoquant une nouvelle réduction. Pareil,
+
+00:01:08.130 --> 00:01:11.720
+on dépile 2 éléments, le sommet est maintenant 2,
+
+00:01:11.720 --> 00:01:14.500
+et son goto pour A donne 5.
+
+00:01:14.500 --> 00:01:16.380
+On arrive à l'acceptation du mot,
+
+00:01:16.380 --> 00:01:19.730
+la réduction finale approche, vu qu'on est à la fin.
+
+00:01:19.730 --> 00:01:23.280
+Regardez la pile, l'action R1 nous dit qu'il est grand
+
+00:01:23.280 --> 00:01:25.500
+temps de réduire vers l'action S.
+
+00:01:25.500 --> 00:01:27.540
+2 symboles dans cette règle,
+
+00:01:27.540 --> 00:01:29.490
+donc on dépile 4 éléments,
+
+00:01:29.490 --> 00:01:32.500
+le goto pour S donne 1.
+
+00:01:32.500 --> 00:01:34.340
+On empile S, puis 1,
+
+00:01:34.340 --> 00:01:37.500
+la pile ne contient plus que l'action,
+
+00:01:37.500 --> 00:01:40.500
+le mot est officiellement accepté.
+
+00:01:40.500 --> 00:01:43.600
+La trace est finie, maintenant voyons l'essentiel,
+
+00:01:43.600 --> 00:01:47.540
+ce qu'il faut absolument retenir pour réussir l'examen ICL.
+
+00:01:47.540 --> 00:01:49.510
+Retenez bien cette hiérarchie de puissance d'analyse,
+
+00:01:49.510 --> 00:01:53.500
+et n'oubliez pas, LALR est vraiment le standard industriel.
+
+00:01:53.500 --> 00:01:55.140
+Avec la méthode de Nasser,
+
+00:01:55.140 --> 00:01:58.500
+un conflit réduction-réduction exclut LALR direct,
+
+00:01:58.500 --> 00:02:01.500
+le décalage-réduction demande d'analyser le chemin.
+
+00:02:01.500 --> 00:02:03.670
+Si la table SLR est mono-définie,
+
+00:02:03.670 --> 00:02:06.500
+qu'est-ce que ça garantit pour LALR1 ?

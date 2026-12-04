@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:03.760
+Allez, on attaque direct, voyons comment préparer une grammaire parfaite
+
+00:00:03.760 --> 00:00:05.280
+pour l'analyse descendante du TD2.
+
+00:00:05.280 --> 00:00:09.840
+Première étape incontournable, casser cette fameuse récursivité gauche directe.
+
+00:00:09.840 --> 00:00:12.120
+On utilise la formule avec epsilon.
+
+00:00:12.120 --> 00:00:14.630
+Un exemple, si E donne E + T,
+
+00:00:14.630 --> 00:00:17.560
+hop, on passe à T suivi de prime,
+
+00:00:17.560 --> 00:00:21.180
+blocage éliminé. Mais attention, parfois,
+
+00:00:21.180 --> 00:00:25.080
+la boucle infinie est sournoise et se cache indirectement via
+
+00:00:25.080 --> 00:00:27.140
+une autre règle. Pas de panique,
+
+00:00:27.140 --> 00:00:29.410
+on suit trois étapes mécaniques,
+
+00:00:29.410 --> 00:00:33.480
+ordonné, substitué, puis éliminé la récursivité devenue directe.
+
+00:00:33.480 --> 00:00:37.400
+En injectant simplement le premier non-terminal dans le second,
+
+00:00:37.400 --> 00:00:40.200
+paf, la récursivité directe saute aux yeux.
+
+00:00:40.200 --> 00:00:43.530
+Une fois démasquée, on applique notre bonne vieille formule standard
+
+00:00:43.530 --> 00:00:45.720
+pour obtenir un nouveau non-terminal tout propre.
+
+00:00:45.720 --> 00:00:49.160
+Dernière touche pour une analyse sans accro.
+
+00:00:49.160 --> 00:00:52.160
+Il faut absolument factoriser les préfixes communs.
+
+00:00:52.160 --> 00:00:55.450
+Super important. Typiquement, sur une condition,
+
+00:00:55.450 --> 00:00:57.190
+on factorise le fameux IF,
+
+00:00:57.190 --> 00:00:59.960
+et le ELSE bascule en règle optionnelle.
+
+00:00:59.960 --> 00:01:03.320
+Bon, récapitulons, qu'est-ce qu'il faut absolument garder en tête pour
+
+00:01:03.320 --> 00:01:04.750
+cartonner à cet examen I-CELL ?
+
+00:01:04.750 --> 00:01:08.720
+L'analyse descendante veut d'une non-récursif et du factorisé.
+
+00:01:08.720 --> 00:01:11.280
+L'ascendante exige l'absence totale d'ambiguïté.
+
+00:01:11.280 --> 00:01:15.860
+Cette grammaire finale remplit-elle vraiment toutes les conditions LL1 ?
+
+00:01:15.860 --> 00:01:16.640
+Immunité.

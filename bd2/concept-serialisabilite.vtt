@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.500
+Allez, préparation express spéciale ici pour les TD et examens,
+
+00:00:04.500 --> 00:00:07.120
+on va maîtriser la serialisabilité des ordonnances.
+
+00:00:07.120 --> 00:00:11.000
+Première partie, et c'est la base absolue,
+
+00:00:11.000 --> 00:00:14.240
+distinguer les opérations en conflit de celles qui sont permutables.
+
+00:00:14.240 --> 00:00:18.750
+C'est simple, même donner, transaction différente et au moins une
+
+00:00:18.750 --> 00:00:21.040
+écriture, alors c'est un conflit garantie.
+
+00:00:21.040 --> 00:00:27.440
+L'acture-écriture, écriture-lecture ou écriture-écriture. Un vrai conflit implique obligatoirement cette
+
+00:00:27.440 --> 00:00:30.870
+fameuse action d'écriture. A attention aux pièges classiques,
+
+00:00:30.870 --> 00:00:35.090
+l'ordre chronologique de ces opérations conflictuelles est totalement verrouillé,
+
+00:00:35.090 --> 00:00:38.300
+impossible d'y toucher. Deuxième point de cette analyse,
+
+00:00:38.300 --> 00:00:41.760
+voyons comment prouver tout ça grâce aux permutations.
+
+00:00:41.760 --> 00:00:47.880
+L'idée, c'est d'échanger progressivement les opérations adjacentes non-conflictuelles jusqu'à obtenir
+
+00:00:47.880 --> 00:00:52.730
+un ordre strictement sérieux. Prenons cet ordonnancement complètement entremêlé,
+
+00:00:52.730 --> 00:00:54.680
+typique d'un exercice de TD,
+
+00:00:54.680 --> 00:00:56.130
+on peut tout à fait le simplifier,
+
+00:00:56.130 --> 00:00:59.440
+puisque ces écritures ciblent des données totalement différentes,
+
+00:00:59.440 --> 00:01:02.240
+B et A, on les permute en toute sécurité.
+
+00:01:02.240 --> 00:01:05.990
+Et voilà, la transaction 1 s'exécute entièrement avant la 2,
+
+00:01:05.990 --> 00:01:08.800
+l'ordonnancement est donc parfaitement sérialisable.
+
+00:01:08.800 --> 00:01:12.580
+Troisième concept, c'est carrément l'outil magique pour gagner un temps
+
+00:01:12.580 --> 00:01:14.480
+précieux le jour de l'exemple,
+
+00:01:14.480 --> 00:01:16.440
+le graph. C'est très visuel,
+
+00:01:16.440 --> 00:01:18.360
+chaque conflit crée une flèche,
+
+00:01:18.360 --> 00:01:21.520
+une arrête qui part de la première transaction vers la
+
+00:01:21.520 --> 00:01:23.790
+seconde. Une fois ce graph dessiné,
+
+00:01:23.790 --> 00:01:25.580
+la question vitale à se poser est,
+
+00:01:25.580 --> 00:01:26.650
+y a-t-il un cycle ?
+
+00:01:26.650 --> 00:01:29.810
+Sans cycle, c'est gagné, c'est sérialisable,
+
+00:01:29.810 --> 00:01:31.890
+mais au moindre circuit détecté,
+
+00:01:31.890 --> 00:01:34.120
+c'est fini, ce n'est pas sérialisable.
+
+00:01:34.120 --> 00:01:37.020
+Quatrième étape, on passe à la pratique avec un exemple
+
+00:01:37.020 --> 00:01:40.360
+d'ordonnancement complet, exactement comme en TD.
+
+00:01:40.360 --> 00:01:42.880
+En analysant cette chronologie ligne par ligne,
+
+00:01:42.880 --> 00:01:46.080
+on va débusquer les conflits cachés entre les deux transactions.
+
+00:01:46.080 --> 00:01:49.510
+La toute première lecture précède l'écriture sur la même donnée
+
+00:01:49.510 --> 00:01:51.460
+A, ça crée une arrête directe,
+
+00:01:51.460 --> 00:01:54.190
+n'est ensuite nouveau conflit sur la donnée B,
+
+00:01:54.190 --> 00:01:56.760
+et ça, ça force une arrête inverse en retour.
+
+00:01:56.760 --> 00:02:00.240
+La boucle est bouclée, ce cycle prouve de manière irréfutable
+
+00:02:00.240 --> 00:02:03.080
+que cet ordonnancement n'est pas du tout sérialisable.
+
+00:02:03.080 --> 00:02:07.590
+Cinquième et dernière partie, voici le résumé absolu pour arracher
+
+00:02:07.590 --> 00:02:09.600
+un maximum d'appoint à cet examen.
+
+00:02:09.600 --> 00:02:14.110
+Conflits = écritures, on trace des arrêtes par conflit et
+
+00:02:14.110 --> 00:02:16.080
+aucun cycle ne doit apparaître.
+
+00:02:16.080 --> 00:02:19.450
+Alors défi final, est-il possible de repérer le cycle de
+
+00:02:19.450 --> 00:02:22.160
+ce piège mentalement en moins de dix secondes ?

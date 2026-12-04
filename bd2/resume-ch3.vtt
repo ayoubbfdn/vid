@@ -1,0 +1,592 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.800
+Allez, on attaque direct ce sprint de révision pour l'examen
+
+00:00:02.800 --> 00:00:04.600
+de base de données. Pas de blabla,
+
+00:00:04.600 --> 00:00:06.180
+on fonce sur le chapitre 3,
+
+00:00:06.180 --> 00:00:09.410
+les contraintes d'intégrité. L'idée, c'est d'avoir exactement ce qu'il faut
+
+00:00:09.410 --> 00:00:11.950
+en tête pour cartonner en TD et surtout à l'évaluation
+
+00:00:11.950 --> 00:00:14.350
+finale. C'est parti. On pose les bases tout de suite
+
+00:00:14.350 --> 00:00:16.120
+avec une distinction hyper importante.
+
+00:00:16.120 --> 00:00:18.600
+D'un côté, l'exactitude des données.
+
+00:00:18.600 --> 00:00:20.690
+En gros, c'est le fait que les infos collent parfaitement
+
+00:00:20.690 --> 00:00:22.200
+à la réalité à un instant T.
+
+00:00:22.200 --> 00:00:25.220
+Zéro erreur. Mais ce qui nous intéresse vraiment pour planter
+
+00:00:25.220 --> 00:00:27.640
+un système, c'est l'intégrité des données.
+
+00:00:27.640 --> 00:00:30.240
+L'intégrité, c'est la garantie absolue que cette exactitude va tenir
+
+00:00:30.240 --> 00:00:31.760
+la route dans le temps.
+
+00:00:31.760 --> 00:00:33.740
+Malgré toutes les manipulations. Et pour verrouiller ça,
+
+00:00:33.740 --> 00:00:36.000
+le gestionnaire de base de données va s'appuyer sur des
+
+00:00:36.000 --> 00:00:37.880
+règles super strictes à chaque modification.
+
+00:00:37.880 --> 00:00:39.560
+C'est ça, nos fameuses contraintes.
+
+00:00:39.560 --> 00:00:42.520
+Première partie, les principes fondamentaux.
+
+00:00:42.520 --> 00:00:45.040
+Alors, il y a une grosse division à bien retenir.
+
+00:00:45.040 --> 00:00:46.730
+On a deux grandes familles de règles,
+
+00:00:46.730 --> 00:00:48.910
+les contraintes statiques d'abord. Elles,
+
+00:00:48.910 --> 00:00:50.840
+elles checkent l'état actuel de la base.
+
+00:00:50.840 --> 00:00:52.770
+C'est simple, elles doivent être valides à chaque fois qu'on
+
+00:00:52.770 --> 00:00:54.720
+fait une pose, regarder les données.
+
+00:00:54.720 --> 00:00:57.080
+De l'autre côté, on a les contraintes dynamiques.
+
+00:00:57.080 --> 00:00:59.180
+Et là, elles s'intéressent carrément au mouvement,
+
+00:00:59.180 --> 00:01:01.840
+à la transition. On va comparer l'ancien et le nouvel
+
+00:01:01.840 --> 00:01:03.440
+état pendant une mise à jour.
+
+00:01:03.440 --> 00:01:07.350
+Le grand classique d'examen, vérifiez qu'un salaire ne peut faire
+
+00:01:07.350 --> 00:01:09.280
+augmenter ou stagner, mais jamais baisser.
+
+00:01:09.280 --> 00:01:10.840
+Ça, c'est typiquement du dynamique.
+
+00:01:10.840 --> 00:01:12.640
+Deuxième point de passage obligé,
+
+00:01:12.640 --> 00:01:14.600
+les six catégories de contraintes.
+
+00:01:14.600 --> 00:01:16.840
+Voici la grille parfaite à mémoriser.
+
+00:01:16.840 --> 00:01:19.560
+Unicité, non nul, clé primaire,
+
+00:01:19.560 --> 00:01:24.970
+domaine, intra-relation et inter-relation. La petite astuce mothécnique en or
+
+00:01:24.970 --> 00:01:26.780
+ici, c'est de capter que la clé primaire,
+
+00:01:26.780 --> 00:01:28.740
+c'est juste la fusion des deux premières,
+
+00:01:28.740 --> 00:01:30.880
+unicité plus non nul. Tout bêtement.
+
+00:01:30.880 --> 00:01:32.680
+Ça garantit l'identification d'une ligne à 100%.
+
+00:01:32.680 --> 00:01:34.610
+Le domaine lui va juste limiter les valeurs,
+
+00:01:34.610 --> 00:01:36.720
+genre imposer une année ou un format précis.
+
+00:01:36.720 --> 00:01:38.980
+Par contre, là où ça score sérieusement pour les vales,
+
+00:01:38.980 --> 00:01:41.300
+c'est sur les deux dernières catégories.
+
+00:01:41.300 --> 00:01:42.850
+On fait un focus sur l'intra-relation,
+
+00:01:42.850 --> 00:01:46.120
+c'est-à-dire les règles qui s'appliquent à l'intérieur d'une seule table.
+
+00:01:46.120 --> 00:01:48.200
+Et là, on voit bien la difficulté montée d'un cran.
+
+00:01:48.200 --> 00:01:51.020
+L'horizontale, ça reste facile. On compare des colonnes sur une
+
+00:01:51.020 --> 00:01:53.610
+même ligne. Du genre, la date de début doit forcément
+
+00:01:53.610 --> 00:01:54.920
+précéder la date de fin.
+
+00:01:54.920 --> 00:01:56.840
+La verticale, c'est l'inverse complet.
+
+00:01:56.840 --> 00:01:58.080
+On scrute une seule colonne,
+
+00:01:58.080 --> 00:01:59.800
+mais sur plein de lignes différentes.
+
+00:01:59.800 --> 00:02:01.930
+Par exemple, s'assurer qu'on a bien au moins 5 camions
+
+00:02:01.930 --> 00:02:03.920
+au total dans la table des véhicules.
+
+00:02:03.920 --> 00:02:05.560
+Et l'hybride, c'est carrément le combo.
+
+00:02:05.560 --> 00:02:08.240
+On filtre à l'horizontale et on compte à la verticale.
+
+00:02:08.240 --> 00:02:10.760
+Comme exiger au moins 3 modèles différents,
+
+00:02:10.760 --> 00:02:12.800
+mais uniquement pour la gamme SUV.
+
+00:02:12.800 --> 00:02:14.200
+La grosse différence à bien retenir,
+
+00:02:14.200 --> 00:02:16.720
+c'est qu'on passe d'une vérification sur une ligne isolée à
+
+00:02:16.720 --> 00:02:19.000
+un comptage complexe sur toute la table.
+
+00:02:19.000 --> 00:02:22.400
+Et devinez quoi ? C'est exactement cette différence de portée
+
+00:02:22.400 --> 00:02:24.120
+qui va dicter tout le code derrière.
+
+00:02:24.120 --> 00:02:27.280
+Pour l'unicité, ou les petites règles horizontales,
+
+00:02:27.280 --> 00:02:30.080
+les mots clés SQL classiques font très bien le job.
+
+00:02:30.080 --> 00:02:33.240
+Unique, primary key, ou un bon vieux check.
+
+00:02:33.240 --> 00:02:35.360
+Mais attention, le check a un énorme défaut.
+
+00:02:35.360 --> 00:02:37.750
+Il est complètement aveugle. Il ne voit que la ligne
+
+00:02:37.750 --> 00:02:39.120
+qui est en train de modifier,
+
+00:02:39.120 --> 00:02:41.520
+et rien d'autre. Donc dès qu'il faut compter des lignes
+
+00:02:41.520 --> 00:02:43.960
+pour du vertical, fouiller dans une autre table pour de
+
+00:02:43.960 --> 00:02:47.470
+l'interrelation ou comparer un avant après en dynamique,
+
+00:02:47.470 --> 00:02:50.800
+fin de la récré. On doit obligatoirement sortir l'artiller lourde.
+
+00:02:50.800 --> 00:02:53.580
+Des triggers. Eux, ils agissent comme une vraie tour de
+
+00:02:53.580 --> 00:02:57.080
+contrôle global. Troisième étape, les déclarations SQL.
+
+00:02:57.080 --> 00:02:59.680
+Au niveau du code, la règle d'or absolue pour ne
+
+00:02:59.680 --> 00:03:01.510
+pas perdre de point bêtement,
+
+00:03:01.510 --> 00:03:03.630
+c'est de toujours nommer les contraintes avec le mot clé
+
+00:03:03.630 --> 00:03:05.320
+Constraint, suivi d'un nom hyper clair.
+
+00:03:05.320 --> 00:03:07.610
+Il ne faut surtout pas laisser le système inventer un
+
+00:03:07.610 --> 00:03:10.160
+nom au hasard, sinon bon courage pour le débogage.
+
+00:03:10.160 --> 00:03:12.860
+Autre point, si une clé primaire tape sur plusieurs colonnes
+
+00:03:12.860 --> 00:03:15.140
+en même temps, on la déclare obligatoirement tout à la
+
+00:03:15.140 --> 00:03:16.220
+fin, au niveau de la table,
+
+00:03:16.220 --> 00:03:18.200
+et pas sur les colonnes individuelles.
+
+00:03:18.200 --> 00:03:20.280
+Très petit mot sur le redoutable undilit cascade.
+
+00:03:20.280 --> 00:03:22.400
+C'est une sorte de trou noir numérique.
+
+00:03:22.400 --> 00:03:24.950
+Ça supprime les enregistrements liés en cascade et ça permet
+
+00:03:24.950 --> 00:03:27.700
+de zapper d'un coup l'erreur de refus de suppression classique
+
+00:03:27.700 --> 00:03:29.720
+quand une clé étrangère bloque le passage.
+
+00:03:29.720 --> 00:03:32.680
+Attention, piège d'examens très fréquents par ici.
+
+00:03:32.680 --> 00:03:35.590
+Si on veut modifier la logique d'un check existant,
+
+00:03:35.590 --> 00:03:37.280
+comment on fait ? Spoiler,
+
+00:03:37.280 --> 00:03:40.040
+c'est strictement impossible de la modifier directement.
+
+00:03:40.040 --> 00:03:42.630
+L'astuce, c'est de la supprimer d'abord,
+
+00:03:42.630 --> 00:03:46.520
+avec un drop Constraint, pour ensuite recréer la nouvelle.
+
+00:03:46.520 --> 00:03:48.920
+A l'inverse, Disable Constraint ne casse rien.
+
+00:03:48.920 --> 00:03:50.610
+Ça met juste la règle en sourdine le temps de
+
+00:03:50.610 --> 00:03:52.280
+faire de grosses mises à jour de données,
+
+00:03:52.280 --> 00:03:53.880
+sans bousiller la structure de la table.
+
+00:03:53.880 --> 00:03:56.960
+Quatrième partie, les fondamentaux du PLSQL.
+
+00:03:56.960 --> 00:03:59.590
+Le PLSQL, c'est le langage qui va nous permettre de
+
+00:03:59.590 --> 00:04:03.510
+fabriquer ces fameux triggers. Tout fonctionne sous forme de blocs,
+
+00:04:03.510 --> 00:04:05.680
+et il y a trois zones clés à connaître par
+
+00:04:05.680 --> 00:04:07.730
+coeur. Le déclare, qu'est optionnel,
+
+00:04:07.730 --> 00:04:10.720
+pour instantier les variables et surtout les curseurs.
+
+00:04:10.720 --> 00:04:11.970
+À croire moi, les curseurs,
+
+00:04:11.970 --> 00:04:15.070
+c'est absolument vital pour pouvoir boucler sur les résultats d'une
+
+00:04:15.070 --> 00:04:16.980
+requête. Ensuite, on a le begin.
+
+00:04:16.980 --> 00:04:19.760
+Lui, il est obligatoire. C'est le cœur du réacteur,
+
+00:04:19.760 --> 00:04:21.760
+avec toute la logique, les conditions,
+
+00:04:21.760 --> 00:04:23.430
+les boucles. Et pour finir,
+
+00:04:23.430 --> 00:04:27.600
+on ferme avec exception, histoire d'intercepter les plantages proprement,
+
+00:04:27.600 --> 00:04:28.920
+au lieu de faire cracher la base.
+
+00:04:28.920 --> 00:04:31.400
+En écrivant ces scripts, on va souvent faire appel à
+
+00:04:31.400 --> 00:04:35.220
+des sous-programmes. Et là, la différence de comportement est radicale.
+
+00:04:35.220 --> 00:04:37.390
+Une procédure, ça fait son boulot,
+
+00:04:37.390 --> 00:04:41.560
+ça exécute l'action, mais ça ne renvoie absolument aucune valeur.
+
+00:04:41.560 --> 00:04:43.040
+On l'appelle juste avec ESEC.
+
+00:04:43.040 --> 00:04:45.720
+Une fonction, c'est tout l'inverse.
+
+00:04:45.720 --> 00:04:46.890
+Elle a une mission claire,
+
+00:04:46.890 --> 00:04:50.040
+retourner une valeur précise avec l'instruction return.
+
+00:04:50.040 --> 00:04:52.920
+Le gros bonus, une fonction peut carrément se glisser au
+
+00:04:52.920 --> 00:04:54.990
+milieu d'une requête SQL classique,
+
+00:04:54.990 --> 00:04:56.240
+en plein dans un select,
+
+00:04:56.240 --> 00:04:59.170
+par exemple. Cinquième point, et c'est le gros morceau du
+
+00:04:59.170 --> 00:05:02.200
+chapitre, les déclencheurs et les règles dynamiques.
+
+00:05:02.200 --> 00:05:05.020
+Alors, un trigger, qu'est-ce que c'est concrètement ?
+
+00:05:05.020 --> 00:05:08.110
+C'est un bout de code planqué directement dans la base,
+
+00:05:08.110 --> 00:05:10.640
+qui s'exécute tout seul, sans rien demander à personne,
+
+00:05:10.640 --> 00:05:12.240
+dès qu'un événement précis survient.
+
+00:05:12.240 --> 00:05:14.080
+La syntaxe tient en trois ingrédients.
+
+00:05:14.080 --> 00:05:16.640
+Le timing, est-ce que ça tourne bien fort,
+
+00:05:16.640 --> 00:05:18.270
+donc juste avant la modif,
+
+00:05:18.270 --> 00:05:21.940
+ou after, juste après. L'événement déclencheur,
+
+00:05:21.940 --> 00:05:23.690
+on essor du insert, du update,
+
+00:05:23.690 --> 00:05:26.480
+du delete, et la petite cerise sur le gâteau.
+
+00:05:26.480 --> 00:05:28.170
+On peut coller un filtre optionnel avec when,
+
+00:05:28.170 --> 00:05:29.940
+pour que le trigger ne se réveille que sous des
+
+00:05:29.940 --> 00:05:33.050
+conditions hyper spécifiques. C'est là que se joue la majorité
+
+00:05:33.050 --> 00:05:36.250
+des points. Distinguer le niveau ligne du niveau instruction,
+
+00:05:36.250 --> 00:05:38.770
+c'est vital. Un trigger, ligne par ligne,
+
+00:05:38.770 --> 00:05:40.960
+va exiger le mot-clé for each row.
+
+00:05:40.960 --> 00:05:43.060
+Il va s'exécuter pour chaque ligne touchée,
+
+00:05:43.060 --> 00:05:45.460
+et c'est le seul qui permet de jouer avec les
+
+00:05:45.460 --> 00:05:48.750
+pseudo-enregistrements old et new, histoire de bien comparer l'avant et
+
+00:05:48.750 --> 00:05:50.920
+l'après. Le trigger au niveau instruction,
+
+00:05:50.920 --> 00:05:53.800
+lui, il tourne une seule fois par roquette globale,
+
+00:05:53.800 --> 00:05:55.840
+qu'on touche une seule ligne ou deux millions d'un coup.
+
+00:05:55.840 --> 00:05:57.830
+Égours subtilité, à ce niveau-là,
+
+00:05:57.830 --> 00:05:59.880
+old et new, ça n'existe même pas.
+
+00:05:59.880 --> 00:06:02.590
+Donc on garde le niveau ligne pour inspecter chaque modification,
+
+00:06:02.590 --> 00:06:04.850
+et le niveau instruction, quand on a besoin de faire
+
+00:06:04.850 --> 00:06:07.020
+un énorme calcul global à la toute fin.
+
+00:06:07.020 --> 00:06:08.750
+Quand une donnée enfreint la loi,
+
+00:06:08.750 --> 00:06:10.290
+on sort le carton rouge,
+
+00:06:10.290 --> 00:06:13.320
+"Rays Application Error", en utilisant un petit code d'erreur sur
+
+00:06:13.320 --> 00:06:16.080
+mesure, entre -20 000 et -20 999.
+
+00:06:16.080 --> 00:06:18.640
+Mais attention au timing, c'est décisif.
+
+00:06:18.640 --> 00:06:21.050
+Si cet erreur claque dans un trigger bifort,
+
+00:06:21.050 --> 00:06:24.240
+l'opération est stoppée net, avant même de toucher le disque.
+
+00:06:24.240 --> 00:06:26.540
+Par contre, si on l'envoie depuis un after,
+
+00:06:26.540 --> 00:06:29.510
+le mal est fait, la modification est déjà dans la
+
+00:06:29.510 --> 00:06:31.240
+base. Du coup, l'erreur va obliger la base à faire
+
+00:06:31.240 --> 00:06:33.480
+complètement marche arrière, ça lance un gros rollback,
+
+00:06:33.480 --> 00:06:35.480
+qui annule absolument toute la transaction.
+
+00:06:35.480 --> 00:06:39.720
+Sixième et dernière étape, l'anti-sèche stratégique pour l'exame.
+
+00:06:39.720 --> 00:06:42.010
+Demande page blanche avec un trigger à pondre,
+
+00:06:42.010 --> 00:06:44.320
+voilà la méthode absolue en quatre temps.
+
+00:06:44.320 --> 00:06:46.860
+Étape 1, on repère quelle table et quels événements vont
+
+00:06:46.860 --> 00:06:48.770
+violer la règle métier. Hop,
+
+00:06:48.770 --> 00:06:50.370
+ça donne direct la close on,
+
+00:06:50.370 --> 00:06:52.120
+et les bons insert ou update.
+
+00:06:52.120 --> 00:06:54.440
+Étape 2, on choisit le timing.
+
+00:06:54.440 --> 00:06:56.540
+On bloque le problème en amont avec bifort,
+
+00:06:56.540 --> 00:06:58.520
+ou on fait un bilan final avec after.
+
+00:06:58.520 --> 00:07:01.960
+Étape 3, on tranche. Il faut comparer des valeurs ligne
+
+00:07:01.960 --> 00:07:03.440
+par ligne, donc on part sur row,
+
+00:07:03.440 --> 00:07:05.390
+ou on fait une grosse vérification de masse,
+
+00:07:05.390 --> 00:07:07.370
+donc statement. Et enfin, l'étape 4,
+
+00:07:07.370 --> 00:07:09.900
+on rédige la logique dans le bloc sans oublier notre
+
+00:07:09.900 --> 00:07:12.720
+fameux raise application error. En appliquant ce schéma,
+
+00:07:12.720 --> 00:07:14.280
+la syntaxe coule toute seule.
+
+00:07:14.280 --> 00:07:16.980
+On boucle ce crash course avec un grand classique qui
+
+00:07:16.980 --> 00:07:20.380
+tombe super souvent, dans un trigger déclenché par un delete,
+
+00:07:20.380 --> 00:07:24.520
+lequel des pseudo-enregistrements "old" ou "new" est disponible.
+
+00:07:24.520 --> 00:07:27.200
+Et bien uniquement "old". C'est ultra logique,
+
+00:07:27.200 --> 00:07:29.330
+puisqu'on est en train de pulvériser la donnée,
+
+00:07:29.330 --> 00:07:31.760
+et n'y a absolument aucune nouvelle valeur à proposer.
+
+00:07:31.760 --> 00:07:34.480
+D'ailleurs, ça soulève une dernière question assez fascinante.
+
+00:07:34.480 --> 00:07:37.720
+Si "new" disparaît totalement lors d'une suppression globale,
+
+00:07:37.720 --> 00:07:40.710
+comment pourrait-on imaginer un système capable d'archiver la ligne exacte
+
+00:07:40.710 --> 00:07:42.260
+juste avant sa désintégration ?
+
+00:07:42.260 --> 00:07:45.320
+Voilà une excellente réflexion pour s'assurer qu'on maîtrise vraiment toute
+
+00:07:45.320 --> 00:07:46.800
+la matière. Bonne révision.

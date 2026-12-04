@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.170 --> 00:00:01.960
+Allez, on va droit au but de pour l'examen.
+
+00:00:01.960 --> 00:00:04.350
+Décortiquons l'algorithme à deux S-tempis,
+
+00:00:04.350 --> 00:00:07.080
+et tape par étape. Trois variables clés.
+
+00:00:07.080 --> 00:00:10.160
+T-S pour la transaction, E-L pour la lecture,
+
+00:00:10.160 --> 00:00:13.840
+et E-E pour l'écriture. Règle de lecture.
+
+00:00:13.840 --> 00:00:17.200
+L'S-tempi de la transaction doit être supérieur ou égal à
+
+00:00:17.200 --> 00:00:19.710
+la dernière écriture. Pour écrire,
+
+00:00:19.710 --> 00:00:23.070
+c'est plus strict. L'S-tempi doit surpasser la dernière lecture et
+
+00:00:23.070 --> 00:00:26.720
+la dernière écriture. Résolution de tableaux itératives.
+
+00:00:26.720 --> 00:00:29.470
+Appliquons ça sur cet ordonnancement classique,
+
+00:00:29.470 --> 00:00:31.880
+un incontournable absolu pour le TD.
+
+00:00:31.880 --> 00:00:34.040
+L'état initial est super simple.
+
+00:00:34.040 --> 00:00:37.640
+Les S-tempis de lecture et d'écriture commencent toujours à zéro.
+
+00:00:37.640 --> 00:00:39.440
+La transaction 1 lit A.
+
+00:00:39.440 --> 00:00:40.760
+1 est supérieur à zéro,
+
+00:00:40.760 --> 00:00:42.440
+donc E-L passa à 1.
+
+00:00:42.440 --> 00:00:46.520
+Valider. Ensuite, la transaction 2 lit A.
+
+00:00:46.520 --> 00:00:48.060
+2 étant supérieur à zéro,
+
+00:00:48.060 --> 00:00:50.040
+l'S-tempi de lecture devient 2.
+
+00:00:50.040 --> 00:00:53.560
+La transaction 2 écrit. Elle valide les deux conditions.
+
+00:00:53.560 --> 00:00:56.480
+L'S-tempi d'écriture s'actualise donc à 2.
+
+00:00:56.480 --> 00:00:58.520
+Mais attention, ça se course.
+
+00:00:58.520 --> 00:01:00.720
+La transaction 1 tente d'écrire.
+
+00:01:00.720 --> 00:01:02.960
+Sauf que 1 est inférieur à 2.
+
+00:01:02.960 --> 00:01:05.600
+Une transaction plus jeune a déjà modifié la donnée.
+
+00:01:05.600 --> 00:01:08.560
+Résultat, c'est un échec immédiat.
+
+00:01:08.560 --> 00:01:11.400
+La conséquence directe, c'est l'abandon de la transaction 1.
+
+00:01:11.400 --> 00:01:14.320
+On ignore strictement toutes ces opérations.
+
+00:01:14.320 --> 00:01:17.660
+Que fait-on après ? On redémarre la transaction avec la
+
+00:01:17.660 --> 00:01:20.440
+prochaine S-tempi disponible, ici le 3.
+
+00:01:20.440 --> 00:01:23.560
+Théorie essentielle pour l'examen, les inconvénients.
+
+00:01:23.560 --> 00:01:26.530
+On va forcément tester la compréhension de ces limites.
+
+00:01:26.530 --> 00:01:30.450
+Retenons deux défauts majeurs. Beaucoup d'annulations en cas de conflit
+
+00:01:30.450 --> 00:01:32.680
+et le fameux risque de famine.
+
+00:01:32.680 --> 00:01:36.550
+Ultime défi. Ce dernier ordonnancement est-il sérialisable ?
+
+00:01:36.550 --> 00:01:39.000
+Tracer le graphe nous donnera la réponse définitive.

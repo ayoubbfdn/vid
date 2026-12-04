@@ -1,0 +1,457 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:02.330
+C'est parti pour notre décryptage du jour,
+
+00:00:02.330 --> 00:00:05.470
+consacré à la correction par retransmission et au contrôle de
+
+00:00:05.470 --> 00:00:08.660
+flux. Au programme, une synthèse parfaite pour assurer en TD
+
+00:00:08.660 --> 00:00:10.460
+et à l'exemple final de L3Isil.
+
+00:00:10.460 --> 00:00:13.080
+On va s'appuyer strictement sur le cours du professeur et
+
+00:00:13.080 --> 00:00:15.320
+les fameuses notations datifs. L'idée,
+
+00:00:15.320 --> 00:00:18.090
+c'est de décortiquer tout ça ensemble et tape par étape
+
+00:00:18.090 --> 00:00:20.000
+pour que ça devienne impide.
+
+00:00:20.000 --> 00:00:21.660
+Allez, on rentre tout de suite dans le vif du
+
+00:00:21.660 --> 00:00:23.690
+sujet. Au menu de cette synthèse,
+
+00:00:23.690 --> 00:00:27.130
+on a 6 étapes. D'abord la correction par retransmission,
+
+00:00:27.130 --> 00:00:29.800
+en général, ensuite on verra les 3 stratégies.
+
+00:00:29.800 --> 00:00:32.090
+L'arrêt et attente, la méthode continue,
+
+00:00:32.090 --> 00:00:34.280
+go back in, puis la répétition sélective.
+
+00:00:34.280 --> 00:00:37.020
+On enchaînera avec le contrôle de flux par fenêtre,
+
+00:00:37.020 --> 00:00:40.440
+pour finir sur l'essentiel, la vraie antissage de l'examen.
+
+00:00:40.440 --> 00:00:43.860
+Première partie donc, la correction par retransmission et notre introduction
+
+00:00:43.860 --> 00:00:46.140
+au traitement des erreurs. Alors,
+
+00:00:46.140 --> 00:00:47.520
+que dit le cours exactement ?
+
+00:00:47.520 --> 00:00:50.920
+C'est simple. Dans la correction par retransmission,
+
+00:00:50.920 --> 00:00:52.740
+le récepteur fait une seule chose,
+
+00:00:52.740 --> 00:00:55.470
+il détecte l'erreur. Il ne va surtout pas essayer de
+
+00:00:55.470 --> 00:00:57.950
+réparer le message. C'est en fait l'émetteur qui doit se
+
+00:00:57.950 --> 00:01:00.000
+débrouiller pour renvoyer le bloc corrompu.
+
+00:01:00.000 --> 00:01:02.390
+Il ne faut vraiment pas confondre ça avec la correction
+
+00:01:02.390 --> 00:01:05.200
+automatique, où le récepteur répart tout seul comme un grand.
+
+00:01:05.200 --> 00:01:07.530
+Non, ici, on compte totalement sur le fait de retransmettre
+
+00:01:07.530 --> 00:01:10.800
+l'information. Voici un tableau hyper important.
+
+00:01:10.800 --> 00:01:12.800
+C'est littéralement la matrice du cours,
+
+00:01:12.800 --> 00:01:14.840
+qui résume nos 3 grandes stratégies.
+
+00:01:14.840 --> 00:01:18.280
+C'est vraiment le truc à mémoriser par coeur pour l'examen.
+
+00:01:18.280 --> 00:01:21.400
+On y voit clairement comment l'émetteur se comporte au moment
+
+00:01:21.400 --> 00:01:23.910
+de l'envoi et surtout comment il réagit quand il se
+
+00:01:23.910 --> 00:01:25.930
+prend un accusé négatif pour un bloc précis,
+
+00:01:25.930 --> 00:01:29.320
+qu'on appelle J. On va regarder chacune de ces méthodes
+
+00:01:29.320 --> 00:01:31.510
+de plus près. Deuxième point au programme,
+
+00:01:31.510 --> 00:01:32.910
+la stratégie d'arrêt et attente,
+
+00:01:32.910 --> 00:01:35.160
+aussi connue sous le nom de stop and wait.
+
+00:01:35.160 --> 00:01:37.230
+Bon, comment ça marche concrètement ?
+
+00:01:37.230 --> 00:01:38.880
+Imaginons un peu la scène.
+
+00:01:38.880 --> 00:01:41.040
+L'émetteur envoie son fameux bloc I.
+
+00:01:41.040 --> 00:01:44.400
+Et là, il s'arrête. Il ne fait plus rien.
+
+00:01:44.400 --> 00:01:46.540
+Il attend. Et si ce bloc I se perd en
+
+00:01:46.540 --> 00:01:49.360
+chemin, eh bien le récepteur ne reçoit rien du tout.
+
+00:01:49.360 --> 00:01:51.200
+Et donc, logiquement, il n'en voit pas d'accuser de réception.
+
+00:01:51.200 --> 00:01:54.160
+C'est là que la magie du temporisateur opère.
+
+00:01:54.160 --> 00:01:56.560
+L'émetteur a un petit compte à rebours interne.
+
+00:01:56.560 --> 00:01:58.760
+Si le temps est écoulé et aucun accusé n'est pointé
+
+00:01:58.760 --> 00:02:00.500
+à l'horizon, il se dit qu'il y a eu un
+
+00:02:00.500 --> 00:02:02.800
+souci. Et il retransmé ce même bloc I.
+
+00:02:02.800 --> 00:02:05.280
+C'est basique, c'est sûr. Mais le gros bémol,
+
+00:02:05.280 --> 00:02:08.000
+c'est que la ligne ne fait absolument rien pendant qu'on
+
+00:02:08.000 --> 00:02:10.720
+patiente. On passe à la troisième partie,
+
+00:02:10.720 --> 00:02:13.920
+la méthode continue qu'on appelle aussi go back n.
+
+00:02:13.920 --> 00:02:16.920
+Ici, changement d'ambiance. On n'attend plus.
+
+00:02:16.920 --> 00:02:18.770
+L'émetteur balance les blocs J,
+
+00:02:18.770 --> 00:02:22.460
+J+1, J+2, d'une traite. Mais imaginons que le bloc J,
+
+00:02:22.460 --> 00:02:24.200
+le tout premier, se perde.
+
+00:02:24.200 --> 00:02:27.190
+Le récepteur se rend compte et renvoie direct un accusé
+
+00:02:27.190 --> 00:02:28.650
+négatif pour J. Et là,
+
+00:02:28.650 --> 00:02:31.040
+c'est la règle stricte du go back n.
+
+00:02:31.040 --> 00:02:34.200
+L'émetteur est carrément obligé de tout retransmettre à partir de
+
+00:02:34.200 --> 00:02:36.760
+J. Oui, absolument tous les blocs.
+
+00:02:36.760 --> 00:02:39.430
+Même si J+1 et J+2 étaient arrivés à mon port,
+
+00:02:39.430 --> 00:02:42.570
+poubelle, on les renvoie. Résultat des courses ?
+
+00:02:42.570 --> 00:02:45.440
+Un gaspillage monumental de la bande passante.
+
+00:02:45.440 --> 00:02:47.770
+Ce qui nous amène logiquement à la quatrième partie,
+
+00:02:47.770 --> 00:02:51.040
+la répétition sélective, ou selective repeat.
+
+00:02:51.040 --> 00:02:53.320
+On reprend exactement la même situation.
+
+00:02:53.320 --> 00:02:56.640
+Les blocs J, J+1 et J+2 sont envoyés sans pause.
+
+00:02:56.640 --> 00:02:59.170
+Le bloc J disparaît dans la nature et un accusé
+
+00:02:59.170 --> 00:03:02.960
+négatif est envoyé. Mais regardez bien la différence cette fois-ci.
+
+00:03:02.960 --> 00:03:05.800
+L'émetteur va retransmettre uniquement le bloc J.
+
+00:03:05.800 --> 00:03:07.710
+C'est tout. Les blocs suivants,
+
+00:03:07.710 --> 00:03:09.360
+on n'y touche pas, on ne les renvoie pas.
+
+00:03:09.360 --> 00:03:11.980
+C'est quand même vachement plus malin pour économiser les ressources
+
+00:03:11.980 --> 00:03:13.400
+de notre réseau. Par contre,
+
+00:03:13.400 --> 00:03:14.800
+il n'y a pas de solution miracle.
+
+00:03:14.800 --> 00:03:17.330
+Il y a toujours un prix à payer en informatique.
+
+00:03:17.330 --> 00:03:19.890
+Certes, la répétition sélective sauve notre bande passante,
+
+00:03:19.890 --> 00:03:22.800
+mais elle demande un effort massif de l'autre côté.
+
+00:03:22.800 --> 00:03:25.400
+Le récepteur doit absolument avoir une mémoire tampon.
+
+00:03:25.400 --> 00:03:28.300
+Pourquoi ? Parce qu'il va devoir stocker les blocs J+1
+
+00:03:28.300 --> 00:03:30.440
+et J+2 en attendant de recevoir enfin le bloc J
+
+00:03:30.440 --> 00:03:33.080
+manquant pour ensuite tout remettre dans le bon ordre.
+
+00:03:33.080 --> 00:03:35.840
+C'est un compromis super important à avoir en tête.
+
+00:03:35.840 --> 00:03:39.170
+Cinquième point. On aborde le contrôle de flux par fenêtre,
+
+00:03:39.170 --> 00:03:42.420
+avec les concepts de sliding window et les fameux crédit
+
+00:03:42.420 --> 00:03:44.400
+à TF. Petite pause réflexion.
+
+00:03:44.400 --> 00:03:47.380
+C'est l'heure du fameux « vérifie-toi » qu'on retrouve dans
+
+00:03:47.380 --> 00:03:50.570
+le cours. Pourquoi, avec une numérotation modulo N,
+
+00:03:50.570 --> 00:03:54.240
+la taille de la fenêtre K doit-elle absolument être inférieure
+
+00:03:54.240 --> 00:03:55.030
+ou égale à L-1 ?
+
+00:03:55.030 --> 00:03:57.130
+Prenons une seconde pour y réfléchir,
+
+00:03:57.130 --> 00:04:00.320
+car c'est le piège classique par excellence de l'examen.
+
+00:04:00.320 --> 00:04:02.280
+Et voilà l'explication officielle du prof.
+
+00:04:02.280 --> 00:04:04.080
+Si on avait une fenêtre de taille N,
+
+00:04:04.080 --> 00:04:05.940
+donc N train d'envol en même temps,
+
+00:04:05.940 --> 00:04:09.560
+l'acquittement, NR, perdrait tout son sens.
+
+00:04:09.560 --> 00:04:11.400
+Ça créerait une ambiguïté totale.
+
+00:04:11.400 --> 00:04:13.360
+Le récepteur pourrait vouloir dire,
+
+00:04:13.360 --> 00:04:14.650
+soit que tout a été reçu,
+
+00:04:14.650 --> 00:04:17.000
+soit qu'il n'a absolument rien reçu.
+
+00:04:17.000 --> 00:04:18.700
+Et ça, à cause des compteurs qui fera un tour
+
+00:04:18.700 --> 00:04:21.280
+complet avec le modulo et retomberait sur la même valeur.
+
+00:04:21.280 --> 00:04:24.960
+Donc, bloquer un numéro en gardant K inférieure ou égale
+
+00:04:24.960 --> 00:04:28.440
+à N-1, c'est la seule façon mathématique d'éviter ce crash.
+
+00:04:28.440 --> 00:04:31.540
+D'ailleurs, posons bien la mécanique de cette fenêtre glissante avec
+
+00:04:31.540 --> 00:04:33.490
+les variables du cours. K,
+
+00:04:33.490 --> 00:04:36.620
+c'est notre crédit, c'est-à-dire le nombre maximum de trames qu'on
+
+00:04:36.620 --> 00:04:38.610
+s'autorise à envoyer en avance.
+
+00:04:38.610 --> 00:04:41.010
+Ensuite, on a la fameuse numérotation modulo N,
+
+00:04:41.010 --> 00:04:44.510
+la fenêtre à une borne inférieure qui correspond tout simplement
+
+00:04:44.510 --> 00:04:46.560
+à NR, le dernier à l'acquittement reçu.
+
+00:04:46.560 --> 00:04:49.100
+Et pour la borne supérieure,
+
+00:04:49.100 --> 00:04:53.280
+la formule, c'est NR+K-1 le tout modulo N.
+
+00:04:53.280 --> 00:04:55.680
+En gros, à chaque fois qu'un acquittement arrive,
+
+00:04:55.680 --> 00:04:58.360
+bam, les deux bornes glissent vers l'avant.
+
+00:04:58.360 --> 00:05:00.310
+Et si on regarde ça avec la lunette du contrôle
+
+00:05:00.310 --> 00:05:03.300
+de flux d'atifs, on va parler de crédit avec les
+
+00:05:03.300 --> 00:05:04.820
+lettres E et R. Le E,
+
+00:05:04.820 --> 00:05:07.020
+c'est pour l'émetteur et le R,
+
+00:05:07.020 --> 00:05:10.560
+pour le récepteur. Il y a deux grandes écoles ici.
+
+00:05:10.560 --> 00:05:12.000
+La stratégie SURE ou E = R,
+
+00:05:12.000 --> 00:05:16.320
+là on est tranquille, chaque message envoyé est mathématiquement certain
+
+00:05:16.320 --> 00:05:17.920
+de trouver une place sur le récepteur.
+
+00:05:17.920 --> 00:05:20.250
+Et puis à la stratégie OPTIMISTE,
+
+00:05:20.250 --> 00:05:22.840
+où E est strictement inférieur à R.
+
+00:05:22.840 --> 00:05:25.860
+L'émetteur tente le coup, en envoyant plus que la capacité
+
+00:05:25.860 --> 00:05:28.320
+garantie, en croisant les doigts pour que le réseau gère
+
+00:05:28.320 --> 00:05:29.680
+le flux. Mais attention là,
+
+00:05:29.680 --> 00:05:31.320
+il n'y a plus aucune garantie.
+
+00:05:31.320 --> 00:05:33.970
+Sixième et dernier étape, l'essentiel,
+
+00:05:33.970 --> 00:05:37.450
+notre anti-sèche pour l'examen. Pour cartonner le jour J,
+
+00:05:37.450 --> 00:05:39.640
+voilà ce qu'il faut graver dans sa mémoire.
+
+00:05:39.640 --> 00:05:43.070
+1. La matrice avec le comportement exact de l'émetteur pour
+
+00:05:43.070 --> 00:05:45.640
+les trois stratégies face à un bloc J perdu.
+
+00:05:45.640 --> 00:05:48.330
+2. La sacrocentre formule du modulo,
+
+00:05:48.330 --> 00:05:50.160
+k inférieur ou égal à n-1.
+
+00:05:50.160 --> 00:05:53.800
+3. Les variables d'atifs, avec le E et le R.
+
+00:05:53.800 --> 00:05:57.270
+Et surtout, on n'oublie jamais de mentionner le temporisateur.
+
+00:05:57.270 --> 00:05:59.810
+Sans ce petit chronomètre, un bloc perdu mettrait tout le
+
+00:05:59.810 --> 00:06:02.600
+réseau à l'arrêt complet, de façon définitive.
+
+00:06:02.600 --> 00:06:04.940
+Pour conclure cette synthèse, voici un petit défi mental à
+
+00:06:04.940 --> 00:06:07.880
+résoudre juste après. Imaginons que k va eu 8,
+
+00:06:07.880 --> 00:06:10.520
+dans une numérotation modulo 8.
+
+00:06:10.520 --> 00:06:13.750
+Il faut essayer de visualiser la catastrophe absolue et l'ambiguïté
+
+00:06:13.750 --> 00:06:16.680
+exact qui se produirait au moment de recevoir l'accusé n2r.
+
+00:06:16.680 --> 00:06:19.200
+Si c'est clair dans la tête et facile à expliquer,
+
+00:06:19.200 --> 00:06:21.720
+c'est que le concept est plié et maîtrisé à 100%.
+
+00:06:21.720 --> 00:06:24.390
+Sur ce, excellente révision pour les TD et bon courage
+
+00:06:24.390 --> 00:06:29.040
+pour l'examen. Sous-titres réalisés par la communauté d'Amara.org

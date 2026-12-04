@@ -1,0 +1,451 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:03.460
+Allez, on attaque directement ce décryptage consacré au fameux chapitre
+
+00:00:03.460 --> 00:00:04.800
+3 du cours de réseau.
+
+00:00:04.800 --> 00:00:07.420
+L'objectif d'aujourd'hui, c'est d'être paré pour le TD et de
+
+00:00:07.420 --> 00:00:09.300
+cartonner à l'examen de HAL3 ISIL.
+
+00:00:09.300 --> 00:00:11.370
+Pas de blabla, on va reprendre pas à pas les
+
+00:00:11.370 --> 00:00:13.800
+concepts clés de la commutation et des méthodes d'accès,
+
+00:00:13.800 --> 00:00:15.000
+et on va rendre tout ça limpide.
+
+00:00:15.000 --> 00:00:16.910
+C'est parti ! Au menu,
+
+00:00:16.910 --> 00:00:19.630
+on a 6 étapes. On démarre par la commutation de
+
+00:00:19.630 --> 00:00:22.380
+circuler de données, puis on compare les messages et les
+
+00:00:22.380 --> 00:00:25.110
+paquets. Ensuite, on verra les méthodes d'accès statiques,
+
+00:00:25.110 --> 00:00:28.820
+l'accès dynamique par élection, l'accès dynamique par compétition,
+
+00:00:28.820 --> 00:00:31.340
+pour finir sur la synthèse absolue de ce qu'il faut
+
+00:00:31.340 --> 00:00:34.570
+retenir. Première grande partie, la commutation,
+
+00:00:34.570 --> 00:00:37.250
+circuit et données. Il faut bien comprendre qu'il y a
+
+00:00:37.250 --> 00:00:39.100
+deux philosophies qui s'affrontent ici.
+
+00:00:39.100 --> 00:00:41.700
+D'un côté, on a la commutation de circuit.
+
+00:00:41.700 --> 00:00:43.800
+C'est un peu le modèle de l'ancienne téléphonie.
+
+00:00:43.800 --> 00:00:45.640
+En gros, on construit un chemin,
+
+00:00:45.640 --> 00:00:48.440
+et hop, on le réserve exclusivement pour toute la durée
+
+00:00:48.440 --> 00:00:50.290
+de la communication. De l'autre côté,
+
+00:00:50.290 --> 00:00:51.810
+c'est la commutation de données.
+
+00:00:51.810 --> 00:00:53.500
+Là, c'est beaucoup plus dynamique.
+
+00:00:53.500 --> 00:00:55.940
+Le chemin se construit, no par no.
+
+00:00:55.940 --> 00:00:57.900
+Ça veut dire que chaque no intermédiaire doit avoir la
+
+00:00:57.900 --> 00:01:01.280
+capacité de stocker l'information un instant avant de la renvoyer
+
+00:01:01.280 --> 00:01:03.180
+aux voisins suivants. Et justement,
+
+00:01:03.180 --> 00:01:05.330
+au sein de cette fameuse commutation de données,
+
+00:01:05.330 --> 00:01:06.700
+on a encore deux écoles.
+
+00:01:06.700 --> 00:01:08.910
+Soit on utilise la commutation de messages,
+
+00:01:08.910 --> 00:01:10.960
+et là, on envoie la donnée en un seul gros
+
+00:01:10.960 --> 00:01:13.130
+bloc indivisible. Le message entier,
+
+00:01:13.130 --> 00:01:16.000
+quoi. Soit on passe par la commutation de paquets.
+
+00:01:16.000 --> 00:01:17.930
+Ici, on prend le message et on le tronçonne en
+
+00:01:17.930 --> 00:01:20.480
+petits blocs de taille strictement identiques.
+
+00:01:20.480 --> 00:01:22.550
+Ces paquets sont envoyés à la queue leleux,
+
+00:01:22.550 --> 00:01:26.100
+exactement comme le fait le protocole X.25 par exemple.
+
+00:01:26.100 --> 00:01:27.500
+On passe à la section 2.
+
+00:01:27.500 --> 00:01:30.700
+La grande comparaison entre les messages et les paquets.
+
+00:01:30.700 --> 00:01:32.630
+Si on prend un diagramme datif pour un message qui
+
+00:01:32.630 --> 00:01:35.120
+ferait, disons, le trajet B,
+
+00:01:35.120 --> 00:01:37.750
+C, E puis G, eh bien le gros point noir,
+
+00:01:37.750 --> 00:01:39.860
+c'est l'attente. Avec un message complet,
+
+00:01:39.860 --> 00:01:43.340
+chaque no intermédiaire est obligé d'attendre de recevoir l'intégralité du
+
+00:01:43.340 --> 00:01:45.670
+bloc avant d'en envoyer ne serait-ce qu'une miette vers le
+
+00:01:45.670 --> 00:01:47.340
+no suivant. C'est hyper lourd.
+
+00:01:47.340 --> 00:01:49.140
+Et au final, le temps d'arrivée globale,
+
+00:01:49.140 --> 00:01:52.400
+qu'on appelle T-messages, s'allonge considérablement.
+
+00:01:52.400 --> 00:01:54.240
+Par contre, avec les paquets,
+
+00:01:54.240 --> 00:01:57.400
+la magie opère. C'est ce qu'on appelle les faits pipeline.
+
+00:01:57.400 --> 00:01:59.900
+Dès qu'un no intermédiaire reçoit le tout premier paquet,
+
+00:01:59.900 --> 00:02:01.090
+il n'attend pas la suite,
+
+00:02:01.090 --> 00:02:02.700
+il le balance direct au no suivant.
+
+00:02:02.700 --> 00:02:04.820
+Et pendant ce temps-là, le no précédent est déjà en
+
+00:02:04.820 --> 00:02:06.600
+train d'envoyer le deuxième paquet.
+
+00:02:06.600 --> 00:02:08.300
+Tout le monde bosse en parallèle.
+
+00:02:08.300 --> 00:02:10.500
+Mathématiquement, la conclusion est sans appel.
+
+00:02:10.500 --> 00:02:13.790
+Le temps de transfert par paquet est strictement inférieur au
+
+00:02:13.790 --> 00:02:15.930
+temps de transfert par message.
+
+00:02:15.930 --> 00:02:18.500
+Donc, T-paquet est inférieur à T-messages.
+
+00:02:18.500 --> 00:02:21.070
+Bon, maintenant qu'on a vu comment la donner voyage,
+
+00:02:21.070 --> 00:02:22.500
+on tombe sur un vrai casse-tête.
+
+00:02:22.500 --> 00:02:24.430
+Comment on s'y prend pour que plein de monde puisse
+
+00:02:24.430 --> 00:02:27.110
+partager la même ligne de communication physique sans que ça
+
+00:02:27.110 --> 00:02:29.270
+devienne la foire d'empoigne, et surtout,
+
+00:02:29.270 --> 00:02:30.960
+sans gaspiller la bande passante ?
+
+00:02:30.960 --> 00:02:33.460
+Ce qui nous amène à la troisième partie,
+
+00:02:33.460 --> 00:02:36.900
+les méthodes d'accès statique. La première solution,
+
+00:02:36.900 --> 00:02:40.000
+c'est le FDMA, pour l'accès multiple par répartition en fréquence.
+
+00:02:40.000 --> 00:02:42.830
+L'idée est simple. On prend la bande passante totale,
+
+00:02:42.830 --> 00:02:45.760
+et on la hache en plusieurs sous-bandes de fréquence,
+
+00:02:45.760 --> 00:02:47.800
+de BF1 jusqu'à BFN. Ensuite,
+
+00:02:47.800 --> 00:02:50.400
+on attribue de façon permanente une bande spécifique à un
+
+00:02:50.400 --> 00:02:53.260
+utilisateur. C'est un peu comme donner à chacun sa propre
+
+00:02:53.260 --> 00:02:56.150
+voie sur l'autoroute. La deuxième approche statique,
+
+00:02:56.150 --> 00:02:59.500
+c'est le TDMA, l'accès multiple par répartition dans le temps.
+
+00:02:59.500 --> 00:03:01.080
+Au lieu de découper la fréquence,
+
+00:03:01.080 --> 00:03:04.100
+on découpe le temps. On définit des petits intervalles de
+
+00:03:04.100 --> 00:03:05.540
+longueur T. Et là, attention,
+
+00:03:05.540 --> 00:03:07.740
+c'est une formule incontournable pour l'examen.
+
+00:03:07.740 --> 00:03:12.710
+L'utilisateur I obtient le droit d'émettre pendant l'intervalle à l'en-deux.
+
+00:03:12.710 --> 00:03:15.900
+I-T jusqu'à I-T. Et ça tourne en boucle.
+
+00:03:15.900 --> 00:03:18.500
+Alors oui, ces deux méthodes statiques sont super équitables,
+
+00:03:18.500 --> 00:03:20.200
+mais il y a un gros bémol.
+
+00:03:20.200 --> 00:03:21.900
+Si un utilisateur n'a rien à dire,
+
+00:03:21.900 --> 00:03:25.100
+son intervalle ou sa bande est tout bonnement gaspillée.
+
+00:03:25.100 --> 00:03:28.700
+Du coup, quatrième partie, l'accès dynamique par élection.
+
+00:03:28.700 --> 00:03:31.700
+Pour éviter ce gaspillage, on passe en mode dynamique.
+
+00:03:31.700 --> 00:03:35.130
+Le canal n'est donné que si quelqu'un n'a vraiment besoin.
+
+00:03:35.130 --> 00:03:38.300
+Première technique, la scrutation, aussi appelée polling.
+
+00:03:38.300 --> 00:03:40.500
+On interroge tout le monde dans un ordre bien précis.
+
+00:03:40.500 --> 00:03:41.750
+Pensez à l'anneau de Newell,
+
+00:03:41.750 --> 00:03:43.690
+vu en cours. Un jeton circule,
+
+00:03:43.690 --> 00:03:44.880
+et seul celui qui l'attrape,
+
+00:03:44.880 --> 00:03:45.900
+à le droit de parler.
+
+00:03:45.900 --> 00:03:49.400
+Le tout sous la surveillance d'une station-moniteur.
+
+00:03:49.400 --> 00:03:51.600
+L'autre technique, c'est la sélection.
+
+00:03:51.600 --> 00:03:53.440
+Là, c'est un algorithme central,
+
+00:03:53.440 --> 00:03:55.800
+un arbitre, qui décide qui va émettre.
+
+00:03:55.800 --> 00:03:57.720
+Ça se passe via un bus de requête pour lever
+
+00:03:57.720 --> 00:04:00.400
+la main, et un bus de données pour parler.
+
+00:04:00.400 --> 00:04:02.510
+Cinquième partie, et pas des moindres,
+
+00:04:02.510 --> 00:04:05.050
+l'accès dynamique par compétition. Alors là,
+
+00:04:05.050 --> 00:04:07.400
+on rentre dans l'évolution historique des protocoles.
+
+00:04:07.400 --> 00:04:09.970
+Qui en fait une véritable guerre contre notre pire cauchemar,
+
+00:04:09.970 --> 00:04:12.610
+la collision de données. Au tout début,
+
+00:04:12.610 --> 00:04:13.700
+il y avait à loi.
+
+00:04:13.700 --> 00:04:15.600
+La règle, on aimait quand on veut.
+
+00:04:15.600 --> 00:04:18.600
+Conséquence, un vrai carnage au niveau des collisions.
+
+00:04:18.600 --> 00:04:20.800
+Du coup, on a inventé la loi en créneau.
+
+00:04:20.800 --> 00:04:22.920
+Le temps est découpé, on ne peut tirer qu'au début
+
+00:04:22.920 --> 00:04:25.400
+d'un intervalle. Ça calme un peu le jeu.
+
+00:04:25.400 --> 00:04:27.200
+Ensuite, on est passé au CSMA.
+
+00:04:27.200 --> 00:04:29.440
+Là, on devient poli, on écoute le canal avant de
+
+00:04:29.440 --> 00:04:31.760
+parler. Ça réduit encore la casse.
+
+00:04:31.760 --> 00:04:34.800
+Et l'évolution ultime, c'est le CSMA/CD.
+
+00:04:34.800 --> 00:04:37.700
+On écoute avant, certes, mais aussi pendant qu'on parle.
+
+00:04:37.700 --> 00:04:39.900
+Si ça tape, on s'arrête net.
+
+00:04:39.900 --> 00:04:44.070
+Ce fameux CSMA/CD repose sur un petit indicateur de silence
+
+00:04:44.070 --> 00:04:46.200
+du canal, qui est surveillé non-stop.
+
+00:04:46.200 --> 00:04:47.800
+Zéro, la voie est libre.
+
+00:04:47.800 --> 00:04:50.140
+Un, c'est occupé. Et il faut bien se dire que
+
+00:04:50.140 --> 00:04:52.180
+cette mécanique de précision, ce n'est pas juste de la
+
+00:04:52.180 --> 00:04:53.800
+théorie abstraite pour faire joli.
+
+00:04:53.800 --> 00:04:56.200
+C'est carrément le moteur des réseaux locaux mondiaux.
+
+00:04:56.200 --> 00:04:58.800
+C'est la base de la norme éternette 802.3.
+
+00:04:58.800 --> 00:05:01.840
+Rien que ça. On arrive à la sixième et dernière
+
+00:05:01.840 --> 00:05:05.850
+partie, l'essentiel pour l'examen. C'est le moment de bien retenir
+
+00:05:05.850 --> 00:05:08.350
+tout ça pour cartonner. Il faut avoir parfaitement en tête
+
+00:05:08.350 --> 00:05:11.000
+la distinction entre le circuit réservé de bout en bout
+
+00:05:11.000 --> 00:05:13.400
+et la donnée qui avance de noeux en noeux.
+
+00:05:13.400 --> 00:05:14.980
+Il faut maîtriser l'effet pipeline,
+
+00:05:14.980 --> 00:05:16.730
+qui prouve que les paquets vont plus vite que les
+
+00:05:16.730 --> 00:05:20.430
+messages entiers. Côté formule, on oublie surtout pas l'intervalle "croché,
+
+00:05:20.430 --> 00:05:22.400
+i moins un, t, 2 points,
+
+00:05:22.400 --> 00:05:26.150
+i, t" du TDMA. On sait différencier l'élection par jeton,
+
+00:05:26.150 --> 00:05:28.240
+de la sélection par arbitre.
+
+00:05:28.240 --> 00:05:31.090
+Et enfin, on connaît par cœur l'évolution des protocoles par
+
+00:05:31.090 --> 00:05:36.930
+compétition. Aloha, puis Crénaux, puis CSMA jusqu'au triomphe d'éternet avec
+
+00:05:36.930 --> 00:05:38.830
+le CSMA/CD. Si on maîtrise ça,
+
+00:05:38.830 --> 00:05:40.800
+l'examen, c'est dans la poche.
+
+00:05:40.800 --> 00:05:43.050
+Pour refermer ce décryptage, on peut se poser une petite
+
+00:05:43.050 --> 00:05:45.840
+question de fond. Le CSMA/CD gère d'une main de maître
+
+00:05:45.840 --> 00:05:48.400
+les collisions d'aujourd'hui, c'est un fait.
+
+00:05:48.400 --> 00:05:50.650
+Mais quand on voit arriver les réseaux purement optiques de
+
+00:05:50.650 --> 00:05:52.800
+demain, avec des débis absolument délirants,
+
+00:05:52.800 --> 00:05:55.370
+on peut légitimement se demander comment ces principes de base
+
+00:05:55.370 --> 00:05:57.240
+vont devoir muter pour suivre le rythme.
+
+00:05:57.240 --> 00:05:58.880
+Ça laisse de quoi gamberger un peu avant le prochain
+
+00:05:58.880 --> 00:05:59.200
+cours.
