@@ -1,0 +1,454 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.190
+Alors le modèle conceptuel des traitements,
+
+00:00:02.190 --> 00:00:04.280
+le fameux MCT. Ça peut faire peur,
+
+00:00:04.280 --> 00:00:05.960
+mais aujourd'hui on va craquer le code.
+
+00:00:05.960 --> 00:00:09.080
+Bienvenue dans ce décryptage visuel spécialement conçu pour maîtriser le
+
+00:00:09.080 --> 00:00:11.640
+programme de L3 Isil. L'objectif ?
+
+00:00:11.640 --> 00:00:14.480
+Sécuriser le maximum de points à cette fameuse question d'examen
+
+00:00:14.480 --> 00:00:16.120
+qui vaut généralement 7 points.
+
+00:00:16.120 --> 00:00:19.240
+On va décortiquer la logique exacte du cours du professeur
+
+00:00:19.240 --> 00:00:21.800
+et surtout, esquiver les pièges classiques dans lesquels tout le
+
+00:00:21.800 --> 00:00:23.670
+monde tombe. C'est parti ?
+
+00:00:23.670 --> 00:00:26.870
+Au menu d'aujourd'hui, on commence par les éléments clés du
+
+00:00:26.870 --> 00:00:30.480
+MCT. On enchaîne avec les quatre règles de construction incontournables,
+
+00:00:30.480 --> 00:00:32.560
+on voit le fameux test de découpage,
+
+00:00:32.560 --> 00:00:34.920
+on applique tout ça sur un exemple complet pas à
+
+00:00:34.920 --> 00:00:37.670
+pas, et on termine par une petite checklist de survie
+
+00:00:37.670 --> 00:00:40.880
+pour l'examen. On attaque tout de suite avec notre première
+
+00:00:40.880 --> 00:00:42.450
+partie, les éléments clés du MCT,
+
+00:00:42.450 --> 00:00:44.520
+histoire de bien poser les bases.
+
+00:00:44.520 --> 00:00:45.920
+Avant de dessiner au quoi que ce soit,
+
+00:00:45.920 --> 00:00:47.680
+il faut comprendre l'essence du modèle.
+
+00:00:47.680 --> 00:00:49.280
+Le cours est hyper clair là-dessus.
+
+00:00:49.280 --> 00:00:52.680
+Le MCT décrit les activités de l'organisation en répondant à
+
+00:00:52.680 --> 00:00:54.520
+une seule et unique question.
+
+00:00:54.520 --> 00:00:57.050
+Quoi ? Qu'est-ce qui est fait en réaction à un
+
+00:00:57.050 --> 00:00:58.840
+événement donné ? C'est tout.
+
+00:00:58.840 --> 00:01:00.360
+On oublie complètement le qui,
+
+00:01:00.360 --> 00:01:02.640
+le où, le quand ou le comment.
+
+00:01:02.640 --> 00:01:06.040
+Le focus est centré à 100% sur la réaction pure.
+
+00:01:06.040 --> 00:01:09.020
+Et bim ! On arrive directement sur le premier gros
+
+00:01:09.020 --> 00:01:10.910
+piège de l'examen. Dans un MCT,
+
+00:01:10.910 --> 00:01:13.880
+on dessine toujours et uniquement les acteurs externes.
+
+00:01:13.880 --> 00:01:16.040
+Un étudiant, un ministère, un fournisseur,
+
+00:01:16.040 --> 00:01:17.930
+oui. Mais les acteurs internes,
+
+00:01:17.930 --> 00:01:20.040
+comme le service de la scolarité ou un secrétariat,
+
+00:01:20.040 --> 00:01:23.080
+jamais. C'est absolument interdit sur le schéma.
+
+00:01:23.080 --> 00:01:24.970
+Le MCT se moque de savoir qui fait le travail
+
+00:01:24.970 --> 00:01:26.800
+en interne. Ça, c'est le boulot du mot,
+
+00:01:26.800 --> 00:01:29.840
+le modèle organisationnel. Dessiner un acteur interne ici,
+
+00:01:29.840 --> 00:01:31.560
+c'est la perte de points insurés.
+
+00:01:31.560 --> 00:01:33.320
+Bon, qu'est-ce qui réveille notre système ?
+
+00:01:33.320 --> 00:01:36.240
+Ce sont les événements. Il y en a trois types,
+
+00:01:36.240 --> 00:01:38.400
+pas un de plus. L'événement externe,
+
+00:01:38.400 --> 00:01:39.920
+qui vient d'un acteur externe,
+
+00:01:39.920 --> 00:01:42.040
+logique, comme l'arrivée d'un dossier.
+
+00:01:42.040 --> 00:01:45.640
+Ensuite, l'événement interne, qu'on appelle aussi événement résultat,
+
+00:01:45.640 --> 00:01:47.800
+qui générait tout à la fin d'une opération,
+
+00:01:47.800 --> 00:01:49.040
+comme un relevé de note.
+
+00:01:49.040 --> 00:01:51.010
+Et pour finir, l'événement temporel,
+
+00:01:51.010 --> 00:01:53.080
+qui frappe à une date ou une échéance très précise,
+
+00:01:53.080 --> 00:01:57.120
+genre début septembre. Ce sont vraiment ces étincelles qui déclenchent
+
+00:01:57.120 --> 00:02:00.160
+les opérations. Attention, il y a une distinction vite à
+
+00:02:00.160 --> 00:02:02.440
+la faire ici. Et c'est une erreur hyper courante.
+
+00:02:02.440 --> 00:02:06.560
+Il ne faut absolument pas confondre synchronisation et règles d'émissions.
+
+00:02:06.560 --> 00:02:08.560
+La synchronisation, c'est à l'entrée de l'opération.
+
+00:02:08.560 --> 00:02:10.560
+On vérifie juste que les événements sont bien là.
+
+00:02:10.560 --> 00:02:13.520
+Par exemple, on dit l'événement A et l'événement B sont
+
+00:02:13.520 --> 00:02:15.800
+présents. On ne regarde jamais les données.
+
+00:02:15.800 --> 00:02:17.500
+A l'inverse, les règles d'émissions,
+
+00:02:17.500 --> 00:02:19.170
+c'est à la sortie. On teste des valeurs,
+
+00:02:19.170 --> 00:02:22.070
+des conditions, genre la moyenne est supérieure ou égal à
+
+00:02:22.070 --> 00:02:24.640
+10. Mélanger les deux le jour de l'OMD,
+
+00:02:24.640 --> 00:02:27.080
+c'est fatal. Passons à notre deuxième partie,
+
+00:02:27.080 --> 00:02:29.040
+les quatre règles de construction.
+
+00:02:29.040 --> 00:02:32.200
+Ce sont des contraintes absolues non négociables.
+
+00:02:32.200 --> 00:02:35.160
+Voici les quatre règles d'or à gravé dans le marbre.
+
+00:02:35.160 --> 00:02:37.800
+1. On n'interrompt jamais une opération.
+
+00:02:37.800 --> 00:02:39.160
+Si on doit attendre un accord,
+
+00:02:39.160 --> 00:02:41.240
+on coupe tout de suite l'opération en deux.
+
+00:02:41.240 --> 00:02:44.900
+2. Si deux opérations s'enchaînent sans attendre de nouvel événement
+
+00:02:44.900 --> 00:02:47.140
+extérieur, on les fusionne. 3.
+
+00:02:47.140 --> 00:02:49.000
+Aucune action ne se répète.
+
+00:02:49.000 --> 00:02:51.410
+Si deux choses différentes déclenchent le même travail,
+
+00:02:51.410 --> 00:02:54.000
+on factorise avec une synchronisation ou...
+
+00:02:54.000 --> 00:02:55.520
+et quatre, on vient d'en parler,
+
+00:02:55.520 --> 00:02:58.120
+une synchronisation teste uniquement des événements,
+
+00:02:58.120 --> 00:03:01.160
+jamais des valeurs. Ce qui nous amène à la troisième
+
+00:03:01.160 --> 00:03:03.480
+partie, le fameux test de découpage.
+
+00:03:03.480 --> 00:03:06.200
+C'est un peu l'arme secrète de la méthode.
+
+00:03:06.200 --> 00:03:09.210
+Pour respecter cette règle sacrée de ne jamais interrompre une
+
+00:03:09.210 --> 00:03:11.840
+opération, il y a une technique imparable qu'on voit tout
+
+00:03:11.840 --> 00:03:13.780
+le temps en TD. Le prof le dit clairement,
+
+00:03:13.780 --> 00:03:14.940
+je cite, mais un slash,
+
+00:03:14.940 --> 00:03:18.610
+chaque fois que l'organisation doit attendre quelque chose qu'elle ne
+
+00:03:18.610 --> 00:03:21.530
+contrôle pas. Concrètement, le jour J face à l'énoncé,
+
+00:03:21.530 --> 00:03:23.800
+on sort son stylo, on lit la procédure et on
+
+00:03:23.800 --> 00:03:25.790
+met ce séparateur à chaque fois qu'on doit attendre un
+
+00:03:25.790 --> 00:03:28.600
+papier de l'extérieur ou une date spécifique.
+
+00:03:28.600 --> 00:03:30.080
+Et c'est là que c'est magique.
+
+00:03:30.080 --> 00:03:31.600
+Une fois le texte à chez menu,
+
+00:03:31.600 --> 00:03:33.870
+chaque bloc de texte qui se retrouve coincé entre deux
+
+00:03:33.870 --> 00:03:37.170
+slashes correspond à une seule et unique opération ininterrompu sur
+
+00:03:37.170 --> 00:03:40.220
+le dessin. C'est mécanique, c'est simple et ça garantit qu'on
+
+00:03:40.220 --> 00:03:42.280
+a tout bon sur la structure du diagramme.
+
+00:03:42.280 --> 00:03:44.400
+A les quatrième partie, on met tout ça en pratique
+
+00:03:44.400 --> 00:03:47.040
+avec un exemple complet, pas à pas.
+
+00:03:47.040 --> 00:03:49.780
+La méthode est ultrassistématique. Étape 1,
+
+00:03:49.780 --> 00:03:52.040
+listez les acteurs et les événements.
+
+00:03:52.040 --> 00:03:55.160
+Étape 2, sortir le test du slash sur le texte.
+
+00:03:55.160 --> 00:03:57.800
+Étape 3, définir ce qui se passe dans chaque bloc,
+
+00:03:57.800 --> 00:03:59.870
+les fameuses actions. Et étape 4,
+
+00:03:59.870 --> 00:04:02.560
+on dessine en respectant nos quatre règles.
+
+00:04:02.560 --> 00:04:05.880
+Prenons le cas classique de l'inscription vu en travaux dirigés.
+
+00:04:05.880 --> 00:04:07.960
+Tout commence avec nos déclencheurs.
+
+00:04:07.960 --> 00:04:09.520
+On dessine notre acteur externe,
+
+00:04:09.520 --> 00:04:12.960
+l'étudiant, qui envoie son événement arrivé d'un dossier.
+
+00:04:12.960 --> 00:04:15.160
+Mais l'énoncé nous dit que ça se passe en septembre.
+
+00:04:15.160 --> 00:04:18.080
+Hop, on rajoute un événement temporel début septembre.
+
+00:04:18.080 --> 00:04:21.030
+Et ces deux événements, on les relie avec une synchronisation
+
+00:04:21.030 --> 00:04:24.020
+et pourquoi ? Parce que la machine ne démarrera que
+
+00:04:24.020 --> 00:04:26.080
+si on a le dossier et qu'on est en septembre.
+
+00:04:26.080 --> 00:04:28.000
+C'est du tout ou rien.
+
+00:04:28.000 --> 00:04:30.870
+La porte s'ouvre, on plonge dans l'opération numéro 1,
+
+00:04:30.870 --> 00:04:33.580
+qu'on va appeler inscription. Il se passe quoi là-dedans ?
+
+00:04:33.580 --> 00:04:35.960
+On vérifie le dossier, on cherche l'étudiant,
+
+00:04:35.960 --> 00:04:38.250
+on met à jour ses infos ou on l'insère dans
+
+00:04:38.250 --> 00:04:39.900
+la base. Le point crucial ici,
+
+00:04:39.900 --> 00:04:42.440
+c'est que toutes ces actions s'enchaînent non de stop,
+
+00:04:42.440 --> 00:04:44.390
+sans jamais s'arrêter pour attendre quoi que ce soit de
+
+00:04:44.390 --> 00:04:46.720
+l'extérieur. C'est un bloc parfait,
+
+00:04:46.720 --> 00:04:50.070
+fluide et ultra rapide. L'opération se termine et il est
+
+00:04:50.070 --> 00:04:52.360
+temps d'en sortir grâce aux règles d'émission.
+
+00:04:52.360 --> 00:04:54.760
+C'est ici qu'on teste enfin nos conditions.
+
+00:04:54.760 --> 00:04:57.120
+Si la condition dossier complet est vraie,
+
+00:04:57.120 --> 00:05:00.000
+on crache l'événement résultat étudiant inscrit.
+
+00:05:00.000 --> 00:05:02.360
+Par contre, si c'est dossier incomplet,
+
+00:05:02.360 --> 00:05:05.040
+l'opération sort le résultat dossier refusé.
+
+00:05:05.040 --> 00:05:08.040
+Ces événements internes repartent bien sagement vers l'acteur externe et
+
+00:05:08.040 --> 00:05:10.480
+on a bouclé notre flux avec succès.
+
+00:05:10.480 --> 00:05:12.640
+Dernière étape, la partie 5,
+
+00:05:12.640 --> 00:05:15.760
+la checklist pour l'examen. Comment être sûr d'avoir ces 7
+
+00:05:15.760 --> 00:05:17.530
+points ? Avant de rendre la copie,
+
+00:05:17.530 --> 00:05:19.280
+on se pose et on vérifie.
+
+00:05:19.280 --> 00:05:20.980
+Est-ce qu'on a dessiné un acteur interne ?
+
+00:05:20.980 --> 00:05:22.950
+Si oui, on gomme tout de suite,
+
+00:05:22.950 --> 00:05:25.570
+c'est interdit. Est-ce qu'on a bien mis nos slashes pour
+
+00:05:25.570 --> 00:05:26.540
+gérer les temps d'attente ?
+
+00:05:26.540 --> 00:05:29.800
+Est-ce que la synchronisation en haut des boîtes utilise seulement
+
+00:05:29.800 --> 00:05:31.250
+des « et » ou des « ou » sans
+
+00:05:31.250 --> 00:05:33.810
+parler de données ? Et est-ce que les règles d'émission,
+
+00:05:33.810 --> 00:05:36.640
+en bas, testent bien les valeurs pour générer les résultats
+
+00:05:36.640 --> 00:05:37.680
+? Si on a tout ça,
+
+00:05:37.680 --> 00:05:39.720
+le schéma est en béton armé.
+
+00:05:39.720 --> 00:05:41.400
+Au final, tout l'art du MCT,
+
+00:05:41.400 --> 00:05:44.000
+c'est d'analyser un texte à froid et de séparer le
+
+00:05:44.000 --> 00:05:44.810
+« quoi » du « qui ».
+
+00:05:44.810 --> 00:05:47.520
+La théorie est stricte, mais la méthode du découpage est
+
+00:05:47.520 --> 00:05:50.720
+vraiment redoutable d'efficacité. Il n'y a plus qu'à s'entraîner sur
+
+00:05:50.720 --> 00:05:53.190
+les prochains exos de TD pour transformer ça en pure
+
+00:05:53.190 --> 00:05:56.080
+réflexe. Alors, est-on prêt à dégainer le test du slash
+
+00:05:56.080 --> 00:05:58.170
+et à rafler tous les points au prochain OMD ?
+
+00:05:58.170 --> 00:05:59.720
+Excellente modélisation à tous !

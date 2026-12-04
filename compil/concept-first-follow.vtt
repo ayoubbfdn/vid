@@ -1,0 +1,433 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:02.600
+Salut à tous et bienvenue dans cette session de révision
+
+00:00:02.600 --> 00:00:05.860
+spéciale. Aujourd'hui, on s'attaque à un gros morceau pour votre
+
+00:00:05.860 --> 00:00:08.000
+TD et l'examen d'ISIL en L3.
+
+00:00:08.000 --> 00:00:12.000
+Métriser étape par étape le calcul des ensembles début 1
+
+00:00:12.000 --> 00:00:14.840
+et suivant 1 pour l'analyse LL1.
+
+00:00:14.840 --> 00:00:17.560
+L'idée, c'est vraiment de reprendre la méthode stricte du prof
+
+00:00:17.560 --> 00:00:19.480
+pour vous assurer un sans-fraude le jour J.
+
+00:00:19.480 --> 00:00:22.680
+Allez, on s'y met. Au programme d'aujourd'hui,
+
+00:00:22.680 --> 00:00:24.120
+on fait un petit rappel des règles,
+
+00:00:24.120 --> 00:00:26.000
+on pose notre grammaire des expansions,
+
+00:00:26.000 --> 00:00:27.720
+on calcule les ensembles début,
+
+00:00:27.720 --> 00:00:30.510
+puis les ensembles suivants, et on termine avec les astuces
+
+00:00:30.510 --> 00:00:32.720
+incontournables pour cartonner à l'examen.
+
+00:00:32.720 --> 00:00:34.860
+On commence tout de suite avec notre première partie,
+
+00:00:34.860 --> 00:00:37.920
+les règles pour les ensembles début et suivant.
+
+00:00:37.920 --> 00:00:40.800
+Alors, l'ensemble début 1 ou first,
+
+00:00:40.800 --> 00:00:42.440
+qu'est-ce que c'est ? En gros,
+
+00:00:42.440 --> 00:00:45.350
+ça regroupe uniquement les symboles terminaux qui peuvent commencer une
+
+00:00:45.350 --> 00:00:49.680
+séquence dérivée. Son job, c'est d'identifier précisément quel caractère lance
+
+00:00:49.680 --> 00:00:52.360
+la machine. Et attention, détail super important,
+
+00:00:52.360 --> 00:00:54.880
+si votre non-terminal peut dériver vers le mau-vide,
+
+00:00:54.880 --> 00:00:58.950
+le fameux epsilon, eh bien il faut absolument l'incluer dedans.
+
+00:00:58.950 --> 00:01:01.480
+Pour l'ensemble suivant 1, ou follow,
+
+00:01:01.480 --> 00:01:04.160
+c'est une autre histoire. Il y a une règle d'or
+
+00:01:04.160 --> 00:01:06.810
+absolue ici, epsilon n'y est jamais,
+
+00:01:06.810 --> 00:01:09.360
+au grand jamais autorisé, pas d'exception.
+
+00:01:09.360 --> 00:01:12.140
+Par contre, cet ensemble a le droit d'accueillir un symbole
+
+00:01:12.140 --> 00:01:14.420
+un peu spécial. Le marqueur de fin de chaîne,
+
+00:01:14.420 --> 00:01:16.930
+le fameux dièse, qui indique qu'on est bien arrivé au
+
+00:01:16.930 --> 00:01:18.960
+bout. Passons à la deuxième partie,
+
+00:01:18.960 --> 00:01:22.280
+et regardons la grammaire des expressions qu'on va utiliser aujourd'hui.
+
+00:01:22.280 --> 00:01:25.200
+Voilà une grammaire classique d'expression arithmétique.
+
+00:01:25.200 --> 00:01:27.520
+Elle est d'ailleurs déjà sans récursivité à gauche,
+
+00:01:27.520 --> 00:01:29.390
+ce qui est parfait. Mais attention,
+
+00:01:29.390 --> 00:01:32.400
+l'étape absolument critique avant de calculer quoi que ce soit,
+
+00:01:32.400 --> 00:01:35.680
+c'est d'ajouter le marqueur de fin à notre axiom E.
+
+00:01:35.680 --> 00:01:38.400
+Du coup, on ajoute une nouvelle règle tout en haut,
+
+00:01:38.400 --> 00:01:41.920
+Z donne E, suivi du dièse.
+
+00:01:41.920 --> 00:01:44.950
+Sans cette petite astuce, tout votre calcul des suivants sera
+
+00:01:44.950 --> 00:01:48.250
+complètement fossé. Troisième partie, on passe à la pratique,
+
+00:01:48.250 --> 00:01:51.120
+le calcul des ensembles, début.
+
+00:01:51.120 --> 00:01:52.920
+La stratégie la plus efficace ici,
+
+00:01:52.920 --> 00:01:55.710
+la vraie règle d'or, c'est de commencer par les non-terminaux
+
+00:01:55.710 --> 00:01:57.360
+qui sont tout en bas de la grammaire,
+
+00:01:57.360 --> 00:02:01.200
+comme F, et de remonter tranquillement vers l'axiom E.
+
+00:02:01.200 --> 00:02:03.920
+Ça permet d'en ai calcul superfluide et d'éviter de se
+
+00:02:03.920 --> 00:02:05.280
+faire des neaux au cerveau.
+
+00:02:05.280 --> 00:02:08.080
+Donc, on démarre par les symboles F et T'.
+
+00:02:08.080 --> 00:02:09.520
+Si on regarde la règle de F,
+
+00:02:09.520 --> 00:02:11.600
+elle commence soit par le terminal I,
+
+00:02:11.600 --> 00:02:13.240
+soit par une planthèse ouvrante,
+
+00:02:13.240 --> 00:02:15.110
+c'est direct. Pour T' pareil,
+
+00:02:15.110 --> 00:02:18.010
+ça commence soit par l'étoile de la multiplication,
+
+00:02:18.010 --> 00:02:21.360
+soit par epsilon. C'est une lecture directe de la grammaire,
+
+00:02:21.360 --> 00:02:23.210
+zéro piège. Et là c'est magique,
+
+00:02:23.210 --> 00:02:25.850
+les résultats se propagent naturellement vers le haut.
+
+00:02:25.850 --> 00:02:27.040
+Pour trouver le début de T,
+
+00:02:27.040 --> 00:02:29.440
+on regarde sa règle, elle commence par F,
+
+00:02:29.440 --> 00:02:31.120
+comme F ne contient pas epsilon,
+
+00:02:31.120 --> 00:02:33.200
+on copie tout simplement le début de F.
+
+00:02:33.200 --> 00:02:36.080
+Boom, on a I et l'apparenteuse ouvrante.
+
+00:02:36.080 --> 00:02:38.800
+Et on applique exactement la même logique pour remonter jusqu'à
+
+00:02:38.800 --> 00:02:41.680
+E. Voilà, la première moitié du boulot est faite.
+
+00:02:41.680 --> 00:02:45.440
+Quatrième partie, on s'attaque au calcul des ensembles suivants.
+
+00:02:45.440 --> 00:02:48.420
+C'est là qu'il faut être hyper concentré sur la partie
+
+00:02:48.420 --> 00:02:51.280
+droite de vos règles. Le protocole est strict.
+
+00:02:51.280 --> 00:02:53.620
+On commence toujours par sécuriser notre action en lui collant
+
+00:02:53.620 --> 00:02:55.840
+le marqueur de fin, le dièse.
+
+00:02:55.840 --> 00:02:58.000
+Ensuite, pour trouver le suivant d'un non-terminal,
+
+00:02:58.000 --> 00:02:59.280
+c'est comme un jeu de piste.
+
+00:02:59.280 --> 00:03:01.520
+On cherche où il apparaît à droite d'une règle,
+
+00:03:01.520 --> 00:03:03.120
+on regarde ce qu'il suit juste après,
+
+00:03:03.120 --> 00:03:05.210
+et on prend le début I de cet élément,
+
+00:03:05.210 --> 00:03:08.160
+en faisant bien attention d'un exclure epsilon.
+
+00:03:08.160 --> 00:03:09.050
+Là où ça se course un peu,
+
+00:03:09.050 --> 00:03:12.000
+c'est qu'il faut maîtriser deux règles de propagation.
+
+00:03:12.000 --> 00:03:14.200
+Si votre non-terminal est situé à la toute fin d'une
+
+00:03:14.200 --> 00:03:17.520
+règle, il hérit d'office du suivant de l'élément de gauche.
+
+00:03:17.520 --> 00:03:19.520
+Logique, mais le gros piège,
+
+00:03:19.520 --> 00:03:22.040
+c'est que si l'élément qui le suit peut devenir epsilon,
+
+00:03:22.040 --> 00:03:25.930
+c'est-à-dire s'effacer, eh bien votre non-terminal se retrouve virtuellement en
+
+00:03:25.930 --> 00:03:29.840
+fin de règle, et ça déclenche obligatoirement cette même propagation.
+
+00:03:29.840 --> 00:03:32.400
+Allez, on applique ça à l'action E.
+
+00:03:32.400 --> 00:03:34.600
+On scanne la grammaire et on le trouve à deux
+
+00:03:34.600 --> 00:03:38.240
+endroits. D'abord, dans notre règle initiale Z,
+
+00:03:38.240 --> 00:03:40.640
+ce qui nous donne le dièse.
+
+00:03:40.640 --> 00:03:43.590
+Ensuite, il est coincé au milieu de la règle de
+
+00:03:43.590 --> 00:03:45.680
+F, juste avant une parenthèse fermante.
+
+00:03:45.680 --> 00:03:49.530
+Cette parenthèse fermante tombe donc directement dans l'ensemble suivant de
+
+00:03:49.530 --> 00:03:51.570
+E. Facile, non ? Pour E,
+
+00:03:51.570 --> 00:03:54.040
+c'est encore plus direct. Regardez bien,
+
+00:03:54.040 --> 00:03:56.190
+il est complètement à la fin de la règle de
+
+00:03:56.190 --> 00:03:59.040
+E. Du coup, ça déclenche un héritage total.
+
+00:03:59.040 --> 00:04:02.080
+Tout ce qui suit E va forcément suivre E.
+
+00:04:02.080 --> 00:04:02.950
+On ne se prend pas la tête,
+
+00:04:02.950 --> 00:04:06.860
+on copie intégralement l'ensemble suivant de E dans celui de
+
+00:04:06.860 --> 00:04:09.160
+E. Alors, pour le non-terminal T,
+
+00:04:09.160 --> 00:04:11.680
+il faut une double dose de concentration.
+
+00:04:11.680 --> 00:04:13.680
+T est suivi par E.
+
+00:04:13.680 --> 00:04:16.520
+Du coup, on prend le début de E qui est
+
+00:04:16.520 --> 00:04:19.570
+le signe plus. Mais attention au piège,
+
+00:04:19.570 --> 00:04:22.840
+E est annulable. Puisqu'il peut se transformer en E et
+
+00:04:22.840 --> 00:04:25.760
+disparaître. T se retrouve en bout de chaîne.
+
+00:04:25.760 --> 00:04:28.480
+On doit donc aussi propager le suivant de E.
+
+00:04:28.480 --> 00:04:29.760
+Au final, on rassemble tout,
+
+00:04:29.760 --> 00:04:32.640
+le plus la parenthèse fermante et le dièse.
+
+00:04:32.640 --> 00:04:34.640
+Et on garde le rythme avec T prime.
+
+00:04:34.640 --> 00:04:36.560
+C'est exactement la même logique qu'avant.
+
+00:04:36.560 --> 00:04:38.760
+Il est positionné tout au bout de la règle de
+
+00:04:38.760 --> 00:04:41.960
+T. Donc il érite instantanément de tout l'ensemble suivant de
+
+00:04:41.960 --> 00:04:44.800
+T, sans avoir à faire le moindre calcul supplémentaire.
+
+00:04:44.800 --> 00:04:47.120
+Enfin, pour boucler la boucle avec F,
+
+00:04:47.120 --> 00:04:48.600
+on déroule le même schéma.
+
+00:04:48.600 --> 00:04:49.890
+F est suivi de T prime,
+
+00:04:49.890 --> 00:04:51.680
+donc on attrape son étoile.
+
+00:04:51.680 --> 00:04:54.160
+Et comme on sait que T prime peut donner Epsilon,
+
+00:04:54.160 --> 00:04:56.320
+on déclenche l'héritage de l'ensemble de T.
+
+00:04:56.320 --> 00:04:58.480
+On fusionne tout ça et on obtient un bel ensemble
+
+00:04:58.480 --> 00:05:00.640
+suivant hyper complet pour F.
+
+00:05:00.640 --> 00:05:02.910
+Et voilà le travail. Ça,
+
+00:05:02.910 --> 00:05:04.560
+c'est la matrice finale, propre,
+
+00:05:04.560 --> 00:05:06.900
+complète. Exactement comme le prof veut la voir sur la
+
+00:05:06.900 --> 00:05:08.800
+copie pour vous donner tous les points.
+
+00:05:08.800 --> 00:05:11.760
+Avoir ces ensembles nickel, c'est la clé absolue.
+
+00:05:11.760 --> 00:05:13.360
+Parce que c'est ça qui va vous permettre ensuite de
+
+00:05:13.360 --> 00:05:15.090
+construire votre table d'analyse LL1,
+
+00:05:15.090 --> 00:05:17.880
+les yeux fermés. Cinquième et dernière partie.
+
+00:05:17.880 --> 00:05:21.200
+On va passer en revue les astuces ultimes pour l'examen.
+
+00:05:21.200 --> 00:05:23.540
+Gardez bien ces trois règles en tête pour éviter les
+
+00:05:23.540 --> 00:05:27.030
+erreurs bêtes. Un, vérifiez qu'aucun epsilon ne traîne dans vos
+
+00:05:27.030 --> 00:05:32.240
+colonnes suivants. Jamais. Deux, n'oubliez surtout pas d'ajouter le dièse
+
+00:05:32.240 --> 00:05:34.400
+à l'axiome tout au début du bruyant.
+
+00:05:34.400 --> 00:05:37.570
+Et trois, attention à la propagation silencieuse avec les non-terminaux
+
+00:05:37.570 --> 00:05:40.350
+annulables. C'est là que tout le monde perd bêtement des
+
+00:05:40.350 --> 00:05:43.080
+points. On termine avec une petite réflexion pour voir si
+
+00:05:43.080 --> 00:05:44.990
+vous avez tout compris. Imaginez,
+
+00:05:44.990 --> 00:05:47.490
+vous remplissez votre table LL1 à final,
+
+00:05:47.490 --> 00:05:50.760
+et là, patatra. Une case se retrouve avec deux règles
+
+00:05:50.760 --> 00:05:53.480
+en conflit. Qu'est-ce que vous en déduisez instantanément ?
+
+00:05:53.480 --> 00:05:56.210
+Eh bien, c'est simple. Ça veut dire que la grammaire
+
+00:05:56.210 --> 00:05:57.560
+de base n'est pas LL1,
+
+00:05:57.560 --> 00:05:59.910
+point bas. Gardez ce test de viabilité bien au chaud
+
+00:05:59.910 --> 00:06:01.120
+dans un coin de votre tête.
+
+00:06:01.120 --> 00:06:03.680
+Et un gros merde pour l'examen.

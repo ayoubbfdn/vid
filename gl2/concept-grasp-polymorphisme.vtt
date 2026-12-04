@@ -1,0 +1,349 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:03.190
+Salut OL3 Isil, prêt pour le contrôle continu sur les
+
+00:00:03.190 --> 00:00:06.420
+patrons Grasp. Cette synthèse est taillée sur mesure pour le
+
+00:00:06.420 --> 00:00:08.530
+CC. On garde strictement le cap sur le cours du
+
+00:00:08.530 --> 00:00:12.300
+prof, même définition, même méthode et aucun orpiste.
+
+00:00:12.300 --> 00:00:15.100
+L'idée, c'est vraiment de transformer la théorie en réflexes absolues
+
+00:00:15.100 --> 00:00:16.400
+pour le jour de l'examen.
+
+00:00:16.400 --> 00:00:19.820
+Allez, on attaque. Au programme aujourd'hui,
+
+00:00:19.820 --> 00:00:22.940
+un parcours ultra stratégique. On commence par un petit rappel
+
+00:00:22.940 --> 00:00:26.470
+sur les responsabilités. Puis on va s'attaquer au polymorphisme pour
+
+00:00:26.470 --> 00:00:29.640
+pulvériser les Eiffels, à la fabrication pure pour les classes
+
+00:00:29.640 --> 00:00:32.700
+techniques, et à l'indirection avec les variations protégées.
+
+00:00:32.700 --> 00:00:35.660
+On boucle le tout avec la méthode de rédaction parfaite
+
+00:00:35.660 --> 00:00:40.000
+pour l'examen. Partie une, le rappel des responsabilités Grasp.
+
+00:00:40.000 --> 00:00:43.000
+C'est la base absolue avant d'aller plus loin.
+
+00:00:43.000 --> 00:00:45.930
+En conception orientée objet, une responsabilité,
+
+00:00:45.930 --> 00:00:49.340
+c'est finalement très simple. C'est ce qu'un objet doit connaître,
+
+00:00:49.340 --> 00:00:51.830
+donc ses propres données et les objets auxquels il est
+
+00:00:51.830 --> 00:00:53.120
+lié, ou ce qu'il doit faire,
+
+00:00:53.120 --> 00:00:56.780
+comme créer quelque chose, calculer un résultat ou coordonner une
+
+00:00:56.780 --> 00:01:01.000
+action. Une conception propre, c'est juste mettre la bonne responsabilité
+
+00:01:01.000 --> 00:01:03.910
+sur le bon objet. Ça évite le fameux Code Spaghetti
+
+00:01:03.910 --> 00:01:06.800
+et ça maintient une cohésion maximale dans le système.
+
+00:01:06.800 --> 00:01:07.900
+On passe à la partie 2,
+
+00:01:07.900 --> 00:01:11.860
+le polymorphisme, où comment se débarrasser définitivement de ces blocs
+
+00:01:11.860 --> 00:01:15.110
+de conditions ingérable. Face à un problème de conception,
+
+00:01:15.110 --> 00:01:16.720
+il y a une question en or massif à se
+
+00:01:16.720 --> 00:01:20.250
+poser. Est-ce qu'il existe plusieurs façons de rendre ce service
+
+00:01:20.250 --> 00:01:23.340
+selon le type ? C'est vraiment l'alerte rouge du TD.
+
+00:01:23.340 --> 00:01:26.490
+Dès qu'un traitement change en fonction d'un type précis,
+
+00:01:26.490 --> 00:01:28.300
+le radar grasp doit s'activer.
+
+00:01:28.300 --> 00:01:31.100
+La solution du cours, le polymorphisme.
+
+00:01:31.100 --> 00:01:33.470
+Au lieu d'avoir un super contrôleur central qui décide de
+
+00:01:33.470 --> 00:01:35.700
+tout, avec des conditions à non plus finir,
+
+00:01:35.700 --> 00:01:38.730
+on confie la responsabilité directement au type eux-mêmes,
+
+00:01:38.730 --> 00:01:43.800
+avec des implémentations interchangeables. C'est l'application parfaite du principe ouvert-fermé.
+
+00:01:43.800 --> 00:01:45.140
+On veut rajouter un comportement,
+
+00:01:45.140 --> 00:01:46.830
+on crée simplement une nouvelle classe,
+
+00:01:46.830 --> 00:01:48.900
+sans jamais toucher au code qui existe déjà.
+
+00:01:48.900 --> 00:01:50.850
+Regardons ce que ça donne concrètement.
+
+00:01:50.850 --> 00:01:53.570
+Le code "avant", c'est ce lourd switch sur le type
+
+00:01:53.570 --> 00:01:56.300
+de livraison, où c'est "if elle s'en cascade".
+
+00:01:56.300 --> 00:01:58.400
+C'est fragile et ça casse facilement.
+
+00:01:58.400 --> 00:02:01.800
+Dans le "après", la magie de l'orienté objet opère.
+
+00:02:01.800 --> 00:02:03.180
+On appelle juste une méthode,
+
+00:02:03.180 --> 00:02:05.730
+comme "calculate fee" sur le mode de livraison,
+
+00:02:05.730 --> 00:02:07.800
+ou "accepte" pour une case de jeu.
+
+00:02:07.800 --> 00:02:10.450
+Chaque sous-classe du mode de livraison gère sa propre logique
+
+00:02:10.450 --> 00:02:12.400
+tarifaire de façon totalement autonome.
+
+00:02:12.400 --> 00:02:15.200
+Le code devient super élégant et maintenantble.
+
+00:02:15.200 --> 00:02:17.690
+Partie 3. La fabrication pure.
+
+00:02:17.690 --> 00:02:20.710
+Le patron de conception dédié aux classes techniques.
+
+00:02:20.710 --> 00:02:23.200
+Parfois, le modèle métier s'atture complètement.
+
+00:02:23.200 --> 00:02:25.240
+Que se passe-t-il si aucune classe du domaine ne peut
+
+00:02:25.240 --> 00:02:28.350
+prendre une responsabilité sans ruiner la cohésion ou faire exploser
+
+00:02:28.350 --> 00:02:31.110
+le couplage ? Typiquement, confier une tâche réseau à une
+
+00:02:31.110 --> 00:02:34.000
+classe commande ou livre. Ça casse tout lisagne.
+
+00:02:34.000 --> 00:02:36.400
+C'est là qu'on dégaine la "fabrication pure".
+
+00:02:36.400 --> 00:02:39.160
+Le concept est génial. On invente de toutes pièces une
+
+00:02:39.160 --> 00:02:42.000
+classe qui n'existe absolument pas dans le domaine métier.
+
+00:02:42.000 --> 00:02:44.000
+C'est une classe purement technique.
+
+00:02:44.000 --> 00:02:46.800
+On lui confie tout ce paquet de responsabilités en combrante
+
+00:02:46.800 --> 00:02:49.550
+pour sauver l'élégance des autres classes du système.
+
+00:02:49.550 --> 00:02:51.300
+En TD, ça se traduit comment ?
+
+00:02:51.300 --> 00:02:54.200
+C'est simple, c'est la checklist de cette diapositive.
+
+00:02:54.200 --> 00:02:56.420
+Si l'énoncé parle de générer un PDF,
+
+00:02:56.420 --> 00:02:58.520
+d'envoyer un SMS de notification,
+
+00:02:58.520 --> 00:03:00.800
+un email ou de taper dans la base de données,
+
+00:03:00.800 --> 00:03:04.220
+alarme. Le réflexe, c'est de sortir tout ça des classes
+
+00:03:04.220 --> 00:03:07.520
+métiers. On extrait ces fardeaux dans des classes inventées sur
+
+00:03:07.520 --> 00:03:10.800
+mesure, comme un service notification pour les SMS ou un
+
+00:03:10.800 --> 00:03:12.800
+DAO pour la base de données.
+
+00:03:12.800 --> 00:03:16.010
+Partie 4. L'indirection et les variations protégées.
+
+00:03:16.010 --> 00:03:19.400
+Un DAO incontournable pour survivre au monde extérieur.
+
+00:03:19.400 --> 00:03:21.600
+Un système informatique ne fonctionne pas en vasclos.
+
+00:03:21.600 --> 00:03:24.900
+Alors, comment éviter le couplage direct avec des services externes
+
+00:03:24.900 --> 00:03:26.600
+et se protéger des partis instables ?
+
+00:03:26.600 --> 00:03:29.000
+Parce qu'un prestataire externe, ça change de politique,
+
+00:03:29.000 --> 00:03:31.800
+ça évolue ou ça ferme carrément.
+
+00:03:31.800 --> 00:03:33.600
+On identifie ce qui varie,
+
+00:03:33.600 --> 00:03:36.080
+les fameuses variations, et on place tout ça derrière un
+
+00:03:36.080 --> 00:03:38.600
+intermédiaire, ce qu'on appelle l'indirection.
+
+00:03:38.600 --> 00:03:40.700
+Ou bien, une interface stable.
+
+00:03:40.700 --> 00:03:44.310
+Les partis instables sont ainsi complètement confinés et cachés.
+
+00:03:44.310 --> 00:03:46.480
+Le contraste est radical. Avant,
+
+00:03:46.480 --> 00:03:48.540
+on a un couplage ultra direct avec la paix d'un
+
+00:03:48.540 --> 00:03:50.800
+fournisseur codé en dur dans notre métier.
+
+00:03:50.800 --> 00:03:52.700
+Par exemple, Stripe ou PayPal.
+
+00:03:52.700 --> 00:03:56.600
+Très dangereux. Après, on cache ce fournisseur derrière une interface
+
+00:03:56.600 --> 00:04:00.590
+stable, disons paiement service. Si le prestataire change demain matin,
+
+00:04:00.590 --> 00:04:03.100
+la logique métier centrale ne bouge pas d'un seul millimètre.
+
+00:04:03.100 --> 00:04:05.300
+On se contente de coder un nouvel adaptateur.
+
+00:04:05.300 --> 00:04:08.340
+C'est bruyant. Partie 5. Et c'est là que ça devient
+
+00:04:08.340 --> 00:04:11.520
+ultra concret. L'essentiel pour l'examen.
+
+00:04:11.520 --> 00:04:14.700
+Pour le CC, la grille d'évaluation n'accepte pas l'improvisation.
+
+00:04:14.700 --> 00:04:17.900
+Chaque réponse doit suivre cette structure précise en trois étapes.
+
+00:04:17.900 --> 00:04:20.700
+1. Identifiez clairement la classe concernée.
+
+00:04:20.700 --> 00:04:23.500
+2. Nommez le patron grasp exact.
+
+00:04:23.500 --> 00:04:26.530
+3. Fournir la raison qui justifie ce choix selon le
+
+00:04:26.530 --> 00:04:29.600
+cours. C'est la méthode mécanique et infaillible pour rafler tous
+
+00:04:29.600 --> 00:04:31.160
+les points. Et ce tableau,
+
+00:04:31.160 --> 00:04:33.600
+c'est littéralement la machine à réflexe.
+
+00:04:33.600 --> 00:04:35.730
+On voit un "if" ou un "switch" sur un type
+
+00:04:35.730 --> 00:04:39.480
+dans l'énoncé. Paf, polymorphisme. On lit PDDF,
+
+00:04:39.480 --> 00:04:41.900
+SMS ou email dans une classe métier.
+
+00:04:41.900 --> 00:04:45.910
+Fabrication pure immédiate. L'énoncé parle d'un fournisseur externe ou d'une
+
+00:04:45.910 --> 00:04:48.800
+API. Indirection combinée à la protection des variations.
+
+00:04:48.800 --> 00:04:51.170
+Il faut que ces mots-clés clignotent comme des néons pendant
+
+00:04:51.170 --> 00:04:53.840
+les preuves. On termine sur un petit crash test pour
+
+00:04:53.840 --> 00:04:55.800
+vérifier que tout est bien en place.
+
+00:04:55.800 --> 00:04:57.600
+Où place-t-on la responsabilité ?
+
+00:04:57.600 --> 00:05:00.300
+Exporter le catalogue vers Excel.
+
+00:05:00.300 --> 00:05:03.690
+Si l'idée d'une fabrication pure via une classe technique inventée
+
+00:05:03.690 --> 00:05:06.200
+comme export-service vient tout de suite en tête,
+
+00:05:06.200 --> 00:05:09.340
+le parier est gagné. Les réflexes sont affûtées et la
+
+00:05:09.340 --> 00:05:12.950
+préparation est solide. Plus rien ne pourra résister lors de
+
+00:05:12.950 --> 00:05:15.300
+ce CC. Bonne révision et à très vite.
