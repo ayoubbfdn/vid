@@ -1,0 +1,415 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:02.380
+C'est parti pour le plan de bataille ultime
+
+00:00:02.380 --> 00:00:04.390
+pour affronter sereinement le contrôle continu
+
+00:00:04.390 --> 00:00:07.320
+et les TD de L3 ISIL en Génie Logiciel 2.
+
+00:00:07.320 --> 00:00:11.240
+Cette synthèse se concentre strictement, et j'insiste absolument strictement,
+
+00:00:11.240 --> 00:00:12.880
+sur la maîtrise du cours du professeur Aberbourg.
+
+00:00:12.880 --> 00:00:15.840
+L'objectif d'aujourd'hui est clair comme de l'eau de roche.
+
+00:00:15.840 --> 00:00:17.850
+On va décortiquer la conception détaillée
+
+00:00:17.850 --> 00:00:21.240
+et assimiler une bonne fois pour toutes les fameux patrons GRASP.
+
+00:00:21.240 --> 00:00:25.040
+Au menu de cette explication, on a six étapes.
+
+00:00:25.040 --> 00:00:29.080
+1, le défi des responsabilités. 2, l'expert en information.
+
+00:00:29.080 --> 00:00:32.040
+3, le créateur. 4, la mesure du faible couplage.
+
+00:00:32.040 --> 00:00:35.040
+5, l'isolation avec le contrôleur. Et pour finir, le point 6,
+
+00:00:35.040 --> 00:00:37.840
+les réflexes indispensables pour cartonner à l'examen.
+
+00:00:37.840 --> 00:00:41.480
+On attaque tout de suite avec notre première partie,
+
+00:00:41.480 --> 00:00:45.280
+le grand défi des responsabilités. Alors, imaginons la situation.
+
+00:00:45.280 --> 00:00:48.040
+On a posé notre architecture globale, tout va bien,
+
+00:00:48.040 --> 00:00:50.760
+mais là, c'est le syndrome de la page blanche.
+
+00:00:50.760 --> 00:00:52.770
+Il faut déterminer comment distribuer le travail
+
+00:00:52.770 --> 00:00:55.520
+de façon microscopique à l'intérieur même du système.
+
+00:00:55.520 --> 00:00:57.440
+C'est sans doute la question la plus compliquée.
+
+00:00:57.440 --> 00:01:00.590
+On a un tas de classes, on a des actions à réaliser,
+
+00:01:00.590 --> 00:01:02.520
+mais concrètement, qui fait quoi ?
+
+00:01:02.520 --> 00:01:05.410
+Eh bien, c'est là que les principes GRASP
+
+00:01:05.410 --> 00:01:07.030
+formulés par Craig Larman entrent en jeu.
+
+00:01:07.030 --> 00:01:10.260
+Ils nous offrent une méthode mathématique implacable,
+
+00:01:10.260 --> 00:01:12.840
+purement logique pour répondre à cette question,
+
+00:01:12.840 --> 00:01:16.730
+et ce, sans la moindre hésitation. Le secret, c'est qu'une bonne conception,
+
+00:01:16.730 --> 00:01:19.740
+ça revient tout simplement à placer les bonnes responsabilités
+
+00:01:19.740 --> 00:01:22.440
+sur les bons objets. C'est comme un grand puzzle géant.
+
+00:01:22.440 --> 00:01:26.440
+Dans ce cours, une responsabilité se divise très strictement en deux catégories.
+
+00:01:26.440 --> 00:01:30.320
+D'abord, ce qu'un objet doit connaître, par exemple, ses propres attributs
+
+00:01:30.320 --> 00:01:32.840
+ou les autres objets auxquels il est directement lié.
+
+00:01:32.840 --> 00:01:35.180
+Ensuite, il y a ce qu'un objet doit faire :
+
+00:01:35.180 --> 00:01:37.680
+calculer un résultat, créer un autre objet
+
+00:01:37.680 --> 00:01:39.320
+ou coordonner tout un tas d'actions.
+
+00:01:39.320 --> 00:01:41.120
+En respectant cette règle à la lettre,
+
+00:01:41.120 --> 00:01:44.800
+on garantit instantanément l'encapsulation et la cohésion de notre système.
+
+00:01:44.800 --> 00:01:47.890
+Passons au point numéro 2, l'expert en information,
+
+00:01:47.890 --> 00:01:50.120
+ou pour faire simple : qui possède l'info ?
+
+00:01:50.120 --> 00:01:52.750
+Voyons un peu comment ça se traduit sur le terrain
+
+00:01:52.750 --> 00:01:56.480
+avec le grand classique du TD, la gestion d'une commande.
+
+00:01:56.480 --> 00:01:58.840
+Le principe de l'expert est d'une brillante simplicité.
+
+00:01:58.840 --> 00:02:02.070
+La classe qui possède l'information nécessaire pour faire un travail,
+
+00:02:02.070 --> 00:02:05.330
+eh bien c'est elle qui doit s'y coller. Logique, non ?
+
+00:02:05.330 --> 00:02:09.660
+Prenons la classe LigneCommande. Elle connaît déjà la quantité et le prix.
+
+00:02:09.660 --> 00:02:12.600
+C'est donc elle, et personne d'autre, notre fameux expert,
+
+00:02:12.600 --> 00:02:14.680
+qui doit calculer le sous-total.
+
+00:02:14.680 --> 00:02:18.280
+Ensuite, la classe Commande possède la liste complète de ces lignes.
+
+00:02:18.280 --> 00:02:21.480
+Du coup, c'est à elle de calculer le total global.
+
+00:02:21.480 --> 00:02:23.890
+Voilà, c'est une répartition absolument parfaite
+
+00:02:23.890 --> 00:02:26.780
+qui nous évite de créer ces horribles classes dieux
+
+00:02:26.780 --> 00:02:28.840
+qui font tout à la place des autres.
+
+00:02:28.840 --> 00:02:31.920
+Ce qui nous amène à la troisième partie, le créateur :
+
+00:02:31.920 --> 00:02:34.600
+qui a le droit de créer ses instances ?
+
+00:02:34.600 --> 00:02:37.390
+Bon, maintenant que notre système sait calculer des totaux,
+
+00:02:37.390 --> 00:02:39.900
+le prochain casse-tête logique, c'est le cycle de vie :
+
+00:02:39.900 --> 00:02:41.070
+qui fait naître ces objets ?
+
+00:02:41.070 --> 00:02:44.290
+Pour attribuer la responsabilité de créer un nouvel objet,
+
+00:02:44.290 --> 00:02:47.120
+la méthode exige d'examiner les relations de très près.
+
+00:02:47.120 --> 00:02:49.950
+On va chercher une classe qui contient, qui agrège,
+
+00:02:49.950 --> 00:02:52.960
+qui enregistre ou qui utilise vraiment étroitement l'objet cible.
+
+00:02:52.960 --> 00:02:57.090
+En fait, si une classe possède déjà les données d'initialisation,
+
+00:02:57.090 --> 00:02:59.120
+bingo, c'est notre candidate idéale.
+
+00:02:59.120 --> 00:03:01.400
+Si on applique ça à notre exemple classique,
+
+00:03:01.400 --> 00:03:02.920
+la réponse saute aux yeux.
+
+00:03:02.920 --> 00:03:06.920
+La classe Commande est purement composée de LigneCommande. Elle l'agrège complètement.
+
+00:03:06.920 --> 00:03:09.370
+Par conséquent, selon le patron créateur,
+
+00:03:09.370 --> 00:03:13.410
+c'est bel et bien la Commande qui doit instancier LigneCommande.
+
+00:03:13.410 --> 00:03:14.370
+L'avantage massif de ce choix,
+
+00:03:14.370 --> 00:03:17.030
+c'est qu'absolument aucune autre classe dans le système
+
+00:03:17.030 --> 00:03:19.880
+n'aura besoin de connaître les détails de construction d'une LigneCommande.
+
+00:03:19.880 --> 00:03:23.570
+Le reste de notre code est totalement protégé. Un vrai gilet par-balles.
+
+00:03:23.570 --> 00:03:25.640
+Allez, on enchaîne avec le point 4 :
+
+00:03:25.640 --> 00:03:28.720
+mesurer le faible couplage pour limiter nos dépendances.
+
+00:03:28.720 --> 00:03:32.220
+Dans ce métier, il faut toujours pouvoir prouver par A + B
+
+00:03:32.220 --> 00:03:34.550
+pourquoi une conception est meilleure qu'une autre.
+
+00:03:34.550 --> 00:03:36.400
+Et ce qui est vraiment génial avec ce concept,
+
+00:03:36.400 --> 00:03:39.570
+c'est qu'on peut littéralement compter les traits sur un diagramme UML
+
+00:03:39.570 --> 00:03:42.210
+pour mesurer le couplage de manière presque mathématique.
+
+00:03:42.210 --> 00:03:46.500
+Chaque ligne dessinée, paf, c'est une dépendance en plus.
+
+00:03:46.500 --> 00:03:48.800
+Imaginons une conception A.
+
+00:03:48.800 --> 00:03:52.000
+Une interface externe vient taper directement dans le Produit,
+
+00:03:52.000 --> 00:03:54.920
+puis dans la LigneCommande et enfin dans la Commande.
+
+00:03:54.920 --> 00:03:57.910
+Le couplage est énorme, ça part dans tous les sens.
+
+00:03:57.910 --> 00:04:01.720
+Maintenant, prenons une conception B. L'interface ne parle qu'à la Commande
+
+00:04:01.720 --> 00:04:06.240
+qui, elle, gère toute seule ses propres lignes. L'organisation est parfaitement centralisée.
+
+00:04:06.240 --> 00:04:08.110
+En comparant ces deux conceptions,
+
+00:04:08.110 --> 00:04:10.640
+on réalise qu'on a réduit nos dépendances
+
+00:04:10.640 --> 00:04:11.730
+à un seul et unique lien.
+
+00:04:11.730 --> 00:04:15.640
+Ça prouve de façon totalement irréfutable que la deuxième solution est supérieure.
+
+00:04:15.640 --> 00:04:16.500
+Pourquoi ?
+
+00:04:16.500 --> 00:04:19.760
+Eh bien parce que si la structure de LigneCommande change de mains,
+
+00:04:19.760 --> 00:04:22.610
+seule la classe Commande sera impactée dans notre conception B.
+
+00:04:22.610 --> 00:04:25.510
+Le reste du système continuera de tourner sans broncher
+
+00:04:25.510 --> 00:04:26.840
+grâce à ce découplage magique.
+
+00:04:26.840 --> 00:04:29.510
+Le secret, c'est de se poser en boucle cette petite question :
+
+00:04:29.510 --> 00:04:31.160
+est-ce que cet objet a vraiment,
+
+00:04:31.160 --> 00:04:33.460
+mais alors vraiment besoin de connaître celui-là ?
+
+00:04:33.460 --> 00:04:36.770
+Partie numéro 5 : on reste dans l'isolation du modèle
+
+00:04:36.770 --> 00:04:39.020
+avec un concept central, le contrôleur.
+
+00:04:39.020 --> 00:04:41.960
+Notre système métier, c'est un peu un sanctuaire.
+
+00:04:41.960 --> 00:04:44.110
+Il doit forcément interagir avec le monde extérieur
+
+00:04:44.110 --> 00:04:46.780
+mais sans jamais briser sa logique interne.
+
+00:04:46.780 --> 00:04:48.380
+Et c'est là qu'entre en scène le patron contrôleur.
+
+00:04:48.380 --> 00:04:52.330
+Concrètement, c'est un objet dont l'unique rôle est de servir d'amortisseur.
+
+00:04:52.330 --> 00:04:54.170
+C'est le fameux C du modèle MVC.
+
+00:04:54.170 --> 00:04:57.610
+Il va capter tous les événements système balancés par l'interface graphique,
+
+00:04:57.610 --> 00:05:00.200
+puis il va déléguer proprement le travail aux objets métier concernés.
+
+00:05:00.200 --> 00:05:03.800
+De cette façon, l'interface reste complètement vide de toute logique métier
+
+00:05:03.800 --> 00:05:06.610
+et notre modèle reste parfaitement isolé, bien à l'abri.
+
+00:05:06.610 --> 00:05:10.120
+Et enfin, le point numéro 6, les réflexes pour l'examen.
+
+00:05:10.120 --> 00:05:12.310
+Comment assurer le jour du contrôle continu ?
+
+00:05:12.310 --> 00:05:16.470
+Attention, là c'est le moment crucial pour valider le module.
+
+00:05:16.470 --> 00:05:19.270
+Il y a une méthodologie ultra-stricte à respecter pour l'évaluation.
+
+00:05:19.270 --> 00:05:21.750
+Mémoriser la logique de ce tableau,
+
+00:05:21.750 --> 00:05:25.260
+c'est littéralement la clé pour râteler la totalité des points.
+
+00:05:25.260 --> 00:05:29.300
+Chaque réponse doit absolument comporter trois éléments indissociables :
+
+00:05:29.300 --> 00:05:32.920
+nommer la classe choisie, nommer le patron GRASP utilisé,
+
+00:05:32.920 --> 00:05:35.440
+et fournir la raison exacte mot pour mot
+
+00:05:35.440 --> 00:05:37.860
+tirée du cours. Pas d'improvisation.
+
+00:05:37.860 --> 00:05:41.150
+Si la question est par exemple : quelle classe calcule ceci ?
+
+00:05:41.150 --> 00:05:44.070
+La réponse parfaite, celle que le prof attend, c'est :
+
+00:05:44.070 --> 00:05:46.980
+la classe X par le patron expert en information
+
+00:05:46.980 --> 00:05:50.800
+car elle possède les données nécessaires. Bam ! Trois éléments,
+
+00:05:50.800 --> 00:05:53.580
+c'est un vrai réflexe automatique de survie à acquérir.
+
+00:05:53.580 --> 00:05:58.300
+Alors bien sûr, l'expert, le créateur, le faible couplage et le contrôleur
+
+00:05:58.300 --> 00:06:00.640
+forment un socle en béton armé. On vient de le voir.
+
+00:06:00.640 --> 00:06:02.040
+Mais la conception logicielle dans le monde réel,
+
+00:06:02.040 --> 00:06:03.980
+c'est loin d'être un fleuve tranquille.
+
+00:06:03.980 --> 00:06:05.990
+Face à de nouvelles règles métier changeantes
+
+00:06:05.990 --> 00:06:07.930
+ou à des composants externes totalement imprévisibles,
+
+00:06:07.930 --> 00:06:11.080
+comment est-ce qu'on va faire pour protéger l'intégrité de notre système ?
+
+00:06:11.080 --> 00:06:14.040
+Eh bien, il faudra faire appel aux autres patrons de l'arsenal GRASP
+
+00:06:14.040 --> 00:06:17.890
+comme le polymorphisme, la fabrication pure ou encore les variations protégées.
+
+00:06:17.890 --> 00:06:19.840
+Maîtriser l'intégralité de ces principes,
+
+00:06:19.840 --> 00:06:22.460
+c'est ce qui permet de dompter n'importe quelle architecture,
+
+00:06:22.460 --> 00:06:25.550
+même la plus complexe. La question c'est : saura-t-on les identifier
+
+00:06:25.550 --> 00:06:27.080
+et les dégainer au bon moment ?

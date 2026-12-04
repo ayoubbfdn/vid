@@ -1,0 +1,598 @@
+WEBVTT
+
+00:00:00.220 --> 00:00:02.230
+Allez, on plonge direct dans le vif du sujet.
+
+00:00:02.230 --> 00:00:04.100
+Bienvenue dans cette explication hyper ciblée
+
+00:00:04.100 --> 00:00:05.600
+sur l'ordonnancement des processeurs
+
+00:00:05.600 --> 00:00:08.460
+et plus précisément la fameuse politique du tourniquet
+
+00:00:08.460 --> 00:00:09.740
+ou Round Robin.
+
+00:00:09.740 --> 00:00:12.300
+Le but aujourd'hui, c'est d'être ultra pragmatique.
+
+00:00:12.300 --> 00:00:14.200
+On va décortiquer la méthode exacte
+
+00:00:14.200 --> 00:00:15.560
+pour rafler la totalité des points.
+
+00:00:15.560 --> 00:00:17.030
+On parle quand même d'une bonne douzaine de points
+
+00:00:17.030 --> 00:00:20.620
+sur cet exercice incontournable de l'examen SY02.
+
+00:00:20.620 --> 00:00:22.540
+On se base à 100 % sur le cours du prof
+
+00:00:22.540 --> 00:00:24.230
+avec le même vocabulaire, les mêmes règles,
+
+00:00:24.230 --> 00:00:26.520
+bref, la méthode parfaite pour assurer.
+
+00:00:26.520 --> 00:00:28.560
+1. Le principe du tourniquet.
+
+00:00:28.560 --> 00:00:29.880
+2. La règle d'égalité cruciale,
+
+00:00:29.880 --> 00:00:31.720
+celle où on perd bêtement des points.
+
+00:00:31.720 --> 00:00:34.080
+3. La construction du diagramme de Gantt pas à pas.
+
+00:00:34.080 --> 00:00:37.000
+4. L'évaluation avec les temps de réponse et d'attente,
+
+00:00:37.000 --> 00:00:39.780
+et 5. La petite checklist essentielle pour l'examen.
+
+00:00:39.780 --> 00:00:39.820
+C'est parti.
+
+00:00:39.820 --> 00:00:43.330
+Le principe du tourniquet, le concept de base.
+
+00:00:43.330 --> 00:00:45.260
+Alors, de quoi s'agit-il exactement ?
+
+00:00:45.260 --> 00:00:47.990
+Le tourniquet ou Round Robin en anglais,
+
+00:00:47.990 --> 00:00:50.510
+c'est une politique qu'on appelle préemptive.
+
+00:00:50.510 --> 00:00:52.750
+En gros, ça veut dire que le système d'exploitation
+
+00:00:52.750 --> 00:00:54.980
+a le droit de reprendre de force le processeur
+
+00:00:54.980 --> 00:00:56.120
+à un processus en cours d'exécution,
+
+00:00:56.120 --> 00:00:56.980
+et il le fait
+
+00:00:56.980 --> 00:00:59.070
+sur la base d'un chronomètre hyper strict,
+
+00:00:59.070 --> 00:01:01.260
+une tranche de temps fixe qu'on appelle le quantum,
+
+00:01:01.260 --> 00:01:01.620
+noté Q.
+
+00:01:01.620 --> 00:01:04.390
+Tout ce petit monde passe dans une file circulaire
+
+00:01:04.390 --> 00:01:05.320
+triée par ordre d'arrivée.
+
+00:01:05.320 --> 00:01:07.020
+C'est la fameuse FP, la file des prêts.
+
+00:01:07.020 --> 00:01:10.320
+C'est le mécanisme idéal pour les systèmes à temps partagé.
+
+00:01:10.320 --> 00:01:13.300
+Concrètement, le cycle de vie d'un processus là-dedans,
+
+00:01:13.300 --> 00:01:15.640
+c'est littéralement comme faire un tour de manège.
+
+00:01:15.640 --> 00:01:18.070
+Étape 1 : le processus monte sur le CPU.
+
+00:01:18.070 --> 00:01:21.290
+Mais attention, pour un quantum maximum.
+
+00:01:21.290 --> 00:01:24.840
+S'il n'a pas fini son travail quand le temps est écoulé,
+
+00:01:24.840 --> 00:01:25.050
+boom !
+
+00:01:25.050 --> 00:01:26.500
+Étape 2 : la préemption.
+
+00:01:26.500 --> 00:01:28.280
+Il est éjecté du CPU
+
+00:01:28.280 --> 00:01:31.220
+et renvoyé direct à la toute fin de la file des prêts,
+
+00:01:31.220 --> 00:01:34.180
+la FP, pour attendre son prochain tour.
+
+00:01:34.180 --> 00:01:36.080
+Par contre, s'il termine son boulot
+
+00:01:36.080 --> 00:01:37.920
+plus vite que la durée du quantum, super !
+
+00:01:37.920 --> 00:01:40.610
+Étape 3 : il quitte tout simplement le système
+
+00:01:40.610 --> 00:01:41.820
+et laisse la place au suivant.
+
+00:01:41.820 --> 00:01:45.030
+La règle d'égalité cruciale, le fameux point de bascule.
+
+00:01:45.030 --> 00:01:47.280
+On va s'arrêter deux secondes ici
+
+00:01:47.280 --> 00:01:49.800
+parce que c'est là que les points s'envolent à l'examen.
+
+00:01:49.800 --> 00:01:51.480
+C'est la règle d'or du cours.
+
+00:01:51.480 --> 00:01:51.950
+Je cite :
+
+00:01:51.950 --> 00:01:55.350
+« Quand le quantum d'un processus se termine à l'instant t
+
+00:01:55.350 --> 00:01:58.230
+et qu'un autre processus arrive au même t,
+
+00:01:58.230 --> 00:01:59.910
+le nouveau venu est placé en premier,
+
+00:01:59.910 --> 00:02:02.370
+le processus préempté juste après. »
+
+00:02:02.370 --> 00:02:04.560
+Faut vraiment se le graver dans la tête.
+
+00:02:04.560 --> 00:02:06.600
+S'il y a un conflit à un instant précis,
+
+00:02:06.600 --> 00:02:07.990
+le petit nouveau coupe la file
+
+00:02:07.990 --> 00:02:09.600
+et se place direct devant celui
+
+00:02:09.600 --> 00:02:11.040
+qui vient juste de se faire éjecter du CPU.
+
+00:02:11.040 --> 00:02:13.230
+Le diagramme de Gantt pas à pas.
+
+00:02:13.230 --> 00:02:14.340
+Place à la pratique.
+
+00:02:14.340 --> 00:02:17.600
+Voici notre jeu d'essai classique tiré du TD.
+
+00:02:17.600 --> 00:02:19.560
+On a cinq processus de A à E
+
+00:02:19.560 --> 00:02:24.130
+avec leur durée d'exécution respective, les rafales,
+
+00:02:24.130 --> 00:02:25.480
+et leur date d'arrivée.
+
+00:02:25.480 --> 00:02:28.280
+Et l'info capitale ici, c'est notre métronome :
+
+00:02:28.280 --> 00:02:30.230
+le quantum est fixé à deux unités de temps.
+
+00:02:30.230 --> 00:02:31.390
+C'est ce chiffre de 2
+
+00:02:31.390 --> 00:02:34.410
+qui va rythmer absolument tout l'ordonnancement.
+
+00:02:34.410 --> 00:02:35.200
+Allez, top départ !
+
+00:02:35.200 --> 00:02:35.910
+À l'instant t = 0,
+
+00:02:35.910 --> 00:02:38.790
+seul le processus A est dans le système.
+
+00:02:38.790 --> 00:02:40.270
+Donc il prend le CPU.
+
+00:02:40.270 --> 00:02:42.220
+Puisque le quantum est de 2,
+
+00:02:42.220 --> 00:02:43.150
+il tourne de t = 0 à t = 2.
+
+00:02:43.150 --> 00:02:46.340
+À l'instant 2, son temps est écoulé,
+
+00:02:46.340 --> 00:02:48.020
+il se fait préempter.
+
+00:02:48.020 --> 00:02:50.000
+Et là, on regarde ce qui se passe dans la FP.
+
+00:02:50.000 --> 00:02:50.840
+B est arrivé à l'instant 1,
+
+00:02:50.840 --> 00:02:52.430
+donc il attendait sagement.
+
+00:02:52.430 --> 00:02:53.680
+A vient d'être préempté,
+
+00:02:53.680 --> 00:02:55.750
+donc il se met gentiment à la queue derrière B.
+
+00:02:55.750 --> 00:02:56.690
+Résultat de la FP à t = 2 :
+
+00:02:56.690 --> 00:02:59.980
+B en tête avec 6 unités de temps à faire,
+
+00:02:59.980 --> 00:03:02.440
+puis A avec plus qu'une seule unité.
+
+00:03:02.440 --> 00:03:02.860
+On continue.
+
+00:03:02.860 --> 00:03:05.490
+C'est au tour de B de bosser
+
+00:03:05.490 --> 00:03:05.570
+de t = 2 à t = 4.
+
+00:03:05.570 --> 00:03:09.160
+À t = 4, son quantum de 2 est épuisé.
+
+00:03:09.160 --> 00:03:11.830
+Mais attention, alerte générale !
+
+00:03:11.830 --> 00:03:13.980
+C'est le moment d'appliquer la fameuse règle d'or.
+
+00:03:13.980 --> 00:03:16.040
+B est préempté à l'instant même
+
+00:03:16.040 --> 00:03:17.800
+où C débarque dans le système.
+
+00:03:17.800 --> 00:03:18.960
+Donc selon notre règle,
+
+00:03:18.960 --> 00:03:21.820
+C, le nouveau venu, passe avant B, le préempté.
+
+00:03:21.820 --> 00:03:24.210
+Comme A attendait déjà devant,
+
+00:03:24.210 --> 00:03:26.070
+l'état de la FP à t = 4, ça donne exactement :
+
+00:03:26.070 --> 00:03:29.620
+A, puis C le nouveau, puis B relégué tout à la fin.
+
+00:03:29.620 --> 00:03:31.850
+Le piège classique est évité.
+
+00:03:31.850 --> 00:03:34.070
+La suite : A reprend la main à t = 4.
+
+00:03:34.070 --> 00:03:37.110
+Il ne lui restait qu'une seule unité de temps,
+
+00:03:37.110 --> 00:03:39.070
+donc il n'utilise même pas tout son quantum.
+
+00:03:39.070 --> 00:03:41.270
+Il termine et quitte le système à t = 5.
+
+00:03:41.270 --> 00:03:42.180
+La file avance.
+
+00:03:42.180 --> 00:03:44.280
+C prend le relais de 5 à 7.
+
+00:03:44.280 --> 00:03:49.060
+Fin de quantum à 7 pour C, et bim, nouvelle égalité !
+
+00:03:49.060 --> 00:03:51.520
+Le processus E arrive pile-poil à t = 7.
+
+00:03:51.520 --> 00:03:54.150
+D était déjà dans la file depuis t = 6.
+
+00:03:54.150 --> 00:03:56.460
+Donc au moment où C se fait préempter,
+
+00:03:56.460 --> 00:03:58.400
+E s'insère direct devant lui.
+
+00:03:58.400 --> 00:04:00.510
+La FP devient alors : B, suivi de D,
+
+00:04:00.510 --> 00:04:03.640
+suivi du nouveau E, et enfin C à la toute fin.
+
+00:04:03.640 --> 00:04:07.330
+Maintenant que la mécanique est bien huilée,
+
+00:04:07.330 --> 00:04:08.180
+ça déroule tout seul.
+
+00:04:08.180 --> 00:04:08.720
+B s'exécute de 7 à 9.
+
+00:04:08.720 --> 00:04:11.840
+Il n'a pas fini : retour à l'arrière de la file.
+
+00:04:11.840 --> 00:04:13.680
+Ensuite, c'est au tour de D.
+
+00:04:13.680 --> 00:04:15.560
+D a besoin de deux unités au total,
+
+00:04:15.560 --> 00:04:17.000
+il tourne de 9 à 11
+
+00:04:17.000 --> 00:04:19.900
+et paf, il finit exactement à la fin de son quantum.
+
+00:04:19.900 --> 00:04:22.260
+Parfait, il quitte le système à t = 11.
+
+00:04:22.260 --> 00:04:23.000
+La file s'allège,
+
+00:04:23.000 --> 00:04:26.600
+on y trouve dans l'ordre E, puis C, puis B.
+
+00:04:26.600 --> 00:04:29.750
+On rentre dans la phase de nettoyage,
+
+00:04:29.750 --> 00:04:30.910
+on vide le système.
+
+00:04:30.910 --> 00:04:31.920
+E prend le CPU à 11,
+
+00:04:31.920 --> 00:04:35.190
+n'a besoin que d'une petite unité et termine à 12.
+
+00:04:35.190 --> 00:04:36.200
+C s'y colle de 12 à 14
+
+00:04:36.200 --> 00:04:39.490
+pour liquider ses deux dernières unités.
+
+00:04:39.490 --> 00:04:39.490
+Terminé.
+
+00:04:39.490 --> 00:04:41.450
+Et enfin, B tourne de 14 à 16,
+
+00:04:41.450 --> 00:04:43.840
+consomme son reste et sort.
+
+00:04:43.840 --> 00:04:46.680
+Notre diagramme de Gantt est bouclé à t = 16,
+
+00:04:46.680 --> 00:04:49.450
+et la file des prêts est désormais totalement vide.
+
+00:04:49.450 --> 00:04:50.540
+Mission accomplie.
+
+00:04:50.540 --> 00:04:53.530
+L'évaluation : on calcule les TR et les TA.
+
+00:04:53.530 --> 00:04:56.660
+Les graphiques, c'est super, mais place aux chiffres.
+
+00:04:56.660 --> 00:05:00.280
+On sort les formules officielles du cours, non négociables.
+
+00:05:00.280 --> 00:05:02.690
+Le temps de réponse, le TR, c'est le délai total.
+
+00:05:02.690 --> 00:05:05.190
+C'est tout bêtement la date de fin lue sur le Gantt
+
+00:05:05.190 --> 00:05:06.520
+moins la date d'arrivée.
+
+00:05:06.520 --> 00:05:08.700
+Ensuite, le temps d'attente, le TA,
+
+00:05:08.700 --> 00:05:10.740
+c'est le temps passé à poireauter dans la file.
+
+00:05:10.740 --> 00:05:14.290
+Donc TR moins le temps d'exécution réel.
+
+00:05:14.290 --> 00:05:17.220
+Si on applique ça méthodiquement,
+
+00:05:17.220 --> 00:05:18.130
+prenons le processus B en exemple :
+
+00:05:18.130 --> 00:05:19.630
+sur le Gantt, on voit
+
+00:05:19.630 --> 00:05:21.130
+qu'il termine à l'instant absolu 16.
+
+00:05:21.130 --> 00:05:23.520
+Sachant qu'il est arrivé à t = 1,
+
+00:05:23.520 --> 00:05:26.080
+son TR est de 16 - 1, soit 15.
+
+00:05:26.080 --> 00:05:29.970
+Ensuite, pour son TA, on fait 15
+
+00:05:29.970 --> 00:05:32.450
+moins son temps d'exécution requis qui était de 6,
+
+00:05:32.450 --> 00:05:33.340
+résultat : 9.
+
+00:05:33.340 --> 00:05:36.360
+Il a attendu 9 unités de temps.
+
+00:05:36.360 --> 00:05:39.330
+On reproduit ça pour tous les processus.
+
+00:05:39.330 --> 00:05:40.730
+Faut être super minutieux ici.
+
+00:05:40.730 --> 00:05:42.720
+Une mauvaise lecture de la date de fin sur le Gantt
+
+00:05:42.720 --> 00:05:44.460
+et c'est toute la ligne qui saute.
+
+00:05:44.460 --> 00:05:46.270
+Dernière étape : les moyennes.
+
+00:05:46.270 --> 00:05:48.660
+On additionne les cinq temps de réponse,
+
+00:05:48.660 --> 00:05:49.960
+on divise par 5
+
+00:05:49.960 --> 00:05:52.160
+et on trouve un TR moyen de 8 unités de temps.
+
+00:05:52.160 --> 00:05:54.880
+Même logique pour les temps d'attente :
+
+00:05:54.880 --> 00:05:57.400
+la somme divisée par 5 nous donne un TA moyen
+
+00:05:57.400 --> 00:05:59.210
+de 4,8 unités de temps.
+
+00:05:59.210 --> 00:06:01.750
+C'est le résultat numérique final
+
+00:06:01.750 --> 00:06:04.960
+qui vient couronner et valider tous nos beaux calculs.
+
+00:06:04.960 --> 00:06:06.560
+L'essentiel pour l'examen.
+
+00:06:06.560 --> 00:06:09.240
+La petite checklist de survie à toujours garder en tête.
+
+00:06:09.240 --> 00:06:12.040
+Pour résumer et sécuriser le max de points,
+
+00:06:12.040 --> 00:06:14.880
+on s'en tient à ces quatre commandements :
+
+00:06:14.880 --> 00:06:16.290
+1. On trace minutieusement
+
+00:06:16.290 --> 00:06:18.620
+le contenu de la FP à chaque instant t.
+
+00:06:18.620 --> 00:06:20.800
+2. On n'oublie jamais la règle d'or :
+
+00:06:20.800 --> 00:06:22.630
+le nouveau passe toujours avant le préempté
+
+00:06:22.630 --> 00:06:24.340
+en cas d'arrivée simultanée.
+
+00:06:24.340 --> 00:06:27.270
+3. On compare en permanence la durée restante avec le quantum
+
+00:06:27.270 --> 00:06:29.240
+pour ne pas faire d'erreur d'exécution.
+
+00:06:29.240 --> 00:06:31.480
+Et 4. On vérifie à deux fois ses soustractions
+
+00:06:31.480 --> 00:06:33.090
+pour les formules de TR et TA.
+
+00:06:33.090 --> 00:06:36.120
+Et pour finir sur une note un peu plus théorique,
+
+00:06:36.120 --> 00:06:39.880
+que se passe-t-il si notre fameux quantum Q est énorme,
+
+00:06:39.880 --> 00:06:41.230
+voire infini ?
+
+00:06:41.230 --> 00:06:44.910
+Eh bien, la politique du tourniquet dégénère complètement
+
+00:06:44.910 --> 00:06:45.720
+en un banal FIFO :
+
+00:06:45.720 --> 00:06:47.350
+premier arrivé, premier servi,
+
+00:06:47.350 --> 00:06:49.440
+et on perd tout l'intérêt du temps partagé.
+
+00:06:49.440 --> 00:06:51.640
+À l'inverse, s'il est microscopique,
+
+00:06:51.640 --> 00:06:53.200
+disons proche de zéro,
+
+00:06:53.200 --> 00:06:55.800
+le processeur va passer la quasi-totalité de son temps
+
+00:06:55.800 --> 00:06:58.520
+à changer de contexte au lieu de calculer.
+
+00:06:58.520 --> 00:06:59.990
+De quoi bien faire chauffer les méninges
+
+00:06:59.990 --> 00:07:01.200
+sur la surcharge système !
+
+00:07:01.200 --> 00:07:02.920
+Allez, bonnes révisions
+
+00:07:02.920 --> 00:07:05.200
+et on casse tout au prochain examen de SY02 !

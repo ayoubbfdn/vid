@@ -1,0 +1,619 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:03.600
+Salut tout le monde et bienvenue dans ce nouveau décryptage.
+
+00:00:03.600 --> 00:00:05.060
+Aujourd'hui, l'objectif est limpide.
+
+00:00:05.060 --> 00:00:06.370
+On va maîtriser de bout en bout
+
+00:00:06.370 --> 00:00:08.720
+le fameux exercice d'automate du TD1.
+
+00:00:08.720 --> 00:00:11.030
+C'est vraiment le passage obligé pour cartonner
+
+00:00:11.030 --> 00:00:12.360
+à l'examen de L3 ISIL.
+
+00:00:12.360 --> 00:00:14.020
+Et pour s'assurer que ce soit parfaitement clair,
+
+00:00:14.020 --> 00:00:15.930
+on va s'appuyer strictement sur la méthode exacte
+
+00:00:15.930 --> 00:00:17.680
+du cours du professeur Nacer.
+
+00:00:17.680 --> 00:00:20.000
+Le même vocabulaire, les mêmes définitions,
+
+00:00:20.000 --> 00:00:22.290
+bref, la voie royale pour tout comprendre.
+
+00:00:22.290 --> 00:00:24.080
+Allez, on plonge tout de suite dans le programme.
+
+00:00:24.080 --> 00:00:26.220
+On va d'abord voir l'objectif du TD1,
+
+00:00:26.220 --> 00:00:28.130
+ensuite comment rendre un automate simple,
+
+00:00:28.130 --> 00:00:31.100
+puis on passera à la déterminisation par sous-ensembles,
+
+00:00:31.100 --> 00:00:32.200
+l'application du lemme d'Arden,
+
+00:00:32.200 --> 00:00:34.850
+et on finira par l'essentiel à retenir pour l'examen.
+
+00:00:34.850 --> 00:00:37.490
+On attaque donc avec la première partie :
+
+00:00:37.490 --> 00:00:38.410
+l'objectif du TD1,
+
+00:00:38.410 --> 00:00:42.290
+ou comment passer de l'automate généralisé au langage régulier.
+
+00:00:42.290 --> 00:00:43.590
+Alors, la toute première chose
+
+00:00:43.590 --> 00:00:45.770
+quand on se retrouve face à ce module de compilation,
+
+00:00:45.770 --> 00:00:47.770
+c'est de bien capter l'objectif global.
+
+00:00:47.770 --> 00:00:50.090
+Tout ce premier TD sert à manipuler des automates
+
+00:00:50.090 --> 00:00:52.610
+pour réussir à en extraire un langage régulier.
+
+00:00:52.610 --> 00:00:54.080
+Il faut se rappeler que l'analyse lexicale
+
+00:00:54.080 --> 00:00:55.740
+repose uniquement sur la reconnaissance
+
+00:00:55.740 --> 00:00:57.170
+des langages dits de type 3
+
+00:00:57.170 --> 00:00:59.570
+dans la fameuse hiérarchie de Chomsky.
+
+00:00:59.570 --> 00:01:01.510
+Et l'outil mathématique par excellence pour faire ça,
+
+00:01:01.510 --> 00:01:03.220
+eh bien, c'est l'automate fini,
+
+00:01:03.220 --> 00:01:05.290
+qu'on appelle aussi l'automate de Rabin-Scott.
+
+00:01:05.290 --> 00:01:07.520
+Concrètement, c'est juste une machine de reconnaissance
+
+00:01:07.520 --> 00:01:08.920
+avec un état initial,
+
+00:01:08.920 --> 00:01:10.770
+des transitions qui lisent des lettres
+
+00:01:10.770 --> 00:01:12.040
+et des états finaux.
+
+00:01:12.040 --> 00:01:14.500
+Ce qui nous amène à la deuxième partie :
+
+00:01:14.500 --> 00:01:16.020
+rendre l'automate simple.
+
+00:01:16.020 --> 00:01:17.480
+C'est notre première méthode qui va permettre
+
+00:01:17.480 --> 00:01:21.080
+de supprimer les mots et les fameuses epsilon-transitions.
+
+00:01:21.080 --> 00:01:23.680
+Très souvent, l'automate qu'on nous donne au départ
+
+00:01:23.680 --> 00:01:24.510
+est un peu encombré.
+
+00:01:24.510 --> 00:01:26.380
+Il a des transitions qui lisent des mots entiers
+
+00:01:26.380 --> 00:01:28.230
+d'un coup, ou bien des epsilon-transitions,
+
+00:01:28.230 --> 00:01:30.090
+c'est-à-dire des sauts spontanés.
+
+00:01:30.090 --> 00:01:31.890
+Et ça, il faut absolument le nettoyer.
+
+00:01:31.890 --> 00:01:32.640
+Le point crucial ici,
+
+00:01:32.640 --> 00:01:34.000
+c'est d'appliquer à la lettre
+
+00:01:34.000 --> 00:01:37.350
+quatre règles théoriques de standardisation.
+
+00:01:37.350 --> 00:01:37.810
+Règle numéro 1 :
+
+00:01:37.810 --> 00:01:40.320
+pour les mots de deux lettres ou plus,
+
+00:01:40.320 --> 00:01:41.620
+on ajoute des états intermédiaires.
+
+00:01:41.620 --> 00:01:42.090
+Deuxième règle :
+
+00:01:42.090 --> 00:01:44.350
+pour gérer une epsilon-transition
+
+00:01:44.350 --> 00:01:45.580
+d'un état S vers un état T,
+
+00:01:45.580 --> 00:01:47.380
+l'état S doit recopier absolument
+
+00:01:47.380 --> 00:01:48.720
+toutes les transitions de T.
+
+00:01:48.720 --> 00:01:51.410
+Troisièmement, il y a la règle de l'héritage.
+
+00:01:51.410 --> 00:01:52.620
+Si T est un état final,
+
+00:01:52.620 --> 00:01:54.860
+alors S devient final lui aussi.
+
+00:01:54.860 --> 00:01:56.070
+Et enfin, règle numéro 4 :
+
+00:01:56.070 --> 00:01:59.240
+on supprime purement et simplement la flèche epsilon d'origine.
+
+00:01:59.240 --> 00:02:02.080
+Pour rendre ça plus concret, prenons la première règle.
+
+00:02:02.080 --> 00:02:04.200
+L'approche est super logique en fait.
+
+00:02:04.200 --> 00:02:05.890
+Face à une transition
+
+00:02:05.890 --> 00:02:07.180
+d'un état S vers un état T
+
+00:02:07.180 --> 00:02:09.400
+qui lit le mot complet AB d'un seul coup,
+
+00:02:09.400 --> 00:02:11.710
+eh bien, on va construire une sorte de pont
+
+00:02:11.710 --> 00:02:15.780
+en insérant un état intermédiaire X.
+
+00:02:15.780 --> 00:02:18.160
+Du coup, la transition devient :
+
+00:02:18.160 --> 00:02:20.360
+S lit A pour aller vers X,
+
+00:02:20.360 --> 00:02:21.640
+puis X lit B pour aller vers T.
+
+00:02:21.640 --> 00:02:23.520
+Juste avec cette petite manipulation,
+
+00:02:23.520 --> 00:02:25.360
+on transforme la machine en ce qu'on appelle
+
+00:02:25.360 --> 00:02:27.630
+un automate partiellement généralisé.
+
+00:02:27.630 --> 00:02:28.400
+Et là, il est fin prêt
+
+00:02:28.400 --> 00:02:29.990
+pour qu'on élimine totalement les epsilons.
+
+00:02:29.990 --> 00:02:32.610
+Maintenant que l'automate est nettoyé,
+
+00:02:32.610 --> 00:02:34.420
+on passe à la troisième partie :
+
+00:02:34.420 --> 00:02:36.270
+la déterminisation par sous-ensembles,
+
+00:02:36.270 --> 00:02:38.680
+c'est-à-dire la deuxième méthode
+
+00:02:38.680 --> 00:02:40.830
+pour obtenir un automate purement déterministe.
+
+00:02:40.830 --> 00:02:43.040
+Le truc, c'est que bien souvent,
+
+00:02:43.040 --> 00:02:45.010
+notre machine nettoyée n'est pas encore déterministe.
+
+00:02:45.010 --> 00:02:47.120
+Il va donc falloir utiliser l'algorithme
+
+00:02:47.120 --> 00:02:48.990
+de construction par sous-ensembles,
+
+00:02:48.990 --> 00:02:51.000
+exactement comme défini dans le cours.
+
+00:02:51.000 --> 00:02:53.490
+L'idée, c'est de commencer par le nouvel état initial,
+
+00:02:53.490 --> 00:02:58.120
+qui est littéralement l'ensemble contenant l'ancien état initial,
+
+00:02:58.120 --> 00:02:59.840
+qu'on note {S0} entre accolades.
+
+00:02:59.840 --> 00:03:02.300
+Ensuite, on applique la règle delta prime.
+
+00:03:02.300 --> 00:03:04.040
+Elle nous dit que pour chaque ensemble E
+
+00:03:04.040 --> 00:03:05.390
+et pour chaque lettre a,
+
+00:03:05.390 --> 00:03:07.450
+on doit lister tous les états qu'on peut atteindre.
+
+00:03:07.450 --> 00:03:08.710
+On répète ça de façon mécanique
+
+00:03:08.710 --> 00:03:10.350
+jusqu'à ce qu'il n'y ait plus
+
+00:03:10.350 --> 00:03:12.570
+aucun nouvel ensemble qui apparaisse.
+
+00:03:12.570 --> 00:03:14.790
+Et attention, voici vraiment la règle d'or :
+
+00:03:14.790 --> 00:03:17.710
+un de ces nouveaux ensembles devient final
+
+00:03:17.710 --> 00:03:19.330
+si et seulement si il contient
+
+00:03:19.330 --> 00:03:20.050
+au moins un état final
+
+00:03:20.050 --> 00:03:21.040
+de l'automate de départ.
+
+00:03:21.040 --> 00:03:22.510
+Et ça, ça s'illustre brillamment
+
+00:03:22.510 --> 00:03:24.820
+avec un tableau de transition classique
+
+00:03:24.820 --> 00:03:27.050
+qu'on retrouve souvent en TD.
+
+00:03:27.050 --> 00:03:28.050
+Si on regarde bien,
+
+00:03:28.050 --> 00:03:30.260
+en partant de l'état initial 0,
+
+00:03:30.260 --> 00:03:31.950
+la lecture de la lettre a
+
+00:03:31.950 --> 00:03:34.670
+nous emmène à la fois vers 0 et vers 1,
+
+00:03:34.670 --> 00:03:37.770
+ce qui crée le tout nouvel ensemble {0, 1}.
+
+00:03:37.770 --> 00:03:39.370
+Ensuite, en explorant ce {0, 1},
+
+00:03:39.370 --> 00:03:41.430
+la lecture de b nous mène à l'ensemble {0, 2}.
+
+00:03:41.430 --> 00:03:42.730
+Et regardez la dernière ligne.
+
+00:03:42.730 --> 00:03:44.840
+Parce que l'état 2 était un état final
+
+00:03:44.840 --> 00:03:46.370
+dans notre automate de départ,
+
+00:03:46.370 --> 00:03:48.000
+notre nouvel ensemble {0, 2}
+
+00:03:48.000 --> 00:03:50.700
+hérite automatiquement du statut d'état final.
+
+00:03:50.700 --> 00:03:52.160
+C'est aussi simple que ça.
+
+00:03:52.160 --> 00:03:54.080
+Le résultat de ce tableau est super clair.
+
+00:03:54.080 --> 00:03:56.370
+On est parti d'un amas de transitions un peu complexe
+
+00:03:56.370 --> 00:03:59.700
+et on a obtenu une belle machine déterministe toute propre,
+
+00:03:59.700 --> 00:04:00.710
+avec seulement trois états.
+
+00:04:00.710 --> 00:04:02.290
+Dans cet exemple précis,
+
+00:04:02.290 --> 00:04:05.160
+cette machine reconnaît parfaitement tous les mots
+
+00:04:05.160 --> 00:04:06.190
+sur l'alphabet {a, b}
+
+00:04:06.190 --> 00:04:07.590
+qui finissent par la séquence ab.
+
+00:04:07.590 --> 00:04:09.540
+À ce stade, l'automate est perfectly prêt
+
+00:04:09.540 --> 00:04:11.040
+pour la résolution mathématique.
+
+00:04:11.040 --> 00:04:12.800
+On aborde donc la quatrième partie :
+
+00:04:12.800 --> 00:04:14.370
+l'application du lemme d'Arden.
+
+00:04:14.370 --> 00:04:17.060
+C'est la troisième méthode pour passer
+
+00:04:17.060 --> 00:04:19.220
+directement de l'automate au langage.
+
+00:04:19.220 --> 00:04:20.790
+C'est de loin la phase la plus technique.
+
+00:04:20.790 --> 00:04:24.900
+Il s'agit de traduire notre automate déterministe tout neuf
+
+00:04:24.900 --> 00:04:28.000
+en un vrai système d'équations.
+
+00:04:28.000 --> 00:04:30.100
+Et pour ça, on utilise l'outil algébrique absolu :
+
+00:04:30.100 --> 00:04:30.840
+le lemme d'Arden.
+
+00:04:30.840 --> 00:04:33.360
+C'est un concept mathématique hyper important à mémoriser.
+
+00:04:33.360 --> 00:04:39.410
+Sa définition nous dit que si on a une équation
+
+00:04:39.410 --> 00:04:40.410
+de la forme X = αX + β,
+
+00:04:40.410 --> 00:04:42.270
+et à condition que le mot vide ε
+
+00:04:42.270 --> 00:04:45.490
+n'appartienne pas à α,
+
+00:04:45.490 --> 00:04:48.080
+alors la solution unique de cette équation
+
+00:04:48.080 --> 00:04:48.370
+est X = α*β.
+
+00:04:48.370 --> 00:04:50.560
+C'est littéralement le moteur de toute la résolution.
+
+00:04:50.560 --> 00:04:53.020
+En pratique, la méthode exige de générer
+
+00:04:53.020 --> 00:04:55.170
+rigoureusement une équation par état.
+
+00:04:55.170 --> 00:04:57.030
+La formule de base, c'est que chaque état Xi
+
+00:04:57.030 --> 00:04:59.290
+est égal à la somme des lettres
+
+00:04:59.290 --> 00:05:01.530
+multipliées par les états de destination Xj.
+
+00:05:01.530 --> 00:05:02.880
+Et petit point très important :
+
+00:05:02.880 --> 00:05:06.680
+on ajoute toujours l'élément ε à la fin de l'équation,
+
+00:05:06.680 --> 00:05:08.570
+si et seulement si l'état en question est un état final.
+
+00:05:08.570 --> 00:05:10.450
+Donc, si on reprend les trois états
+
+00:05:10.450 --> 00:05:12.080
+de notre tableau précédent
+
+00:05:12.080 --> 00:05:13.840
+et qu'on les renomme A, B et C
+
+00:05:13.840 --> 00:05:15.470
+pour que ce soit plus lisible,
+
+00:05:15.470 --> 00:05:16.280
+on obtient trois équations.
+
+00:05:16.280 --> 00:05:17.570
+Et comme on peut le voir,
+
+00:05:17.570 --> 00:05:20.080
+l'équation C reçoit ce fameux ajout ε,
+
+00:05:20.080 --> 00:05:21.850
+ce qui vient confirmer son statut d'état final.
+
+00:05:21.850 --> 00:05:24.520
+Ce qui est vraiment intéressant ici,
+
+00:05:24.520 --> 00:05:26.120
+c'est la mécanique pour résoudre tout ça.
+
+00:05:26.120 --> 00:05:27.970
+En appliquant le lemme d'Arden sur ces équations
+
+00:05:27.970 --> 00:05:32.280
+et en remplaçant les variables de bas en haut,
+
+00:05:32.280 --> 00:05:34.890
+donc en injectant C dans B puis B dans A,
+
+00:05:34.890 --> 00:05:36.250
+le système se débloque complètement.
+
+00:05:36.250 --> 00:05:37.320
+La solution de ce système,
+
+00:05:37.320 --> 00:05:40.700
+qui correspond d'ailleurs toujours au langage de l'état initial,
+
+00:05:40.700 --> 00:05:44.270
+nous donne l'expression régulière exacte.
+
+00:05:44.270 --> 00:05:45.500
+Ici, L est égal à XA,
+
+00:05:45.500 --> 00:05:48.400
+ce qui donne entre parenthèses (a + b)
+
+00:05:48.400 --> 00:05:49.080
+suivi de ab.
+
+00:05:49.080 --> 00:05:51.320
+Voilà, la boucle est bouclée.
+
+00:05:51.320 --> 00:05:53.200
+L'objectif du TD est atteint.
+
+00:05:53.200 --> 00:05:55.250
+Passons à notre dernière partie :
+
+00:05:55.250 --> 00:05:57.020
+l'essentiel pour l'examen.
+
+00:05:57.020 --> 00:06:00.570
+Les recettes d'automates à garder absolument en tête,
+
+00:06:00.570 --> 00:06:03.200
+parce que pour cartonner à l'examen de L3 ISIL,
+
+00:06:03.200 --> 00:06:05.610
+il ne suffit pas de comprendre,
+
+00:06:05.610 --> 00:06:07.240
+il faut être rapide et précis.
+
+00:06:07.240 --> 00:06:09.480
+Voici les quatre règles d'or à appliquer
+
+00:06:09.480 --> 00:06:11.120
+avec une rigueur implacable :
+
+00:06:11.120 --> 00:06:14.480
+Face à un mot de plusieurs lettres,
+
+00:06:14.480 --> 00:06:15.530
+on intercale un état.
+
+00:06:15.530 --> 00:06:17.670
+Face à un epsilon, on recopie des transitions,
+
+00:06:17.670 --> 00:06:21.020
+on hérite du statut final et on le supprime.
+
+00:06:21.020 --> 00:06:21.600
+Pour déterminiser,
+
+00:06:21.600 --> 00:06:25.730
+on regroupe les anciens états dans de nouveaux ensembles stricts.
+
+00:06:25.730 --> 00:06:26.680
+Et on résout les systèmes d'équations
+
+00:06:26.680 --> 00:06:30.770
+en s'appuyant les yeux fermés sur le lemme d'Arden,
+
+00:06:30.770 --> 00:06:31.080
+avec X = α*β.
+
+00:06:31.080 --> 00:06:33.080
+Si ces quatre étapes sont bien mémorisées,
+
+00:06:33.080 --> 00:06:35.660
+c'est la garantie d'une copie sans faute.
+
+00:06:35.660 --> 00:06:38.600
+Mais attention, l'épreuve peut toujours réserver des surprises.
+
+00:06:38.600 --> 00:06:40.670
+Que se passerait-il si l'énoncé exigeait
+
+00:06:40.670 --> 00:06:42.630
+de faire exactement le chemin inverse,
+
+00:06:42.630 --> 00:06:45.070
+c'est-à-dire partir d'une grammaire linéaire à droite
+
+00:06:45.070 --> 00:06:46.780
+pour construire l'automate ?
+
+00:06:46.780 --> 00:06:50.020
+Eh bien, rappelons la toute dernière recette du cours.
+
+00:06:50.020 --> 00:06:51.730
+La règle de production A → aB
+
+00:06:51.730 --> 00:06:53.250
+devient tout simplement la transition
+
+00:06:53.250 --> 00:06:55.800
+où l'état A lit la lettre a
+
+00:06:55.800 --> 00:06:57.040
+pour aller vers l'état B.
+
+00:06:57.040 --> 00:06:58.960
+C'est une excellente piste de révision à creuser
+
+00:06:58.960 --> 00:07:01.240
+pour être imbattable peu importe le sujet.

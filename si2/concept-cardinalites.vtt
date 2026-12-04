@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.330 --> 00:00:01.280
+Bonjour tout le monde.
+
+00:00:01.280 --> 00:00:03.240
+Prêt pour un décryptage express ?
+
+00:00:03.240 --> 00:00:04.560
+L'objectif aujourd'hui, c'est d'offrir
+
+00:00:04.560 --> 00:00:07.380
+une révision ultra ciblée pour les étudiants de L3 ISIL
+
+00:00:07.380 --> 00:00:09.000
+qui préparent leur TD et l'examen final
+
+00:00:09.000 --> 00:00:10.980
+sur la méthode Merise et le cours,
+
+00:00:10.980 --> 00:00:12.700
+en s'appuyant strictly sur les définitions,
+
+00:00:12.700 --> 00:00:14.530
+notations et méthodes académiques.
+
+00:00:14.530 --> 00:00:16.360
+Allez, on plonge directement dans le vif du sujet.
+
+00:00:16.360 --> 00:00:18.400
+On commence par les cardinalités du MCD,
+
+00:00:18.400 --> 00:00:21.340
+puis on enchaîne avec la règle de lecture pas à pas.
+
+00:00:21.340 --> 00:00:22.360
+Un exemple complet type TD,
+
+00:00:22.360 --> 00:00:24.540
+le fameux piège de la transitivité
+
+00:00:24.540 --> 00:00:27.760
+pour finir avec l'essentiel à retenir pour l'examen.
+
+00:00:27.760 --> 00:00:30.130
+Première partie : les cardinalités du MCD,
+
+00:00:30.130 --> 00:00:32.360
+définition et types standards.
+
+00:00:32.360 --> 00:00:36.650
+Alors, si on reprend les termes académiques exacts du professeur,
+
+00:00:36.650 --> 00:00:37.710
+une cardinalité, c'est quoi ?
+
+00:00:37.710 --> 00:00:39.820
+Eh bien, c'est tout simplement un couple
+
+00:00:39.820 --> 00:00:42.030
+composé d'un minimum et d'un maximum.
+
+00:00:42.030 --> 00:00:44.080
+Ce fameux couple vient se placer
+
+00:00:44.080 --> 00:00:45.490
+sur chaque patte d'une association.
+
+00:00:45.490 --> 00:00:47.360
+En fait, il répond à une question simple
+
+00:00:47.360 --> 00:00:48.960
+mais absolument cruciale.
+
+00:00:48.960 --> 00:00:51.280
+Combien de fois une occurrence d'une entité
+
+00:00:51.280 --> 00:00:53.160
+participe-t-elle à cette association ?
+
+00:00:53.160 --> 00:00:55.260
+Ce sont ces bornes, minimum et maximum,
+
+00:00:55.260 --> 00:00:59.070
+qui vont littéralement définir toute la contrainte du modèle.
+
+00:00:59.070 --> 00:01:02.310
+Ce tableau résume les quatre cardinalités standard enseignées en cours.
+
+00:01:02.310 --> 00:01:04.370
+C'est simple, il n'y a pas de place au doute ici.
+
+00:01:04.370 --> 00:01:05.960
+0, 1, ça signifie au plus une fois,
+
+00:01:05.960 --> 00:01:09.920
+avec la possibilité que ça n'arrive jamais.
+
+00:01:09.920 --> 00:01:12.240
+1, 1, ça veut dire exactement une fois,
+
+00:01:12.240 --> 00:01:13.900
+pas 0, pas 2, pile une fois.
+
+00:01:13.900 --> 00:01:17.480
+Ensuite, on a 0, N, ça indique n'importe quel nombre,
+
+00:01:17.480 --> 00:01:19.100
+éventuellement aucun.
+
+00:01:19.100 --> 00:01:22.120
+Et enfin, 1, N, qui signifie au moins une fois.
+
+00:01:22.120 --> 00:01:26.260
+Mémoriser la signification exacte de ces quatre petits couples,
+
+00:01:26.260 --> 00:01:28.710
+c'est vraiment la première clé pour tout réussir.
+
+00:01:28.710 --> 00:01:30.180
+On passe à la deuxième partie :
+
+00:01:30.180 --> 00:01:32.010
+la règle de lecture pas à pas,
+
+00:01:32.010 --> 00:01:35.270
+la méthode mécanique pour ne jamais se tromper.
+
+00:01:35.270 --> 00:01:37.160
+Le point crucial, le vrai secret,
+
+00:01:37.160 --> 00:01:39.690
+c'est cette question bidirectionnelle.
+
+00:01:39.690 --> 00:01:42.400
+C'est le réflexe mental absolu à adopter à chaque fois.
+
+00:01:42.400 --> 00:01:43.250
+Face à un texte,
+
+00:01:43.250 --> 00:01:45.590
+la question à se poser est toujours la même :
+
+00:01:45.590 --> 00:01:47.180
+« Un X est lié à combien de Y
+
+00:01:47.180 --> 00:01:50.140
+au minimum et au maximum ? »
+
+00:01:50.140 --> 00:01:53.720
+C'est en lisant l'énoncé dans ce sens ultra précis
+
+00:01:53.720 --> 00:01:55.750
+qu'on débloque les fameuses bornes.
+
+00:01:55.750 --> 00:01:57.460
+On va décortiquer cette méthode
+
+00:01:57.460 --> 00:01:58.960
+en trois étapes très simples.
+
+00:01:58.960 --> 00:02:01.500
+Étape 1 : on se place toujours sur l'entité cible.
+
+00:02:01.500 --> 00:02:04.150
+Étape 2 : on pose cette fameuse question
+
+00:02:04.150 --> 00:02:05.700
+du minimum et du maximum,
+
+00:02:05.700 --> 00:02:07.780
+toujours par rapport à l'association.
+
+00:02:07.780 --> 00:02:09.100
+Étape 3 : on écrit le résultat,
+
+00:02:09.100 --> 00:02:10.870
+le fameux couple min-max,
+
+00:02:10.870 --> 00:02:13.680
+directement sur la patte de l'entité d'où on est parti.
+
+00:02:13.680 --> 00:02:15.440
+Pour donner un exemple concret,
+
+00:02:15.440 --> 00:02:16.800
+si l'énoncé dit :
+
+00:02:16.800 --> 00:02:19.910
+« un étudiant appartient à un et un seul groupe »,
+
+00:02:19.910 --> 00:02:22.350
+on se place sur l'étudiant et devinez quoi ?
+
+00:02:22.350 --> 00:02:24.040
+On écrit 1, 1 du côté de l'étudiant.
+
+00:02:24.040 --> 00:02:26.130
+C'est aussi mécanique que ça.
+
+00:02:26.130 --> 00:02:29.700
+Troisième partie : un exemple complet type TD.
+
+00:02:29.700 --> 00:02:32.690
+On va l'appliquer sur le trio étudiant, section, module.
+
+00:02:32.690 --> 00:02:35.040
+Lisons l'énoncé très attentivement.
+
+00:02:35.040 --> 00:02:38.920
+Chaque étudiant est identifié par un numéro d'inscription,
+
+00:02:38.920 --> 00:02:41.690
+un nom, un prénom et une date de naissance.
+
+00:02:41.690 --> 00:02:43.690
+Il appartient à une section.
+
+00:02:43.690 --> 00:02:46.500
+Il obtient une note dans chaque module qu'il suit.
+
+00:02:46.500 --> 00:02:48.690
+Eh bien, dans ce petit texte,
+
+00:02:48.690 --> 00:02:51.410
+les verbes comme « appartient » ou « obtient »
+
+00:02:51.410 --> 00:02:53.660
+trahissent tout de suite les associations.
+
+00:02:53.660 --> 00:02:56.320
+De l'autre côté, ce sont les petites contraintes
+
+00:02:56.320 --> 00:02:57.880
+qui vont nous dicter les cardinalités.
+
+00:02:57.880 --> 00:03:00.470
+La toute première chose exigée le jour de l'examen,
+
+00:03:00.470 --> 00:03:02.840
+c'est de dresser le tableau des entités.
+
+00:03:02.840 --> 00:03:05.040
+Il faut agir de façon chirurgicale.
+
+00:03:05.040 --> 00:03:08.840
+On isole l'entité, son identifiant qu'on n'oublie pas de souligner,
+
+00:03:08.840 --> 00:03:10.240
+et ses propriétés élémentaires.
+
+00:03:10.240 --> 00:03:12.890
+Pour l'étudiant, l'identifiant c'est le matricule,
+
+00:03:12.890 --> 00:03:16.670
+ses propriétés : nom, prénom et date de naissance.
+
+00:03:16.670 --> 00:03:20.100
+Et là, attention, gros piège : pas d'âge dans la liste.
+
+00:03:20.100 --> 00:03:21.400
+L'âge, ça se calcule.
+
+00:03:21.400 --> 00:03:24.100
+Donc selon la méthode pure et dure de Merise,
+
+00:03:24.100 --> 00:03:24.990
+ça n'a rien à faire là.
+
+00:03:24.990 --> 00:03:27.040
+On applique exactement la même rigueur
+
+00:03:27.040 --> 00:03:28.920
+pour les entités section et module.
+
+00:03:28.920 --> 00:03:31.760
+Ensuite, on passe au tableau des associations,
+
+00:03:31.760 --> 00:03:34.010
+et c'est là que la méthode mécanique prend absolument tout son sens.
+
+00:03:34.010 --> 00:03:38.040
+L'association « appartient » relie l'étudiant avec 1, 1
+
+00:03:38.040 --> 00:03:39.910
+et la section avec 1, N.
+
+00:03:39.910 --> 00:03:42.170
+Mais penchons-nous sur l'association « obtient ».
+
+00:03:42.170 --> 00:03:45.870
+Elle relie étudiant en 1, N et module en 0, N.
+
+00:03:45.870 --> 00:03:49.400
+Il y a un détail super important dans la colonne propriété ici :
+
+00:03:49.400 --> 00:03:49.400
+la note.
+
+00:03:49.400 --> 00:03:51.370
+Pourquoi est-ce qu'on la met là ?
+
+00:03:51.370 --> 00:03:52.980
+Tout simplement parce qu'une note
+
+00:03:52.980 --> 00:03:55.040
+dépend à la fois de l'étudiant et du module.
+
+00:03:55.040 --> 00:03:56.470
+Elle ne peut pas vivre seule.
+
+00:03:56.470 --> 00:03:59.040
+Elle est obligatoirement portée par la relation.
+
+00:03:59.040 --> 00:04:01.300
+Et voici l'aboutissement de toute cette analyse :
+
+00:04:01.300 --> 00:04:02.250
+le schéma visuel.
+
+00:04:02.250 --> 00:04:05.250
+L'entité étudiant est bien reliée par ses pattes
+
+00:04:05.250 --> 00:04:08.090
+avec les cardinalités placées mécaniquement comme on l'a vu.
+
+00:04:08.090 --> 00:04:11.730
+Le 1, 1 est fermement posé du côté de l'étudiant
+
+00:04:11.730 --> 00:04:13.760
+pour l'association « appartient ».
+
+00:04:13.760 --> 00:04:16.070
+Et la note trône fermement sur l'association « obtient ».
+
+00:04:16.070 --> 00:04:18.990
+C'est littéralement une traduction parfaite du texte
+
+00:04:18.990 --> 00:04:20.760
+en modèle conceptuel.
+
+00:04:20.760 --> 00:04:21.360
+Magique, non ?
+
+00:04:21.360 --> 00:04:24.760
+Quatrième partie : le piège de la transitivité.
+
+00:04:24.760 --> 00:04:28.760
+Focus sur la règle R9 et les associations redondantes.
+
+00:04:28.760 --> 00:04:30.760
+Imaginons un scénario classique d'examen.
+
+00:04:30.760 --> 00:04:33.250
+On a un étudiant relié à un groupe
+
+00:04:33.250 --> 00:04:35.760
+avec une cardinalité 1, 1.
+
+00:04:35.760 --> 00:04:37.800
+Ce groupe est lui-même relié à une section.
+
+00:04:37.800 --> 00:04:39.760
+Jusque-là, tout va bien.
+
+00:04:39.760 --> 00:04:41.780
+Mais soudainement, pouf !
+
+00:04:41.780 --> 00:04:43.760
+Un lien direct apparaît entre l'étudiant et la section
+
+00:04:43.760 --> 00:04:45.760
+avec un autre 1, 1.
+
+00:04:45.760 --> 00:04:48.070
+Le problème, c'est qu'on se retrouve avec une boucle.
+
+00:04:48.070 --> 00:04:50.030
+C'est un triangle qui crée deux chemins possibles
+
+00:04:50.030 --> 00:04:53.090
+pour relier exactement les mêmes informations.
+
+00:04:53.090 --> 00:04:55.250
+La question analytique immédiate qui doit sauter aux yeux
+
+00:04:55.250 --> 00:04:56.110
+face à ce schéma :
+
+00:04:56.110 --> 00:04:59.440
+que faire de ce lien direct entre l'étudiant et la section ?
+
+00:04:59.440 --> 00:05:00.570
+Est-ce que c'est justifié
+
+00:05:00.570 --> 00:05:03.700
+ou bien est-ce une grosse erreur de conception ?
+
+00:05:03.700 --> 00:05:07.100
+La réponse définitive, elle est dictée par la règle R9.
+
+00:05:07.100 --> 00:05:10.300
+Pas de redondance par transitivité, c'est non négociable.
+
+00:05:10.300 --> 00:05:13.180
+Puisqu'on peut très bien déduire la section de l'étudiant
+
+00:05:13.180 --> 00:05:15.340
+en passant par son groupe, grâce au lien 1, 1,
+
+00:05:15.340 --> 00:05:17.560
+ce chemin direct est inutile.
+
+00:05:17.560 --> 00:05:19.200
+La décision est radicale :
+
+00:05:19.200 --> 00:05:21.180
+on supprime l'association redondante directe.
+
+00:05:21.180 --> 00:05:23.700
+C'est une étape absolument indispensable
+
+00:05:23.700 --> 00:05:26.390
+pour garantir un modèle normalisé et propre.
+
+00:05:26.390 --> 00:05:30.440
+Cinquième et dernière partie : l'essentiel pour l'examen.
+
+00:05:30.440 --> 00:05:33.360
+Les exigences et les réflexes attendus par le professeur.
+
+00:05:33.360 --> 00:05:34.980
+Pour rafler la totalité des points,
+
+00:05:34.980 --> 00:05:37.320
+il y a un format de réponse chronologique
+
+00:05:37.320 --> 00:05:39.480
+en quatre étapes à respecter à la lettre.
+
+00:05:39.480 --> 00:05:41.220
+1. On dresse le tableau des entités
+
+00:05:41.220 --> 00:05:43.240
+en n'oubliant surtout pas les identifiants.
+
+00:05:43.240 --> 00:05:46.040
+2. On dresse le tableau des relations
+
+00:05:46.040 --> 00:05:49.290
+avec les cardinalités et les propriétés portées.
+
+00:05:49.290 --> 00:05:51.760
+3. On trace le schéma MCD bien proprement.
+
+00:05:51.760 --> 00:05:54.710
+Et 4. On vérifie formellement les règles de R1 à R10.
+
+00:05:54.710 --> 00:05:58.040
+C'est l'ordre absolu, la recette du succès pour l'examen.
+
+00:05:58.040 --> 00:06:00.380
+Pour clore la partie méthodologie,
+
+00:06:00.380 --> 00:06:01.890
+voici quelques réflexes en or massif
+
+00:06:01.890 --> 00:06:03.050
+qui sauvent des points en TD.
+
+00:06:03.050 --> 00:06:05.060
+Si le texte parle d'un nombre calculable,
+
+00:06:05.060 --> 00:06:07.260
+par exemple un âge ou une moyenne de notes,
+
+00:06:07.260 --> 00:06:10.040
+on n'écrit rien : ce n'est pas une propriété.
+
+00:06:10.040 --> 00:06:12.040
+Si une valeur dépend de deux choses
+
+00:06:12.040 --> 00:06:13.220
+comme la note qu'on a vue tout à l'heure,
+
+00:06:13.220 --> 00:06:16.760
+ça devient automatiquement une propriété de la relation.
+
+00:06:16.760 --> 00:06:18.880
+Et le plus gros point de vigilance :
+
+00:06:18.880 --> 00:06:19.760
+si on tombe sur une relation ternaire
+
+00:06:19.760 --> 00:06:21.740
+avec une patte à 1, 1 ou 0, 1,
+
+00:06:21.740 --> 00:06:23.400
+alerte rouge !
+
+00:06:23.400 --> 00:06:24.780
+La règle R10 s'applique :
+
+00:06:24.780 --> 00:06:27.050
+il faut impérativement la décomposer.
+
+00:06:27.050 --> 00:06:28.590
+Notre modèle conceptuel des données
+
+00:06:28.590 --> 00:06:30.760
+est maintenant parfaitement normalisé,
+
+00:06:30.760 --> 00:06:32.780
+totalement expurgé de ses redondances
+
+00:06:32.780 --> 00:06:34.760
+et doté de cardinalités d'une précision redoutable.
+
+00:06:34.760 --> 00:06:36.760
+Ce qui soulève une question fascinante pour la suite.
+
+00:06:36.760 --> 00:06:38.760
+Maintenant qu'on a ce modèle parfait entre les mains,
+
+00:06:38.760 --> 00:06:40.590
+comment ces entités purement conceptuelles
+
+00:06:40.590 --> 00:06:42.760
+vont-elles se transformer en tables concrètes
+
+00:06:42.760 --> 00:06:45.700
+dans le modèle logique des données, le fameux MLD ?
+
+00:06:45.700 --> 00:06:47.780
+Ça, c'est le prochain grand pont logique de Merise
+
+00:06:47.780 --> 00:06:48.760
+qu'il faudra franchir.
+
+00:06:48.760 --> 00:06:50.760
+À très vite pour la suite !
