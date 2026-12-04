@@ -1,0 +1,424 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:01.350
+Bonjour à tous.
+
+00:00:01.350 --> 00:00:04.240
+Bienvenue dans cette session de révision express
+
+00:00:04.240 --> 00:00:06.400
+spécialement pensée pour le niveau L3 ISIL.
+
+00:00:06.400 --> 00:00:08.440
+Le but aujourd'hui est d'aller droit à l'essentiel
+
+00:00:08.440 --> 00:00:10.920
+pour maîtriser le patron d'architecture MVC.
+
+00:00:10.920 --> 00:00:12.310
+On va se baser strictement sur le cours
+
+00:00:12.310 --> 00:00:13.840
+du professeur Rimabourg.
+
+00:00:13.840 --> 00:00:15.890
+L'idée étant de s'assurer ces trois ou quatre points
+
+00:00:15.890 --> 00:00:17.670
+en or pour le prochain EMD.
+
+00:00:17.670 --> 00:00:18.730
+Allez, on y va.
+
+00:00:18.730 --> 00:00:20.680
+Voici ce qu'on va aborder aujourd'hui.
+
+00:00:20.680 --> 00:00:23.600
+On commence par le problème de départ et les différents rôles.
+
+00:00:23.600 --> 00:00:25.510
+Ensuite, on verra le cycle d'une action,
+
+00:00:25.510 --> 00:00:29.140
+suivi du MVC couplé au patron observateur.
+
+00:00:29.140 --> 00:00:31.400
+On enchaînera avec un exemple concret de bout en bout
+
+00:00:31.400 --> 00:00:33.910
+et on terminera par les pièges à éviter absolument
+
+00:00:33.910 --> 00:00:35.700
+le jour de l'examen.
+
+00:00:35.700 --> 00:00:37.180
+Le problème et les rôles.
+
+00:00:37.180 --> 00:00:39.280
+Alors, pourquoi a-t-on besoin du MVC ?
+
+00:00:39.280 --> 00:00:41.460
+Eh bien, si on mélange le code qui gère l'affichage,
+
+00:00:41.460 --> 00:00:44.400
+celui qui capte les clics et celui des règles métier,
+
+00:00:44.400 --> 00:00:45.800
+c'est le crash assuré.
+
+00:00:45.800 --> 00:00:48.000
+Dès qu'on modifie le moindre petit élément à l'écran,
+
+00:00:48.000 --> 00:00:50.560
+on risque de casser tout le fonctionnement de l'application
+
+00:00:50.560 --> 00:00:53.140
+et surtout, ça rend littéralement impossible le fait
+
+00:00:53.140 --> 00:00:55.720
+d'afficher les mêmes données sous deux angles différents.
+
+00:00:55.720 --> 00:00:58.920
+Le patron MVC vient précisément résoudre ce chaos
+
+00:00:58.920 --> 00:01:01.520
+en séparant strictement chaque responsabilité.
+
+00:01:01.520 --> 00:01:03.690
+Il faut vraiment garder l'image de ce tableau en tête.
+
+00:01:03.690 --> 00:01:05.940
+C'est la fondation du cours.
+
+00:01:05.940 --> 00:01:07.790
+Le modèle, c'est un peu le cerveau.
+
+00:01:07.790 --> 00:01:09.630
+Il détient les données et les règles métier
+
+00:01:09.630 --> 00:01:11.520
+comme la gestion d'une liste d'offres
+
+00:01:11.520 --> 00:01:13.520
+ou une règle stricte de trois emprunts maximum.
+
+00:01:13.520 --> 00:01:16.230
+Il ne doit avoir aucune idée de la façon
+
+00:01:16.230 --> 00:01:18.410
+dont c'est affiché.
+
+00:01:18.410 --> 00:01:21.320
+Ensuite, la vue, elle s'occupe uniquement du visuel
+
+00:01:21.320 --> 00:01:23.530
+et capte les actions comme une page de recherche.
+
+00:01:23.530 --> 00:01:25.690
+Elle n'a absolument pas le droit de modifier le modèle
+
+00:01:25.690 --> 00:01:26.520
+de son propre chef.
+
+00:01:26.520 --> 00:01:29.520
+Et enfin, le contrôleur, c'est l'intermédiaire.
+
+00:01:29.520 --> 00:01:31.780
+Il reçoit les actions et appelle le modèle.
+
+00:01:31.780 --> 00:01:34.520
+Zéro règle métier, zéro code d'affichage à l'intérieur.
+
+00:01:34.520 --> 00:01:37.680
+Le cycle d'une action utilisateur.
+
+00:01:37.680 --> 00:01:39.540
+Voyons comment ça bouge en pratique.
+
+00:01:39.540 --> 00:01:41.940
+Tout part toujours d'une interaction.
+
+00:01:41.940 --> 00:01:44.600
+Étape 1, une action est déclenchée sur la vue.
+
+00:01:44.600 --> 00:01:47.720
+Étape 2, la vue transmet cet événement au contrôleur.
+
+00:01:47.720 --> 00:01:51.830
+Étape 3, le contrôleur traduit ça en appelant le modèle.
+
+00:01:51.830 --> 00:01:53.580
+Et pour finir, étape 4,
+
+00:01:53.580 --> 00:01:54.990
+le modèle modifie son état interne
+
+00:01:54.990 --> 00:01:56.570
+et envoie une notification
+
+00:01:56.570 --> 00:01:58.840
+pour dire à la vue de se rafraîchir.
+
+00:01:58.840 --> 00:02:00.740
+Ce flux, dans cet ordre très précis,
+
+00:02:00.740 --> 00:02:02.840
+c'est le cœur de l'architecture.
+
+00:02:02.840 --> 00:02:05.810
+Le MVC avec le patron observateur
+
+00:02:05.810 --> 00:02:07.760
+selon la version exacte du cours.
+
+00:02:07.760 --> 00:02:09.550
+Comment le modèle peut-il dire à la vue
+
+00:02:09.550 --> 00:02:10.520
+de se mettre à jour
+
+00:02:10.520 --> 00:02:13.290
+alors qu'il n'est même pas censé savoir qu'elle existe ?
+
+00:02:13.290 --> 00:02:16.520
+La solution, c'est d'intégrer le fameux patron observateur.
+
+00:02:16.520 --> 00:02:17.950
+Dans cette configuration,
+
+00:02:17.950 --> 00:02:20.750
+le modèle prend le rôle strict de ce qu'on appelle un sujet
+
+00:02:20.750 --> 00:02:23.700
+et les vues deviennent des IObserver
+
+00:02:23.700 --> 00:02:25.530
+qui vont tout simplement venir s'y abonner.
+
+00:02:25.530 --> 00:02:27.570
+C'est une séparation redoutablement efficace.
+
+00:02:27.570 --> 00:02:31.410
+D'un côté, le modèle ne connaît qu'une seule chose :
+
+00:02:31.410 --> 00:02:32.320
+l'interface IObserver.
+
+00:02:32.320 --> 00:02:33.390
+Quand son état change,
+
+00:02:33.390 --> 00:02:36.320
+il fait juste appel à sa propre méthode notifier().
+
+00:02:36.320 --> 00:02:37.320
+C'est tout.
+
+00:02:37.320 --> 00:02:40.320
+De l'autre côté, les vues concrètes font le vrai travail :
+
+00:02:40.320 --> 00:02:42.320
+elles s'enregistrent auprès du modèle
+
+00:02:42.320 --> 00:02:43.410
+et quand elles sont notifiées,
+
+00:02:43.410 --> 00:02:46.360
+elles font appel à leur méthode actualiser() pour se redessiner.
+
+00:02:46.360 --> 00:02:47.420
+C'est cette petite astuce
+
+00:02:47.420 --> 00:02:49.630
+qui permet de brancher plein de vues différentes
+
+00:02:49.630 --> 00:02:51.520
+sur un seul modèle sans jamais rien casser.
+
+00:02:51.520 --> 00:02:55.520
+Un exemple complet, pas à pas avec une liste d'offres.
+
+00:02:55.520 --> 00:02:58.700
+Si on regarde un fragment de code Java typique de TD,
+
+00:02:58.700 --> 00:02:59.520
+voici le modèle.
+
+00:02:59.520 --> 00:03:02.980
+On a une classe GestionnaireOffre qui hérite de Sujet.
+
+00:03:02.980 --> 00:03:05.320
+Elle gère une liste de données
+
+00:03:05.320 --> 00:03:07.320
+et attention, voici le détail indispensable.
+
+00:03:07.320 --> 00:03:08.750
+Dans la méthode ajouterOffre(),
+
+00:03:08.750 --> 00:03:11.320
+juste après l'ajout en mémoire,
+
+00:03:11.320 --> 00:03:14.520
+il y a obligatoirement cet appel à this.notifier().
+
+00:03:14.520 --> 00:03:15.830
+Sans lui, le système reste muet.
+
+00:03:15.830 --> 00:03:21.320
+Côté vue, notre classe VueListeOffres implémente IObserver.
+
+00:03:21.320 --> 00:03:22.820
+Dans son constructeur, un acte vital se produit :
+
+00:03:22.820 --> 00:03:26.320
+elle s'abonne via m.attacher().
+
+00:03:26.320 --> 00:03:27.670
+Ensuite, c'est dans sa méthode actualiser()
+
+00:03:27.670 --> 00:03:30.340
+qu'elle ira piocher les données rafraîchies
+
+00:03:30.340 --> 00:03:31.320
+avec un modele.getOffres()
+
+00:03:31.320 --> 00:03:32.760
+pour mettre à jour l'écran de recherche ou la liste.
+
+00:03:32.760 --> 00:03:34.620
+Et le contrôleur dans tout ça ?
+
+00:03:34.620 --> 00:03:36.540
+Il est extrêmement basique.
+
+00:03:36.540 --> 00:03:39.650
+La classe ControleurOffre fait juste le lien.
+
+00:03:39.650 --> 00:03:43.520
+Lorsqu'un clic se produit sur un bouton d'ajout,
+
+00:03:43.520 --> 00:03:44.320
+le contrôleur traduit cette action
+
+00:03:44.320 --> 00:03:46.760
+par un appel direct à la méthode ajouterOffre() du modèle
+
+00:03:46.760 --> 00:03:48.960
+en lui passant le nouvel objet.
+
+00:03:48.960 --> 00:03:50.390
+Ni plus ni moins.
+
+00:03:50.390 --> 00:03:52.920
+Pour bien récapituler la mécanique d'une telle action :
+
+00:03:52.920 --> 00:03:55.370
+Étape 1, on clique sur le bouton ajouter.
+
+00:03:55.370 --> 00:03:59.090
+Étape 2, le contrôleur intercepte ça
+
+00:03:59.090 --> 00:04:00.700
+et demande au modèle de faire l'ajout.
+
+00:04:00.700 --> 00:04:03.650
+Étape 3, le modèle s'exécute, se met à jour
+
+00:04:03.650 --> 00:04:05.170
+et lance un notifier().
+
+00:04:05.170 --> 00:04:10.340
+Étape 4, en écho, la vue lance son actualiser()
+
+00:04:10.340 --> 00:04:11.200
+pour afficher la nouvelle offre.
+
+00:04:11.200 --> 00:04:15.320
+La boucle est bouclée, c'est d'une logique implacable.
+
+00:04:15.320 --> 00:04:16.770
+Les points essentiels pour l'examen.
+
+00:04:16.770 --> 00:04:19.320
+Faisons un petit test rapide.
+
+00:04:19.320 --> 00:04:20.880
+Face à cette question classique de cours :
+
+00:04:20.880 --> 00:04:22.860
+où doit-on coder une règle métier
+
+00:04:22.860 --> 00:04:25.960
+comme « un utilisateur ne peut pas emprunter plus de trois livres » ?
+
+00:04:25.960 --> 00:04:27.920
+C'est exactement le genre de question
+
+00:04:27.920 --> 00:04:28.820
+qui détermine la note à l'EMD.
+
+00:04:28.820 --> 00:04:30.690
+La réponse est sans appel :
+
+00:04:30.690 --> 00:04:32.720
+strictement dans le modèle.
+
+00:04:32.720 --> 00:04:36.320
+Aucune exception.
+
+00:04:36.320 --> 00:04:36.320
+Si on s'amuse à placer cette règle ailleurs,
+
+00:04:36.320 --> 00:04:39.320
+le modèle devient complètement dépendant de l'affichage.
+
+00:04:39.320 --> 00:04:42.320
+Résultat, on bloque l'utilisation de vues multiples
+
+00:04:42.320 --> 00:04:44.320
+et la moindre petite mise à jour de l'interface
+
+00:04:44.320 --> 00:04:47.320
+risque de faire sauter cette fameuse limite des trois livres.
+
+00:04:47.320 --> 00:04:48.520
+Ce qui nous amène à la règle d'or
+
+00:04:48.520 --> 00:04:50.320
+pour ne pas rater son épreuve.
+
+00:04:50.320 --> 00:04:52.320
+La citation du professeur à retenir absolument.
+
+00:04:52.320 --> 00:04:54.420
+Piège : mettre des règles métier
+
+00:04:54.420 --> 00:04:55.710
+dans le contrôleur ou la vue,
+
+00:04:55.710 --> 00:04:58.320
+c'est l'erreur fatale.
+
+00:04:58.320 --> 00:05:00.010
+En maintenant une séparation stricte des rôles
+
+00:05:00.010 --> 00:05:01.680
+et en maîtrisant cette mécanique d'abonnement
+
+00:05:01.680 --> 00:05:02.490
+via l'observateur,
+
+00:05:02.490 --> 00:05:05.320
+la structure restera toujours solide.
+
+00:05:05.320 --> 00:05:07.320
+Alors, avec ces bases en tête,
+
+00:05:07.320 --> 00:05:08.320
+est-ce qu'on est enfin prêt à concevoir des applications
+
+00:05:08.320 --> 00:05:09.520
+qui ne s'effondreront pas
+
+00:05:09.520 --> 00:05:11.320
+à la première modification visuelle ?

@@ -1,0 +1,562 @@
+WEBVTT
+
+00:00:00.130 --> 00:00:04.110
+Allez, on plonge direct dans cette synthèse de révision ultra-ciblée,
+
+00:00:04.110 --> 00:00:05.610
+idéale pour préparer les TD en ISIL
+
+00:00:05.610 --> 00:00:08.760
+et surtout l'examen de systèmes d'exploitation.
+
+00:00:08.760 --> 00:00:11.370
+L'objectif d'aujourd'hui, c'est de plier ce fameux exercice
+
+00:00:11.370 --> 00:00:13.560
+de 12 points sur l'ordonnancement du CPU.
+
+00:00:13.560 --> 00:00:14.960
+Pas de blabla, on va droit au but
+
+00:00:14.960 --> 00:00:16.200
+pour décortiquer le chapitre
+
+00:00:16.200 --> 00:00:18.320
+et s'assurer que tout soit absolument limpide
+
+00:00:18.320 --> 00:00:19.680
+pour le jour J.
+
+00:00:19.680 --> 00:00:21.400
+Au programme de ce décryptage,
+
+00:00:21.400 --> 00:00:23.720
+on revoit les concepts et critères essentiels.
+
+00:00:23.720 --> 00:00:26.170
+On analyse l'ordonnanceur en pseudo-code.
+
+00:00:26.170 --> 00:00:30.920
+On compare les algorithmes classiques comme FCFS, SJF et SRTF.
+
+00:00:30.920 --> 00:00:33.760
+Ensuite, on s'attaque au Round Robin et à ses égalités.
+
+00:00:33.760 --> 00:00:35.480
+On passe aux architectures avancées
+
+00:00:35.480 --> 00:00:37.720
+avec les files multiniveaux et le multicœur.
+
+00:00:37.720 --> 00:00:39.180
+Et on termine avec l'essentiel,
+
+00:00:39.180 --> 00:00:40.920
+la vraie checklist pour l'examen.
+
+00:00:40.920 --> 00:00:42.680
+On attaque donc la première partie,
+
+00:00:42.680 --> 00:00:44.520
+les concepts et les critères essentiels,
+
+00:00:44.520 --> 00:00:48.030
+en se focalisant sur le cycle de vie et les formules.
+
+00:00:48.030 --> 00:00:51.520
+La base absolue, c'est de toujours savoir exactement
+
+00:00:51.520 --> 00:00:53.480
+où se trouve un processus à un instant.
+
+00:00:53.480 --> 00:00:54.720
+L'histoire est plutôt simple.
+
+00:00:54.720 --> 00:00:56.360
+Ça commence dans la file des travaux,
+
+00:00:56.360 --> 00:00:57.760
+puis ça passe dans la file des prêts
+
+00:00:57.760 --> 00:00:59.080
+une fois chargé en mémoire.
+
+00:00:59.080 --> 00:01:02.080
+Ensuite, le processus devient actif sur le CPU
+
+00:01:02.080 --> 00:01:04.110
+et parfois il part en attente pour une E/S
+
+00:01:04.110 --> 00:01:05.760
+avant de revenir dans la file des prêts.
+
+00:01:05.760 --> 00:01:08.720
+En fait, un processus ne passe qu'une toute petite fraction
+
+00:01:08.720 --> 00:01:10.050
+de sa vie sur le processeur.
+
+00:01:10.050 --> 00:01:11.700
+L'astuce pour cartonner à l'examen,
+
+00:01:11.700 --> 00:01:14.200
+c'est d'arriver à figer ce flux à la milliseconde près.
+
+00:01:14.200 --> 00:01:15.910
+C'est vraiment la clé pour construire
+
+00:01:15.910 --> 00:01:17.530
+un diagramme de Gantt qui tient la route.
+
+00:01:17.530 --> 00:01:19.590
+Ce qui va complètement changer la donne ensuite,
+
+00:01:19.590 --> 00:01:21.840
+c'est la façon dont le processeur est libéré.
+
+00:01:21.840 --> 00:01:23.200
+En mode non préemptif,
+
+00:01:23.200 --> 00:01:25.900
+ce qu'on voit beaucoup dans la multiprogrammation classique,
+
+00:01:25.900 --> 00:01:27.890
+eh bien la libération est 100 % volontaire.
+
+00:01:27.890 --> 00:01:31.250
+Le processus a terminé son job ou demande une ressource
+
+00:01:31.250 --> 00:01:32.930
+et il lâche le CPU gentiment.
+
+00:01:32.930 --> 00:01:35.510
+De l'autre côté, on a le mode préemptif,
+
+00:01:35.510 --> 00:01:37.840
+qui est le vrai moteur des systèmes à temps partagé.
+
+00:01:37.840 --> 00:01:40.040
+Là, c'est involontaire.
+
+00:01:40.040 --> 00:01:41.010
+Le temps alloué est écoulé
+
+00:01:41.010 --> 00:01:43.070
+ou une tâche ultra-prioritaire débarque
+
+00:01:43.070 --> 00:01:45.150
+et bam, le processus est coupé net.
+
+00:01:45.150 --> 00:01:48.090
+Évidemment, ça change tout sur l'ordre d'exécution final.
+
+00:01:48.090 --> 00:01:51.490
+Et pour évaluer tout ça, on a deux formules incontournables,
+
+00:01:51.490 --> 00:01:53.440
+celles qui rapportent des points facilement.
+
+00:01:53.440 --> 00:01:55.670
+D'abord, le temps de réponse ou TR,
+
+00:01:55.670 --> 00:01:57.410
+c'est tout simplement la date de fin
+
+00:01:57.410 --> 00:01:58.680
+moins la date d'arrivée.
+
+00:01:58.680 --> 00:02:01.260
+Et ensuite, le temps d'attente, le fameux TA,
+
+00:02:01.260 --> 00:02:05.040
+qui est le temps de réponse moins le temps d'exécution.
+
+00:02:05.040 --> 00:02:06.350
+Il faut se les graver dans la tête tout de suite,
+
+00:02:06.350 --> 00:02:07.650
+car ce sont les métriques de base
+
+00:02:07.650 --> 00:02:10.720
+pour juger de l'efficacité de n'importe quel algorithme.
+
+00:02:10.720 --> 00:02:12.230
+Ce qui nous amène à la deuxième partie,
+
+00:02:12.230 --> 00:02:14.960
+l'ordonnanceur en pseudo-code.
+
+00:02:14.960 --> 00:02:16.570
+C'est littéralement le cœur du système.
+
+00:02:16.570 --> 00:02:19.400
+L'exercice principal coupe très souvent la théorie
+
+00:02:19.400 --> 00:02:21.600
+avec un petit bout de pseudo-code,
+
+00:02:21.600 --> 00:02:22.240
+et ce qui est génial,
+
+00:02:22.240 --> 00:02:24.310
+c'est que la logique de base est super élégante.
+
+00:02:24.310 --> 00:02:26.220
+Si la file des prêts n'est pas vide,
+
+00:02:26.220 --> 00:02:27.710
+on défile le premier élément,
+
+00:02:27.710 --> 00:02:29.660
+on passe son état à actif
+
+00:02:29.660 --> 00:02:32.000
+et on utilise l'instruction LPSW
+
+00:02:32.000 --> 00:02:35.120
+pour lui donner concrètement le processeur.
+
+00:02:35.120 --> 00:02:35.970
+Mais le petit secret ici,
+
+00:02:35.970 --> 00:02:37.890
+c'est que la véritable politique d'ordonnancement
+
+00:02:37.890 --> 00:02:38.800
+est en fait cachée en amont
+
+00:02:38.800 --> 00:02:40.230
+dans la façon dont on a trié
+
+00:02:40.230 --> 00:02:41.300
+cette fameuse file des prêts
+
+00:02:41.300 --> 00:02:43.250
+avant même d'exécuter ce code.
+
+00:02:43.250 --> 00:02:46.150
+Ah et attention, il y a un piège hyper classique
+
+00:02:46.150 --> 00:02:46.730
+avec le Round Robin.
+
+00:02:46.730 --> 00:02:49.030
+Il ne faut surtout pas oublier d'armer l'horloge
+
+00:02:49.030 --> 00:02:51.800
+avec le quantum juste avant de lancer le processus.
+
+00:02:51.800 --> 00:02:52.760
+Passons à la troisième partie
+
+00:02:52.760 --> 00:02:54.910
+où on va justamente observer les performances
+
+00:02:54.910 --> 00:02:58.540
+des algorithmes de tri classiques FCFS, SJF et SRTF.
+
+00:02:58.540 --> 00:03:01.270
+L'idée ici, c'est de voir
+
+00:03:01.270 --> 00:03:03.100
+l'impact direct des règles de tri.
+
+00:03:03.100 --> 00:03:05.150
+Si on regarde l'algorithme SRTF
+
+00:03:05.150 --> 00:03:06.870
+qui se base sur le temps restant le plus court,
+
+00:03:06.870 --> 00:03:09.270
+il est redoutable avec un temps d'attente moyen
+
+00:03:09.270 --> 00:03:11.120
+de seulement 2,6 unités.
+
+00:03:11.120 --> 00:03:12.850
+C'est le minimum absolu.
+
+00:03:12.850 --> 00:03:14.120
+Mais le prix à payer pour ça,
+
+00:03:14.120 --> 00:03:16.840
+ce sont des changements de contexte incessants
+
+00:03:16.840 --> 00:03:18.080
+pour préempter le CPU.
+
+00:03:18.080 --> 00:03:19.350
+De son côté, le FCFS,
+
+00:03:19.350 --> 00:03:22.210
+le bon vieux premier arrivé, premier servi,
+
+00:03:22.210 --> 00:03:23.970
+fait grimper la moyenne à 4,6.
+
+00:03:23.970 --> 00:03:26.120
+Et ça, c'est à cause de l'effet de convoi.
+
+00:03:26.120 --> 00:03:27.700
+C'est exactement comme se retrouver coincé
+
+00:03:27.700 --> 00:03:29.730
+derrière un camion poubelle sur une route à voie unique.
+
+00:03:29.730 --> 00:03:32.200
+Tout le système ralentit derrière.
+
+00:03:32.200 --> 00:03:33.960
+Quatrième partie et c'est un gros morceau :
+
+00:03:33.960 --> 00:03:36.080
+le Round Robin et les égalités,
+
+00:03:36.080 --> 00:03:38.710
+ou comment éviter le piège typique de l'examen.
+
+00:03:38.710 --> 00:03:40.310
+Avec un quantum fixé à deux,
+
+00:03:40.310 --> 00:03:42.640
+le Round Robin n'est pas le champion de la rapidité.
+
+00:03:42.640 --> 00:03:45.130
+La moyenne du temps d'attente est à 4,8.
+
+00:03:45.130 --> 00:03:48.550
+Par contre, sa véritable superpuissance, c'est l'équité.
+
+00:03:48.550 --> 00:03:50.860
+Il impose un partage de temps extrêmement strict
+
+00:03:50.860 --> 00:03:52.080
+entre les tâches.
+
+00:03:52.080 --> 00:03:53.790
+Le résultat, c'est qu'aucun processus
+
+00:03:53.790 --> 00:03:55.040
+ne peut prendre le CPU en otage,
+
+00:03:55.040 --> 00:03:57.540
+ce qui est absolument vital dans un environnement interactif
+
+00:03:57.540 --> 00:03:58.850
+pour éviter qu'un seul utilisateur
+
+00:03:58.850 --> 00:04:01.040
+ne fige la machine pour tout le monde.
+
+00:04:01.040 --> 00:04:02.810
+Et c'est précisément là qu'intervient
+
+00:04:02.810 --> 00:04:04.530
+l'avertissement ultime de ce chapitre :
+
+00:04:04.530 --> 00:04:06.000
+la règle d'égalité.
+
+00:04:06.000 --> 00:04:08.880
+C'est elle qui dérègle les diagrammes de Gantt à l'examen.
+
+00:04:08.880 --> 00:04:11.390
+En clair, si le quantum d'un processus se termine
+
+00:04:11.390 --> 00:04:14.520
+exactement à la milliseconde où un nouveau processus débarque,
+
+00:04:14.520 --> 00:04:17.120
+la règle impose que le nouveau venu se place toujours
+
+00:04:17.120 --> 00:04:20.160
+avant le processus préempté dans la file des prêts.
+
+00:04:20.160 --> 00:04:22.280
+L'appliquer avec une rigueur militaire
+
+00:04:22.280 --> 00:04:24.920
+est une obligation absolue pour avoir un déroulé juste.
+
+00:04:24.920 --> 00:04:27.840
+On monte encore en complexité avec la cinquième partie :
+
+00:04:27.840 --> 00:04:31.000
+les files multiniveaux et le multicœur,
+
+00:04:31.000 --> 00:04:32.400
+les architectures avancées.
+
+00:04:32.400 --> 00:04:35.080
+On rentre de plein-pied dans les systèmes modernes.
+
+00:04:35.080 --> 00:04:37.490
+Face à un problème impliquant des files multiniveaux,
+
+00:04:37.490 --> 00:04:40.660
+il faut identifier formellement quatre paramètres bien précis.
+
+00:04:40.660 --> 00:04:42.410
+Premièrement, le nombre total de files.
+
+00:04:42.410 --> 00:04:43.920
+Deuxièmement, l'algorithme d'ordonnancement
+
+00:04:43.920 --> 00:04:45.770
+qui tourne sur chacune d'elles.
+
+00:04:45.770 --> 00:04:47.560
+Troisièmement, la file d'arrivée par défaut
+
+00:04:47.560 --> 00:04:48.890
+pour les petits nouveaux.
+
+00:04:48.890 --> 00:04:50.480
+Et enfin, la règle de transition,
+
+00:04:50.480 --> 00:04:52.260
+c'est-à-dire ce qui fait qu'un processus
+
+00:04:52.260 --> 00:04:54.100
+monte ou descend en priorité.
+
+00:04:54.100 --> 00:04:55.960
+Cartographier tout ça dès le début
+
+00:04:55.960 --> 00:04:57.390
+évite de se perdre en chemin.
+
+00:04:57.390 --> 00:04:58.640
+Sur les systèmes multicœur,
+
+00:04:58.640 --> 00:05:02.160
+on observe une différence d'approche vraiment intéressante.
+
+00:05:02.160 --> 00:05:03.360
+D'un côté, la migration de tâches
+
+00:05:03.360 --> 00:05:06.280
+qui déplace carrément les processus pour équilibrer la charge.
+
+00:05:06.280 --> 00:05:08.670
+Le problème, c me que ça détruit des données en cache,
+
+00:05:08.670 --> 00:05:10.600
+ce qui coûte cher en performance.
+
+00:05:10.600 --> 00:05:13.600
+De l'autre côté, on a le vol de travail
+
+00:05:13.600 --> 00:05:14.310
+ou work stealing.
+
+00:05:14.310 --> 00:05:16.480
+C'est une approche décentralisée bien plus élégante.
+
+00:05:16.480 --> 00:05:18.090
+Un cœur inactif vient piocher furtivement
+
+00:05:18.090 --> 00:05:19.010
+à la queue de la file
+
+00:05:19.010 --> 00:05:20.310
+d'un autre cœur très occupé.
+
+00:05:20.310 --> 00:05:20.850
+Un peu comme un collègue
+
+00:05:20.850 --> 00:05:22.160
+qui prendrait discrètement des dossiers
+
+00:05:22.160 --> 00:05:24.610
+sur un bureau surchargé pour donner un coup de main.
+
+00:05:24.610 --> 00:05:26.130
+C'est ultra-rapide et ça évite
+
+00:05:26.130 --> 00:05:28.720
+les lourds mécanismes de synchronisation.
+
+00:05:28.720 --> 00:05:30.910
+On arrive à la sixième et dernière partie,
+
+00:05:30.910 --> 00:05:32.520
+l'essentiel pour l'examen.
+
+00:05:32.520 --> 00:05:34.570
+La checklist pour rafler les 12 points.
+
+00:05:34.570 --> 00:05:38.980
+Voici la méthode systématique pour sécuriser le maximum de points.
+
+00:05:38.980 --> 00:05:42.700
+Étape 1, on note très clairement les arrivées et les rafales.
+
+00:05:42.700 --> 00:05:46.440
+Étape 2, on avance sur le brouillon milliseconde par milliseconde.
+
+00:05:46.440 --> 00:05:51.080
+Étape 3, on applique religieusement la règle d'égalité en Round Robin.
+
+00:05:51.080 --> 00:05:53.950
+Étape 4, on trace le diagramme de Gantt au propre
+
+00:05:53.950 --> 00:05:55.680
+et on calcule les moyennes.
+
+00:05:55.680 --> 00:05:57.910
+Et pour finir, on adapte le modèle de pseudo-code
+
+00:05:57.910 --> 00:05:59.740
+selon les détails du sujet.
+
+00:05:59.740 --> 00:06:00.750
+C'est une structure en béton
+
+00:06:00.750 --> 00:06:02.980
+qui prévient les erreurs de calcul stupides.
+
+00:06:02.980 --> 00:06:04.370
+Pour clore cette synthèse,
+
+00:06:04.370 --> 00:06:06.130
+voici une réflexion hyper importante
+
+00:06:06.130 --> 00:06:08.790
+à garder en tête face à la copie d'examen.
+
+00:06:08.790 --> 00:06:11.410
+Avec la politique d'ordonnancement choisie,
+
+00:06:11.410 --> 00:06:13.270
+la famine est-elle possible,
+
+00:06:13.270 --> 00:06:16.470
+et comment le mécanisme de vieillissement ou aging
+
+00:06:16.470 --> 00:06:19.930
+parvient-il à résoudre ce blocage de façon dynamique ?
+
+00:06:19.930 --> 00:06:21.350
+Comprendre ces risques profonds,
+
+00:06:21.350 --> 00:06:23.150
+c'est la preuve qu'on maîtrise vraiment
+
+00:06:23.150 --> 00:06:25.400
+comment se comporte un système sous pression.
+
+00:06:25.400 --> 00:06:27.340
+Après tout, si un système d'exploitation
+
+00:06:27.340 --> 00:06:30.040
+peut laisser mourir de faim un processus légitime
+
+00:06:30.040 --> 00:06:32.260
+qui a véritablement le contrôle de la machine,
+
+00:06:32.260 --> 00:06:34.200
+c'est une belle matière à réflexion.
+
+00:06:34.200 --> 00:06:36.200
+Excellente révision.
