@@ -1,0 +1,475 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:02.370
+Allez, c'est parti ! On plonge directement dans le vif
+
+00:00:02.370 --> 00:00:05.730
+du sujet. Bienvenue dans cette synthèse académique pensée sur mesure
+
+00:00:05.730 --> 00:00:07.540
+pour le niveau L3-ICIL. Aujourd'hui,
+
+00:00:07.540 --> 00:00:10.060
+l'objectif est de s'attaquer à un gros morceau du cours
+
+00:00:10.060 --> 00:00:11.760
+de base de données du professeur Kerkad,
+
+00:00:11.760 --> 00:00:14.040
+les alternatives au fameux arbre obé-plus.
+
+00:00:14.040 --> 00:00:16.950
+On va décortiquer ensemble les indexes par achat et les
+
+00:00:16.950 --> 00:00:20.360
+index bitmap. Ce sont vraiment les concepts incontournables à maîtriser
+
+00:00:20.360 --> 00:00:22.240
+sur le bout des doigts pour valider le semestre.
+
+00:00:22.240 --> 00:00:25.880
+Voici notre plan d'attaque. On a 6 étapes au programme.
+
+00:00:25.880 --> 00:00:29.110
+On va faire une petite introduction à ces alternatives,
+
+00:00:29.110 --> 00:00:30.680
+comprendre le principe du achat,
+
+00:00:30.680 --> 00:00:32.300
+puis celui du bitmap. Ensuite,
+
+00:00:32.300 --> 00:00:34.680
+on passera à un exemple pratique tiré d'un TD,
+
+00:00:34.680 --> 00:00:36.430
+on comparera leurs avantages et limites,
+
+00:00:36.430 --> 00:00:39.240
+et on finira par l'essentiel absolu à retenir pour l'examen.
+
+00:00:39.240 --> 00:00:42.510
+Section 1, achat et bitmap,
+
+00:00:42.510 --> 00:00:45.340
+introduction, les alternatives aux arbres obé-plus.
+
+00:00:45.340 --> 00:00:47.220
+Alors, le grand principe de base,
+
+00:00:47.220 --> 00:00:49.700
+celui qu'il faut absolument garder en tête,
+
+00:00:49.700 --> 00:00:51.480
+c'est que les données habitent sur le disque.
+
+00:00:51.480 --> 00:00:54.400
+Et le disque, c'est environ 100 000 fois plus lent
+
+00:00:54.400 --> 00:00:56.880
+que la mémoire AM. La différence est tellement énorme que
+
+00:00:56.880 --> 00:00:59.570
+le temps de calcul en mémoire principale devient complètement négligeable
+
+00:00:59.570 --> 00:01:01.580
+en comparaison. Du coup, le nerf de la guerre,
+
+00:01:01.580 --> 00:01:04.360
+c'est que le coût d'une requête se mesure strictement en
+
+00:01:04.360 --> 00:01:07.360
+entrée sortie, c'est-à-dire en nombre de transferts de blocs entre
+
+00:01:07.360 --> 00:01:09.000
+le disque et la mémoire.
+
+00:01:09.000 --> 00:01:10.900
+Faire ce qu'on appelle un balayage complet,
+
+00:01:10.900 --> 00:01:13.850
+un full-table scan, d'un giga-octet tout entier juste pour trouver
+
+00:01:13.850 --> 00:01:16.920
+un malheureux petit enregistrement, c'est d'une inefficacité terrible.
+
+00:01:16.920 --> 00:01:19.280
+C'est exactement pour ça qu'on a un besoin vital de
+
+00:01:19.280 --> 00:01:21.520
+ces fameux index. Section 2,
+
+00:01:21.520 --> 00:01:25.600
+le principe du hachage, la localisation directe.
+
+00:01:25.600 --> 00:01:28.000
+La définition officielle du cours est hyper claire.
+
+00:01:28.000 --> 00:01:30.230
+Une fonction de hachage, qu'on note H de X,
+
+00:01:30.230 --> 00:01:33.240
+c'est une fonction mathématique qui prend une valeur de clé
+
+00:01:33.240 --> 00:01:35.480
+et l'associe directement à une adresse de bloc,
+
+00:01:35.480 --> 00:01:37.280
+ce qu'on appelle un compartiment.
+
+00:01:37.280 --> 00:01:39.200
+Le but du jeu avec une bonne fonction de hachage,
+
+00:01:39.200 --> 00:01:42.120
+c'est de répartir les enregistrements de manière super uniforme.
+
+00:01:42.120 --> 00:01:43.370
+Et la magie opère ici,
+
+00:01:43.370 --> 00:01:47.360
+retrouver une donnée ne demande qu'environ une seule petite opération
+
+00:01:47.360 --> 00:01:50.860
+d'entrée sortie, puisque le calcul mathématique donne directement l'adresse physique
+
+00:01:50.860 --> 00:01:52.280
+du bloc sur le disque.
+
+00:01:52.280 --> 00:01:55.830
+C'est une méthode redoutable pour la correspondance exacte,
+
+00:01:55.830 --> 00:01:58.660
+c'est hyper compact et il fulgurant quand on cherche une
+
+00:01:58.660 --> 00:02:00.810
+valeur bien précise. Mais attention,
+
+00:02:00.810 --> 00:02:02.280
+il y a un gros "mai".
+
+00:02:02.280 --> 00:02:05.190
+Le hachage détruit complètement l'ordre des données,
+
+00:02:05.190 --> 00:02:08.200
+résultat, c'est impossible de faire des requêtes d'intervalle,
+
+00:02:08.200 --> 00:02:10.680
+du genre trouver les dates entre 2020 et 2024.
+
+00:02:10.680 --> 00:02:12.790
+Et puis si le volume de données explose,
+
+00:02:12.790 --> 00:02:16.140
+l'index devient très sensible à ce qu'on appelle les chaînes
+
+00:02:16.140 --> 00:02:18.600
+de débordement, ce qui rend la réorganisation de la base
+
+00:02:18.600 --> 00:02:22.970
+assez complexe. Section 3, le principe du bitmap,
+
+00:02:22.970 --> 00:02:24.560
+le tableau de bit. Là,
+
+00:02:24.560 --> 00:02:27.680
+on touche à une vraie pépite pour les questions théoriques.
+
+00:02:27.680 --> 00:02:30.590
+Un index bitmap, ça consiste à créer un tableau de
+
+00:02:30.590 --> 00:02:31.880
+bit ou une chaîne de bit,
+
+00:02:31.880 --> 00:02:33.200
+pour chaque valeur distincte d'une colonne.
+
+00:02:33.200 --> 00:02:36.140
+Le mot-clé incontournable du professeur Karkad ici,
+
+00:02:36.140 --> 00:02:39.530
+c'est la faible cardinalité. Cet index est taillé sur mesure
+
+00:02:39.530 --> 00:02:42.360
+pour les colonnes qui ont très peu de valeur distincte,
+
+00:02:42.360 --> 00:02:44.360
+comme le genre ou le nom d'un second sort.
+
+00:02:44.360 --> 00:02:45.720
+La règle est toute bête.
+
+00:02:45.720 --> 00:02:47.970
+Le bit à la position i vaut 1 si la
+
+00:02:47.970 --> 00:02:50.120
+ligne i possède cette valeur,
+
+00:02:50.120 --> 00:02:52.160
+et il vaut 0 dans le cas contraire.
+
+00:02:52.160 --> 00:02:54.800
+Section 4, exemple pratique de TD,
+
+00:02:54.800 --> 00:02:57.320
+les 6 chevaux et leurs sponsors.
+
+00:02:57.320 --> 00:02:59.160
+Imaginons la table de données brutes,
+
+00:02:59.160 --> 00:03:00.920
+exactement comme on l'aborde en TD.
+
+00:03:00.920 --> 00:03:02.920
+On a 6 lignes pour 6 chevaux.
+
+00:03:02.920 --> 00:03:05.430
+Line 1, le sponsor, c'est Cévitale,
+
+00:03:05.430 --> 00:03:07.470
+ligne 2, Jersey, ligne 3,
+
+00:03:07.470 --> 00:03:09.520
+Cévitale à nouveau, ligne 4,
+
+00:03:09.520 --> 00:03:11.910
+Condor, ligne 5, Jersey, et pour finir,
+
+00:03:11.910 --> 00:03:13.880
+la ligne 6, encore Cévitale.
+
+00:03:13.880 --> 00:03:16.760
+On compte donc très exactement 3 valeurs distinctes sur toute
+
+00:03:16.760 --> 00:03:19.790
+la colonne. C'est ça, la fameuse cardinalité très faible,
+
+00:03:19.790 --> 00:03:22.560
+et c'est vraiment le cas d'école parfait pour dégainer un
+
+00:03:22.560 --> 00:03:26.140
+index bitmap. Voyons comment on transforme cette donnée brute en
+
+00:03:26.140 --> 00:03:28.200
+tableau de bits. On prend Cévitale.
+
+00:03:28.200 --> 00:03:30.480
+Il est présent sur les lignes 1,
+
+00:03:30.480 --> 00:03:34.680
+3 et 6. Sa chaîne de bits devient donc logiquement
+
+00:03:34.680 --> 00:03:36.830
+1, 0, 1, 0, 0,
+
+00:03:36.830 --> 00:03:39.010
+1. Ensuite, on passe à Jersey,
+
+00:03:39.010 --> 00:03:41.120
+qui est sur les lignes 2 et 5.
+
+00:03:41.120 --> 00:03:42.980
+Donc sa chaîne est 0,
+
+00:03:42.980 --> 00:03:45.880
+1, 0, 0, 1, 0.
+
+00:03:45.880 --> 00:03:49.300
+Et pour Condor, qui n'est qu'à la ligne 4,
+
+00:03:49.300 --> 00:03:51.460
+on obtient 0, 0, 0,
+
+00:03:51.460 --> 00:03:55.950
+1, 0, 0. C'est quand même d'une élégance algorithmique absolue,
+
+00:03:55.950 --> 00:03:58.840
+non ? Et là, c'est la fameuse requête typique d'examens.
+
+00:03:58.840 --> 00:04:01.400
+Comment on résout un select count étoile,
+
+00:04:01.400 --> 00:04:04.140
+where sponsor, in, Cévitale, Condor ?
+
+00:04:04.140 --> 00:04:06.950
+Tout l'enjeu, c'est de trouver le nombre de lignes qui
+
+00:04:06.950 --> 00:04:09.460
+correspondent à l'un ou l'autre de ces deux sponsors.
+
+00:04:09.460 --> 00:04:11.450
+Mais le vrai défi, c'est de le faire sans jamais
+
+00:04:11.450 --> 00:04:13.800
+aller lire la grosse table de données sur le disque.
+
+00:04:13.800 --> 00:04:16.020
+C'est ici que la magie de la mémoire principale entre
+
+00:04:16.020 --> 00:04:17.640
+en scène. On procède par étape.
+
+00:04:17.640 --> 00:04:21.440
+Étape 1. On extrait tranquillement la chaîne de Cévitale.
+
+00:04:21.440 --> 00:04:23.840
+1, 0, 1, 0, 0,
+
+00:04:23.840 --> 00:04:26.480
+1. Étape 2. On sort celle de Condor.
+
+00:04:26.480 --> 00:04:28.530
+0, 0, 0, 1, 0,
+
+00:04:28.530 --> 00:04:32.340
+0. Étape 3. On applique un opérateur logique,
+
+00:04:32.340 --> 00:04:34.480
+le ou bit-à-bit, le fameux or,
+
+00:04:34.480 --> 00:04:36.600
+puisqu'on cherche Cévitale ou Condor.
+
+00:04:36.600 --> 00:04:39.130
+Ce petit calcul binaire ultra simple nous donne 1,
+
+00:04:39.130 --> 00:04:40.680
+0, 1, 1, 0, 1.
+
+00:04:40.680 --> 00:04:43.040
+Et enfin l'étape 4. On a juste à compter le
+
+00:04:43.040 --> 00:04:45.160
+nombre de 1 qu'on trouve dans ce résultat.
+
+00:04:45.160 --> 00:04:47.240
+Le résultat final tombe tout seul.
+
+00:04:47.240 --> 00:04:49.610
+C'est 4. Le comptage montre qu'il y a bien 4
+
+00:04:49.610 --> 00:04:51.450
+lignes concernées. Ce qui est génial,
+
+00:04:51.450 --> 00:04:53.960
+c'est que ce calcul se fait à une vitesse monumentale.
+
+00:04:53.960 --> 00:04:55.720
+Tout se passe entièrement en rame.
+
+00:04:55.720 --> 00:04:57.520
+On ne manipule que de simples bits.
+
+00:04:57.520 --> 00:05:00.380
+Et on esquive totalement le coût astronomique des opérations d'entrée
+
+00:05:00.380 --> 00:05:02.400
+sorties sur le disque dur.
+
+00:05:02.400 --> 00:05:04.760
+Section 5, avantage et limite comparé,
+
+00:05:04.760 --> 00:05:08.090
+choisir la bonne stratégie. Si on met les deux méthodes
+
+00:05:08.090 --> 00:05:09.720
+face à face, il y a un point cruci à
+
+00:05:09.720 --> 00:05:11.620
+la retenir. L'index par hachage,
+
+00:05:11.620 --> 00:05:14.920
+c'est l'outil ultime pour une recherche d'égalité exacte sur une
+
+00:05:14.920 --> 00:05:17.480
+clé unique. En revanche, il est complètement inutile pour les
+
+00:05:17.480 --> 00:05:20.130
+intervalles. De l'autre côté, l'index bitmap,
+
+00:05:20.130 --> 00:05:22.710
+c'est le champion du monde des comptages,
+
+00:05:22.710 --> 00:05:24.960
+des agrégats et des combinaisons et où.
+
+00:05:24.960 --> 00:05:27.870
+Ça en fait le chouchou absolu des entrepôtes données,
+
+00:05:27.870 --> 00:05:29.900
+les data warehouses. Mais attention,
+
+00:05:29.900 --> 00:05:32.680
+son grand point faible, ce sont les mises à jour.
+
+00:05:32.680 --> 00:05:35.140
+Un index bitmap devient très coûteux à maintenir si la
+
+00:05:35.140 --> 00:05:38.760
+table subit des insertions, des suppressions ou des modifications fréquentes.
+
+00:05:38.760 --> 00:05:42.030
+Section 6, l'essentiel pour l'examen,
+
+00:05:42.030 --> 00:05:45.930
+la checklist de révision. Voilà la synthèse absolue qu'il faut
+
+00:05:45.930 --> 00:05:48.120
+graver dans sa mémoire pour le jour J.
+
+00:05:48.120 --> 00:05:51.030
+Numéro 1, le coût d'une requête se mesure toujours en
+
+00:05:51.030 --> 00:05:53.910
+nombre de blocs transférés, les fameuses entrées sorties.
+
+00:05:53.910 --> 00:05:57.100
+Numéro 2, le hachage permet un accès en environ une
+
+00:05:57.100 --> 00:06:00.320
+seule ES, mais strictement pour les correspondances exactes,
+
+00:06:00.320 --> 00:06:02.480
+sans aucune requête d'intervalle. Et numéro 3,
+
+00:06:02.480 --> 00:06:05.370
+le bitmap, ça ne s'utilise que sur des colonnes à
+
+00:06:05.370 --> 00:06:08.370
+faible cardinalité, et ça brille de mille feux pour répondre
+
+00:06:08.370 --> 00:06:11.280
+requête count à l'aide d'opérateurs logiques sans jamais aller lire
+
+00:06:11.280 --> 00:06:12.920
+la table physique. En conclusion,
+
+00:06:12.920 --> 00:06:15.270
+maîtriser ces chemins d'accès alternatif,
+
+00:06:15.270 --> 00:06:18.000
+c'est vraiment la clé pour valider ce module.
+
+00:06:18.000 --> 00:06:20.810
+Appliquer rigoureusement ses règles, ses formules et ses méthodes,
+
+00:06:20.810 --> 00:06:23.280
+c'est ce qui fera la différence sur la copie.
+
+00:06:23.280 --> 00:06:24.830
+Alors, on peut se poser la question,
+
+00:06:24.830 --> 00:06:28.470
+l'utilisation du vocabulaire exact, comme la fameuse faible cardinalité,
+
+00:06:28.470 --> 00:06:30.420
+et l'évaluation des coûts en entrée sorties,
+
+00:06:30.420 --> 00:06:32.680
+seront-elles parfaitement maîtrisées le jour de l'épreuve ?
+
+00:06:32.680 --> 00:06:35.260
+Bonne révision et plein de succès pour la suite du
+
+00:06:35.260 --> 00:06:36.480
+parcours en L3 ici.

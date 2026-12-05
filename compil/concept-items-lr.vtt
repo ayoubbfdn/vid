@@ -1,0 +1,586 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:04.100
+Bienvenue dans cette Masterclass académique entièrement dédiée à l'analyse syntactique
+
+00:00:04.100 --> 00:00:08.060
+ascendante. L'objectif aujourd'hui est d'arriver parfaitement préparé pour le prochain
+
+00:00:08.060 --> 00:00:09.500
+examen et TD de L3 Isile,
+
+00:00:09.500 --> 00:00:12.300
+en maîtrisant sur le bout des doigts les méthodes incontournables
+
+00:00:12.300 --> 00:00:15.430
+du professeur Nasser. On va décortiquer la logique implacable de
+
+00:00:15.430 --> 00:00:17.500
+l'analyse ascendante, étape par étape,
+
+00:00:17.500 --> 00:00:19.500
+en utilisant exclusivement les règles,
+
+00:00:19.500 --> 00:00:22.810
+les formules et le vocabulaire du cours sans jamais s'en
+
+00:00:22.810 --> 00:00:26.500
+écarter. Au programme, pour construire tout ça de zéro.
+
+00:00:26.500 --> 00:00:29.250
+On commencera par les principes de base de l'analyse LR.
+
+00:00:29.250 --> 00:00:32.000
+Ensuite, on verra la fermeture et la fonction GOTO,
+
+00:00:32.000 --> 00:00:35.060
+la création de l'automate des items et la gestion des
+
+00:00:35.060 --> 00:00:37.000
+conflits avec la table SLR.
+
+00:00:37.000 --> 00:00:40.240
+On enchaînera avec la méthode LALR spécifique de Nasser et
+
+00:00:40.240 --> 00:00:43.500
+on terminera par le kit de survie indispensable pour l'examen.
+
+00:00:43.500 --> 00:00:46.000
+Allez, on attaque. Première partie,
+
+00:00:46.000 --> 00:00:47.500
+les principes de l'analyse LR,
+
+00:00:47.500 --> 00:00:50.500
+ou comment vraiment comprendre l'analyse ascendante.
+
+00:00:50.500 --> 00:00:54.500
+L'idée de base ici, elle est simple mais super puissante.
+
+00:00:54.500 --> 00:00:56.590
+On ligne notre entrée de gauche à droite avec un
+
+00:00:56.590 --> 00:00:59.500
+but précis, construire la dérivation la plus à droite,
+
+00:00:59.500 --> 00:01:00.500
+mais en partant de la fin,
+
+00:01:00.500 --> 00:01:02.500
+à l'envers. Le vrai défi,
+
+00:01:02.500 --> 00:01:05.000
+c'est de savoir exactement quand manipuler la pile.
+
+00:01:05.000 --> 00:01:07.500
+Et pour ça, il faut absolument repérer ce qu'on appelle
+
+00:01:07.500 --> 00:01:09.720
+la poignée. C'est quoi au juste ?
+
+00:01:09.720 --> 00:01:12.000
+C'est le membre droit d'une règle de production,
+
+00:01:12.000 --> 00:01:14.570
+notre fameux alpha, qui est posé tout en haut de
+
+00:01:14.570 --> 00:01:16.980
+la pile, bien sagement, prêt à être réduit vers son
+
+00:01:16.980 --> 00:01:20.500
+non-terminal d'origine, qu'on appelle généralement grand A.
+
+00:01:20.500 --> 00:01:22.000
+Et c'est là que ça devient intéressant,
+
+00:01:22.000 --> 00:01:24.500
+car face à l'entrée, on n'a que deux actions principales
+
+00:01:24.500 --> 00:01:26.540
+et elles sont radicalement différentes.
+
+00:01:26.540 --> 00:01:30.500
+D'un côté, le décalage. Ça consiste tout bêtement à prendre
+
+00:01:30.500 --> 00:01:32.500
+l'unité suivante du flux d'entrée et à l'empiler.
+
+00:01:32.500 --> 00:01:34.500
+De l'autre côté, la réduction.
+
+00:01:34.500 --> 00:01:37.020
+Là, c'est l'inverse. On dépile la poignée dont on vient
+
+00:01:37.020 --> 00:01:39.110
+de parler et on empile le non-terminal correspondant à la
+
+00:01:39.110 --> 00:01:41.500
+place. Une fois l'action effectuée,
+
+00:01:41.500 --> 00:01:43.500
+aucun retour en arrière n'est possible sur la pile.
+
+00:01:43.500 --> 00:01:45.500
+On passe à la deuxième étape,
+
+00:01:45.500 --> 00:01:47.500
+la fermeture et la fonction GOTU,
+
+00:01:47.500 --> 00:01:49.500
+les vraies fondations de notre analyseur.
+
+00:01:49.500 --> 00:01:51.750
+Pour prendre les bonnes décisions entre décaler et réduire de
+
+00:01:51.750 --> 00:01:55.500
+façon totalement déterministe, on s'appuie sur des items et des
+
+00:01:55.500 --> 00:01:56.590
+ensembles d'items. Un item LR0,
+
+00:01:56.590 --> 00:01:58.750
+ce n'est rien d'autre qu'une règle de grammaire classique dans
+
+00:01:58.750 --> 00:02:00.500
+laquelle on glisse un petit point.
+
+00:02:00.500 --> 00:02:02.500
+Ce point, c'est notre curseur.
+
+00:02:02.500 --> 00:02:04.500
+Il marque exactement où on est dans l'analyse de cette
+
+00:02:04.500 --> 00:02:06.500
+règle. Mais attention, alerte rouge pour le TD.
+
+00:02:06.500 --> 00:02:09.330
+La toute première étape, obligatoire avant de faire le moindre
+
+00:02:09.330 --> 00:02:11.500
+calcul, c'est de créer la grammaire augmentée,
+
+00:02:11.500 --> 00:02:14.500
+en ajoutant la règle ZDONS10.
+
+00:02:14.500 --> 00:02:17.500
+Oubliez ça, c'est s'assurer de rater l'exercice.
+
+00:02:17.500 --> 00:02:19.510
+Une fois que c'est posé,
+
+00:02:19.510 --> 00:02:20.500
+on déploie l'algorithme de fermeture.
+
+00:02:20.500 --> 00:02:22.500
+Le point essentiel à comprendre,
+
+00:02:22.500 --> 00:02:24.500
+c'est que ça sert à étendre les possibilités de notre
+
+00:02:24.500 --> 00:02:25.500
+état en cours. En gros,
+
+00:02:25.500 --> 00:02:28.350
+si le fameux point se retrouve juste avant un non-terminal
+
+00:02:28.350 --> 00:02:31.450
+B, on va chercher absolument toutes les règles de ce
+
+00:02:31.450 --> 00:02:33.500
+B et on les injecte dans notre ensemble,
+
+00:02:33.500 --> 00:02:35.880
+en prenant soin de mettre le point tout au début
+
+00:02:35.880 --> 00:02:38.570
+de leur membre droit. Et on boucle là-dessus,
+
+00:02:38.570 --> 00:02:40.140
+jusqu'à ce qu'il n'y ait plus aucune nouvelle règle à
+
+00:02:40.140 --> 00:02:43.500
+ajouter. Ensuite, vient la fonction GOTO.
+
+00:02:43.500 --> 00:02:45.500
+Si la fermeture crée l'intérieur d'un état,
+
+00:02:45.500 --> 00:02:47.510
+GOTO, c'est ce qui crée les transitions,
+
+00:02:47.510 --> 00:02:48.500
+les ponts entre ces états.
+
+00:02:48.500 --> 00:02:52.210
+La mécanique est directe. Pour un état I et un
+
+00:02:52.210 --> 00:02:55.070
+sable X donné, on repère tous les items où le
+
+00:02:55.070 --> 00:02:56.500
+point est juste avant ce X.
+
+00:02:56.500 --> 00:02:58.500
+On fait sauter le point de l'autre côté du X
+
+00:02:58.500 --> 00:03:01.060
+et paf, on recalcule la fermeture complète de ce nouveau
+
+00:03:01.060 --> 00:03:03.500
+noyau. C'est aussi net que ça.
+
+00:03:03.500 --> 00:03:05.500
+Troisième partie, l'automate des items.
+
+00:03:05.500 --> 00:03:08.500
+C'est le moment de construire la collection canonique.
+
+00:03:08.500 --> 00:03:12.610
+Maintenant, on fusionne la fermeture et la fonction GOTO pour
+
+00:03:12.610 --> 00:03:15.820
+générer notre automate complet. C'est un travail littératif qui exige
+
+00:03:15.820 --> 00:03:17.500
+une sacrée rigueur sur la copie d'examen.
+
+00:03:17.500 --> 00:03:20.500
+Le point de départ, c'est toujours l'état I0,
+
+00:03:20.500 --> 00:03:22.750
+qui correspond à la fermeture de notre règle augmentée.
+
+00:03:22.750 --> 00:03:25.450
+Ensuite, on calcule le GOTO pour chaque état et chaque
+
+00:03:25.450 --> 00:03:27.580
+symbole de la grammaire. Si on tombe sur un ensemble
+
+00:03:27.580 --> 00:03:29.500
+nouveau et non vide, hop,
+
+00:03:29.500 --> 00:03:30.500
+ça devient un nouvel état.
+
+00:03:30.500 --> 00:03:33.500
+Et on continue de tirer le fil jusqu'à épuisement total,
+
+00:03:33.500 --> 00:03:34.500
+quand plus aucun état n'est généré.
+
+00:03:34.500 --> 00:03:37.500
+Et c'est là que la théorie rejoint la pratique.
+
+00:03:37.500 --> 00:03:40.760
+Tous ces calculs abstraits attirissent directement dans une table d'analyse
+
+00:03:40.760 --> 00:03:43.960
+très concrète, exactement comme ce superbe exemple issu de la
+
+00:03:43.960 --> 00:03:47.500
+grammaire G5 du cours. La traduction est limpide.
+
+00:03:47.500 --> 00:03:50.630
+Les états se transforment en ligne de la table.
+
+00:03:50.630 --> 00:03:53.500
+Les transitions liées au terminaux viennent remplir les colonnes action,
+
+00:03:53.500 --> 00:03:56.450
+avec des décalages marqués par un D et des réduction
+
+00:03:56.450 --> 00:03:59.510
+marqués par un R. Quant aux transitions sur les non-terminos,
+
+00:03:59.510 --> 00:04:02.500
+elles alimentent tranquillement les colonnes GOTO.
+
+00:04:02.500 --> 00:04:06.500
+Quatrième étape, les conflits et la table SLR.
+
+00:04:06.500 --> 00:04:08.500
+Ou comment gérer les cases multidéfinies.
+
+00:04:08.500 --> 00:04:11.260
+La vraie question, c'est que faire quand ça coince ?
+
+00:04:11.260 --> 00:04:13.790
+Parfois, une même case de la table reçoit deux instructions
+
+00:04:13.790 --> 00:04:16.500
+différentes. C'est l'angoisse de l'analyseur.
+
+00:04:16.500 --> 00:04:18.510
+Bon, il faut savoir que certains conflits,
+
+00:04:18.510 --> 00:04:21.500
+genre GOTO sur GOTO, c'est mathématiquement impossible.
+
+00:04:21.500 --> 00:04:24.250
+Les deux vrais coupables qui cassent la valilité d'une grammaire
+
+00:04:24.250 --> 00:04:25.500
+R0, ce sont les suivants.
+
+00:04:25.500 --> 00:04:28.500
+D'abord, le conflit décalage réduction.
+
+00:04:28.500 --> 00:04:31.140
+Le tomate ne sait plus s'il doit empiler ou réduire
+
+00:04:31.140 --> 00:04:32.950
+pour un même symbole. Ensuite,
+
+00:04:32.950 --> 00:04:34.740
+le conflit réduction réduction. Là,
+
+00:04:34.740 --> 00:04:37.620
+ce sont carrément deux règles distinctes qui exigent une réduction
+
+00:04:37.620 --> 00:04:41.580
+simultanément. La parade, pour nettoyer ça sans allourdir la table
+
+00:04:41.580 --> 00:04:44.500
+à l'extrême, c'est de passer au SLR1.
+
+00:04:44.500 --> 00:04:47.070
+La logique de placement des réductions change du tout au
+
+00:04:47.070 --> 00:04:49.160
+tout. Au lieu de les disperser aveuglément partout sur la
+
+00:04:49.160 --> 00:04:52.260
+ligne, on devient précis. On ne pose la réduction d'une
+
+00:04:52.260 --> 00:04:54.710
+règle que sous les colonnes des terminaux qui font expressément
+
+00:04:54.710 --> 00:04:57.500
+partie de l'ensemble des suivants du non-terminal.
+
+00:04:57.500 --> 00:05:01.500
+C'est littéralement chirurgical. Et le résultat est flagrant.
+
+00:05:01.500 --> 00:05:03.510
+En filtrant avec ces suivants,
+
+00:05:03.510 --> 00:05:05.500
+pouf, le conflit s'évapore dans la plupart des cas.
+
+00:05:05.500 --> 00:05:09.590
+On vérifie alors minutieusement que chaque case ne contient strictement
+
+00:05:09.590 --> 00:05:11.560
+qu'une seule action. Si la table est devenue ce qu'on
+
+00:05:11.560 --> 00:05:15.740
+appelle mono-définie, bingo. On détient la preuve irréfutable que la
+
+00:05:15.740 --> 00:05:17.500
+grammaire est de classe SLR1.
+
+00:05:17.500 --> 00:05:19.510
+On passe à la partie 5,
+
+00:05:19.510 --> 00:05:21.500
+la méthode LALR de Nasser.
+
+00:05:21.500 --> 00:05:24.500
+La stratégie incontournable pour valider l'épreuve.
+
+00:05:24.500 --> 00:05:28.430
+Mais attention, il arrive que la table SLR reste obstinément
+
+00:05:28.430 --> 00:05:31.150
+multi-définie. Et c'est là que la méthode diagnostique du professeur
+
+00:05:31.150 --> 00:05:34.050
+Nasser rentre en jeu, avec son efficacité redoutable en quatre
+
+00:05:34.050 --> 00:05:36.500
+étapes. On construit la table SLR.
+
+00:05:36.500 --> 00:05:38.500
+Elle est mono-définie ? Parfait.
+
+00:05:38.500 --> 00:05:41.540
+C'est valider SLR et donc logiquement LALR.
+
+00:05:41.540 --> 00:05:43.500
+Ça bloque sur un conflit réduction-réduction.
+
+00:05:43.500 --> 00:05:46.500
+On arrête les frais. Ce n'est catégoriquement pas LALR.
+
+00:05:46.500 --> 00:05:49.500
+Mais s'il y a un conflit d'écalage-réduction,
+
+00:05:49.500 --> 00:05:52.380
+il va falloir enfiler sa casquette d'enquêteur et remonter le
+
+00:05:52.380 --> 00:05:54.500
+fil du chemin depuis l'état zéro.
+
+00:05:54.500 --> 00:05:57.270
+Prenons l'exemple numérique ultra précis du cours pour bien visualiser
+
+00:05:57.270 --> 00:05:59.500
+ça. On est dans l'état I3.
+
+00:05:59.500 --> 00:06:01.510
+Et en lisant le terminal b,
+
+00:06:01.510 --> 00:06:05.570
+la table panique. Elle propose d'un côté un décalage,
+
+00:06:05.570 --> 00:06:07.600
+car on attend clairement ce b pour terminer la règle
+
+00:06:07.600 --> 00:06:10.500
+s donne cb. Mais de l'autre,
+
+00:06:10.500 --> 00:06:12.500
+elle suggère une réduction vers a.
+
+00:06:12.500 --> 00:06:16.070
+Tout simplement parce que b traîne dans l'ensemble des suivants
+
+00:06:16.070 --> 00:06:18.810
+de a. C'est l'exemple type de la case multidéfinie qui
+
+00:06:18.810 --> 00:06:22.510
+gèle l'analyse. C'est le moment de dérouler la logique du
+
+00:06:22.510 --> 00:06:25.500
+chemin pour trancher. Pour atterrir dans cet état III,
+
+00:06:25.500 --> 00:06:27.960
+on est obligatoirement parti de l'état zéro en lisant le
+
+00:06:27.960 --> 00:06:30.460
+symbole c. Ce c se trouve donc au tout début
+
+00:06:30.460 --> 00:06:33.510
+de notre chaîne. Imaginez-nous un instant qu'on réduise ce c
+
+00:06:33.510 --> 00:06:36.620
+vers le non-terminal a. Ça impliquerait que a se retrouve
+
+00:06:36.620 --> 00:06:38.540
+au tout début de notre axiom s.
+
+00:06:38.540 --> 00:06:40.250
+Or la seule et unique règle de s qui commence
+
+00:06:40.250 --> 00:06:42.500
+par a, c s donne a a.
+
+00:06:42.500 --> 00:06:46.350
+Dans ce contexte précis, a est obligé d'être suivi d'un
+
+00:06:46.350 --> 00:06:47.500
+a et strictement jamais d'un b.
+
+00:06:47.500 --> 00:06:49.810
+Donc proposer une réduction sur b ici,
+
+00:06:49.810 --> 00:06:53.490
+c'est un non-sens absolu. Le seul choix mathématiquement valide,
+
+00:06:53.490 --> 00:06:55.970
+c'est le décalage. La conclusion de cette méthode est super
+
+00:06:55.970 --> 00:06:59.720
+élégante. Si on arrive à démonter chaque conflit décalage-réduction,
+
+00:06:59.720 --> 00:07:02.740
+un par un, uniquement en analysant ce contexte gauche depuis
+
+00:07:02.740 --> 00:07:05.540
+l'état initial, la grammaire est garantie la lr.
+
+00:07:05.540 --> 00:07:08.450
+Le gânton est colossal parce qu'on profite de la finesse
+
+00:07:08.450 --> 00:07:11.510
+de l'analyse la lr sans s'infliger la construction d'une énorme
+
+00:07:11.510 --> 00:07:13.690
+collection d'items lr1. Dernière partie,
+
+00:07:13.690 --> 00:07:17.500
+l'essentiel pour l'examen, le récapitulatif pour assurer le Georgie.
+
+00:07:17.500 --> 00:07:19.860
+Allez, on fait un petit inventaire clinique des règles non
+
+00:07:19.860 --> 00:07:21.500
+négociables avant l'entrée en salle d'examen.
+
+00:07:21.500 --> 00:07:25.690
+Règle 1, toujours démarrer en ajoutant la règle augmentée,
+
+00:07:25.690 --> 00:07:27.150
+z donne s#. Sans ça,
+
+00:07:27.150 --> 00:07:32.600
+tout s'écroule. Règle 2, les ensembles suivants pour le sr1
+
+00:07:32.600 --> 00:07:34.540
+doivent être calculés sans l'ombre d'une erreur.
+
+00:07:34.540 --> 00:07:37.500
+Règle 3, on mémorise bien la hiérarchie.
+
+00:07:37.500 --> 00:07:39.530
+Lr0 est inclus dans sr,
+
+00:07:39.530 --> 00:07:41.000
+qui est dans la lr,
+
+00:07:41.000 --> 00:07:43.030
+qui est dans lr1. Règle 4,
+
+00:07:43.030 --> 00:07:46.690
+on applique systématiquement la logique du chemin de Nasser pour
+
+00:07:46.690 --> 00:07:49.870
+trancher les conflits d'écalage-réduction. S'il ne fallait retenir qu'une seule
+
+00:07:49.870 --> 00:07:51.500
+pépite du cours, c'est bien celle-ci.
+
+00:07:51.500 --> 00:07:55.500
+Un conflit-réduction-réduction implique que la grammaire n'est pas la lr.
+
+00:07:55.500 --> 00:07:58.560
+C'est la règle d'or. Tromper là-dessus pendant l'épreuve,
+
+00:07:58.560 --> 00:08:00.930
+c'est limite une bénédiction. Ça permet de rayer la mention
+
+00:08:00.930 --> 00:08:02.740
+la lr en une fraction de seconde.
+
+00:08:02.740 --> 00:08:06.510
+Sans aucun calcul supplémentaire. Pour boucler cette session,
+
+00:08:06.510 --> 00:08:08.840
+voici la question qui doit hanter les esprits face à
+
+00:08:08.840 --> 00:08:12.690
+chaque nouvel exercice. Est-ce que la table SLR finale est
+
+00:08:12.690 --> 00:08:16.820
+directement mono-définie ? Ou bien faut-il remonter le chemin depuis
+
+00:08:16.820 --> 00:08:19.170
+l'état 0 pour certifier qu'elle est LALR ?
+
+00:08:19.170 --> 00:08:21.510
+Avec cette logique d'analyse bien ancrée,
+
+00:08:21.510 --> 00:08:23.500
+absolument plus aucune grammaire ne résistera.
+
+00:08:23.500 --> 00:08:25.500
+Bonne préparation à tous pour l'examen.

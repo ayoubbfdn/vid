@@ -1,0 +1,466 @@
+WEBVTT
+
+00:00:00.310 --> 00:00:03.840
+Salut à tous. Bienvenue dans cette Sainte-Asse-Express spécialement pensée pour
+
+00:00:03.840 --> 00:00:05.000
+les étudiants en L3 LISI.
+
+00:00:05.000 --> 00:00:07.100
+C'est l'outil de révision idéale,
+
+00:00:07.100 --> 00:00:09.000
+totalement infidèle au cours du professeur,
+
+00:00:09.000 --> 00:00:12.000
+pour préparer sereinement les travaux dirigés et l'examen.
+
+00:00:12.000 --> 00:00:13.050
+Allez, on ne perd pas une seconde,
+
+00:00:13.050 --> 00:00:16.890
+on plonge directement dans le premier chapitre l'introduction au système
+
+00:00:16.890 --> 00:00:21.000
+d'information. Au menu d'aujourd'hui, une progression en cinq étapes.
+
+00:00:21.000 --> 00:00:25.000
+1. Les fondations. 2. L'architecture de l'organisation.
+
+00:00:25.000 --> 00:00:28.280
+3. Le système d'information en lui-même.
+
+00:00:28.280 --> 00:00:31.150
+4. L'ingénierie. Et on terminera par la section 5 le
+
+00:00:31.150 --> 00:00:34.710
+pragmatisme, avec exactement ce qu'il faut retenir pour le jour
+
+00:00:34.710 --> 00:00:38.040
+J. Les fondations. On va parler d'information,
+
+00:00:38.040 --> 00:00:41.000
+de données et de systèmes.
+
+00:00:41.000 --> 00:00:44.120
+Alors, la distinction absolument vitale ici,
+
+00:00:44.120 --> 00:00:47.000
+c'est de bien séparer l'information de la donnée.
+
+00:00:47.000 --> 00:00:49.000
+L'information, selon la définition du cours,
+
+00:00:49.000 --> 00:00:52.000
+c'est un élément de connaissance qu'on perçoit par nos sens,
+
+00:00:52.000 --> 00:00:54.230
+et dont on a besoin pour prendre des décisions.
+
+00:00:54.230 --> 00:00:58.000
+Par exemple, savoir que l'étudiant Ali a obtenu 8/20.
+
+00:00:58.000 --> 00:01:00.530
+Ça, c'est une information cruciale pour un jurid de délibération,
+
+00:01:00.530 --> 00:01:02.040
+pas vrai. Mais la donnée,
+
+00:01:02.040 --> 00:01:04.000
+c'est exactement la même chose,
+
+00:01:04.000 --> 00:01:05.750
+sauf qu'elle est hyper structurée pour qu'une machine puisse la
+
+00:01:05.750 --> 00:01:07.860
+stocker et la digérer. Du genre,
+
+00:01:07.860 --> 00:01:14.590
+matricule=2011, note=8. En gros, retenons que l'information a une vraie
+
+00:01:14.590 --> 00:01:16.800
+valeur de décision humaine, alors que la donnée,
+
+00:01:16.800 --> 00:01:19.000
+c'est juste sa traduction brute pour l'informatique.
+
+00:01:19.000 --> 00:01:22.040
+Ensuite, on passe à la définition d'un système,
+
+00:01:22.040 --> 00:01:24.510
+et là, c'est exactement celle du prof qu'il faut avoir
+
+00:01:24.510 --> 00:01:26.050
+en tête. C'est un ensemble d'éléments,
+
+00:01:26.050 --> 00:01:28.000
+ça peut être des personnes,
+
+00:01:28.000 --> 00:01:30.000
+des machines, des règles ou des procédures,
+
+00:01:30.000 --> 00:01:33.000
+qui sont tous organisés autour d'un objectif bien précis.
+
+00:01:33.000 --> 00:01:35.000
+Ce système reçoit des entrées,
+
+00:01:35.000 --> 00:01:38.000
+il les transforme et il produit des sorties.
+
+00:01:38.000 --> 00:01:40.000
+Et le truc fondamental à ne pas oublier,
+
+00:01:40.000 --> 00:01:42.000
+c'est qu'il est constamment en interaction avec son environnement.
+
+00:01:42.000 --> 00:01:44.000
+Ce n'est vraiment pas juste un assemblage au hasard,
+
+00:01:44.000 --> 00:01:46.000
+c'est une vraie entité qui a un but.
+
+00:01:46.000 --> 00:01:48.000
+L'exemple de l'université, donné en cours,
+
+00:01:48.000 --> 00:01:50.040
+est d'ailleurs parfait pour illustrer cette dynamique.
+
+00:01:50.040 --> 00:01:54.000
+Étape 1, les entrées. Le système accueille les nouveaux bacheliers.
+
+00:01:54.000 --> 00:01:58.000
+Étape 2, la transformation. C'est là qu'interviennent les cours,
+
+00:01:58.000 --> 00:02:00.000
+les révisions, le passage des examens.
+
+00:02:00.000 --> 00:02:04.000
+Étape 3, les sorties. On obtient des diplômés tout neufs.
+
+00:02:04.000 --> 00:02:06.000
+Et tout ça, bien sûr,
+
+00:02:06.000 --> 00:02:08.000
+ça évolue dans un environnement beaucoup plus vaste,
+
+00:02:08.000 --> 00:02:10.000
+avec le ministère, les familles,
+
+00:02:10.000 --> 00:02:12.330
+le marché de l'emploi. C'est le cycle de vie systémique
+
+00:02:12.330 --> 00:02:17.000
+par excellence. L'architecture est les trois sous-systèmes de l'organisation.
+
+00:02:17.000 --> 00:02:19.270
+Si on regarde n'importe quelle organisation,
+
+00:02:19.270 --> 00:02:21.000
+que ce soit une université ou une entreprise,
+
+00:02:21.000 --> 00:02:23.350
+on se rend compte qu'on peut la découper en trois
+
+00:02:23.350 --> 00:02:25.000
+blocs qui coopèrent en permanence.
+
+00:02:25.000 --> 00:02:27.000
+On va construire ça de haut en bas.
+
+00:02:27.000 --> 00:02:29.000
+Tout au sommet, il y a le système de pilotage,
+
+00:02:29.000 --> 00:02:31.000
+qu'on appelle aussi système de décision.
+
+00:02:31.000 --> 00:02:33.000
+C'est la sphère du management.
+
+00:02:33.000 --> 00:02:35.000
+C'est lui qui fixe les objectifs globaux,
+
+00:02:35.000 --> 00:02:37.000
+il prend les décisions et qui contrôle.
+
+00:02:37.000 --> 00:02:39.000
+À la fac, c'est le recteur ou le doyen.
+
+00:02:39.000 --> 00:02:41.000
+À l'opposé, tout en bas,
+
+00:02:41.000 --> 00:02:43.000
+on trouve le système opérant.
+
+00:02:43.000 --> 00:02:45.000
+Sa mission, c'est d'assurer l'activité de base,
+
+00:02:45.000 --> 00:02:47.300
+de faire le vrai travail de terrain.
+
+00:02:47.300 --> 00:02:49.660
+Toujours pour la fac, ce sont les enseignants qui dispensent
+
+00:02:49.660 --> 00:02:53.000
+le savoir et le service qui organise concrètement les épreuves.
+
+00:02:53.000 --> 00:02:56.370
+Et qu'est-ce qu'on trouve coincé au milieu pour faire tenir
+
+00:02:56.370 --> 00:02:57.000
+le tout ? Le système d'information,
+
+00:02:57.000 --> 00:03:01.310
+le fameux SI. C'est la mémoire vivante de l'organisation et
+
+00:03:01.310 --> 00:03:03.000
+surtout, c'est le lien vital.
+
+00:03:03.000 --> 00:03:05.000
+Dans le sens de la montée,
+
+00:03:05.000 --> 00:03:08.060
+il prend les données brutes du terrain et les transforme
+
+00:03:08.060 --> 00:03:09.000
+en indicateurs pour les chefs de la décision,
+
+00:03:09.000 --> 00:03:11.000
+comme les taux de réussite par exemple.
+
+00:03:11.000 --> 00:03:13.000
+Et dans le sens de la descente,
+
+00:03:13.000 --> 00:03:16.040
+il traduit les grandes décisions du management de super précises
+
+00:03:16.040 --> 00:03:19.000
+et en plans d'action pour le système opérant en bas,
+
+00:03:19.000 --> 00:03:21.000
+comme la génération des planines.
+
+00:03:21.000 --> 00:03:25.000
+C'est littéralement le système nerveux central de l'organisation.
+
+00:03:25.000 --> 00:03:27.000
+Le système d'information est ses quatre fonctions principales.
+
+00:03:27.000 --> 00:03:30.740
+Concrètement, que fait ce fameux SI dans cette âge quotidienne
+
+00:03:30.740 --> 00:03:35.000
+? Le matériel académique identifie formellement quatre fonctions chronologiques incontournables.
+
+00:03:35.000 --> 00:03:39.870
+1. Collecter l'information. 2. La stocker pour assurer une mémorisation
+
+00:03:39.870 --> 00:03:41.700
+sur le long terme. 3.
+
+00:03:41.700 --> 00:03:43.550
+La traiter, ce qui implique l'incul,
+
+00:03:43.550 --> 00:03:45.000
+des tri ou des agrégations.
+
+00:03:45.000 --> 00:03:49.000
+4. La diffuser aux bonnes personnes au bon moment.
+
+00:03:49.000 --> 00:03:51.000
+Si on reprend notre université,
+
+00:03:51.000 --> 00:03:53.000
+le SI collecte d'abord les notes des partiels,
+
+00:03:53.000 --> 00:03:55.000
+les stocks dans la base de données étudiantes,
+
+00:03:55.000 --> 00:03:57.570
+traite tout ça pour calculer les moyens générales et enfin
+
+00:03:57.570 --> 00:04:01.000
+diffuse le résultat en éditant les relevés de notes.
+
+00:04:01.000 --> 00:04:01.310
+Logique non ? Ah !
+
+00:04:01.310 --> 00:04:05.000
+Au fait, petit piège classique à éviter pour l'examen.
+
+00:04:05.000 --> 00:04:09.000
+Un système d'information englobe une réalité bien plus large que
+
+00:04:09.000 --> 00:04:11.270
+les seuls ordinateurs. Le système informatique,
+
+00:04:11.270 --> 00:04:13.000
+une fraction automatisée du SI global.
+
+00:04:13.000 --> 00:04:15.000
+Ça veut dire que des choses toutes simples,
+
+00:04:15.000 --> 00:04:17.000
+comme un appel téléphonique entre deux services,
+
+00:04:17.000 --> 00:04:19.000
+une consigne donnée à l'oral,
+
+00:04:19.000 --> 00:04:21.000
+ou même un post-tit avec une note griffonnée dessus,
+
+00:04:21.000 --> 00:04:25.000
+ça fait intégralement et légitimement partie du système d'information.
+
+00:04:25.000 --> 00:04:27.000
+C'est crucial de s'en souvenir.
+
+00:04:27.000 --> 00:04:29.000
+L'ingénierie et les méthodes de conception.
+
+00:04:29.000 --> 00:04:33.000
+Alors créer un système d'information informatisé de A à Z,
+
+00:04:33.000 --> 00:04:35.000
+avec des tonnes de données et d'utilisateurs,
+
+00:04:35.000 --> 00:04:37.000
+c'est un processus hyper lourd.
+
+00:04:37.000 --> 00:04:39.000
+C'est pour ça qu'il faut des méthodes de conception en
+
+00:04:39.000 --> 00:04:41.490
+béton. Le cours nous propose une analyse comparative de trois
+
+00:04:41.490 --> 00:04:45.000
+grandes générations. La première génération,
+
+00:04:45.000 --> 00:04:47.000
+qu'on appelle fonctionnelle, comme la méthode SADT.
+
+00:04:47.000 --> 00:04:49.000
+Elle est simple, on découpe tout de haut en bas.
+
+00:04:49.000 --> 00:04:53.000
+Mais gros défaut, elle sépare complètement les données des traitements.
+
+00:04:53.000 --> 00:04:55.000
+Ensuite on a la deuxième génération,
+
+00:04:55.000 --> 00:04:57.000
+l'approche systémique, avec la méthode merise,
+
+00:04:57.000 --> 00:04:59.000
+qui est le grand standard étudié.
+
+00:04:59.000 --> 00:05:01.310
+Elle est super forte pour assurer une cohérence absolue des
+
+00:05:01.310 --> 00:05:03.000
+données avec des niveaux d'abstraction très clairs,
+
+00:05:03.000 --> 00:05:05.000
+même si sa gestion des traitements reste un peu son
+
+00:05:05.000 --> 00:05:07.040
+point faible. Et enfin la troisième génération,
+
+00:05:07.040 --> 00:05:09.000
+l'approche objet, comme OMT ou UML.
+
+00:05:09.000 --> 00:05:13.000
+Là, on fusionne tout. On encapsule données et traitements conjointement
+
+00:05:13.000 --> 00:05:15.000
+dans des objets qui miment la vraie vie.
+
+00:05:15.000 --> 00:05:19.730
+C'est extrêmement puissant, même si la gymnastique mentale pour passer
+
+00:05:19.730 --> 00:05:21.000
+au modèle tout objet est un peu plus rude au
+
+00:05:21.000 --> 00:05:23.000
+départ. Section 5, et dernière ligne droite,
+
+00:05:23.000 --> 00:05:26.780
+le pragmatisme. Qu'est-ce qu'on retient pour l'examen ?
+
+00:05:26.780 --> 00:05:31.000
+L'objectif ici, c'est d'isoler au scalpel les concepts exactes pour
+
+00:05:31.000 --> 00:05:33.000
+cartonner en TD et à l'évaluation finale.
+
+00:05:33.000 --> 00:05:37.000
+Pour les travaux dirigés, c'est surtout à poser le vocabulaire.
+
+00:05:37.000 --> 00:05:39.000
+Il y a quatre mots clés à maîtriser sur le
+
+00:05:39.000 --> 00:05:41.000
+bout des droits. Domaine, acteur,
+
+00:05:41.000 --> 00:05:45.000
+flux et sous-système. Pour le MD,
+
+00:05:45.000 --> 00:05:49.000
+l'épreuve de moyenne durée, la stratégie en or,
+
+00:05:49.000 --> 00:05:49.000
+c'est de se préparer des flashcards,
+
+00:05:49.000 --> 00:05:51.000
+des petites fiches de révision.
+
+00:05:51.000 --> 00:05:55.000
+L'idéal, c'est d'y consigner au mot prêt les définitions d'information,
+
+00:05:55.000 --> 00:05:57.000
+de système, des trois sous-systèmes,
+
+00:05:57.000 --> 00:05:59.000
+ainsi que les points forts,
+
+00:05:59.000 --> 00:05:59.000
+les points faibles et les exemples,
+
+00:05:59.000 --> 00:06:01.000
+des trois grandes familles de méthode de conception.
+
+00:06:01.000 --> 00:06:03.000
+C'est précisément sur ce socle que porteront les questions de
+
+00:06:03.000 --> 00:06:06.650
+cours, c'est la compagnie. Pour boucler cette synthèse de manière
+
+00:06:06.650 --> 00:06:09.000
+active, voici une question tirée pile poile de la rubrique
+
+00:06:09.000 --> 00:06:11.000
+Vérifitois du cours du professeur.
+
+00:06:11.000 --> 00:06:15.310
+La question c'est, qu'apporte très exactement le système d'information au
+
+00:06:15.310 --> 00:06:19.000
+système de décision et au système opérant.
+
+00:06:19.000 --> 00:06:21.000
+Et si on te formulait la réponse,
+
+00:06:21.000 --> 00:06:21.000
+là, tout de suite, dans notre tête.
+
+00:06:21.000 --> 00:06:23.310
+Se souvient de cette histoire d'indicateur pour l'un et de
+
+00:06:23.310 --> 00:06:27.000
+plans d'action pour l'autre en faisant les formentales maintenant.
+
+00:06:27.000 --> 00:06:28.460
+C'est ça qui grave les choses dans la mémoire à
+
+00:06:28.460 --> 00:06:33.000
+long terme. Conservons bien cette dynamique d'analyse à tous

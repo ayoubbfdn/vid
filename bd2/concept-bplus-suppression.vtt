@@ -1,0 +1,487 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:03.000
+Salut à tous les étudiants de L3 Isil et bienvenue.
+
+00:00:03.000 --> 00:00:05.240
+Aujourd'hui, on s'attaque à un vrai guide de survie pour
+
+00:00:05.240 --> 00:00:07.960
+l'examen du professeur Karkad. On va décortiquer un truc qui
+
+00:00:07.960 --> 00:00:12.000
+donne souvent des surfroides, la suppression dans un arbre B+
+
+00:00:12.000 --> 00:00:14.000
+d'ordre 3. Honnêtement, une fois qu'on a le déclic et
+
+00:00:14.000 --> 00:00:16.000
+la bonne méthode, c'est d'une logique implacable.
+
+00:00:16.000 --> 00:00:17.490
+Alors on perd pas de temps,
+
+00:00:17.490 --> 00:00:20.050
+on plonge direct dedans. On va d'abord voir les règles
+
+00:00:20.050 --> 00:00:21.120
+de base pour l'ordre 3,
+
+00:00:21.120 --> 00:00:24.000
+puis l'algorithme de suppression, pas à pas.
+
+00:00:24.000 --> 00:00:26.820
+Ensuite, on passera à la pratique avec deux exemples de
+
+00:00:26.820 --> 00:00:29.380
+TD. Un sur la redistribution et un autre sur la
+
+00:00:29.380 --> 00:00:32.000
+fusion, et on finira parce qu'il faut retenir absolument.
+
+00:00:32.000 --> 00:00:34.070
+Première partie, les règles de base,
+
+00:00:34.070 --> 00:00:37.000
+ou autrement dit, les fondations de notre arbre.
+
+00:00:37.000 --> 00:00:39.260
+Alors, le nerf de la guerre dans tout ça,
+
+00:00:39.260 --> 00:00:42.000
+c'est ce qu'on appelle le sous-reemplissage.
+
+00:00:42.000 --> 00:00:45.000
+Concrètement, pour un arbre B+ d'ordre 3,
+
+00:00:45.000 --> 00:00:46.090
+la règle d'or imposée par le prof,
+
+00:00:46.090 --> 00:00:49.000
+c'est qu'une feuille doit contenir au minimum deux clés.
+
+00:00:49.000 --> 00:00:50.520
+La capacité max, c'est trois,
+
+00:00:50.520 --> 00:00:53.040
+mais le seuil critique, c'est vraiment deux.
+
+00:00:53.040 --> 00:00:55.050
+Du coup, si on supprime une clé et qu'il n'en
+
+00:00:55.050 --> 00:00:57.030
+reste plus qu'une, alerte rouge,
+
+00:00:57.030 --> 00:01:00.660
+c'est le fameux sous-reemplissage. L'arbre est déséquilibré et on doit
+
+00:01:00.660 --> 00:01:04.240
+impérativement le réparer en utilisant deux tactiques de survie bien
+
+00:01:04.240 --> 00:01:06.490
+précises. Et ces deux tactiques,
+
+00:01:06.490 --> 00:01:09.000
+ce sont la fusion et la redistribution.
+
+00:01:09.000 --> 00:01:11.490
+La différence majeure, elle se joue au niveau d'une nœud
+
+00:01:11.490 --> 00:01:13.300
+par an. La fusion, c'est quand le nœud frère a
+
+00:01:13.300 --> 00:01:15.000
+suffisamment de place pour tout absorber.
+
+00:01:15.000 --> 00:01:16.670
+En gros, le total des clés ne dépasse pas la
+
+00:01:16.670 --> 00:01:18.720
+capacité maximale de trois. Si ça rentre,
+
+00:01:18.720 --> 00:01:21.040
+parfait, on fusionne les deux feuilles.
+
+00:01:21.040 --> 00:01:23.000
+Et là, attention, c'est un point vital pour l'examen.
+
+00:01:23.000 --> 00:01:25.440
+Dans ce cas, on supprime carrément la clé séparatrice du
+
+00:01:25.440 --> 00:01:27.980
+parent. Par contre, si le frère est déjà plein à
+
+00:01:27.980 --> 00:01:30.960
+craquer, impossible de fusionner, le frère va donc nous prêter
+
+00:01:30.960 --> 00:01:33.000
+une clé pour rééquilibrer tout ça équitablement.
+
+00:01:33.000 --> 00:01:35.240
+Ici, la grosse différence, c'est qu'on met juste à jour
+
+00:01:35.240 --> 00:01:37.000
+la clé séparatrice dans le parent.
+
+00:01:37.000 --> 00:01:39.000
+On ne la supprime surtout pas.
+
+00:01:39.000 --> 00:01:41.000
+Deuxième partie, l'algorithme de suppression,
+
+00:01:41.000 --> 00:01:44.000
+pas à pas. Notre plan de bataille tactique.
+
+00:01:44.000 --> 00:01:47.420
+Voici l'algorithme implacable qu'il va falloir suivre à la lettre
+
+00:01:47.420 --> 00:01:48.640
+le jour J. Étape 1,
+
+00:01:48.640 --> 00:01:51.000
+on retire tout vêtement la clé de sa feuille.
+
+00:01:51.000 --> 00:01:53.280
+Étape 2, on vérifie tout de suite si on a
+
+00:01:53.280 --> 00:01:55.000
+notre minimum de deux clés.
+
+00:01:55.000 --> 00:01:56.130
+Si il en reste deux,
+
+00:01:56.130 --> 00:01:58.000
+super, mais si on accomplit.
+
+00:01:58.000 --> 00:01:59.660
+Mais si on tombe à une seule clé,
+
+00:01:59.660 --> 00:02:01.000
+on passe à l'étape 3.
+
+00:02:01.000 --> 00:02:03.910
+Et attention, c'est le piège classique où tout le monde
+
+00:02:03.910 --> 00:02:07.250
+tombe à l'examen. On regarde toujours le frère gauche en
+
+00:02:07.250 --> 00:02:11.000
+premier. C'est une règle de priorité absolue.
+
+00:02:11.000 --> 00:02:12.700
+Le frère droit, on ne le calcule que si le
+
+00:02:12.700 --> 00:02:14.830
+frère gauche n'existe pas. Et enfin,
+
+00:02:14.830 --> 00:02:18.030
+à étape 4, selon la place chez ce frère,
+
+00:02:18.030 --> 00:02:20.000
+on applique notre fusion ou notre redistribution.
+
+00:02:20.000 --> 00:02:22.820
+Troisième partie, on passe à la pratique avec un exemple
+
+00:02:22.820 --> 00:02:25.410
+du TD. La redistribution avec la suppression de la clé
+
+00:02:25.410 --> 00:02:28.000
+15. Plantons un peu le décor.
+
+00:02:28.000 --> 00:02:30.000
+Notre cible, c'est la clé 15.
+
+00:02:30.000 --> 00:02:32.000
+La feuille concernée contenait 10 et 15.
+
+00:02:32.000 --> 00:02:33.550
+On enlève le 15 et pouf,
+
+00:02:33.550 --> 00:02:35.000
+il ne reste que 10.
+
+00:02:35.000 --> 00:02:38.000
+Une seule clé, c'est en dessous du minimum de deux.
+
+00:02:38.000 --> 00:02:41.070
+Donc, alerte sous remplissage. Selon notre méthode,
+
+00:02:41.070 --> 00:02:43.040
+on doit à bord regarder le frère gauche.
+
+00:02:43.040 --> 00:02:44.100
+Sauf que là, pas de chance,
+
+00:02:44.100 --> 00:02:46.000
+on est tout à l'extrémité gauche de l'arbre.
+
+00:02:46.000 --> 00:02:48.000
+Donc, pas de frère gauche.
+
+00:02:48.000 --> 00:02:49.950
+On est donc forcé de regarder le frère droit qui
+
+00:02:49.950 --> 00:02:52.000
+contient les clés 20, 25 et 27.
+
+00:02:52.000 --> 00:02:54.000
+Il a donc trois clés complètes.
+
+00:02:54.000 --> 00:02:55.730
+Est-ce qu'on peut fusionner ?
+
+00:02:55.730 --> 00:02:58.610
+Eh bien, notre clé 10 plus ces trois clés du
+
+00:02:58.610 --> 00:03:01.000
+frère, ça ferait quatre clés dans un seul noeud.
+
+00:03:01.000 --> 00:03:04.000
+Mais l'ordre 3 limite à trois clés maximum.
+
+00:03:04.000 --> 00:03:06.000
+Donc, la fusion est mathématiquement impossible.
+
+00:03:06.000 --> 00:03:10.040
+Il va falloir redistribuer. Voyons cette mécanique en action.
+
+00:03:10.040 --> 00:03:13.000
+C'est l'arbre pour racine 20 et 30.
+
+00:03:13.000 --> 00:03:14.000
+Et ce fameux frère droit surchargé,
+
+00:03:14.000 --> 00:03:16.000
+avec 20, 25 et 27.
+
+00:03:16.000 --> 00:03:18.000
+Vu qu'on ne peut pas fusionner,
+
+00:03:18.000 --> 00:03:19.510
+le frère droit va transférer la clé 20 pour nous
+
+00:03:19.510 --> 00:03:22.000
+sauver la mise. Résultat des courses,
+
+00:03:22.000 --> 00:03:24.000
+la première feuille devient 10 et 20.
+
+00:03:24.000 --> 00:03:27.000
+Et le frère droit passa 25 et 27.
+
+00:03:27.000 --> 00:03:30.000
+Hop, deux clés chacune, le minimum légal est respecté.
+
+00:03:30.000 --> 00:03:32.000
+Mais gardez un œil sur la racine.
+
+00:03:32.000 --> 00:03:34.000
+Avant, la clé séparatrice était le 20.
+
+00:03:34.000 --> 00:03:36.620
+Mais maintenant, la nouvelle première clé de la feuille de
+
+00:03:36.620 --> 00:03:38.830
+droite, c'est le 25. Et souvenez-vous,
+
+00:03:38.830 --> 00:03:41.530
+lors d'une redistribution, il faut obligatoirement mettre à jour le
+
+00:03:41.530 --> 00:03:44.620
+parent. La racine passe donc de 20 et 30 à
+
+00:03:44.620 --> 00:03:46.430
+25 et 30. Et voilà,
+
+00:03:46.430 --> 00:03:48.000
+on est pile dans les clous du cours.
+
+00:03:48.000 --> 00:03:51.000
+Quatrième partie. Deuxième exemple du TD,
+
+00:03:51.000 --> 00:03:54.000
+la fusion. En supprimant cette fois la clé 40.
+
+00:03:54.000 --> 00:03:56.000
+On repart pour un tour.
+
+00:03:56.000 --> 00:03:58.000
+Dans la feuille toute à droite,
+
+00:03:58.000 --> 00:03:59.000
+qui contient 30 et 40.
+
+00:03:59.000 --> 00:04:02.490
+On supprime le 40. Il reste le 30 tout seul,
+
+00:04:02.490 --> 00:04:06.320
+donc bingo sous remplissage. Reflexe de survie pour l'examen,
+
+00:04:06.320 --> 00:04:08.830
+on regarde d'abord le frère gauche,
+
+00:04:08.830 --> 00:04:11.540
+exactement. Ce frère gauche, qu'on vient juste de modifier les
+
+00:04:11.540 --> 00:04:14.000
+tables avant, contient 25 et 27.
+
+00:04:14.000 --> 00:04:16.660
+Deux clés donc. Est-ce qu'il a la place pour accueillir
+
+00:04:16.660 --> 00:04:17.960
+notre pauvre 30 isolé ?
+
+00:04:17.960 --> 00:04:20.660
+Deux clés chez lui. Plus la nôtre,
+
+00:04:20.660 --> 00:04:22.000
+ça fait trois clés au total.
+
+00:04:22.000 --> 00:04:24.000
+Le maximum autorisé, c'est trois.
+
+00:04:24.000 --> 00:04:26.000
+Donc oui, ça rentre parfaitement.
+
+00:04:26.000 --> 00:04:29.000
+La fusion est valide et devient notre priorité.
+
+00:04:29.000 --> 00:04:32.520
+L'absorption est faite. La feuille qui contient le 30 a
+
+00:04:32.520 --> 00:04:34.610
+fusionné avec son frère gauche pour créer un joli nœud
+
+00:04:34.610 --> 00:04:37.000
+bien rempli avec 25, 27 et 30.
+
+00:04:37.000 --> 00:04:40.000
+L'ancienne feuille du 30, elle disparaît complètement de l'arbre.
+
+00:04:40.000 --> 00:04:42.240
+Et là, attention, c'est là que se jouent les derniers
+
+00:04:42.240 --> 00:04:44.280
+points sur la copie. Ça se passe au niveau de
+
+00:04:44.280 --> 00:04:47.000
+la racine. Vu que nos deux feuilles ont fusionné,
+
+00:04:47.000 --> 00:04:49.000
+la clé 30, qui servait de séparateur dans le parent,
+
+00:04:49.000 --> 00:04:51.000
+ne sépare plus rien du tout.
+
+00:04:51.000 --> 00:04:53.000
+Et la règle de la fusion est stricte.
+
+00:04:53.000 --> 00:04:55.000
+On retire carrément la clé séparatrice du parent.
+
+00:04:55.000 --> 00:04:58.170
+La racine perd son 30 et se retrouve juste avec
+
+00:04:58.170 --> 00:05:01.000
+la clé 25. Petit rappel en passant,
+
+00:05:01.000 --> 00:05:01.830
+la racine est le seul nœud qui a le droit
+
+00:05:01.830 --> 00:05:03.000
+de n'avoir qu'une seule clé pour deux fils.
+
+00:05:03.000 --> 00:05:05.000
+Notre arbre final est juste parfait.
+
+00:05:05.000 --> 00:05:08.000
+Cinquième et dernière partie, ce qu'il faut retenir.
+
+00:05:08.000 --> 00:05:10.000
+Votre hantissèche mentale pour l'examen.
+
+00:05:10.000 --> 00:05:12.550
+Voici les quatre règles d'or à vraiment graver dans le
+
+00:05:12.550 --> 00:05:17.000
+marbre avant l'épreuve. Un, quand on vous dit ordre trois,
+
+00:05:17.000 --> 00:05:20.000
+vous pensez instantanément minimum deux clés par feuille.
+
+00:05:20.000 --> 00:05:22.000
+C'est le point de bascule.
+
+00:05:22.000 --> 00:05:24.000
+Deux, au moindre pépin de sourd en plissage,
+
+00:05:24.000 --> 00:05:28.040
+on regarde toujours, toujours le frère gauche en premier.
+
+00:05:28.040 --> 00:05:30.000
+C'est l'erreur bête qui coûte cher.
+
+00:05:30.000 --> 00:05:32.510
+Trois, si on fait une redistribution parce que la fusion
+
+00:05:32.510 --> 00:05:35.000
+coince, on met à jour la clé séparatrice du parent.
+
+00:05:35.000 --> 00:05:36.940
+Et quatre, si on fait une fusion,
+
+00:05:36.940 --> 00:05:39.490
+on y va franco. On supprime totalement la clé séparatrice
+
+00:05:39.490 --> 00:05:42.800
+du parent. Croyez-moi, ce sont ces petits détails qui feront
+
+00:05:42.800 --> 00:05:45.400
+exploser la note. Pour finir cette explication,
+
+00:05:45.400 --> 00:05:47.000
+on va faire un petit test express.
+
+00:05:47.000 --> 00:05:49.910
+Imaginez, une feuille se retrouve avec une seule clé après
+
+00:05:49.910 --> 00:05:53.000
+une suppression. Son frère gauche en a trois.
+
+00:05:53.000 --> 00:05:55.970
+Alors, à votre avis, fusion ou redistribution ?
+
+00:05:55.970 --> 00:05:57.280
+Si vous avez bien suivi la méthode,
+
+00:05:57.280 --> 00:05:59.140
+la réponse fuse. Une clé plus trois clés,
+
+00:05:59.140 --> 00:06:01.660
+ça fait quatre. Et comme on est bloqué à trois
+
+00:06:01.660 --> 00:06:03.000
+max, la fusion est morte.
+
+00:06:03.000 --> 00:06:05.000
+On part donc sur une redistribution.
+
+00:06:05.000 --> 00:06:06.310
+Si vous avez eu ce raisonnement,
+
+00:06:06.310 --> 00:06:09.000
+franchement, vous êtes fin prêt pour décrocher le 20/20.
+
+00:06:09.000 --> 00:06:11.390
+Gardez bien ce plan de vol en tête et l'arbre
+
+00:06:11.390 --> 00:06:13.000
+obé+ n'aura plus aucun secret pour vous.
+
+00:06:13.000 --> 00:06:15.830
+Alors, qu'est-ce qui vous empêche d'aller déchiffrer le prochain algorithme
+
+00:06:15.830 --> 00:06:17.000
+du programme maintenant ?
