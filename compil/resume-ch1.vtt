@@ -1,0 +1,538 @@
+WEBVTT
+
+00:00:00.230 --> 00:00:02.680
+Salut tout le monde, et bienvenue dans cette nouvelle synthèse.
+
+00:00:02.680 --> 00:00:05.740
+C'est la pleine période départielle pour la L3 E-Zil,
+
+00:00:05.740 --> 00:00:07.460
+alors on va aller droite au but.
+
+00:00:07.460 --> 00:00:10.160
+Aujourd'hui, on s'attaque au module de compilation,
+
+00:00:10.160 --> 00:00:12.860
+en collant à 100% au cours du professeur Nasser.
+
+00:00:12.860 --> 00:00:14.040
+Pas de bla bla ou n'utile,
+
+00:00:14.040 --> 00:00:16.370
+on va décortiquer tout ça ensemble pour que les révisions
+
+00:00:16.370 --> 00:00:18.270
+soient super efficaces. C'est parti !
+
+00:00:18.270 --> 00:00:22.220
+On commence par les définitions incontournables de la compilation.
+
+00:00:22.220 --> 00:00:25.240
+On enchaîne avec les six phases détaillées du processus.
+
+00:00:25.240 --> 00:00:27.150
+Puis on fera un exemple complet,
+
+00:00:27.150 --> 00:00:29.820
+pas de la pas, pour bien visualiser.
+
+00:00:29.820 --> 00:00:31.920
+Ensuite on parlera de la table des symboles et de
+
+00:00:31.920 --> 00:00:34.520
+la gestion d'erreur, avant de finir sur ce qu'il faut
+
+00:00:34.520 --> 00:00:38.110
+absolument retenir pour l'examen. On attaque donc avec notre première
+
+00:00:38.110 --> 00:00:42.620
+partie les définitions de la compilation et les concepts fondamentaux.
+
+00:00:42.620 --> 00:00:44.420
+Alors, posons les bases. Compiler,
+
+00:00:44.420 --> 00:00:46.250
+c'est quoi exactement ? En fait,
+
+00:00:46.250 --> 00:00:49.080
+c'est analyser un programme source écrit dans un langage de
+
+00:00:49.080 --> 00:00:50.810
+haut niveau, et le synthétiser,
+
+00:00:50.810 --> 00:00:52.550
+le transformer en une autre forme,
+
+00:00:52.550 --> 00:00:54.920
+généralement un programme objet. Mais attention,
+
+00:00:54.920 --> 00:00:57.440
+et c'est vraiment le mot-clé "absolu" pour décrocher les points
+
+00:00:57.440 --> 00:01:01.200
+à l'examen. Il faut faire ça sans changer sa signification,
+
+00:01:01.200 --> 00:01:03.470
+c'est-à-dire sa sémantique. En gros,
+
+00:01:03.470 --> 00:01:07.090
+l'intention de départ du développeur doit rester totalement intacte après
+
+00:01:07.090 --> 00:01:09.760
+la traduction. C'est non négociable.
+
+00:01:09.760 --> 00:01:12.110
+Et ça, ça nous amène directement à un grand classique
+
+00:01:12.110 --> 00:01:15.440
+des sujets de cours, la différence avec un interprèteur.
+
+00:01:15.440 --> 00:01:19.160
+La grosse distinction ici, c'est l'impact sur la vitesse d'exécution.
+
+00:01:19.160 --> 00:01:21.370
+Un compilateur, ça traduit tout le programme une bonne fois
+
+00:01:21.370 --> 00:01:23.540
+pour toutes en un code objet équivalent.
+
+00:01:23.540 --> 00:01:25.600
+L'interprèteur, lui, il prend son temps.
+
+00:01:25.600 --> 00:01:28.020
+Il traduit et exécute ligne par ligne.
+
+00:01:28.020 --> 00:01:31.260
+Résultat des courses, un programme interprété est nettement plus lent,
+
+00:01:31.260 --> 00:01:33.420
+tout simplement parce que le travail de traduction est refait
+
+00:01:33.420 --> 00:01:35.690
+à chaque exécution. C'est un peu comme lire un livre
+
+00:01:35.690 --> 00:01:36.960
+avec un traducteur à côté de soi,
+
+00:01:36.960 --> 00:01:40.160
+phrase par phrase. Passons à notre deuxième grande partie,
+
+00:01:40.160 --> 00:01:41.880
+les fameuses six phases détaillées,
+
+00:01:41.880 --> 00:01:44.600
+le fameux pipeline de transformation.
+
+00:01:44.600 --> 00:01:47.270
+Ce processus, c'est vraiment comme une chaîne de montage,
+
+00:01:47.270 --> 00:01:48.840
+divisée en deux grands blocs.
+
+00:01:48.840 --> 00:01:51.670
+D'abord, les trois premières phases qui forment ce qu'on appelle
+
+00:01:51.670 --> 00:01:54.860
+l'analyse. C'est là que le compilateur décortique et comprend notre
+
+00:01:54.860 --> 00:01:59.000
+code source. Analyse lexical, syntactique et sémantique.
+
+00:01:59.000 --> 00:02:02.140
+Ensuite, on bascule sur les trois dernières phases qui constituent
+
+00:02:02.140 --> 00:02:05.240
+la synthèse, c'est-à-dire la construction du code cible,
+
+00:02:05.240 --> 00:02:09.120
+le code intermédiaire, l'optimisation et enfin le code objet.
+
+00:02:09.120 --> 00:02:12.480
+L'astuce pour l'examen, connaître cet enchaînement sur le bout des
+
+00:02:12.480 --> 00:02:13.800
+doigts dans le bon ordre.
+
+00:02:13.800 --> 00:02:15.420
+Pour marquer un maximum de points,
+
+00:02:15.420 --> 00:02:18.140
+il faut être une précision chirurgicale sur les entrées et
+
+00:02:18.140 --> 00:02:20.000
+les sorties des deux premières phases.
+
+00:02:20.000 --> 00:02:23.340
+L'analyse lexical, elle avale une simple suite de caractères bruts
+
+00:02:23.340 --> 00:02:26.000
+et recrache ce qu'on appelle des unités lexicale,
+
+00:02:26.000 --> 00:02:28.360
+ou des tokens si on préfère le terme anglais.
+
+00:02:28.360 --> 00:02:30.440
+L'analyse syntactique prend suite le relais,
+
+00:02:30.440 --> 00:02:33.020
+elle récupère ses tokens et s'en sert pour bâtir un
+
+00:02:33.020 --> 00:02:35.760
+arbre syntactique. C'est assez fascinant quand on y pense,
+
+00:02:35.760 --> 00:02:39.060
+on passe d'un simple texte plat à une véritable structure
+
+00:02:39.060 --> 00:02:43.360
+mathématique hiérarchisée. Si on zoom un peu sur l'analyse lexicale,
+
+00:02:43.360 --> 00:02:45.280
+on voit que ses missions sont super spécifiques.
+
+00:02:45.280 --> 00:02:48.240
+Déjà, elle lit le texte caractère par caractère.
+
+00:02:48.240 --> 00:02:50.320
+D'ailleurs, c'est la seule étape qui met vraiment le nez
+
+00:02:50.320 --> 00:02:52.760
+aussi près du code. Elle regroupe ses caractères,
+
+00:02:52.760 --> 00:02:54.640
+mais surtout, elle fait le ménage.
+
+00:02:54.640 --> 00:02:56.640
+Adieu les commentaires et les espaces qui ne servent à
+
+00:02:56.640 --> 00:02:58.910
+rien. Enfin, s'il y a un caractère illégal,
+
+00:02:58.910 --> 00:03:00.770
+elle va le signaler. Mais attention,
+
+00:03:00.770 --> 00:03:02.690
+elle se contente de lever la main pour dire "il
+
+00:03:02.690 --> 00:03:04.900
+y a une erreur". Elle ne prend jamais l'initiative de
+
+00:03:04.900 --> 00:03:06.560
+corriger quoi que ce soit toute seule.
+
+00:03:06.560 --> 00:03:08.720
+Bon, une fois que notre texte est tout propre et
+
+00:03:08.720 --> 00:03:11.440
+bien découpé, l'analyse syntactique entre en scène pour vérifier la
+
+00:03:11.440 --> 00:03:14.520
+structure globale. En gros, elle s'assure que la grammaire est
+
+00:03:14.520 --> 00:03:16.430
+bien respectée. Et juste derrière,
+
+00:03:16.430 --> 00:03:18.000
+on a l'analyse sémantique. Et ça,
+
+00:03:18.000 --> 00:03:19.120
+c'est vraiment le juge de paix,
+
+00:03:19.120 --> 00:03:22.280
+le gardien du sens. Elle va vérifier des choses essentielles.
+
+00:03:22.280 --> 00:03:24.180
+Est-ce que les types de variables sont compatibles ?
+
+00:03:24.180 --> 00:03:26.120
+Si une fonction est appelée avec deux arguments,
+
+00:03:26.120 --> 00:03:27.670
+est-ce qu'elle en attend bien deux ?
+
+00:03:27.670 --> 00:03:30.230
+L'analyse sémantique, c'est elle qui garantit que le code tient
+
+00:03:30.230 --> 00:03:31.360
+la route sur le fond.
+
+00:03:31.360 --> 00:03:33.680
+Allez, troisième étape de notre révision.
+
+00:03:33.680 --> 00:03:35.270
+On va voir un exemple complet,
+
+00:03:35.270 --> 00:03:37.310
+pas à pas, pour rendre tout ça un peu moins
+
+00:03:37.310 --> 00:03:41.310
+abstrait. On trace l'instruction x = a + b x
+
+00:03:41.310 --> 00:03:44.280
+60. Prenons donc cette fameuse affectation.
+
+00:03:44.280 --> 00:03:47.360
+Au tout début, l'analyse lexicale fait son travail de découpage
+
+00:03:47.360 --> 00:03:49.320
+et nous sort des tokens bien propres.
+
+00:03:49.320 --> 00:03:51.470
+Elle isole les identifiants comme x,
+
+00:03:51.470 --> 00:03:53.880
+a et b et repère la constante 60.
+
+00:03:53.880 --> 00:03:56.400
+Ensuite, l'analyse syntaxique construit son arbre.
+
+00:03:56.400 --> 00:03:58.960
+Et là, on voit toute la puissance de la grammaire.
+
+00:03:58.960 --> 00:04:01.020
+Le nœud de la multiplication est placé en dessous de
+
+00:04:01.020 --> 00:04:03.800
+l'addition dans l'arbre pour bien marquer qu'elle est prioritaire.
+
+00:04:03.800 --> 00:04:07.040
+Enfin, l'analyse sémantique fait sa vérification.
+
+00:04:07.040 --> 00:04:09.320
+Imaginons que la variable b soit un nombre réel.
+
+00:04:09.320 --> 00:04:12.690
+Eh bien, le compilateur va automatiquement convertir notre entier 60
+
+00:04:12.690 --> 00:04:14.960
+en réel pour que l'opération garde une cohérence totale.
+
+00:04:14.960 --> 00:04:18.040
+Malin, non ? Ensuite, on bascule du côté de la
+
+00:04:18.040 --> 00:04:21.250
+synthèse. Le code intermédiaire va traduire notre belle arbre en
+
+00:04:21.250 --> 00:04:23.840
+quadruplet. Ça donne des petites instructions très basiques,
+
+00:04:23.840 --> 00:04:27.160
+rangées dans des variables temporaires comme T1 et T2.
+
+00:04:27.160 --> 00:04:29.720
+C'est là que l'optimisation débarque pour faire le tri.
+
+00:04:29.720 --> 00:04:32.730
+Si on peut éviter d'utiliser T2 et balancer directement le
+
+00:04:32.730 --> 00:04:34.480
+résultat dans x, on le fait,
+
+00:04:34.480 --> 00:04:36.680
+ça fait gagner de la mémoire et du temps d'exécution.
+
+00:04:36.680 --> 00:04:39.950
+Pour finir, le code objet transforme tout ça en instructions
+
+00:04:39.950 --> 00:04:42.650
+machine pure et dure, les fameux load,
+
+00:04:42.650 --> 00:04:46.280
+mule, add et store. La boucle est bouclée.
+
+00:04:46.280 --> 00:04:48.180
+Quatrième point de notre explication,
+
+00:04:48.180 --> 00:04:50.480
+et pas des moindres, la table des symboles et la
+
+00:04:50.480 --> 00:04:54.640
+gestion d'erreur, ce qu'on appelle les deux services globaux.
+
+00:04:54.640 --> 00:04:56.560
+Commençons par la table des symboles.
+
+00:04:56.560 --> 00:04:58.280
+Ce qu'il faut graver dans sa mémoire pour le partiel,
+
+00:04:58.280 --> 00:05:01.400
+c'est qu'il y a un seul enregistrement par identificateur.
+
+00:05:01.400 --> 00:05:03.600
+C'est un peu le grand registre du compilateur.
+
+00:05:03.600 --> 00:05:04.420
+On y trouve quoi ?
+
+00:05:04.420 --> 00:05:06.470
+À peu près tout. L'emplacement en mémoire,
+
+00:05:06.470 --> 00:05:08.280
+le type de la variable s'apportait.
+
+00:05:08.280 --> 00:05:10.030
+Si c'est une fonction, on va y stocker le nombre
+
+00:05:10.030 --> 00:05:12.590
+d'arguments, le mode de passage et ce que la fonction
+
+00:05:12.590 --> 00:05:15.560
+renvoie. En pratique, l'analyse lexical crée la fiche,
+
+00:05:15.560 --> 00:05:18.410
+l'analyse sémantique la remplit avec le bonne info et plus
+
+00:05:18.410 --> 00:05:21.720
+tard, le générateur de codes viendra y piocher les adresses.
+
+00:05:21.720 --> 00:05:24.800
+L'autre service indispensable, c'est la gestion des erreurs.
+
+00:05:24.800 --> 00:05:26.920
+C'est une question très très fréquente.
+
+00:05:26.920 --> 00:05:28.280
+Quand une phase tombe sur une erreur,
+
+00:05:28.280 --> 00:05:30.330
+elle a deux missions. D'abord,
+
+00:05:30.330 --> 00:05:32.830
+fournir un diagnostic immédiat. Mais surtout,
+
+00:05:32.830 --> 00:05:35.500
+elle doit se rétablir. Pourquoi c'est absolument vital ?
+
+00:05:35.500 --> 00:05:37.960
+Parce que si le compilateur s'arrêtait net à la toute
+
+00:05:37.960 --> 00:05:40.700
+première faute de frappe, on passerait notre vie à recompiler
+
+00:05:40.700 --> 00:05:43.120
+un code si il contient une centaine d'erreurs.
+
+00:05:43.120 --> 00:05:45.890
+En se rétablissant, il peut continuer son analyse et trouver
+
+00:05:45.890 --> 00:05:47.880
+d'autres erreurs en un seul passage.
+
+00:05:47.880 --> 00:05:50.360
+On arrive à notre cinquième et dernière partie,
+
+00:05:50.360 --> 00:05:53.360
+la synthèse des points clés à retenir pour cartonner.
+
+00:05:53.360 --> 00:05:55.360
+Petite astrapide pour voir qui ça a suivi.
+
+00:05:55.360 --> 00:05:58.080
+Prenons deux secondes pour formuler la réponse mentalement.
+
+00:05:58.080 --> 00:06:00.360
+Quelle est la phase exacte qui est chargée de supprimer
+
+00:06:00.360 --> 00:06:01.620
+les commentaires dans le code ?
+
+00:06:01.620 --> 00:06:05.080
+Et, deuxième question, quelle phase doit s'assurer qu'on a le
+
+00:06:05.080 --> 00:06:07.630
+bon nombre d'arguments quand on appelle une fonction ?
+
+00:06:07.630 --> 00:06:10.520
+Réfléchissons bien, c'est du grand classique.
+
+00:06:10.520 --> 00:06:12.640
+Et voici ce qu'il faudra écrire sur la copie.
+
+00:06:12.640 --> 00:06:14.960
+C'est l'analyse lexicale, et elle seule,
+
+00:06:14.960 --> 00:06:17.360
+qui nettoie le texte brut et supprime les commentaires.
+
+00:06:17.360 --> 00:06:20.760
+Ensuite, c'est l'analyse sémantique qui joue le rôle d'inspecteur,
+
+00:06:20.760 --> 00:06:22.970
+en vérifiant le nombre et le type des arguments pour
+
+00:06:22.970 --> 00:06:25.640
+assurer la cohérence. Savoir associer la bonne tâche à la
+
+00:06:25.640 --> 00:06:27.920
+bonne phase, c'est honnêtement la clé de voûte de ce
+
+00:06:27.920 --> 00:06:30.040
+chapitre. Pour clore cette révision,
+
+00:06:30.040 --> 00:06:32.680
+faisons un tout dernier point sur les phases de synthèse.
+
+00:06:32.680 --> 00:06:34.680
+Le code intermédiaire, sa règle d'or,
+
+00:06:34.680 --> 00:06:36.880
+c'est qu'il doit être facile à produire à partir de
+
+00:06:36.880 --> 00:06:40.280
+l'arbre et tout aussi facile à traduire vers la machine.
+
+00:06:40.280 --> 00:06:42.440
+L'optimisation, elle n'a qu'une obsession.
+
+00:06:42.440 --> 00:06:45.000
+Rendre le programme plus compact et plus rapide,
+
+00:06:45.000 --> 00:06:47.200
+tout en s'occupant de l'allocation des adresses.
+
+00:06:47.200 --> 00:06:48.720
+Et finalement, le code objet,
+
+00:06:48.720 --> 00:06:52.200
+c'est la traduction finale, celle qui sera véritablement exécutée.
+
+00:06:52.200 --> 00:06:54.120
+En guise de mot de la fin pour cette explication,
+
+00:06:54.120 --> 00:06:57.320
+on peut vraiment voir le compilateur comme un traducteur incorruptible.
+
+00:06:57.320 --> 00:07:00.280
+Sa mission ultime ? Transformer un langage pensé par des
+
+00:07:00.280 --> 00:07:02.360
+humains en un code binaire implacable,
+
+00:07:02.360 --> 00:07:05.800
+tout en préservant religieusement l'essence exacte de chaque instruction.
+
+00:07:05.800 --> 00:07:08.400
+Ce qui soulève une question d'ailleurs assez intrigante.
+
+00:07:08.400 --> 00:07:10.720
+Si un compilateur, lors de l'optimisation,
+
+00:07:10.720 --> 00:07:13.690
+réorganise complètement la structure de notre code pour le rendre
+
+00:07:13.690 --> 00:07:16.400
+plus rapide, tout en gardant exactement la même sémantique.
+
+00:07:16.400 --> 00:07:18.680
+Le programme final est-il vraiment toujours le même ?
+
+00:07:18.680 --> 00:07:21.710
+Ou devient-il une toute nouvelle entité algorithmique créée par la
+
+00:07:21.710 --> 00:07:24.320
+machine ? C'est une réflexion fascinante à garder en tête
+
+00:07:24.320 --> 00:07:26.160
+en explorant les prochains chapitres.
+
+00:07:26.160 --> 00:07:27.360
+Bon courage à tous pour les revisions.
