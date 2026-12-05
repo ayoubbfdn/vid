@@ -1,0 +1,607 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:02.190
+Salut tout le monde, prêt à cartonner en TD ?
+
+00:00:02.190 --> 00:00:04.360
+Aujourd'hui, on s'attaque à un gros morceau
+
+00:00:04.360 --> 00:00:05.880
+pour les L3 ISIL :
+
+00:00:05.880 --> 00:00:09.680
+l'insertion pas à pas dans un arbre B+ d'ordre 3.
+
+00:00:09.680 --> 00:00:10.490
+Et pour faire ça bien,
+
+00:00:10.490 --> 00:00:13.240
+on va suivre à la lettre, avec une rigueur absolue,
+
+00:00:13.240 --> 00:00:15.080
+les règles du docteur KAD.
+
+00:00:15.080 --> 00:00:16.240
+Pas de place pour l'à-peu-près.
+
+00:00:16.240 --> 00:00:17.710
+On y va à fond pour tout maîtriser
+
+00:00:17.710 --> 00:00:18.360
+avant l'examen.
+
+00:00:18.360 --> 00:00:19.600
+C'est parti.
+
+00:00:19.600 --> 00:00:21.520
+Bon, avant de dessiner quoi que ce soit,
+
+00:00:21.520 --> 00:00:22.440
+on pose les bases :
+
+00:00:22.440 --> 00:00:24.560
+les limites structurelles de notre arbre.
+
+00:00:24.560 --> 00:00:27.590
+Un arbre d'ordre 3, c'est très clair mathématiquement.
+
+00:00:27.590 --> 00:00:28.820
+Une feuille peut contenir
+
+00:00:28.820 --> 00:00:30.800
+entre deux et trois clés maximum,
+
+00:00:30.800 --> 00:00:32.230
+tandis qu'un nœud interne,
+
+00:00:32.230 --> 00:00:33.800
+c'est entre une et deux clés.
+
+00:00:33.800 --> 00:00:35.280
+Du coup, gardez bien ça en tête.
+
+00:00:35.280 --> 00:00:36.510
+Dès qu'on essaie de faire rentrer
+
+00:00:36.510 --> 00:00:37.570
+une 4e clé dans une feuille
+
+00:00:37.570 --> 00:00:39.080
+ou une troisième dans un nœud interne,
+
+00:00:39.080 --> 00:00:41.200
+bim, c'est le débordement !
+
+00:00:41.200 --> 00:00:42.890
+Et là, la structure doit réagir.
+
+00:00:42.890 --> 00:00:45.090
+Et cette réaction face au débordement,
+
+00:00:45.090 --> 00:00:46.760
+justement, c'est l'éclatement.
+
+00:00:46.760 --> 00:00:48.210
+C'est la règle critique de l'examen.
+
+00:00:48.210 --> 00:00:49.980
+Quand on éclate un nœud,
+
+00:00:49.980 --> 00:00:51.830
+la partie gauche récupère toujours
+
+00:00:51.830 --> 00:00:53.290
+les deux premières clés, toujours.
+
+00:00:53.290 --> 00:00:56.150
+Ensuite, la troisième clé fait office de médiane
+
+00:00:56.150 --> 00:00:57.660
+et elle monte vers le parent.
+
+00:00:57.660 --> 00:00:59.940
+Mais attention, la subtilité est là.
+
+00:00:59.940 --> 00:01:01.060
+Si c'est une feuille,
+
+00:01:01.060 --> 00:01:03.270
+cette clé est simplement copiée vers le haut,
+
+00:01:03.270 --> 00:01:05.680
+car les données doivent rester physiquement en bas.
+
+00:01:05.680 --> 00:01:07.930
+Par contre, si c'est un nœud interne qui craque,
+
+00:01:07.930 --> 00:01:09.520
+la médiane monte littéralement,
+
+00:01:09.520 --> 00:01:10.750
+elle est déplacée.
+
+00:01:10.750 --> 00:01:12.130
+Super important.
+
+00:01:12.130 --> 00:01:13.740
+OK, on passe à la pratique
+
+00:01:13.740 --> 00:01:16.040
+avec nos premières insertions, de 10 à 40.
+
+00:01:16.040 --> 00:01:18.790
+Au début, c'est tranquille :
+
+00:01:18.790 --> 00:01:20.160
+on insère 10, 20 et 30.
+
+00:01:20.160 --> 00:01:22.070
+Comme on l'a vu,
+
+00:01:22.070 --> 00:01:24.670
+la capacité max d'une feuille avant de déborder,
+
+00:01:24.670 --> 00:01:24.780
+c'est 3.
+
+00:01:24.780 --> 00:01:27.320
+Donc là, nos trois clés rentrent parfaitement
+
+00:01:27.320 --> 00:01:28.510
+dans un seul et même nœud.
+
+00:01:28.510 --> 00:01:30.500
+C'est propre, la structure est intacte,
+
+00:01:30.500 --> 00:01:32.970
+on n'a rien à équilibrer pour le moment.
+
+00:01:32.970 --> 00:01:34.770
+Mais là, on ajoute le 40,
+
+00:01:34.770 --> 00:01:36.200
+et ça coince.
+
+00:01:36.200 --> 00:01:39.030
+Notre feuille se retrouve avec 10, 20, 30 et 40.
+
+00:01:39.030 --> 00:01:41.200
+Quatre clés.
+
+00:01:41.200 --> 00:01:44.220
+On vient de violer la limite fixée par le cours.
+
+00:01:44.220 --> 00:01:47.240
+Ça déclenche immédiatement notre tout premier débordement,
+
+00:01:47.240 --> 00:01:49.760
+et donc on va devoir éclater cette feuille.
+
+00:01:49.760 --> 00:01:50.900
+Alors, comment on gère ça ?
+
+00:01:50.900 --> 00:01:53.080
+On applique la règle à la lettre.
+
+00:01:53.080 --> 00:01:54.890
+Le nœud de gauche garde les deux premières clés,
+
+00:01:54.890 --> 00:01:55.930
+donc le 10 et le 20.
+
+00:01:55.930 --> 00:01:57.800
+La troisième clé, le 30,
+
+00:01:57.800 --> 00:01:59.960
+c'est notre fameuse médiane.
+
+00:01:59.960 --> 00:02:01.240
+Vu qu'on éclate une feuille,
+
+00:02:01.240 --> 00:02:02.500
+on copie ce 30 vers le haut,
+
+00:02:02.500 --> 00:02:04.420
+ce qui nous crée une toute nouvelle racine.
+
+00:02:04.420 --> 00:02:06.810
+Le nœud de droite, lui, garde ce qui reste,
+
+00:02:06.810 --> 00:02:08.560
+c'est-à-dire le 30 et le 40.
+
+00:02:08.560 --> 00:02:11.700
+Et voilà, notre arbre vient de prendre un étage
+
+00:02:11.700 --> 00:02:14.640
+tout en gardant un accès direct aux données.
+
+00:02:14.640 --> 00:02:15.640
+On enchaîne.
+
+00:02:15.640 --> 00:02:16.170
+Phase 2,
+
+00:02:16.170 --> 00:02:18.470
+on insère le 25 et le 15.
+
+00:02:18.470 --> 00:02:20.500
+On attaque avec le 25.
+
+00:02:20.500 --> 00:02:22.340
+La racine, c'est 30.
+
+00:02:22.340 --> 00:02:24.560
+Le routage est super intuitif.
+
+00:02:24.560 --> 00:02:25.740
+25, c'est plus petit que 30.
+
+00:02:25.740 --> 00:02:27.700
+Donc on descend tout naturellement
+
+00:02:27.700 --> 00:02:28.920
+vers la feuille de gauche.
+
+00:02:28.920 --> 00:02:30.320
+Cette feuille récupère le 25
+
+00:02:30.320 --> 00:02:32.800
+et contient maintenant 10, 20 et 25.
+
+00:02:32.800 --> 00:02:34.240
+Trois clés.
+
+00:02:34.240 --> 00:02:35.880
+C'est exactement le max autorisé.
+
+00:02:35.880 --> 00:02:36.880
+Donc ça rentre parfaitement
+
+00:02:36.880 --> 00:02:38.760
+sans causer de débordement.
+
+00:02:38.760 --> 00:02:39.990
+Sauf qu'après, on amène le 15.
+
+00:02:39.990 --> 00:02:41.660
+Toujours plus petit que 30,
+
+00:02:41.660 --> 00:02:43.200
+il descend à gauche lui aussi.
+
+00:02:43.200 --> 00:02:44.600
+Et là, patatras :
+
+00:02:44.600 --> 00:02:46.960
+10, 15, 20, 25,
+
+00:02:46.960 --> 00:02:48.230
+ça nous fait quatre clés.
+
+00:02:48.230 --> 00:02:49.680
+Débordement direct.
+
+00:02:49.680 --> 00:02:50.290
+Pas le choix,
+
+00:02:50.290 --> 00:02:51.520
+il va falloir encore éclater
+
+00:02:51.520 --> 00:02:54.400
+pour respecter les règles de notre ordre 3.
+
+00:02:54.400 --> 00:02:55.400
+On reprend la mécanique.
+
+00:02:55.400 --> 00:02:57.160
+La feuille de gauche se coupe en deux.
+
+00:02:57.160 --> 00:02:59.640
+On garde 10 et 15 à gauche.
+
+00:02:59.640 --> 00:03:01.100
+La troisième clé, le 20,
+
+00:03:01.100 --> 00:03:03.440
+joue son rôle de médiane et file vers le haut.
+
+00:03:03.440 --> 00:03:06.070
+Elle est copiée et vient se glisser tranquillement
+
+00:03:06.070 --> 00:03:08.170
+à côté du 30 dans la racine.
+
+00:03:08.170 --> 00:03:10.640
+Du coup, la racine a maintenant 20 et 30.
+
+00:03:10.640 --> 00:03:13.980
+Et notre nouvelle feuille contient 20 et 25.
+
+00:03:13.980 --> 00:03:15.970
+L'arbre reste parfaitement équilibré.
+
+00:03:15.970 --> 00:03:17.610
+C'est quand même bien fichu, non ?
+
+00:03:17.610 --> 00:03:20.070
+Allez, dernière ligne droite.
+
+00:03:20.070 --> 00:03:21.610
+Insertion de 50 et 60.
+
+00:03:21.610 --> 00:03:23.880
+Et là, attention aux secousses !
+
+00:03:23.880 --> 00:03:25.880
+On insère d'abord le 50,
+
+00:03:25.880 --> 00:03:27.210
+on le compare à la racine.
+
+00:03:27.210 --> 00:03:28.520
+C'est plus grand que 20,
+
+00:03:28.520 --> 00:03:29.820
+plus grand que 30.
+
+00:03:29.820 --> 00:03:31.690
+Hop, il fonce tout à droite.
+
+00:03:31.690 --> 00:03:33.910
+La feuille de droite accueille ce 50,
+
+00:03:33.910 --> 00:03:37.080
+ce qui nous donne 30, 40 et 50.
+
+00:03:37.080 --> 00:03:37.440
+Trois clés.
+
+00:03:37.440 --> 00:03:38.820
+On est à la limite absolue,
+
+00:03:38.820 --> 00:03:40.450
+mais on ne viole aucune règle.
+
+00:03:40.450 --> 00:03:41.790
+Tout va bien pour l'instant.
+
+00:03:41.790 --> 00:03:43.980
+Et voici le 60, même chemin.
+
+00:03:43.980 --> 00:03:46.200
+Il tombe dans la feuille de droite
+
+00:03:46.200 --> 00:03:48.030
+et là, forcément, ça déborde :
+
+00:03:48.030 --> 00:03:48.950
+30, 40, 50 et 60.
+
+00:03:48.950 --> 00:03:51.040
+Quatre clés, c'est trop.
+
+00:03:51.040 --> 00:03:51.440
+Il faut éclater.
+
+00:03:51.440 --> 00:03:53.620
+Les deux premières, 30 et 40,
+
+00:03:53.620 --> 00:03:55.520
+restent bien sagement à gauche.
+
+00:03:55.520 --> 00:03:57.340
+La troisième, le 50,
+
+00:03:57.340 --> 00:03:58.550
+doit obligatoirement être copiée vers le haut
+
+00:03:58.550 --> 00:04:00.610
+pour aller retrouver la racine.
+
+00:04:00.610 --> 00:04:01.070
+Mais attendez,
+
+00:04:01.070 --> 00:04:02.470
+regardez ce qui se passe
+
+00:04:02.470 --> 00:04:03.420
+quand le 50 monte.
+
+00:04:03.420 --> 00:04:04.320
+La racine se retrouve
+
+00:04:04.320 --> 00:04:06.920
+avec les clés 20, 30 et 50.
+
+00:04:06.920 --> 00:04:07.500
+Trois clés.
+
+00:04:07.500 --> 00:04:08.760
+Or, c'est un nœud interne
+
+00:04:08.760 --> 00:04:10.030
+et on l'a dit au tout début,
+
+00:04:10.030 --> 00:04:12.490
+le maximum pour un nœud interne, c'est 2.
+
+00:04:12.490 --> 00:04:13.370
+On est en violation totale
+
+00:04:13.370 --> 00:04:14.370
+de la limite imposée.
+
+00:04:14.370 --> 00:04:16.010
+Du coup, on fait quoi là ?
+
+00:04:16.010 --> 00:04:17.300
+Que se passe-t-il exactement
+
+00:04:17.300 --> 00:04:19.410
+quand c'est la racine elle-même qui déborde ?
+
+00:04:19.410 --> 00:04:20.350
+C'est le moment de sortir
+
+00:04:20.350 --> 00:04:22.310
+la règle spécifique aux nœuds internes,
+
+00:04:22.310 --> 00:04:23.790
+et vous allez voir que ça change un peu
+
+00:04:23.790 --> 00:04:25.410
+de ce qu'on fait avec les feuilles.
+
+00:04:25.410 --> 00:04:27.050
+Voilà la résolution.
+
+00:04:27.050 --> 00:04:27.940
+Notre racine en crise
+
+00:04:27.940 --> 00:04:29.920
+avec ses clés 20, 30 et 50
+
+00:04:29.920 --> 00:04:30.800
+s'éclate à son tour.
+
+00:04:30.800 --> 00:04:32.350
+Le nœud de gauche prend la première clé,
+
+00:04:32.350 --> 00:04:32.890
+le 20.
+
+00:04:32.890 --> 00:04:34.920
+Mais attention, grosse différence ici
+
+00:04:34.920 --> 00:04:36.060
+pour un nœud interne :
+
+00:04:36.060 --> 00:04:37.550
+la médiane, notre fameux 30,
+
+00:04:37.550 --> 00:04:39.040
+ne va pas être copiée.
+
+00:04:39.040 --> 00:04:40.280
+Elle monte physiquement.
+
+00:04:40.280 --> 00:04:41.420
+Elle est vraiment déplacée
+
+00:04:41.420 --> 00:04:42.250
+vers le niveau supérieur
+
+00:04:42.250 --> 00:04:44.560
+pour devenir la nouvelle racine de l'arbre.
+
+00:04:44.560 --> 00:04:45.660
+Le nœud de droite, de son côté,
+
+00:04:45.660 --> 00:04:46.070
+conserve le 50,
+
+00:04:46.070 --> 00:04:47.310
+et on y est.
+
+00:04:47.310 --> 00:04:49.000
+Regardez le résultat.
+
+00:04:49.000 --> 00:04:51.680
+L'arbre a littéralement grandi d'un étage.
+
+00:04:51.680 --> 00:04:53.500
+On a une nouvelle racine avec le 30,
+
+00:04:53.500 --> 00:04:56.180
+deux nœuds internes avec 20 et 50
+
+00:04:56.180 --> 00:04:58.960
+et nos feuilles parfaitement réparties tout en bas.
+
+00:04:58.960 --> 00:05:00.390
+On a géré un éclatement en cascade
+
+00:05:00.390 --> 00:05:01.120
+sans broncher,
+
+00:05:01.120 --> 00:05:02.640
+et l'équilibre est impeccable.
+
+00:05:02.640 --> 00:05:04.590
+C'est exactement le résultat qu'il vous faut
+
+00:05:04.590 --> 00:05:05.270
+pour réussir le TD.
+
+00:05:05.270 --> 00:05:07.100
+Pour finir, un petit récap express
+
+00:05:07.100 --> 00:05:08.760
+des choses à retenir pour l'examen.
+
+00:05:08.760 --> 00:05:12.010
+Voici votre checklist de survie non négociable :
+
+00:05:12.010 --> 00:05:14.920
+Arbre B+ d'ordre 3,
+
+00:05:14.920 --> 00:05:17.130
+c'est trois clés maximum par feuille.
+
+00:05:17.130 --> 00:05:17.730
+Quand ça éclate,
+
+00:05:17.730 --> 00:05:20.620
+la partie gauche prend toujours les deux premières clés.
+
+00:05:20.620 --> 00:05:23.200
+La troisième clé monte toujours,
+
+00:05:23.200 --> 00:05:24.340
+mais souvenez-vous bien :
+
+00:05:24.340 --> 00:05:25.540
+elle est copiée pour une feuille
+
+00:05:25.540 --> 00:05:27.720
+et déplacée pour un nœud interne.
+
+00:05:27.720 --> 00:05:28.780
+Maîtrisez ça sur le bout des doigts
+
+00:05:28.780 --> 00:05:29.680
+et vous avez les points.
+
+00:05:29.680 --> 00:05:30.890
+Bon, maintenant,
+
+00:05:30.890 --> 00:05:33.180
+petite réflexion pour la route.
+
+00:05:33.180 --> 00:05:35.210
+Si un petit arbre d'ordre 3
+
+00:05:35.210 --> 00:05:38.040
+demande autant de gymnastique pour quelques ajouts,
+
+00:05:38.040 --> 00:05:39.680
+imaginez un peu comment les bases de données
+
+00:05:39.680 --> 00:05:41.590
+modernes font pour encaisser des millions
+
+00:05:41.590 --> 00:05:42.240
+d'insertions par seconde
+
+00:05:42.240 --> 00:05:43.370
+sans exploser en plein vol
+
+00:05:43.370 --> 00:05:44.840
+avec des éclatements en cascade.
+
+00:05:44.840 --> 00:05:47.030
+Ça donne à réfléchir pour la suite, non ?
+
+00:05:47.030 --> 00:05:48.200
+À très vite.

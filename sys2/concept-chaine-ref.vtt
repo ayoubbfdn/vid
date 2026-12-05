@@ -1,0 +1,520 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:01.860
+Allez, c'est parti pour décortiquer
+
+00:00:01.860 --> 00:00:04.510
+un grand classique de la gestion mémoire.
+
+00:00:04.510 --> 00:00:05.380
+L'objectif aujourd'hui,
+
+00:00:05.380 --> 00:00:07.280
+c'est de maîtriser un incontournable absolu :
+
+00:00:07.280 --> 00:00:08.830
+le fameux problème d'examen
+
+00:00:08.830 --> 00:00:10.520
+sur la construction de la chaîne de référence
+
+00:00:10.520 --> 00:00:11.410
+d'une matrice.
+
+00:00:11.410 --> 00:00:13.500
+C'est un sujet fondamental,
+
+00:00:13.500 --> 00:00:16.380
+taillé sur mesure pour des étudiants de L3 ISIL
+
+00:00:16.380 --> 00:00:17.360
+qui préparent leur TD
+
+00:00:17.360 --> 00:00:19.240
+et leur examen de système d'exploitation.
+
+00:00:19.240 --> 00:00:21.180
+L'idée, c'est de vraiment comprendre
+
+00:00:21.180 --> 00:00:23.680
+comment un programme qui parcourt une matrice
+
+00:00:23.680 --> 00:00:25.680
+interagit concrètement avec la mémoire centrale
+
+00:00:25.680 --> 00:00:27.120
+et le système de pagination.
+
+00:00:27.120 --> 00:00:28.920
+C'est fascinant de voir toute cette théorie
+
+00:00:28.920 --> 00:00:31.700
+se transformer en une véritable mécanique de précision.
+
+00:00:31.700 --> 00:00:32.740
+Alors, on y va !
+
+00:00:32.740 --> 00:00:36.230
+Au menu de notre explication méthodique :
+
+00:00:36.230 --> 00:00:38.370
+1. L'exercice d'examen.
+
+00:00:38.370 --> 00:00:40.720
+2. Les règles et formules.
+
+00:00:40.720 --> 00:00:43.500
+3. Les adresses ligne par ligne.
+
+00:00:43.500 --> 00:00:45.290
+4. Les numéros de page.
+
+00:00:45.290 --> 00:00:47.130
+5. La chaîne réduite et les défauts.
+
+00:00:47.130 --> 00:00:48.420
+Et on termine avec le point 6 :
+
+00:00:48.420 --> 00:00:50.620
+ce qu'il faut absolument retenir.
+
+00:00:50.620 --> 00:00:53.150
+Première étape : plongeons directement
+
+00:00:53.150 --> 00:00:54.350
+dans le cœur du sujet.
+
+00:00:54.350 --> 00:00:57.590
+L'énoncé de l'exercice avec notre fameux parcours de matrice.
+
+00:00:57.590 --> 00:00:59.410
+On pose tout de suite les bases
+
+00:00:59.410 --> 00:01:02.070
+avec les variables exactes d'un énoncé de type d'examen.
+
+00:01:02.070 --> 00:01:04.070
+On a une matrice A de dimension 2 par 2,
+
+00:01:04.070 --> 00:01:08.570
+ce qui nous fait tout simplement quatre éléments au total.
+
+00:01:08.570 --> 00:01:09.050
+L'adresse de base,
+
+00:01:09.050 --> 00:01:12.320
+c'est-à-dire l'endroit précis où démarre la matrice en mémoire,
+
+00:01:12.320 --> 00:01:13.010
+est fixée à 200.
+
+00:01:13.010 --> 00:01:16.140
+Chaque petit élément de cette matrice pèse son poids :
+
+00:01:16.140 --> 00:01:17.810
+soit une taille de 100 mots.
+
+00:01:17.810 --> 00:01:21.020
+Et enfin, le paramètre système qui va tout diriger :
+
+00:01:21.020 --> 00:01:24.340
+la taille d'une page, notée grand T, est de 200 mots.
+
+00:01:24.340 --> 00:01:26.700
+Des chiffres qui reflètent parfaitement, au mot près,
+
+00:01:26.700 --> 00:01:28.960
+les scénarios qu'on retrouve en TD.
+
+00:01:28.960 --> 00:01:31.500
+Deuxième point : les règles et les formules du cours.
+
+00:01:31.500 --> 00:01:34.010
+C'est vraiment la fondation de tout notre raisonnement.
+
+00:01:34.010 --> 00:01:36.320
+Il y a un petit défi physique à résoudre.
+
+00:01:36.320 --> 00:01:37.780
+La mémoire, elle est linéaire.
+
+00:01:37.780 --> 00:01:39.130
+C'est une seule dimension,
+
+00:01:39.130 --> 00:01:41.600
+sauf qu'une matrice, eh bien, ça en a deux.
+
+00:01:41.600 --> 00:01:44.620
+Il faut donc obligatoirement aplatir cette matrice.
+
+00:01:44.620 --> 00:01:46.030
+Le cours est très clair là-dessus.
+
+00:01:46.030 --> 00:01:48.140
+On utilise le rangement ligne par ligne.
+
+00:01:48.140 --> 00:01:52.810
+La formule incontournable, c'est que l'adresse d'un élément
+
+00:01:52.810 --> 00:01:55.320
+à l'indice (i, j) est égale à l'adresse de base
+
+00:01:55.320 --> 00:01:57.580
+à laquelle on ajoute le résultat de i
+
+00:01:57.580 --> 00:02:00.340
+multiplié par le nombre total de colonnes plus j.
+
+00:02:00.340 --> 00:02:02.960
+Et on multiplie tout ça par la taille d'un élément.
+
+00:02:02.960 --> 00:02:05.960
+C'est la clé de voûte absolue de notre premier calcul.
+
+00:02:05.960 --> 00:02:07.460
+Et juste derrière, on enchaîne
+
+00:02:07.460 --> 00:02:09.800
+avec la règle d'or de la pagination du prof.
+
+00:02:09.800 --> 00:02:12.380
+Pour trouver le numéro de page, qu'on appelle petit p,
+
+00:02:12.380 --> 00:02:15.250
+dans lequel vient se loger une adresse logique grand U,
+
+00:02:15.250 --> 00:02:17.860
+on fait une division entière de U
+
+00:02:17.860 --> 00:02:19.390
+par la taille de la page T.
+
+00:02:19.390 --> 00:02:20.460
+C'est le fameux U div T.
+
+00:02:20.460 --> 00:02:23.660
+Et attention, pas de division décimale ici.
+
+00:02:23.660 --> 00:02:25.500
+On coupe tout, on ne garde que la partie entière.
+
+00:02:25.500 --> 00:02:28.070
+C'est exactement cette formule qui crée le pont
+
+00:02:28.070 --> 00:02:29.890
+entre l'adresse logique qu'on vient de calculer
+
+00:02:29.890 --> 00:02:33.280
+et la structure physique des cadres de page en machine.
+
+00:02:33.280 --> 00:02:37.320
+3e étape : on passe à l'action avec les adresses logiques
+
+00:02:37.320 --> 00:02:38.280
+et le fameux calcul par ligne.
+
+00:02:38.280 --> 00:02:40.920
+Observons cette belle mécanique se mettre en place.
+
+00:02:40.920 --> 00:02:43.650
+Notre matrice a deux lignes et deux colonnes.
+
+00:02:43.650 --> 00:02:46.400
+Donc logiquement, les indices i et j
+
+00:02:46.400 --> 00:02:48.660
+se baladent de 0 à 1.
+
+00:02:48.660 --> 00:02:51.110
+On démarre tout en haut en (0,0) :
+
+00:02:51.110 --> 00:02:51.800
+base de 200 + 0 x 100.
+
+00:02:51.800 --> 00:02:54.600
+Notre adresse logique U tombe pile sur 200.
+
+00:02:54.600 --> 00:02:57.290
+On avance sur la même ligne en (0,1).
+
+00:02:57.290 --> 00:03:01.440
+Le calcul nous donne 200 + 1 x 100, soit 300.
+
+00:03:01.440 --> 00:03:04.610
+Ensuite, on saute carrément à la ligne suivante en (1,0).
+
+00:03:04.610 --> 00:03:06.830
+Là, l'adresse grimpe à 400.
+
+00:03:06.830 --> 00:03:10.780
+Et pour finir en beauté, le dernier élément en (1,1)
+
+00:03:10.780 --> 00:03:11.210
+nous amène à 500.
+
+00:03:11.210 --> 00:03:15.500
+La progression linéaire est parfaite :
+
+00:03:15.500 --> 00:03:17.150
+200, 300, 400 et 500. Super fluide.
+
+00:03:17.150 --> 00:03:18.570
+4e partie : les numéros de page
+
+00:03:18.570 --> 00:03:21.010
+où on va exploiter notre division entière.
+
+00:03:21.010 --> 00:03:23.000
+C'est là que ça devient vraiment intéressant de voir
+
+00:03:23.000 --> 00:03:25.570
+comment les éléments décident de se regrouper.
+
+00:03:25.570 --> 00:03:28.430
+On garde en tête que notre taille de page T
+
+00:03:28.430 --> 00:03:29.140
+est de 200 mots.
+
+00:03:29.140 --> 00:03:31.940
+Alors, pour l'adresse 200 : 200 / 200,
+
+00:03:31.940 --> 00:03:33.850
+ça nous donne la page numéro 1.
+
+00:03:33.850 --> 00:03:36.270
+Pour l'adresse 300 : 300 / 200,
+
+00:03:36.270 --> 00:03:37.370
+ça donne aussi la page 1,
+
+00:03:37.370 --> 00:03:40.020
+vu qu'on ignore purement et simplement le reste.
+
+00:03:40.020 --> 00:03:42.020
+Pour l'adresse 400 : 400 / 200,
+
+00:03:42.020 --> 00:03:43.090
+on passe à la page 2.
+
+00:03:43.090 --> 00:03:44.140
+Et enfin pour 500,
+
+00:03:44.140 --> 00:03:46.710
+la division entière nous donne à nouveau la page 2.
+
+00:03:46.710 --> 00:03:49.100
+Bilan des courses : les deux premiers éléments
+
+00:03:49.100 --> 00:03:50.100
+squattent la même page
+
+00:03:50.100 --> 00:03:52.230
+et les deux derniers font exactement pareil
+
+00:03:52.230 --> 00:03:53.660
+dans la page suivante.
+
+00:03:53.660 --> 00:03:54.830
+5e partie : on entre dans le dur,
+
+00:03:54.830 --> 00:03:58.100
+la chaîne et les défauts avec l'analyse de nos accès.
+
+00:03:58.100 --> 00:04:01.000
+Alors attention, les règles sont extrêmement strictes
+
+00:04:01.000 --> 00:04:03.020
+quand il s'agit de manipuler des chaînes de référence.
+
+00:04:03.020 --> 00:04:05.970
+Selon la convention du cours, la fameuse convention Zaïban,
+
+00:04:05.970 --> 00:04:08.750
+il faut obligatoirement supprimer les répétitions immédiates
+
+00:04:08.750 --> 00:04:10.250
+et consécutives d'une même page.
+
+00:04:10.250 --> 00:04:12.760
+Pourquoi une règle pareille ? Ben, c'est super logique.
+
+00:04:12.760 --> 00:04:14.260
+Si le processeur tape dans la page 1
+
+00:04:14.260 --> 00:04:16.180
+puis retourne chercher une info dans la page 1
+
+00:04:16.180 --> 00:04:17.750
+à l'instruction juste d'après,
+
+00:04:17.750 --> 00:04:20.660
+la page est déjà bien au chaud dans son cadre en mémoire.
+
+00:04:20.660 --> 00:04:23.540
+Ça ne génère absolument aucun nouveau travail pour le système.
+
+00:04:23.540 --> 00:04:26.860
+Il faut donc élaguer tout ça pour obtenir notre fameuse chaîne réduite.
+
+00:04:26.860 --> 00:04:29.980
+Et ça illustre brillamment ce principe d'optimisation.
+
+00:04:29.980 --> 00:04:34.270
+D'un côté, on a notre suite brute fraîchement calculée :
+
+00:04:34.270 --> 00:04:36.040
+page 1, 1, 2 puis 2.
+
+00:04:36.040 --> 00:04:39.600
+Or, on le sait, le processeur déteste le travail inutile.
+
+00:04:39.600 --> 00:04:41.150
+Donc, en appliquant cette fameuse règle
+
+00:04:41.150 --> 00:04:43.750
+de suppression des répétitions consécutives,
+
+00:04:43.750 --> 00:04:46.660
+la première suite s'effondre en un seul et unique 1.
+
+00:04:46.660 --> 00:04:49.150
+La seconde fait de même et devient un simple 2.
+
+00:04:49.150 --> 00:04:50.210
+La chaîne réduite finale,
+
+00:04:50.210 --> 00:04:51.930
+celle qui est attendue sur la copie d'examen
+
+00:04:51.930 --> 00:04:53.540
+pour avoir tous les points,
+
+00:04:53.540 --> 00:04:55.790
+c'est tout bêtement 1 puis 2.
+
+00:04:55.790 --> 00:04:59.840
+Et ce chiffre 2, c'est l'aboutissement de notre analyse de performance.
+
+00:04:59.840 --> 00:05:01.860
+Il représente le nombre total de défauts de page
+
+00:05:01.860 --> 00:05:03.940
+générés par le parcours de cette matrice,
+
+00:05:03.940 --> 00:05:05.980
+en partant du principe absolu que la mémoire
+
+00:05:05.980 --> 00:05:07.720
+est complètement vide au démarrage.
+
+00:05:07.720 --> 00:05:10.100
+Les cadres de mémoire n'avaient ni la page 1
+
+00:05:10.100 --> 00:05:11.680
+ni la page 2 en stock.
+
+00:05:11.680 --> 00:05:13.200
+Donc le tout premier accès à la page 1
+
+00:05:13.200 --> 00:05:16.800
+provoque un défaut de page pour aller la chercher sur le disque.
+
+00:05:16.800 --> 00:05:18.160
+Le premier accès à la page 2
+
+00:05:18.160 --> 00:05:20.520
+provoque le deuxième défaut de page.
+
+00:05:20.520 --> 00:05:22.040
+Tous les autres accès à ces pages,
+
+00:05:22.040 --> 00:05:23.580
+ce qu'on a nettoyé de la chaîne brute,
+
+00:05:23.580 --> 00:05:26.770
+sont des succès garantis puisqu'elles étaient déjà chargées.
+
+00:05:26.770 --> 00:05:29.640
+6e et dernière étape : ce qu'il faut retenir,
+
+00:05:29.640 --> 00:05:31.670
+la méthode infaillible pour le jour J.
+
+00:05:31.670 --> 00:05:34.010
+Il faut vraiment se graver ces quatre étapes
+
+00:05:34.010 --> 00:05:35.670
+mécaniques dans la tête :
+
+00:05:35.670 --> 00:05:37.940
+1. On convertit tranquillement notre matrice 2D
+
+00:05:37.940 --> 00:05:41.330
+en adresses linéaires avec la formule ligne par ligne.
+
+00:05:41.330 --> 00:05:42.540
+2. On déduit les numéros de page
+
+00:05:42.540 --> 00:05:45.890
+grâce à cette bonne vieille division entière U div T.
+
+00:05:45.890 --> 00:05:47.090
+3. On forme la chaîne réduite
+
+00:05:47.090 --> 00:05:51.080
+en supprimant sans pitié toutes les redondances consécutives directes.
+
+00:05:51.080 --> 00:05:51.850
+4. On compte les défauts de page
+
+00:05:51.850 --> 00:05:53.660
+générés par les tout premiers chargements.
+
+00:05:53.660 --> 00:05:56.820
+En appliquant ça à la lettre, le raisonnement est 100 % infaillible.
+
+00:05:56.820 --> 00:05:59.750
+Et pour terminer, sur une réflexion un peu plus poussée,
+
+00:05:59.750 --> 00:06:03.190
+l'exercice qu'on vient d'éplucher partait du principe confortable
+
+00:06:03.190 --> 00:06:04.860
+qu'il y avait des cadres libres.
+
+00:06:04.860 --> 00:06:07.060
+Mais imaginons un instant que la mémoire soit pleine à craquer.
+
+00:06:07.060 --> 00:06:10.220
+Le cours aborde d'ailleurs l'algorithme de la seconde chance
+
+00:06:10.220 --> 00:06:12.450
+où chaque page hérite d'un bit de référence R mis à 1
+
+00:06:12.450 --> 00:06:15.780
+lors de son accès, tournant dans une liste circulaire.
+
+00:06:15.780 --> 00:06:19.380
+Si le système devait expulser une victime pour charger notre matrice,
+
+00:06:19.380 --> 00:06:22.260
+cet algorithme de remplacement entrerait directement en piste,
+
+00:06:22.260 --> 00:06:23.740
+ce qui changerait complètement la donne
+
+00:06:23.740 --> 00:06:25.540
+et la logique de calcul des défauts de page.
+
+00:06:25.540 --> 00:06:27.110
+C'est une excellente piste de réflexion
+
+00:06:27.110 --> 00:06:29.060
+pour vraiment consolider sa maîtrise globale
+
+00:06:29.060 --> 00:06:30.830
+de la gestion mémoire avant l'examen.
+
+00:06:30.830 --> 00:06:32.540
+Bonne révision.
