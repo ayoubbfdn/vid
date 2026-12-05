@@ -1,0 +1,535 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.130
+Salut à tous les étudiants de L3 ISIL !
+
+00:00:02.130 --> 00:00:04.520
+On plonge tout de suite dans le vif du sujet.
+
+00:00:04.520 --> 00:00:07.170
+Aujourd'hui, on décortique ensemble une méthode claire,
+
+00:00:07.170 --> 00:00:09.950
+étape par étape, pour construire et tracer une table LL1
+
+00:00:09.950 --> 00:00:11.720
+sans la moindre erreur. L'idée,
+
+00:00:11.720 --> 00:00:14.240
+c'est vraiment de vous donner le plan d'action parfait pour
+
+00:00:14.240 --> 00:00:17.200
+assurer un maximum de points en TD et à l'examen.
+
+00:00:17.200 --> 00:00:19.570
+On va coller strictement au cours de votre professeur avec
+
+00:00:19.570 --> 00:00:22.320
+les mêmes définitions et la même rigueur académique.
+
+00:00:22.320 --> 00:00:25.680
+C'est parti ! Au menu de notre explication aujourd'hui,
+
+00:00:25.680 --> 00:00:28.390
+on commence par les règles de la table LL1,
+
+00:00:28.390 --> 00:00:30.000
+la construction pas à pas,
+
+00:00:30.000 --> 00:00:32.480
+puis on verra le fameux cas non LL1.
+
+00:00:32.480 --> 00:00:34.600
+On enchaînera avec l'analyse d'un mot accepté,
+
+00:00:34.600 --> 00:00:35.960
+le rejet sur case vide,
+
+00:00:35.960 --> 00:00:39.160
+et on finira par un récapitulatif de l'essentiel pour l'examen.
+
+00:00:39.160 --> 00:00:41.120
+On attaque tout de suite avec la première partie,
+
+00:00:41.120 --> 00:00:44.080
+les deux règles fondamentales de la table LL1.
+
+00:00:44.080 --> 00:00:47.680
+Alors accrochez-vous, car tout l'algorithme repose sur ces deux principaux
+
+00:00:47.680 --> 00:00:49.920
+Nord qu'il faut appliquer à la lettre.
+
+00:00:49.920 --> 00:00:52.850
+Étape 1, pour chaque règle de production,
+
+00:00:52.850 --> 00:00:55.560
+ou A donne alpha, on place cette règle dans la
+
+00:00:55.560 --> 00:00:58.720
+case qui croise le non-terminal A et le terminal A,
+
+00:00:58.720 --> 00:01:02.000
+et ce pour tout A qui appartient à l'ensemble premier
+
+00:01:02.000 --> 00:01:04.700
+de alpha. Ensuite, l'étape 2,
+
+00:01:04.700 --> 00:01:06.800
+si epsilon, c'est-à-dire le mot vide,
+
+00:01:06.800 --> 00:01:08.600
+est dans l'ensemble premier de A,
+
+00:01:08.600 --> 00:01:11.760
+on ajuste un peu. On place la production A donne
+
+00:01:11.760 --> 00:01:14.200
+alpha dans la case de A et B pour tout
+
+00:01:14.200 --> 00:01:17.520
+terminal B appartenant à l'ensemble suivant de A.
+
+00:01:17.520 --> 00:01:21.800
+Et attention, on utilise exclusivement les termes premier et suivant,
+
+00:01:21.800 --> 00:01:23.920
+exactement comme dans le cours.
+
+00:01:23.920 --> 00:01:25.400
+Passons à la section 2,
+
+00:01:25.400 --> 00:01:27.160
+la construction pas à pas.
+
+00:01:27.160 --> 00:01:29.960
+On va appliquer ça sur la fameuse grammaire des expressions,
+
+00:01:29.960 --> 00:01:32.120
+la grammaire G1 de votre TD.
+
+00:01:32.120 --> 00:01:33.750
+On commence avec notre matrice,
+
+00:01:33.750 --> 00:01:36.840
+totalement vide pour l'instant. Sur l'axe verticale à gauche,
+
+00:01:36.840 --> 00:01:38.790
+on a nos non-terminaux, E,
+
+00:01:38.790 --> 00:01:42.000
+E prime, T, T prime et F.
+
+00:01:42.000 --> 00:01:44.160
+Et sur l'axe horizontal, en haut,
+
+00:01:44.160 --> 00:01:46.350
+on retrouve les terminaux, le I,
+
+00:01:46.350 --> 00:01:49.200
+le plus, l'étoile, les parenthèses,
+
+00:01:49.200 --> 00:01:52.050
+sans oublier l'incontournable dièse qui marque la fin de la
+
+00:01:52.050 --> 00:01:54.900
+chaîne. C'est exactement à l'intérieur de cette grille qu'on va
+
+00:01:54.900 --> 00:01:57.360
+venir coder toutes nos décisions d'analyse.
+
+00:01:57.360 --> 00:02:00.050
+Allez, on commence à remplir les lignes E et E
+
+00:02:00.050 --> 00:02:01.650
+prime. Pour la règle E,
+
+00:02:01.650 --> 00:02:04.590
+donne T E prime. L'ensemble premier nous dit très clairement
+
+00:02:04.590 --> 00:02:07.320
+de placer ça dans les colonnes I et parenthèses ouvrantes.
+
+00:02:07.320 --> 00:02:09.000
+Jusque là, tout va bien.
+
+00:02:09.000 --> 00:02:10.320
+Pour la ligne E prime,
+
+00:02:10.320 --> 00:02:13.080
+la règle qui donne plus T E prime se met
+
+00:02:13.080 --> 00:02:15.960
+logiquement sous le plus. Mais attention,
+
+00:02:15.960 --> 00:02:19.480
+pour la règle Epsilon, c'est l'ensemble suivant de E prime
+
+00:02:19.480 --> 00:02:21.940
+qui prend le relais. Il nous oblige à placer la
+
+00:02:21.940 --> 00:02:25.960
+règle Epsilon sous la parenthèse fermante et sous le dièse.
+
+00:02:25.960 --> 00:02:28.840
+C'est là que l'algorithme montre toute sa puissance.
+
+00:02:28.840 --> 00:02:31.340
+On continue sur notre lancée avec les lignes T et
+
+00:02:31.340 --> 00:02:33.440
+E prime. On répète le même rituel.
+
+00:02:33.440 --> 00:02:36.120
+La règle T et donne E prime va direct dans
+
+00:02:36.120 --> 00:02:38.640
+les colonnes I et parenthèses ouvrantes.
+
+00:02:38.640 --> 00:02:40.520
+Et si on regarde la ligne T prime,
+
+00:02:40.520 --> 00:02:42.520
+la règle Epsilon vient se loger pile dans les cases
+
+00:02:42.520 --> 00:02:44.480
+de l'ensemble suivant de T prime.
+
+00:02:44.480 --> 00:02:46.190
+Elle atterrit donc sous le plus,
+
+00:02:46.190 --> 00:02:48.920
+la parenthèse fermante et le dièse.
+
+00:02:48.920 --> 00:02:50.360
+Quand on voit la structure s'équilibrer comme ça,
+
+00:02:50.360 --> 00:02:53.320
+on comprend vraiment la logique implacable de la méthode.
+
+00:02:53.320 --> 00:02:56.560
+Et voilà, on boucle notre tableau avec la ligne F.
+
+00:02:56.560 --> 00:02:59.910
+Les règles F donne I et F donne parenthèse E
+
+00:02:59.910 --> 00:03:03.920
+parenthèse trouvent naturellement leur place grâce à l'ensemble premier.
+
+00:03:03.920 --> 00:03:06.570
+Maintenant, un truc hyper important à retenir pour l'examen par
+
+00:03:06.570 --> 00:03:08.080
+rapport à ce résultat final.
+
+00:03:08.080 --> 00:03:11.170
+Chaque case qui reste vide est une erreur de syntaxe
+
+00:03:11.170 --> 00:03:14.720
+garantie. C'est précisément ce mécanisme qui permet à notre analyseur
+
+00:03:14.720 --> 00:03:17.800
+de stop et net et de rejeter une chalein correcte.
+
+00:03:17.800 --> 00:03:20.680
+Ce qui nous amène directement à notre troisième section,
+
+00:03:20.680 --> 00:03:25.370
+le cas non LL1, ou plus simplement quand la grammaire
+
+00:03:25.370 --> 00:03:27.800
+plante. Là, on touche à la frontière entre une analyse
+
+00:03:27.800 --> 00:03:30.000
+qui marche et une qui échoue.
+
+00:03:30.000 --> 00:03:33.660
+L'objectif ultime, c'est d'avoir une seule et unique règle par
+
+00:03:33.660 --> 00:03:35.490
+case. C'est le cas, bravo,
+
+00:03:35.490 --> 00:03:39.240
+votre grammaire est LL1. Elle est parfaitement valide et déterministe.
+
+00:03:39.240 --> 00:03:41.240
+Par contre, si en appliquant les règles,
+
+00:03:41.240 --> 00:03:43.680
+vous vous retrouvez avec deux productions coincées dans une seule
+
+00:03:43.680 --> 00:03:45.480
+et même case, c'est fini.
+
+00:03:45.480 --> 00:03:48.920
+Le déterminisme est cassé et la grammaire n'est officiellement plus
+
+00:03:48.920 --> 00:03:51.210
+LL1. Gardez bien en tête que des problèmes comme la
+
+00:03:51.210 --> 00:03:55.750
+récursivité à gauche, la non-factorisation ou l'ambiguïté finiront toujours par
+
+00:03:55.750 --> 00:03:57.400
+provoquer ce genre de crash.
+
+00:03:57.400 --> 00:04:00.570
+Section 4. On passe à la pratique avec l'analyse d'un
+
+00:04:00.570 --> 00:04:03.150
+mot accepté, en traçant l'évolution de la pile et de
+
+00:04:03.150 --> 00:04:05.920
+la chaîne d'entrée. On prépare le terrain.
+
+00:04:05.920 --> 00:04:08.080
+Prenons une chaîne d'entrée classique de TD.
+
+00:04:08.080 --> 00:04:12.000
+"i + i" étoile "i" suivi de notre marqueur,
+
+00:04:12.000 --> 00:04:13.960
+Diaz. Pour bien démarrer l'algorithme,
+
+00:04:13.960 --> 00:04:16.480
+il faut initialiser la pile de façon très précise.
+
+00:04:16.480 --> 00:04:18.000
+On place le Diaz tout au fond,
+
+00:04:18.000 --> 00:04:21.120
+et juste au-dessus l'action de départ qui est notre "e".
+
+00:04:21.120 --> 00:04:23.810
+De l'autre côté, notre pointeur de lecture regarde le tout
+
+00:04:23.810 --> 00:04:25.000
+premier caractère de la chaîne,
+
+00:04:25.000 --> 00:04:27.680
+prête à avancer. Alors, comment ça se déroule ?
+
+00:04:27.680 --> 00:04:29.240
+En haut de la pile,
+
+00:04:29.240 --> 00:04:31.560
+on a "e" et on lit un "i".
+
+00:04:31.560 --> 00:04:34.250
+On regarde notre table qui nous donne la règle "e"
+
+00:04:34.250 --> 00:04:36.390
+donne "te" prime. Et là,
+
+00:04:36.390 --> 00:04:37.960
+attention, c'est le point crucial.
+
+00:04:37.960 --> 00:04:41.240
+On dépile "e" et on empile le membre droit de
+
+00:04:41.240 --> 00:04:43.370
+la règle, mais toujours à l'envers.
+
+00:04:43.370 --> 00:04:44.990
+On empile d'abord "e" prime,
+
+00:04:44.990 --> 00:04:48.200
+puis "t". On itère la boucle.
+
+00:04:48.200 --> 00:04:51.050
+"t" se transformant "f" "t" prime,
+
+00:04:51.050 --> 00:04:54.400
+puis "f" devient "i". À ce moment précis,
+
+00:04:54.400 --> 00:04:56.200
+on a un "i" au sommet de la pile,
+
+00:04:56.200 --> 00:04:58.280
+et on lit un "i" dans la chaîne.
+
+00:04:58.280 --> 00:05:02.280
+Bingo ! L'action, c'est de reconnaître et de consommer ce
+
+00:05:02.280 --> 00:05:04.880
+caractère. Une fois ce fameux "i" consommé,
+
+00:05:04.880 --> 00:05:07.800
+on le dépile, et le pointeur avance sur le plus.
+
+00:05:07.800 --> 00:05:10.440
+Maintenant, c'est "t" prime qui fait face au plus.
+
+00:05:10.440 --> 00:05:13.550
+Notre table LL1 nous dicte de remplacer "t" prime par
+
+00:05:13.550 --> 00:05:16.230
+"epsilon". En gros, il disparaît de la pile,
+
+00:05:16.230 --> 00:05:20.290
+tout simplement. Ensuite, "e" prime face au plus nous génère
+
+00:05:20.290 --> 00:05:22.670
+plus "t" e prime. N'oubliez pas,
+
+00:05:22.670 --> 00:05:25.090
+on empile à l'envers, donc le plus se retrouve tout
+
+00:05:25.090 --> 00:05:26.280
+au sommet de la pile.
+
+00:05:26.280 --> 00:05:28.440
+Ça correspond parfaitement à notre chaîne d'entrée,
+
+00:05:28.440 --> 00:05:30.520
+ce qui nous permet de consommer ce signal rythmétique sans
+
+00:05:30.520 --> 00:05:33.140
+le moindre agro. On arrive à la fin de notre
+
+00:05:33.140 --> 00:05:35.480
+trace. Après avoir consommé le tout dernier "i",
+
+00:05:35.480 --> 00:05:37.440
+il ne reste que "t" prime et "e" prime dans
+
+00:05:37.440 --> 00:05:40.200
+la pile face aux 10 de fin de chaîne.
+
+00:05:40.200 --> 00:05:43.160
+La table nous ordonne de réduire ces deux-là en "epsilon".
+
+00:05:43.160 --> 00:05:46.280
+Résultat, on atteint l'objectif ultime de l'algorithme.
+
+00:05:46.280 --> 00:05:49.240
+La pile est complètement vidée jusqu'à son dièse initiale,
+
+00:05:49.240 --> 00:05:51.060
+et la chaîne d'entrée est totalement lue,
+
+00:05:51.060 --> 00:05:53.640
+pointant elle aussi sur son propre dièse.
+
+00:05:53.640 --> 00:05:55.960
+Dièse sur la pile, dièse en l'entrée,
+
+00:05:55.960 --> 00:05:59.680
+l'action finale tombe. Le mot est officiellement accepté.
+
+00:05:59.680 --> 00:06:02.160
+Mais que se passe-t-il si la chaîne est incorrecte ?
+
+00:06:02.160 --> 00:06:05.520
+C'est notre section 5, le rejet sur case vide,
+
+00:06:05.520 --> 00:06:08.910
+l'erreur de syntaxe. Algorithmiquement parlant,
+
+00:06:08.910 --> 00:06:11.860
+c'est radical. Si vous accédez à votre table M au
+
+00:06:11.860 --> 00:06:14.760
+croisement du sommet de la pile et du caractère courant,
+
+00:06:14.760 --> 00:06:17.000
+et que vous tombez sur une case vide,
+
+00:06:17.000 --> 00:06:18.720
+il n'y a pas de discussion possible.
+
+00:06:18.720 --> 00:06:22.240
+Ça déclenche directement un appel à la fonction erreur.
+
+00:06:22.240 --> 00:06:24.610
+Le processus d'analyse s'arrête net,
+
+00:06:24.610 --> 00:06:26.320
+et la chaîne est totalement rejetée.
+
+00:06:26.320 --> 00:06:29.840
+C'est la sanction immédiate. On arrive à la dernière partie,
+
+00:06:29.840 --> 00:06:32.480
+la section 6, notre petit récapitulatif.
+
+00:06:32.480 --> 00:06:35.320
+L'essentiel absolu pour cartonner à l'examen.
+
+00:06:35.320 --> 00:06:37.680
+Voici vraiment le condensé à avoir en tête le jour
+
+00:06:37.680 --> 00:06:41.240
+J. Premièrement, on place toujours une règle A donne alpha
+
+00:06:41.240 --> 00:06:43.880
+dans les colonnes de l'ensemble 1er de alpha.
+
+00:06:43.880 --> 00:06:46.780
+Deuxièmement, si la règle produit epsilon,
+
+00:06:46.780 --> 00:06:49.680
+hop, on bascule sur l'ensemble suivant de A.
+
+00:06:49.680 --> 00:06:52.840
+Troisièmement, si vous avez deux règles dans une seule case,
+
+00:06:52.840 --> 00:06:55.680
+c'est mort, la grammaire n'est pas LL1.
+
+00:06:55.680 --> 00:06:59.480
+Quatrièmement, pendant la trace, n'oubliez jamais d'empiler le membre droit
+
+00:06:59.480 --> 00:07:01.600
+à l'envers. C'est l'erreur classique.
+
+00:07:01.600 --> 00:07:03.560
+Et enfin, le critère de succès absolu.
+
+00:07:03.560 --> 00:07:05.680
+On s'arrête quand on a une correspondance parfaite.
+
+00:07:05.680 --> 00:07:08.920
+Diez = diez. Si vous maîtrisez ça,
+
+00:07:08.920 --> 00:07:11.880
+vous êtes paré. Pour conclure cette explication,
+
+00:07:11.880 --> 00:07:14.040
+je vous laisse sur une petite réflexion,
+
+00:07:14.040 --> 00:07:16.480
+directement tirée du cours théorique.
+
+00:07:16.480 --> 00:07:19.390
+On sait qu'une grammaire ambigu va forcément entasser plusieurs règles
+
+00:07:19.390 --> 00:07:21.280
+dans une même case de notre table.
+
+00:07:21.280 --> 00:07:24.450
+Mais du coup, est-ce qu'il existerait une méthode miracle pour
+
+00:07:24.450 --> 00:07:27.570
+forcer une grammaire ambigu à devenir LL1 ?
+
+00:07:27.570 --> 00:07:30.340
+Eh bien, la réponse touche au limite même de l'analyse
+
+00:07:30.340 --> 00:07:34.240
+prédictive descendante. Face à une vraie ambiguïté structurelle,
+
+00:07:34.240 --> 00:07:36.600
+il n'y a aucun forçage possible.
+
+00:07:36.600 --> 00:07:39.750
+C'est impossible. C'est un concept fondamental à bien garder en
+
+00:07:39.750 --> 00:07:43.080
+tête pour aborder l'examen avec une vision théorique sans faille.
+
+00:07:43.080 --> 00:07:45.360
+Sur ce, de bonne révision à tous.
+
+00:07:45.360 --> 00:07:46.720
+Et bon courage pour vos épreuves.
