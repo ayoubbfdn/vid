@@ -1,7 +1,7 @@
 WEBVTT
 
 00:00:00.080 --> 00:00:03.270
-Salut OL3 ici, prêt pour le contrôle continu sur les
+Salut aux L3 ISIL, prêts pour le contrôle continu sur les
 
 00:00:03.270 --> 00:00:05.720
 patrons GRASP ? Cette synthèse est taillée sur mesure pour
@@ -28,7 +28,7 @@ un parcours ultra stratégique. On commence par un petit rappel
 sur les responsabilités, puis on va s'attaquer au polymorphisme pour
 
 00:00:26.020 --> 00:00:29.140
-pulvériser les IFELS, à la fabrication pure pour les classes
+pulvériser les if/else, à la fabrication pure pour les classes
 
 00:00:29.140 --> 00:00:32.760
 techniques, et à l'indirection avec les variations protégées.
@@ -61,7 +61,7 @@ comme créer quelque chose, calculer un résultat ou coordonner une
 action. Une conception propre, c'est juste mettre la bonne responsabilité
 
 00:01:00.740 --> 00:01:03.920
-sur le bon objet. Ça évite le fameux code spaghettis
+sur le bon objet. Ça évite le fameux code spaghetti
 
 00:01:03.920 --> 00:01:06.860
 et ça maintient une cohésion maximale dans le système.
@@ -70,13 +70,13 @@ et ça maintient une cohésion maximale dans le système.
 On passe à la partie 2,
 
 00:01:07.760 --> 00:01:11.500
-le polymorphisme, où comment se débarrasser définitivement de ces blocs
+le polymorphisme, ou comment se débarrasser définitivement de ces blocs
 
 00:01:11.500 --> 00:01:14.800
 de conditions ingérables. Face à un problème de conception,
 
 00:01:14.800 --> 00:01:16.160
-il y a une question en normes massives à se
+il y a une question en or massif à se
 
 00:01:16.160 --> 00:01:19.440
 poser. Est-ce qu'il existe plusieurs façons de rendre ce service
@@ -100,10 +100,10 @@ Le polymorphisme. Au lieu d'avoir un super contrôleur central qui
 décide de tout, avec des conditions à n'en plus finir,
 
 00:01:35.740 --> 00:01:38.680
-on confie la responsabilité directement au type eux-mêmes,
+on confie la responsabilité directement aux types eux-mêmes,
 
 00:01:38.680 --> 00:01:43.840
-avec des implémentations interchangeables. C'est l'application parfaite du principe ouvert-fermé.
+avec des implémentations interchangeables. C'est l'application parfaite du principe ouvert/fermé.
 
 00:01:43.840 --> 00:01:44.530
 On veut rajouter un comportement ?
@@ -112,7 +112,7 @@ On veut rajouter un comportement ?
 On crée simplement une nouvelle classe,
 
 00:01:46.680 --> 00:01:48.960
-sans jamais toucher aux codes qui existent déjà.
+sans jamais toucher au code qui existe déjà.
 
 00:01:48.960 --> 00:01:50.860
 Regardons ce que ça donne concrètement.
@@ -121,22 +121,22 @@ Regardons ce que ça donne concrètement.
 Le code AVANT, c'est ce lourd switch sur le type
 
 00:01:53.660 --> 00:01:56.360
-de livraison, ou c'est IF-ELSE en cascade.
+de livraison, ou ces if/else en cascade.
 
 00:01:56.360 --> 00:01:58.520
 C'est fragile et ça casse facilement.
 
 00:01:58.520 --> 00:02:01.840
-Dans le APRÈS, la magie de l'orienté-objet opère.
+Dans l'APRÈS, la magie de l'orienté objet opère.
 
 00:02:01.840 --> 00:02:03.260
 On appelle juste une méthode,
 
 00:02:03.260 --> 00:02:05.660
-comme CALCULATEFEE, sur le mode de livraison,
+comme calculateFee, sur le mode de livraison,
 
 00:02:05.660 --> 00:02:07.860
-ou ACCEPT, pour une case de jeu.
+ou accept, pour une case de jeu.
 
 00:02:07.860 --> 00:02:10.240
 Chaque sous-classe du mode de livraison gère sa propre logique
@@ -166,7 +166,7 @@ prendre une responsabilité sans ruiner la cohésion ou faire exploser
 le couplage ? Comment ?
 
 00:02:29.910 --> 00:02:32.460
-Confier une tâche réseau à une classe commande ou livre.
+Confier une tâche réseau à une classe Commande ou Livre.
 
 00:02:32.460 --> 00:02:34.160
 Ça casse tout le design.
@@ -202,7 +202,7 @@ Si l'énoncé parle de générer un PDF,
 d'envoyer un SMS de notification,
 
 00:02:58.300 --> 00:03:00.560
-un email, couper dans la base de données,
+un email, taper dans la base de données,
 
 00:03:00.560 --> 00:03:03.800
 alarme. Le réflexe, c'est de sortir tout ça des classes
@@ -211,7 +211,7 @@ alarme. Le réflexe, c'est de sortir tout ça des classes
 métier. On extrait ces fardeaux dans des classes inventées sur
 
 00:03:07.230 --> 00:03:10.600
-mesure, comme un service notification pour les SMS ou un
+mesure, comme un ServiceNotification pour les SMS ou un
 
 00:03:10.600 --> 00:03:12.860
 DAO pour la base de données.
@@ -262,16 +262,16 @@ on a un couplage ultra direct avec l'API d'un fournisseur
 codé en dur dans notre métier,
 
 00:03:50.530 --> 00:03:52.660
-par exemple Stripe ou Paypal.
+par exemple Stripe ou PayPal.
 
 00:03:52.660 --> 00:03:56.290
 Très dangereux. Après, on cache ce fournisseur derrière une interface
 
 00:03:56.290 --> 00:03:59.760
-stable, disons paiement-service. Si le prestataire change,
+stable, disons PaiementService. Si le prestataire change,
 
 00:03:59.760 --> 00:04:01.960
-demain matin, la logique métier central ne bouge pas d'un
+demain matin, la logique métier centrale ne bouge pas d'un
 
 00:04:01.960 --> 00:04:05.360
 seul millimètre. On se contente de coder un nouvel adaptateur.
@@ -292,7 +292,7 @@ Chaque réponse doit suivre cette structure précise en trois étapes.
 1. Identifier clairement la classe concernée.
 
 00:04:20.760 --> 00:04:23.560
-2. Nommer le patron Grasp exact.
+2. Nommer le patron GRASP exact.
 
 00:04:23.560 --> 00:04:25.930
 3. Fournir la raison qui justifie ce choix selon le
@@ -307,7 +307,7 @@ les points. Et ce tableau,
 c'est littéralement la machine à réflexes.
 
 00:04:33.360 --> 00:04:35.300
-On voit un IF ou un SWITCH sur un type
+On voit un if ou un switch sur un type
 
 00:04:35.300 --> 00:04:38.260
 dans l'énoncé. Paf ! Polymorphisme.
@@ -337,7 +337,7 @@ Où place-t-on la responsabilité "Exporter le catalogue vers Excel" ?
 Si l'idée d'une fabrication pure via une classe technique inventée
 
 00:05:03.660 --> 00:05:06.030
-comme "Export Service" vient tout de suite en tête,
+comme "ExportService" vient tout de suite en tête,
 
 00:05:06.030 --> 00:05:08.900
 le pari est gagné. Les réflexes sont affûtés et la
@@ -346,4 +346,4 @@ le pari est gagné. Les réflexes sont affûtés et la
 préparation est solide. Plus rien ne pourra résister lors de
 
 00:05:12.300 --> 00:05:14.760
-ce cessez. Bonne révision et à très vite.
+ce CC. Bonne révision et à très vite.

@@ -7,7 +7,7 @@ Allez, c'est parti pour un décryptage intensif,
 spécialement pensé pour tout exploser à l'examen de génie logiciel
 
 00:00:05.760 --> 00:00:08.940
-L3-ICIL. Aujourd'hui, l'objectif est ultra clair.
+L3 ISIL. Aujourd'hui, l'objectif est ultra clair.
 
 00:00:08.940 --> 00:00:12.180
 On décode la conception détaillée et les 9 fameux patrons
@@ -16,7 +16,7 @@ On décode la conception détaillée et les 9 fameux patrons
 GRASP. Et on va coller à 100% au matériel de
 
 00:00:14.550 --> 00:00:17.540
-cours du professeur Aberbourg, donc pas de hors-sujet.
+cours du professeur Aberbour, donc pas de hors-sujet.
 
 00:00:17.540 --> 00:00:20.090
 C'est vraiment le résumé idéal pour structurer les révisions,
@@ -238,16 +238,10 @@ concerné. Section 3. Cohésion et couplage.
 Ou comment mesurer la qualité de la conception.
 
 00:03:20.800 --> 00:03:22.880
-Ces deux concepts jumeaux agissent comme des concepts jumeaux.
-
-00:03:22.880 --> 00:03:22.960
-Ces deux concepts jumeaux agissent comme des concepts jumeaux.
-
-00:03:22.960 --> 00:03:23.080
-Ces deux concepts jumeaux agissent comme des concepts jumeaux.
+Ces deux concepts jumeaux agissent comme des
 
 00:03:23.080 --> 00:03:24.590
-Ce sont des filtres super stricts pour trancher quand on
+filtres super stricts pour trancher quand on
 
 00:03:24.590 --> 00:03:27.940
 hésite entre plusieurs solutions. Regardons ça de plus près pour
@@ -304,10 +298,10 @@ n'ont rien à voir. Et là,
 c'est radical, il faut impérativement la scinder en deux.
 
 00:04:06.980 --> 00:04:09.880
-Section 4, les patrons graspes avancés.
+Section 4, les patrons GRASP avancés.
 
 00:04:09.880 --> 00:04:14.340
-Polymorphisme, fabrication pure, indirection et variation protégée.
+Polymorphisme, Fabrication pure, Indirection et Variations protégées.
 
 00:04:14.340 --> 00:04:16.470
 Là, on sort l'artillerie lourde pour les obstacles un peu
@@ -322,10 +316,10 @@ Le polymorphisme, c'est vraiment le truc pour éviter le code
 spaghetti. Dans le polymorphisme, certaines cases font des trucs très
 
 00:04:24.180 --> 00:04:27.750
-spéciaux. L'erreur classique, ce serait d'empiler des énormes blocs IF,
+spéciaux. L'erreur classique, ce serait d'empiler des énormes blocs if,
 
 00:04:27.750 --> 00:04:29.780
-ELSE ou SWITCH pour vérifier si on est sur la
+else ou switch pour vérifier si on est sur la
 
 00:04:29.780 --> 00:04:31.620
 case départ ou la prison.
@@ -337,7 +331,7 @@ Le bon réflexe, c'est d'utiliser le passage de messages sur
 des sous-classes dédiées. Comme ça,
 
 00:04:35.920 --> 00:04:38.510
-chaque type de case élère son propre comportement de manière
+chaque type de case gère son propre comportement de manière
 
 00:04:38.510 --> 00:04:42.660
 autonome. Après, il y a la fabrication pure.
@@ -358,7 +352,7 @@ Un truc qui n'existe pas dans la vraie vie.
 Un exemple typique du cours,
 
 00:04:54.120 --> 00:04:56.200
-c'est la création d'une classe gobelet pour manipuler un lancé
+c'est la création d'une classe Gobelet pour manipuler un lancer
 
 00:04:56.200 --> 00:04:59.040
 de plusieurs dés. Ça évite de polluer inutilement le joueur
@@ -382,7 +376,7 @@ Et les variations protégées utilisent carrément des interfaces pour cacher
 des éléments instables derrière un mur protecteur.
 
 00:05:16.060 --> 00:05:18.020
-Un peu comme une interface carte au Monopoly,
+Un peu comme une interface Carte au Monopoly,
 
 00:05:18.020 --> 00:05:20.040
 qui anticipe le fait qu'on va sûrement ajouter de nouvelles
@@ -427,13 +421,13 @@ Bim, expert. Une création, créateur.
 Des événements système arrivent, contrôleur.
 
 00:05:52.680 --> 00:05:53.950
-Au switch sur un type de données,
+Un switch sur un type de données,
 
 00:05:53.950 --> 00:05:56.850
 c'est du polymorphisme. Et si l'énoncé parle d'envoyer un email
 
 00:05:56.850 --> 00:05:59.360
-ou de générer un PDLF dans une classe métier,
+ou de générer un PDF dans une classe métier,
 
 00:05:59.360 --> 00:06:02.220
 on extrait direct ça dans une fabrication pure.
@@ -460,7 +454,7 @@ sans lien direct avec la logique métier,
 la réponse, c'est une fabrication pure,
 
 00:06:18.480 --> 00:06:21.260
-comme un export service. Avoir cette gymnastique d'esprit,
+comme un ExportService. Avoir cette gymnastique d'esprit,
 
 00:06:21.260 --> 00:06:23.500
 c'est s'assurer la réussite. Mais,

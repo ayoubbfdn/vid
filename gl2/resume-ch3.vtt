@@ -7,10 +7,10 @@ Allez, c'est parti pour une synthèse express,
 mais ultra complète, sur le fameux patron d'architecture MVC.
 
 00:00:06.780 --> 00:00:09.750
-On est là pour préparer sérieusement l'ETD et surtout le
+On est là pour préparer sérieusement le TD et surtout l'
 
 00:00:09.750 --> 00:00:12.460
-MD de L3-ICIL. L'idée c'est d'aller droit au but,
+EMD de L3 ISIL. L'idée c'est d'aller droit au but,
 
 00:00:12.460 --> 00:00:14.850
 en reprenant très exactement le cours et les concepts du
@@ -49,7 +49,7 @@ Eh bien, imaginons qu'on mette absolument tout dans le même
 sac. L'affichage, les réactions au clic de souris et les
 
 00:00:46.190 --> 00:00:49.800
-règles métiers complexes, tout ça joyeusement mélangé dans une seule
+règles métier complexes, tout ça joyeusement mélangé dans une seule
 
 00:00:49.800 --> 00:00:53.180
 et énorme classe. C'est la catastrophe annoncée.
@@ -103,7 +103,7 @@ Prenons l'exemple de la bibliothèque qu'on a vue en cours.
 Le modèle, c'est le cerveau de l'opération.
 
 00:01:31.460 --> 00:01:33.280
-Il gère les données et les règles métiers pures,
+Il gère les données et les règles métier pures,
 
 00:01:33.280 --> 00:01:35.420
 comme la limite des trois emprunts.
@@ -190,7 +190,7 @@ on monte d'un cran avec la partie 4.
 Le MVC couplé au patron observateur.
 
 00:02:42.220 --> 00:02:46.120
-C'est exactement l'implémentation avancée exigée par le Dr Haberbourg.
+C'est exactement l'implémentation avancée exigée par le Dr Aberbour.
 
 00:02:46.120 --> 00:02:48.620
 On fait face à un gros paradoxe architectural ici.
@@ -229,7 +229,7 @@ Quand son état change, il se contente de crier à
 la cantonade « Hé, j'ai changé !
 
 00:03:13.730 --> 00:03:16.400
-» en déclenchant sa méthode notifiée.
+» en déclenchant sa méthode notifier().
 
 00:03:16.400 --> 00:03:19.260
 C'est tout, il ne s'occupe de rien d'autre.
@@ -238,13 +238,13 @@ C'est tout, il ne s'occupe de rien d'autre.
 En face, les vues jouent le rôle des observateurs,
 
 00:03:22.560 --> 00:03:25.380
-à travers une interface abstraite iObservateur.
+à travers une interface abstraite IObservateur.
 
 00:03:25.380 --> 00:03:28.100
 Elles s'abonnent au sujet, et quand ça crie,
 
 00:03:28.100 --> 00:03:30.700
-elles exécutent toutes seules leur méthode actualisée.
+elles exécutent toutes seules leur méthode actualiser().
 
 00:03:30.700 --> 00:03:33.340
 L'astuce géniale, c'est que le modèle ne connaît que l'interface
@@ -259,22 +259,22 @@ Concrètement, en Java, ça donne des bouts de code très
 spécifiques, qu'il faut absolument maîtriser.
 
 00:03:42.680 --> 00:03:45.650
-D'un côté, on a « classPubliotechExtendSujet »,
+D'un côté, on a « class Bibliotheque extends Sujet »,
 
 00:03:45.650 --> 00:03:48.740
 c'est notre modèle, et dès qu'on ajoute un livre,
 
 00:03:48.740 --> 00:03:51.500
-boum, on lance la méthode notifiée.
+boum, on lance la méthode notifier().
 
 00:03:51.500 --> 00:03:54.910
-De l'autre côté, on a « classViewListImplementsObservateur »,
+De l'autre côté, on a « class VueListe implements IObservateur »,
 
 00:03:54.910 --> 00:03:57.640
 c'est notre vue, elle s'abonne au modèle,
 
 00:03:57.640 --> 00:04:00.880
-et possède sa propre méthode actualisée pour se redessiner.
+et possède sa propre méthode actualiser() pour se redessiner.
 
 00:04:00.880 --> 00:04:02.140
 Ce petit lien par interface,
@@ -289,7 +289,7 @@ attendu par le prof. On arrive à la dernière partie,
 la partie 5, l'essentiel pour l'examen,
 
 00:04:10.340 --> 00:04:13.760
-les attentes concrètes pour le TD01 et le MD.
+les attentes concrètes pour le TD 01 et l'EMD.
 
 00:04:13.760 --> 00:04:16.200
 C'est ici qu'on gagne ou qu'on perd ses points.
@@ -316,7 +316,7 @@ Et est-ce que le patron observateur est bien en place
 ? Mais attention, alerte rouge sur le piège classique de
 
 00:04:30.070 --> 00:04:33.160
-l'examen. Le piège mortel, c'est de placer des règles métiers
+l'examen. Le piège mortel, c'est de placer des règles métier
 
 00:04:33.160 --> 00:04:35.080
 dans le contrôleur ou dans la vue.

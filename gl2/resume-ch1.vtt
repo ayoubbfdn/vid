@@ -10,7 +10,7 @@ Aujourd'hui, place à une grosse session de révision,
 spécialement taillée pour le cours de Génie Logiciel 2,
 
 00:00:07.610 --> 00:00:10.600
-niveau L3 EASY. L'objectif, il est super simple,
+niveau L3 ISIL. L'objectif, il est super simple,
 
 00:00:10.600 --> 00:00:12.990
 on va décortiquer le chapitre 1 sur les stratégies et
@@ -34,13 +34,13 @@ On est parti ? On commence par situer la conception,
 puis on s'attaque aux trois poids lourds que sont SADT,
 
 00:00:26.970 --> 00:00:30.480
-Meurise et UML. On fera ensuite une petite comparaison stratégique
+Merise et UML. On fera ensuite une petite comparaison stratégique
 
 00:00:30.480 --> 00:00:32.760
 et on terminera par les points vitaux à retenir pour
 
 00:00:32.760 --> 00:00:34.820
-de jour J. Le tout illustré par un seul et
+le jour J. Le tout illustré par un seul et
 
 00:00:34.820 --> 00:00:37.420
 même exemple en fil rouge.
@@ -94,7 +94,7 @@ Et pour que tout ça reste bien concret,
 on va garder un fil rouge de bout en bout.
 
 00:01:15.320 --> 00:01:18.180
-La création d'une application de gestion bibliothèque.
+La création d'une application de gestion de bibliothèque.
 
 00:01:18.180 --> 00:01:19.880
 Les exigences de base sont classiques.
@@ -183,17 +183,8 @@ par exemple le bibliothécaire ou le système informatique.
 00:02:24.420 --> 00:02:26.420
 Cette méthode impose des niveaux très stricts.
 
-00:02:26.420 --> 00:02:26.420
-On a d'abord le système de l'action.
-
-00:02:26.420 --> 00:02:26.540
-On a d'abord le système de l'action.
-
-00:02:26.540 --> 00:02:26.620
-On a d'abord le système de l'action.
-
 00:02:26.620 --> 00:02:28.660
-On a d'abord le niveau A0.
+On a d'abord le niveau A-0.
 
 00:02:28.660 --> 00:02:31.120
 C'est le niveau 0, la vision globale.
@@ -259,10 +250,10 @@ les gros logiciels modernes. Ce qui nous amène logiquement à
 inverser complètement la réflexion. Troisième partie,
 
 00:03:20.470 --> 00:03:24.260
-Meurisse, la conception orientée données.
+Merise, la conception orientée données.
 
 00:03:24.260 --> 00:03:26.180
-Avec Meurisse, on change de monde.
+Avec Merise, on change de monde.
 
 00:03:26.180 --> 00:03:27.080
 Le postulat de base ici,
@@ -289,7 +280,7 @@ et seulement après, on viendra greffer les traitements fonctionnels par-dessus
 cette base en béton armé.
 
 00:03:42.380 --> 00:03:45.540
-La méthode Meurisse suit trois grandes étapes incontournables.
+La méthode Merise suit trois grandes étapes incontournables.
 
 00:03:45.540 --> 00:03:49.140
 D'abord, le MCD, le modèle conceptuel de données.
@@ -298,16 +289,16 @@ D'abord, le MCD, le modèle conceptuel de données.
 C'est là qu'on identifie les entités.
 
 00:03:50.640 --> 00:03:54.660
-Pour notre bibliothèque, ce seraient les entités livres et utilisateurs,
+Pour notre bibliothèque, ce seraient les entités Livre et Utilisateur,
 
 00:03:54.660 --> 00:03:56.950
-reliées par l'association empruntée. Ensuite,
+reliées par l'association Emprunter. Ensuite,
 
 00:03:56.950 --> 00:04:00.360
 on passe au MLD, le modèle logique de données,
 
 00:04:00.360 --> 00:04:01.830
-où tout ça se transforme en table avec des clés
+où tout ça se transforme en tables avec des clés
 
 00:04:01.830 --> 00:04:04.000
 primaires et étrangères. Et enfin,
@@ -331,7 +322,7 @@ le point faible, c'est que les traitements et comportements logiciels
 sont complètement mis de côté.
 
 00:04:18.920 --> 00:04:21.340
-Meurisse n'a jamais été pensée pour coder le comportement interne
+Merise n'a jamais été pensée pour coder le comportement interne
 
 00:04:21.340 --> 00:04:24.390
 d'un logiciel vraiment complexe. Et c'est là qu'intervient la solution
@@ -340,10 +331,10 @@ d'un logiciel vraiment complexe. Et c'est là qu'intervient la solution
 moderne. Quatrième partie, UML et le monde de la conception
 
 00:04:28.250 --> 00:04:31.290
-orientée objet. L'orientée objet, c'est un peu le meilleur des
+orientée objet. L'orienté objet, c'est un peu le meilleur des
 
 00:04:31.290 --> 00:04:34.020
-deux mondes. Ça réunit ce que SADT et Meurisse avaient
+deux mondes. Ça réunit ce que SADT et Merise avaient
 
 00:04:34.020 --> 00:04:37.080
 séparé. Ici, le système est vu comme une grande communauté
@@ -361,10 +352,10 @@ et ses propres comportements, les méthodes.
 Ces objets papotent entre eux en s'envoyant des messages.
 
 00:04:48.500 --> 00:04:52.100
-Dans notre bibliothèque, la classe livre possède par exemple l'attribut
+Dans notre bibliothèque, la classe Livre possède par exemple l'attribut
 
 00:04:52.100 --> 00:04:54.380
-disponible et la méthode empruntée.
+disponible et la méthode emprunter.
 
 00:04:54.380 --> 00:04:56.610
 Tout est regroupé. Attention, ça,
@@ -373,7 +364,7 @@ Tout est regroupé. Attention, ça,
 c'est vital pour le partiel.
 
 00:04:58.720 --> 00:05:01.160
-Les quatre piliers de l'orientée objet.
+Les quatre piliers de l'orienté objet.
 
 00:05:01.160 --> 00:05:05.160
 1. L'abstraction. On ne modélise que ce qui est utile.
@@ -391,7 +382,7 @@ mais on se fiche de son poids physique.
 On ne modifie la disponibilité d'un livre qu'en utilisant la
 
 00:05:15.560 --> 00:05:18.440
-méthode officielle empruntée, pas autrement.
+méthode officielle emprunter, pas autrement.
 
 00:05:18.440 --> 00:05:21.600
 3. L'héritage. On recycle le code.
@@ -412,7 +403,7 @@ réactions différentes. La méthode calculer pénalité ne fera pas du
 tout le même calcul pour un livre en retard que
 
 00:05:36.610 --> 00:05:40.660
-pour un DVD. Les avantages du ML sont énormes.
+pour un DVD. Les avantages de l'UML sont énormes.
 
 00:05:40.660 --> 00:05:43.060
 C'est fait sur mesure pour les logiciels complexes,
@@ -448,7 +439,7 @@ parfait pour se repérer. SADT se focalise sur les fonctions.
 C'est génial pour l'industrie, mais nul pour les logiciels complexes.
 
 00:06:10.680 --> 00:06:12.700
-Meurisse met les données au centre.
+Merise met les données au centre.
 
 00:06:12.700 --> 00:06:14.280
 C'est le top pour les bases de données,
@@ -466,7 +457,7 @@ Il fusionne les données et les comportements.
 C'est le standard de l'industrie pour créer des logiciels modernes,
 
 00:06:24.400 --> 00:06:25.220
-même s'ils demandent un bon rapport.
+même s'il demande un bon rapport.
 
 00:06:25.220 --> 00:06:27.470
 Un bon temps d'apprentissage. On arrive à la sixième et
@@ -487,7 +478,7 @@ Première question. Dans SADT, que font exactement la flèche du
 haut et celle du bas ?
 
 00:06:39.040 --> 00:06:41.910
-Deuxième question. C'est quoi le niveau A0 ?
+Deuxième question. C'est quoi le niveau A-0 ?
 
 00:06:41.910 --> 00:06:46.090
 Et enfin, quels sont les 4 principes magiques de l'orienté
@@ -508,7 +499,7 @@ qu'il faut utiliser sur la copie.
 le bas, c'est le mécanisme.
 
 00:06:57.160 --> 00:07:00.800
-2. Le niveau A0, c'est le système entier représenté dans
+2. Le niveau A-0, c'est le système entier représenté dans
 
 00:07:00.800 --> 00:07:03.240
 une seule boîte avec ses connexions avec l'extérieur.
@@ -520,7 +511,7 @@ Et 3. Les 4 piliers de l'objet,
 c'est l'abstraction, l'encapsulation, l'héritage et le polymorphisme.
 
 00:07:09.380 --> 00:07:11.300
-A connaître sur le bout des doigts.
+À connaître sur le bout des doigts.
 
 00:07:11.300 --> 00:07:13.840
 Pour conclure, s'il ne fallait retenir qu'une seule et unique
@@ -535,7 +526,7 @@ c'est cette équation très simple.
 SADT, c'est la méthode orientée fonction.
 
 00:07:20.140 --> 00:07:22.980
-Meurisse, c'est la méthode orientée données.
+Merise, c'est la méthode orientée données.
 
 00:07:22.980 --> 00:07:25.280
 Et UML, ce sont les objets.
