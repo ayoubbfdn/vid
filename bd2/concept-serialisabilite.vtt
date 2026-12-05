@@ -1,0 +1,478 @@
+WEBVTT
+
+00:00:00.270 --> 00:00:02.810
+Allez c'est parti pour cette explication conçue sur mesure pour
+
+00:00:02.810 --> 00:00:04.980
+nous préparer à l'examen de base de données.
+
+00:00:04.980 --> 00:00:07.440
+L'objectif aujourd'hui, c'est de maîtriser sur le bout des doigts
+
+00:00:07.440 --> 00:00:10.980
+la méthodologie du professeur Karkad sur la sérilisabilité d'un ordre
+
+00:00:10.980 --> 00:00:14.090
+de lancement. On va déquantiquer tout ça ensemble pour arriver
+
+00:00:14.090 --> 00:00:15.900
+super serein au TD et à l'examen.
+
+00:00:15.900 --> 00:00:18.240
+On attaque direct avec les définitions de base,
+
+00:00:18.240 --> 00:00:20.200
+puis on passe à l'identification des conflits.
+
+00:00:20.200 --> 00:00:22.320
+Ensuite on verra la preuve par permutation,
+
+00:00:22.320 --> 00:00:24.480
+le graphe de précédence et on se fera un exemple
+
+00:00:24.480 --> 00:00:26.820
+complet avant de lister les indispensables pour l'examen.
+
+00:00:26.820 --> 00:00:29.110
+On y va ? Première partie,
+
+00:00:29.110 --> 00:00:31.040
+les définitions et les bases.
+
+00:00:31.040 --> 00:00:33.550
+Qu'est-ce qu'un ordre de lancement sérilisable concrètement ?
+
+00:00:33.550 --> 00:00:36.140
+Il faut d'abord poser de bonnes fondations.
+
+00:00:36.140 --> 00:00:40.210
+Imaginez une exécution concurrente. On dit qu'elle est sérilisable si
+
+00:00:40.210 --> 00:00:42.660
+son effet final est exactement le même que si les
+
+00:00:42.660 --> 00:00:46.360
+transactions s'étaient exécutées sagement l'une après l'autre en série.
+
+00:00:46.360 --> 00:00:48.470
+Le point vraiment clé à comprendre ici,
+
+00:00:48.470 --> 00:00:51.550
+c'est qu'un ordre de lancement sérilisable garantit un état final
+
+00:00:51.550 --> 00:00:53.230
+parfait de la base, tout comme s'il n'y avait eu
+
+00:00:53.230 --> 00:00:55.480
+absolument aucun entrelacement dans le temps.
+
+00:00:55.480 --> 00:00:58.080
+Et c'est là que ça devient super intéressant.
+
+00:00:58.080 --> 00:01:01.280
+Regardez bien, si l'état final donne un résultat incorrect,
+
+00:01:01.280 --> 00:01:04.360
+boom, c'est non sérilisable, d'office,
+
+00:01:04.360 --> 00:01:05.960
+mais attention à la subtilité.
+
+00:01:05.960 --> 00:01:08.070
+Si le résultat est correct,
+
+00:01:08.070 --> 00:01:10.480
+ça ne prouve absolument rien.
+
+00:01:10.480 --> 00:01:12.590
+C'est peut-être juste un coup de chance avec les valeurs
+
+00:01:12.590 --> 00:01:14.290
+initiales. Comme l'exige le prof,
+
+00:01:14.290 --> 00:01:17.990
+il nous faut obligatoirement une vraie preuve mathématique rigoureuse pour
+
+00:01:17.990 --> 00:01:20.400
+garantir l'intégrité des données à 100%.
+
+00:01:20.400 --> 00:01:22.560
+Ce qui nous amène à la deuxième partie,
+
+00:01:22.560 --> 00:01:26.080
+l'identification des conflits. La véritable règle d'or quand on parle
+
+00:01:26.080 --> 00:01:29.070
+de concurrence. Alors, comment repérer un conflit à coup sûr
+
+00:01:29.070 --> 00:01:31.560
+? C'est simple, il faut réunir trois conditions.
+
+00:01:31.560 --> 00:01:35.090
+Des transactions différentes, un accès à la même donnée et
+
+00:01:35.090 --> 00:01:37.200
+au moins une opération d'écriture.
+
+00:01:37.200 --> 00:01:38.970
+De lecture simultanée, zéro souci,
+
+00:01:38.970 --> 00:01:40.320
+ça ne crée pas de conflit.
+
+00:01:40.320 --> 00:01:43.360
+Par contre, dès qu'on a un croisement lecture/écriture,
+
+00:01:43.360 --> 00:01:46.680
+écriture/lecture ou écriture/écriture sur la même donnée,
+
+00:01:46.680 --> 00:01:48.600
+là c'est le conflit inévitable.
+
+00:01:48.600 --> 00:01:50.520
+Petit rappel au passage pour les notations.
+
+00:01:50.520 --> 00:01:53.290
+R, c'est pour read, donc lecture et W,
+
+00:01:53.290 --> 00:01:56.900
+c'est right pour l'écriture. Maintenant qu'on a bien serné les
+
+00:01:56.900 --> 00:01:59.370
+conflits, on peut parler des opérations permutables,
+
+00:01:59.370 --> 00:02:01.770
+qu'on appelle aussi commutables. C'est tout bête,
+
+00:02:01.770 --> 00:02:04.730
+ce sont simplement des opérations ici de transactions différentes qui
+
+00:02:04.730 --> 00:02:05.800
+ne sont pas en conflit.
+
+00:02:05.800 --> 00:02:07.720
+Soit parce qu'elles touchent des données différentes,
+
+00:02:07.720 --> 00:02:09.760
+soit parce que ce sont juste deux lectures.
+
+00:02:09.760 --> 00:02:13.560
+L'avantage énorme, c'est qu'on peut tranquillement inverser leur ordre d'exécution
+
+00:02:13.560 --> 00:02:16.640
+sans jamais au grand jamais altérer le résultat final.
+
+00:02:16.640 --> 00:02:18.730
+C'est l'astuce magique pour la suite.
+
+00:02:18.730 --> 00:02:21.840
+Troisième partie, la preuve par permutation,
+
+00:02:21.840 --> 00:02:26.240
+ou comment échanger stratégiquement des opérations pour tout sérialiser.
+
+00:02:26.240 --> 00:02:28.920
+La méthode hyper procédurale. Étape 1,
+
+00:02:28.920 --> 00:02:30.920
+on repère deux opérations côte à côte,
+
+00:02:30.920 --> 00:02:33.040
+qui appartiennent à des transactions différentes.
+
+00:02:33.040 --> 00:02:35.040
+Étape 2, on les échange,
+
+00:02:35.040 --> 00:02:37.600
+mais attention, uniquement si elles sont permutables.
+
+00:02:37.600 --> 00:02:38.620
+S'il y a un conflit,
+
+00:02:38.620 --> 00:02:39.760
+on ne touche à rien.
+
+00:02:39.760 --> 00:02:42.750
+Et l'étape 3, on répète cette petite manipulation de proche
+
+00:02:42.750 --> 00:02:45.150
+en proche, jusqu'à ce que tout soit bien rangé.
+
+00:02:45.150 --> 00:02:47.930
+Par exemple, toutes les opérations de T1 bien en bloc
+
+00:02:47.930 --> 00:02:50.800
+d'un côté, et toutes celles de T2 ensuite.
+
+00:02:50.800 --> 00:02:53.140
+Regardons ça avec l'exemple exact du cours,
+
+00:02:53.140 --> 00:02:56.540
+le fameux ordonnancement O2. En partant du haut,
+
+00:02:56.540 --> 00:02:58.880
+ligne par ligne, on fait glisser les paires qui ne
+
+00:02:58.880 --> 00:03:02.410
+posent pas de problème. On voit super bien les changes
+
+00:03:02.410 --> 00:03:04.340
+entre W2 de B et W1 de A,
+
+00:03:04.340 --> 00:03:05.960
+vu qu'elles ciblent des données complètement différentes,
+
+00:03:05.960 --> 00:03:10.150
+c'est 100% valide. En remontant doucement toutes les opérations de
+
+00:03:10.150 --> 00:03:11.920
+T1 et en descendant celles de T2,
+
+00:03:11.920 --> 00:03:13.680
+on arrive à laisser parrainette.
+
+00:03:13.680 --> 00:03:16.880
+L'endroit final équivalent, c'est T1 puis T2.
+
+00:03:16.880 --> 00:03:19.540
+La preuve est faite, cet ordonnancement est bel et bien
+
+00:03:19.540 --> 00:03:23.400
+sérialisable. Quatrième partie, le graphe de précédence.
+
+00:03:23.400 --> 00:03:27.290
+C'est la méthode visuelle, souvent redoutablement efficace et très apprécié
+
+00:03:27.290 --> 00:03:29.810
+pour les gros exercices. Construire ce graphe,
+
+00:03:29.810 --> 00:03:32.270
+c'est d'une logique implacable. Première étape,
+
+00:03:32.270 --> 00:03:33.760
+on dessine un petit cercle,
+
+00:03:33.760 --> 00:03:36.440
+un nœud pour chaque transaction du problème.
+
+00:03:36.440 --> 00:03:38.800
+Deuxième étape, et c'est là qu'il faut être attentif,
+
+00:03:38.800 --> 00:03:41.680
+on trace une flèche de T1 vers Tj pour chaque
+
+00:03:41.680 --> 00:03:43.780
+paire en conflit, en respectant à la lettre de la
+
+00:03:43.780 --> 00:03:46.560
+chronologie. Si l'opération de Tj arrive en premier sur la
+
+00:03:46.560 --> 00:03:48.800
+ligne du temps, la flèche part de Tj.
+
+00:03:48.800 --> 00:03:51.960
+Enfin, troisième étape, on observe notre beau dessin pour voir
+
+00:03:51.960 --> 00:03:53.110
+s'il y a des boucles fermées,
+
+00:03:53.110 --> 00:03:54.760
+ce qu'on appelle des cycles.
+
+00:03:54.760 --> 00:03:56.960
+Et voilà le moment de vérité.
+
+00:03:56.960 --> 00:03:59.510
+Si les flèches qu'on a dessinées forment un cercle vicieux,
+
+00:03:59.510 --> 00:04:02.680
+c'est fini, l'ordonnancement n'est pas sérialisable.
+
+00:04:02.680 --> 00:04:04.790
+Par contre, si c'est un chemin clair,
+
+00:04:04.790 --> 00:04:08.120
+sans aucun cycle, bancaud, c'est sérialisable.
+
+00:04:08.120 --> 00:04:10.070
+Dans ce cas-là, on fait un petit tri topologique du
+
+00:04:10.070 --> 00:04:13.320
+graphe et paf, on obtient directement l'ordre sérieux et l'équivalent.
+
+00:04:13.320 --> 00:04:16.520
+Cinquième partie, la résolution d'un exemple complet.
+
+00:04:16.520 --> 00:04:19.950
+C'est l'heure de faire un vrai exercice type TD ensemble,
+
+00:04:19.950 --> 00:04:21.120
+du début à la fin.
+
+00:04:21.120 --> 00:04:23.820
+On a ici une exécution chronologique classique,
+
+00:04:23.820 --> 00:04:25.520
+typique de ce qu'on a en examen.
+
+00:04:25.520 --> 00:04:28.440
+R1 de A, suivi de W2 de A,
+
+00:04:28.440 --> 00:04:31.960
+puis R2 de B, et enfin W1 de B.
+
+00:04:31.960 --> 00:04:34.420
+Le but du jeu, c'est de scanner cette chronologie de
+
+00:04:34.420 --> 00:04:35.840
+haut en bas, comme un radar,
+
+00:04:35.840 --> 00:04:39.250
+pour débusquer exactement où nos transactions se rendent dedans sur
+
+00:04:39.250 --> 00:04:41.720
+une même donnée. On décorte exemple.
+
+00:04:41.720 --> 00:04:44.120
+D'abord, focus sur la donnée A.
+
+00:04:44.120 --> 00:04:45.580
+On a R1 de A,
+
+00:04:45.580 --> 00:04:48.680
+qui débarque avant W2 de A.
+
+00:04:48.680 --> 00:04:51.500
+C'est clairement un conflit lecture/écriture sur la même donnée entre
+
+00:04:51.500 --> 00:04:54.910
+deux transactions différentes. Vu que T1 joue en premier,
+
+00:04:54.910 --> 00:04:58.040
+hop, on tire une flèche de T1 vers T2.
+
+00:04:58.040 --> 00:05:00.380
+Ensuite, on regarde la donnée B.
+
+00:05:00.380 --> 00:05:03.640
+R2 de B s'exécute juste avant W1 de B.
+
+00:05:03.640 --> 00:05:06.040
+Bam, un autre conflit lecture/écriture.
+
+00:05:06.040 --> 00:05:09.350
+Mais cette fois-ci, l'ordre chronologique nous fait tracer une flèche
+
+00:05:09.350 --> 00:05:10.840
+de T2 vers T1. Et là,
+
+00:05:10.840 --> 00:05:13.720
+en regardant le résultat, c'est le drame.
+
+00:05:13.720 --> 00:05:16.290
+Le graphe nous montre clairement une flèche qui part de
+
+00:05:16.290 --> 00:05:19.130
+T1 vers T2, et une autre qui fait exactement le
+
+00:05:19.130 --> 00:05:21.280
+trajet inverse de T2 vers T1.
+
+00:05:21.280 --> 00:05:23.680
+On vient tout juste de former un cycle complet,
+
+00:05:23.680 --> 00:05:27.220
+complètement incassable. La conclusion coule de source quand on suit
+
+00:05:27.220 --> 00:05:28.760
+les règles de strict du prof.
+
+00:05:28.760 --> 00:05:31.100
+La présence de ce cycle signe l'arrêt de mort de
+
+00:05:31.100 --> 00:05:34.330
+notre ordonnancement. On peut affirmer avec une certitude absolue,
+
+00:05:34.330 --> 00:05:38.400
+preuve mathématique à l'appui, que cette exécution est non sérialisable.
+
+00:05:38.400 --> 00:05:40.320
+Inutile de chercher plus loin.
+
+00:05:40.320 --> 00:05:43.640
+Sixième et dernière partie, l'essentiel pour l'examen.
+
+00:05:43.640 --> 00:05:46.040
+C'est la checklist à mémoriser impérativement.
+
+00:05:46.040 --> 00:05:49.040
+Allez, on récapitule les quatre piliers à graver dans le
+
+00:05:49.040 --> 00:05:51.400
+marbre pour cartonner. Un, un conflit,
+
+00:05:51.400 --> 00:05:54.420
+c'est obligatoirement des transactions différentes,
+
+00:05:54.420 --> 00:05:57.440
+la même donnée et au moins une opération d'écriture.
+
+00:05:57.440 --> 00:06:00.560
+Deux, les opérations committables, celles sans conflit,
+
+00:06:00.560 --> 00:06:02.840
+peuvent être échangées les yeux fermés.
+
+00:06:02.840 --> 00:06:06.180
+Trois, pour le graphe, les nœuds sont les transactions,
+
+00:06:06.180 --> 00:06:08.480
+et les flèches sont les conflits chronologiques.
+
+00:06:08.480 --> 00:06:10.170
+Et quatre, la règle ultime,
+
+00:06:10.170 --> 00:06:12.400
+pas de cycle, c'est sérialisable,
+
+00:06:12.400 --> 00:06:14.560
+un cycle, ça ne l'est pas.
+
+00:06:14.560 --> 00:06:15.560
+En gardant ça en tête,
+
+00:06:15.560 --> 00:06:18.160
+aucun ordonnancement ne pourra nous résister.
+
+00:06:18.160 --> 00:06:20.560
+Pour finir sur une réflexion importante.
+
+00:06:20.560 --> 00:06:23.090
+Si, par hasard, un ordonnancement donne un résultat correct sur
+
+00:06:23.090 --> 00:06:25.400
+le brouillon, est-ce qu'on va se contenter de cette coïncidence
+
+00:06:25.400 --> 00:06:26.880
+? Bien sûr que non.
+
+00:06:26.880 --> 00:06:28.560
+Laissons la chance au jeu de hasard,
+
+00:06:28.560 --> 00:06:30.800
+ici, on fait de l'informatique rigoureuse.
+
+00:06:30.800 --> 00:06:34.240
+Il faut toujours, toujours prouver le résultat mathématiquement,
+
+00:06:34.240 --> 00:06:36.800
+soit avec les permutations, soit avec le graphe.
+
+00:06:36.800 --> 00:06:39.200
+Un grand merci d'avoir suivi cette explication jusqu'au bout,
+
+00:06:39.200 --> 00:06:41.010
+et bon courage à tous pour tout déchirer au TD
+
+00:06:41.010 --> 00:06:42.000
+et à l'examen final.
