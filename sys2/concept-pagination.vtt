@@ -1,142 +1,409 @@
 WEBVTT
 
-00:00:00.250 --> 00:00:03.160
-Allez, on attaque directement cette révision intensive sur la traduction
+00:00:00.280 --> 00:00:02.050
+D'un côté, on a l'adresse logique.
 
-00:00:03.160 --> 00:00:07.200
-d'adresse pour péter l'escorps à l'examen SYS02.
+00:00:02.050 --> 00:00:05.820
+Ça, c'est celle qui est générée par le processeur, le fameux CPU.
 
-00:00:07.200 --> 00:00:09.520
-Formule logique, calcul des cadres,
+00:00:05.820 --> 00:00:10.560
+C'est en fait une position purement relative
 
-00:00:09.520 --> 00:00:14.640
-pagination pure, segmentation, exercice pratique de TD et l'essentiel à
+00:00:10.560 --> 00:00:14.900
+qu'on obtient juste après la compilation d'un programme.
 
-00:00:14.640 --> 00:00:19.040
-retenir. Section 1, formule de l'adresse logique et base mathématique.
+00:00:14.900 --> 00:00:17.470
+Et de l'autre côté, on a l'adresse physique.
 
-00:00:19.040 --> 00:00:22.360
-Le grand secret, savoir découper cette adresse.
+00:00:17.470 --> 00:00:20.480
+Là, c'est du concret, c'est l'emplacement réel,
 
-00:00:22.360 --> 00:00:24.440
-Pour déduire le nombre exact de bits,
+00:00:20.480 --> 00:00:23.190
+la vraie cellule dans la mémoire centrale, la RAM,
 
-00:00:24.440 --> 00:00:27.620
-on calcule simplement le logarithm en base 2 de l'espace
+00:00:23.190 --> 00:00:25.900
+au moment précis de l'exécution.
 
-00:00:27.620 --> 00:00:31.340
-total. La division entière donne le numéro de page et
+00:00:25.900 --> 00:00:29.180
+La règle d'or à toujours garder en tête :
 
-00:00:31.340 --> 00:00:33.800
-le mot du lot livre très précisément le déplacement.
+00:00:29.180 --> 00:00:33.440
+le processeur ne manipule que des adresses logiques,
 
-00:00:33.800 --> 00:00:37.600
-Super logique. Section 2, le calcul du nombre de cadres
+00:00:33.440 --> 00:00:39.120
+alors que la mémoire, elle, ne comprend que les adresses physiques.
 
-00:00:37.600 --> 00:00:41.800
-pour l'espace physique. Voyons comment la rame est vraiment structurée.
+00:00:39.120 --> 00:00:43.260
+Et ça, ça nous amène directement à une évidence.
 
-00:00:41.800 --> 00:00:44.720
-L'espace logique est parfaitement découpé en page,
+00:00:43.260 --> 00:00:48.320
+Puisque le processeur et la mémoire ne parlent pas la même langue,
 
-00:00:44.720 --> 00:00:47.940
-alors que la mémoire physique se divise plutôt en cadre
+00:00:48.320 --> 00:00:51.190
+il leur faut un traducteur.
 
-00:00:47.940 --> 00:00:50.870
-physique. On divise bêtement la taille de la rame par
+00:00:51.190 --> 00:00:54.140
+Ce traducteur, c'est la MMU, pour Memory Management Unit.
 
-00:00:50.870 --> 00:00:52.160
-la taille de la page.
+00:00:54.140 --> 00:00:58.270
+Attention, un détail super important à ne pas oublier :
 
-00:00:52.160 --> 00:00:56.640
-Section 3, traduction en pagination pure et méthode directe.
+00:00:58.270 --> 00:01:00.770
+la MMU, c'est un dispositif matériel.
 
-00:00:56.640 --> 00:00:59.280
-C'est ici qu'on va trouver l'adresse physique finale.
+00:01:00.770 --> 00:01:04.200
+Ce n'est absolument pas un programme ou un logiciel.
 
-00:00:59.280 --> 00:01:00.760
-Avec une taille de 100,
+00:01:04.200 --> 00:01:07.680
+C'est vraiment ce composant hardware
 
-00:01:00.760 --> 00:01:03.480
-l'adresse 73 divisé par 100 donne 0.
+00:01:07.680 --> 00:01:10.250
+qui va se charger de convertir à la volée
 
-00:01:03.480 --> 00:01:05.440
-La page est donc 0.
+00:01:10.250 --> 00:01:15.430
+l'adresse logique en adresse physique pendant que le programme s'exécute.
 
-00:01:05.440 --> 00:01:08.080
-Le cadre 4, multiplié par 100,
+00:01:15.430 --> 00:01:18.650
+Deuxième partie : les formules de la pagination
 
-00:01:08.080 --> 00:01:12.840
-plus notre déplacement 73, ça donne l'adresse physique 473.
+00:01:18.650 --> 00:01:21.450
+ou comment découper l'adresse logique.
 
-00:01:12.840 --> 00:01:17.140
-Facile. Section 4, la segmentation paginée,
+00:01:21.450 --> 00:01:24.460
+Avant de se lancer dans les calculs,
 
-00:01:17.140 --> 00:01:19.040
-ou comment ajouter le segment.
+00:01:24.460 --> 00:01:26.780
+il faut s'approprier la notation exacte du cours.
 
-00:01:19.040 --> 00:01:22.960
-L'arme ultime pour pulvériser la fragmentation mémoire.
+00:01:26.780 --> 00:01:30.790
+La lettre U représente l'adresse logique.
 
-00:01:22.960 --> 00:01:25.800
-L'adresse virtuelle se coupe en trois morceaux bien distinctes.
+00:01:30.790 --> 00:01:32.850
+T, c'est la taille de la page.
 
-00:01:25.800 --> 00:01:28.170
-D'abord le segment, ensuite la page,
+00:01:32.850 --> 00:01:36.080
+Et là, attention, il y a une règle immuable
 
-00:01:28.170 --> 00:01:30.920
-puis le déplacement. Attention au piège.
+00:01:36.080 --> 00:01:38.530
+dans l'allocation non contiguë :
 
-00:01:30.920 --> 00:01:34.160
-Le déplacement global doit rester strictement inférieur à la taille
+00:01:38.530 --> 00:01:40.770
+la taille de la page est toujours
 
-00:01:34.160 --> 00:01:36.560
-du segment pour éviter l'erreur fatale.
+00:01:40.770 --> 00:01:44.400
+strictement égale à la taille du cadre physique.
 
-00:01:36.560 --> 00:01:40.270
-Section 5, place au calcul chiffré de TD et à
+00:01:44.400 --> 00:01:47.950
+Ensuite, on a le petit p, qui est le numéro de page,
 
-00:01:40.270 --> 00:01:44.600
-la pratique. Concentrons-nous sur ce cas hyper-classique.
+00:01:47.950 --> 00:01:50.960
+et le petit d pour le déplacement,
 
-00:01:44.600 --> 00:01:48.530
-Pour l'adresse 246, la division par 100 donne la page
+00:01:50.960 --> 00:01:55.500
+ce qu'on appelle aussi parfois l'offset à l'intérieur de cette page.
 
-00:01:48.530 --> 00:01:50.520
-2 et le reste 46.
+00:01:55.500 --> 00:01:58.450
+Alors, comment ça marche en pratique ?
 
-00:01:50.520 --> 00:01:52.760
-Si la table renvoie le cadre 7,
+00:01:58.450 --> 00:02:03.800
+Voici la méthode en trois étapes pour traduire une adresse.
 
-00:01:52.760 --> 00:01:56.300
-l'adresse physique finale devient 7 fois 100,
+00:02:03.800 --> 00:02:06.440
+Étape 1 : on calcule le numéro de page p.
 
-00:01:56.300 --> 00:01:59.000
-plus 46, bingo. Autre exemple,
+00:02:06.440 --> 00:02:08.960
+Pour ça, on utilise la formule U div T,
 
-00:01:59.000 --> 00:02:01.400
-300 modulo 100 = 0.
+00:02:08.960 --> 00:02:11.680
+c'est-à-dire la division entière
 
-00:02:01.400 --> 00:02:03.070
-Ça pointe vers le cadre 11,
+00:02:11.680 --> 00:02:15.440
+de l'adresse logique par la taille de la page.
 
-00:02:03.070 --> 00:02:05.540
-donc adresse 1100. Section 6,
+00:02:15.440 --> 00:02:17.720
+Étape 2 : on cherche le déplacement d,
 
-00:02:05.540 --> 00:02:09.750
-l'essentiel absolu pour l'examen. Voici l'antisèche mentale qu'il faut graver
+00:02:17.720 --> 00:02:19.260
+eh bien c'est U mod T,
 
-00:02:09.750 --> 00:02:11.960
-dans sa mémoire pour réussir.
+00:02:19.260 --> 00:02:22.670
+tout simplement le reste de cette même division entière.
 
-00:02:11.960 --> 00:02:15.120
-À mémoriser d'urgence, log 2 pour les bits,
+00:02:22.670 --> 00:02:25.010
+Et enfin l'étape 3,
 
-00:02:15.120 --> 00:02:18.840
-division pour la page et modulo pour notre déplacement.
+00:02:25.010 --> 00:02:28.560
+qui nous donne l'adresse physique finale.
 
-00:02:18.840 --> 00:02:21.400
-8 points en normes massives sont en jeu.
+00:02:28.560 --> 00:02:32.310
+On prend le numéro de cadre qui correspond à la page p,
 
-00:02:21.400 --> 00:02:24.160
-Attends le niveau pour écraser cet exercice 2 à l'examen.
+00:02:32.310 --> 00:02:36.350
+on le multiplie par la taille de page T
+
+00:02:36.350 --> 00:02:38.630
+et on ajoute le déplacement d.
+
+00:02:38.630 --> 00:02:41.100
+En TD, il arrive très souvent
+
+00:02:41.100 --> 00:02:44.500
+que la taille de page T soit une puissance de 2.
+
+00:02:44.500 --> 00:02:45.660
+Quand c'est le cas,
+
+00:02:45.660 --> 00:02:50.150
+les formules se traduisent directement en bits.
+
+00:02:50.150 --> 00:02:51.550
+C'est super élégant.
+
+00:02:51.550 --> 00:02:55.180
+Le nombre de bits réservés pour le déplacement d
+
+00:02:55.180 --> 00:02:57.290
+se calcule avec un logarithme en base 2.
+
+00:02:57.290 --> 00:02:59.140
+Donc le nombre de bits de d
+
+00:02:59.140 --> 00:03:00.780
+est égal au log2 de T.
+
+00:03:00.780 --> 00:03:02.880
+Par déduction purement logique,
+
+00:03:02.880 --> 00:03:08.450
+les bits qui restent vont former le numéro de page p,
+
+00:03:08.450 --> 00:03:12.690
+c'est-à-dire le nombre total de bits de l'adresse logique
+
+00:03:12.690 --> 00:03:14.740
+moins les bits du déplacement.
+
+00:03:14.740 --> 00:03:19.440
+Troisième partie : passons à un exemple de calcul complet.
+
+00:03:19.440 --> 00:03:22.870
+C'est l'heure de l'application numérique tirée du cours.
+
+00:03:22.870 --> 00:03:26.320
+Prenons cette table des pages bien précise.
+
+00:03:26.320 --> 00:03:28.490
+On y voit que la page 0
+
+00:03:28.490 --> 00:03:31.130
+est chargée dans le cadre 4,
+
+00:03:31.130 --> 00:03:33.440
+la page 1 dans le cadre 6,
+
+00:03:33.440 --> 00:03:33.940
+la page 2 dans le 7
+
+00:03:33.940 --> 00:03:35.670
+et la page 3 dans le cadre 11.
+
+00:03:35.670 --> 00:03:40.890
+L'information fondamentale pour que tout ça fonctionne,
+
+00:03:40.890 --> 00:03:45.460
+c'est la taille de la page T = 100 octets.
+
+00:03:45.460 --> 00:03:55.040
+C'est notre référence absolue pour les petits calculs qui arrivent.
+
+00:03:55.040 --> 00:03:58.860
+Imaginons l'adresse logique U = 73.
+
+00:03:58.860 --> 00:04:01.710
+On applique la méthode.
+
+00:04:01.710 --> 00:04:03.760
+Étape 1 : on cherche p.
+
+00:04:03.760 --> 00:04:05.510
+73 div 100, ça donne 0.
+
+00:04:05.510 --> 00:04:07.850
+Le numéro de page est donc 0.
+
+00:04:07.850 --> 00:04:09.870
+Étape 2 : le déplacement d.
+
+00:04:09.870 --> 00:04:14.270
+73 mod 100 nous donne un reste de 73.
+
+00:04:14.270 --> 00:04:21.330
+Notre adresse logique se décompose donc en la paire (0, 73).
+
+00:04:21.330 --> 00:04:24.570
+Étape 3 : on jette un œil à la table.
+
+00:04:24.570 --> 00:04:27.040
+La page 0 se trouve bien dans le cadre 4.
+
+00:04:27.040 --> 00:04:29.640
+La formule finale devient donc :
+
+00:04:29.640 --> 00:04:30.440
+cadre 4 x 100 + 73,
+
+00:04:30.440 --> 00:04:31.760
+ce qui fait 4 x 100 + 73,
+
+00:04:31.760 --> 00:04:32.900
+et le résultat tombe : 473.
+
+00:04:32.900 --> 00:04:37.090
+L'adresse logique 73 correspond donc
+
+00:04:37.090 --> 00:04:41.270
+pile-poil à l'adresse physique 473 dans la RAM.
+
+00:04:41.270 --> 00:04:45.560
+Une fois qu'on applique la méthode à la lettre,
+
+00:04:45.560 --> 00:04:49.810
+le résultat est tout simplement imparable,
+
+00:04:49.810 --> 00:04:56.430
+et on peut appliquer cette même logique mathématique implacable
+
+00:04:56.430 --> 00:04:59.440
+pour n'importe quelle adresse.
+
+00:04:59.440 --> 00:05:00.540
+Regardons pour 246.
+
+00:05:00.540 --> 00:05:03.010
+246 div 100 nous donne la page 2.
+
+00:05:03.010 --> 00:05:05.350
+Le modulo donne un déplacement de 46.
+
+00:05:05.350 --> 00:05:07.460
+La page 2 est dans le cadre 7.
+
+00:05:07.460 --> 00:05:11.200
+Donc l'adresse physique, c'est 7 x 100 + 46, soit 746.
+
+00:05:11.200 --> 00:05:12.460
+Pour 300 maintenant.
+
+00:05:12.460 --> 00:05:15.460
+La division entière donne 3, le reste est 0.
+
+00:05:15.460 --> 00:05:16.800
+La page 3 se trouve au cadre 11.
+
+00:05:16.800 --> 00:05:19.950
+L'adresse physique, c'est donc 11 x 100 + 0,
+
+00:05:19.950 --> 00:05:20.620
+ce qui donne 1100.
+
+00:05:20.620 --> 00:05:23.290
+C'est vraiment une mécanique de précision.
+
+00:05:23.290 --> 00:05:27.430
+Quatrième partie : la segmentation paginée
+
+00:05:27.430 --> 00:05:31.410
+ou comment combiner les avantages des deux mondes.
+
+00:05:31.410 --> 00:05:35.660
+La pagination classique, comme on vient de le voir,
+
+00:05:35.660 --> 00:05:40.380
+utilise une paire pour l'adresse logique avec la page et le déplacement.
+
+00:05:40.380 --> 00:05:44.250
+La segmentation classique, elle, a un énorme défaut :
+
+00:05:44.250 --> 00:05:50.490
+la fragmentation externe, parce que les segments ont des tailles qui varient.
+
+00:05:50.490 --> 00:05:53.400
+Pour régler ce problème, l'astuce,
+
+00:05:53.400 --> 00:05:59.000
+c'est de diviser chaque segment en pages de tailles égales.
+
+00:05:59.000 --> 00:06:02.880
+L'adresse logique se transforme alors en un triplet :
+
+00:06:02.880 --> 00:06:04.860
+grand S, petit p et petit d.
+
+00:06:04.860 --> 00:06:07.700
+Autrement dit, le numéro du segment,
+
+00:06:07.700 --> 00:06:10.550
+le numéro de la page à l'intérieur de ce segment
+
+00:06:10.550 --> 00:06:12.700
+et le déplacement.
+
+00:06:12.700 --> 00:06:14.850
+Du coup, l'algorithme s'adapte
+
+00:06:14.850 --> 00:06:19.470
+et intègre une étape de sécurité qui est absolument vitale.
+
+00:06:19.470 --> 00:06:21.550
+Étape 1 : on doit obligatoirement vérifier
+
+00:06:21.550 --> 00:06:24.790
+que le déplacement total, qu'on appelle grand D,
+
+00:06:24.790 --> 00:06:28.160
+est bien inférieur à la limite ou la longueur du segment S.
+
+00:06:28.160 --> 00:06:29.790
+Si ce n'est pas le cas, boom !
+
+00:06:29.790 --> 00:06:33.440
+Ça génère une erreur d'adressage, la fameuse TRAP.
+
+00:06:33.440 --> 00:06:35.560
+Étape 2 : si tout est valide,
+
+00:06:35.560 --> 00:06:37.860
+on calcule p et d exactement comme avant
+
+00:06:37.860 --> 00:06:40.470
+avec les divisions et modulos habituels :
+
+00:06:40.470 --> 00:06:41.880
+grand D div T et grand D mod T.
+
+00:06:41.880 --> 00:06:43.550
+Étape 3 : on cherche le cadre,
+
+00:06:43.550 --> 00:06:46.060
+mais attention, dans la table des pages
+
+00:06:46.060 --> 00:06:48.340
+qui est spécifique au segment S.
+
+00:06:48.340 --> 00:06:49.490
+Et enfin étape 4,
+
+00:06:49.490 --> 00:06:54.310
+on applique la bonne vieille formule de l'adresse physique.
+
+00:06:54.310 --> 00:06:58.520
+Cinquième et dernière partie : l'essentiel pour l'examen.
+
+00:06:58.520 --> 00:07:00.690
+Ce qu'il faut absolument retenir.
+
+00:07:00.690 --> 00:07:02.430
+Bon, les formules U div T et U mod T
+
+00:07:02.430 --> 00:07:04.080
+doivent être totalement acquises.

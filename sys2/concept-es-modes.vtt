@@ -1,148 +1,517 @@
 WEBVTT
 
-00:00:00.220 --> 00:00:02.430
-Allez, on plonge direct dans cette synthèse sur la gestion
+00:00:00.220 --> 00:00:02.050
+Salut tout le monde et bienvenue dans cette synthèse
 
-00:00:02.430 --> 00:00:05.500
-des entrées sorties. Idéal pour préparer le TD et l'examen.
+00:00:02.050 --> 00:00:03.490
+spécialement conçue pour réviser de A à Z
 
-00:00:05.500 --> 00:00:08.000
-Comment piloter un périphérique lent,
+00:00:03.490 --> 00:00:07.290
+le chapitre du professeur Zeban sur la gestion des entrées-sorties.
 
-00:00:08.000 --> 00:00:11.500
-sans gaspiller bêtement les précieux cycles de notre processeur ?
+00:00:07.290 --> 00:00:08.800
+C'est exactement ce qu'il nous faut pour préparer le TD
 
-00:00:11.500 --> 00:00:16.340
-Première mode, le Synchron. C'est l'attentative où le processeur s'occupe
+00:00:08.800 --> 00:00:10.550
+et réussir l'examen de 3IL.
 
-00:00:16.340 --> 00:00:19.000
-vraiment de tout. C'est l'initialisation.
+00:00:10.550 --> 00:00:13.740
+Alors le gros souci qu'un système d'exploitation doit gérer ici,
 
-00:00:19.000 --> 00:00:21.860
-En pseudo-code, on lance le transfert d'un caractère avec la
+00:00:13.740 --> 00:00:15.730
+c'est le gouffre monumental qui existe
 
-00:00:21.860 --> 00:00:24.500
-fameuse commande STC, vu en TD.
+00:00:15.730 --> 00:00:17.660
+entre la vitesse d'un processeur ultra-rapide
 
-00:00:24.500 --> 00:00:27.000
-Ici, place à l'instruction SFS.
+00:00:17.660 --> 00:00:20.360
+et celle des périphériques qui sont, soyons honnêtes, super lents.
 
-00:00:27.000 --> 00:00:29.190
-Le processeur boucle sur l'état,
+00:00:20.360 --> 00:00:22.200
+Comment on fait communiquer ces deux mondes
 
-00:00:29.190 --> 00:00:32.000
-bloqué dans une attente active totalement stérile.
+00:00:22.200 --> 00:00:23.960
+sans gaspiller toute la puissance de calcul ?
 
-00:00:32.000 --> 00:00:34.450
-Une fois prêt, hop, on transfert la donnée vers la
+00:00:23.960 --> 00:00:25.640
+Eh bien, c'est ce qu'on va décortiquer pas à pas
 
-00:00:34.450 --> 00:00:38.000
-mémoire avec les instructions LIA ou OTA.
+00:00:25.640 --> 00:00:27.420
+en restant fidèle aux vraies formules
 
-00:00:38.000 --> 00:00:41.000
-Bilan, le processeur est monopolisé à 100%,
+00:00:27.420 --> 00:00:28.130
+et au pseudo-code du cours.
 
-00:00:41.000 --> 00:00:43.600
-juste pour attendre. C'est très optimal,
+00:00:28.130 --> 00:00:30.160
+Allez, on plonge dans le vif du sujet.
 
-00:00:43.600 --> 00:00:46.000
-n'est-ce pas ? Passons en mode Asynchron,
+00:00:30.160 --> 00:00:32.280
+On attaque direct par les bases.
 
-00:00:46.000 --> 00:00:50.000
-qui introduit l'interruption logicielle pour éviter ce gaspillage.
+00:00:32.280 --> 00:00:35.450
+Puis on verra le mode synchrone avec sa fameuse attente active,
 
-00:00:50.000 --> 00:00:53.000
-On fait un enfilé pour bloquer le processus actif,
+00:00:35.450 --> 00:00:38.860
+le mode asynchrone et ses interruptions,
 
-00:00:53.000 --> 00:00:56.500
-puis on lance l'entrée sortie avant d'appeler l'ordonnanceur.
+00:00:38.860 --> 00:00:40.490
+la solution miracle du mode DMA
 
-00:00:56.500 --> 00:01:00.500
-Regardons ce LPSW. On saute direct vers l'ordonnanceur.
+00:00:40.490 --> 00:00:44.110
+et on finira par un récapitulatif blindé pour l'examen.
 
-00:01:00.500 --> 00:01:03.500
-Aucun contexte n'est restauré à cette étape précise.
+00:00:44.110 --> 00:00:47.040
+Première partie : les bases des entrées-sorties.
 
-00:01:03.500 --> 00:01:06.000
-Ensuite, la routine RID traite la donnée,
+00:00:47.040 --> 00:00:50.260
+Bon, faut savoir que le processeur ne parle jamais en direct
 
-00:01:06.000 --> 00:01:09.860
-relance l'opération et finit par réveiller le processus avec un
+00:00:50.260 --> 00:00:52.440
+avec un disque dur ou un clavier, jamais.
 
-00:01:09.860 --> 00:01:14.500
-défilé. Le week, 1000 caractères lus signifie 1000 interruptions.
+00:00:52.440 --> 00:00:56.730
+Il utilise un intermédiaire matériel qu'on appelle le contrôleur.
 
-00:01:14.500 --> 00:01:17.500
-Ça ralentit énormément l'ensemble du système.
+00:00:56.730 --> 00:00:58.360
+Et toute la magie des pilotes qu'on va étudier
 
-00:01:17.500 --> 00:01:20.500
-Heureusement, la troisième méthode change la donne,
+00:00:58.360 --> 00:01:01.300
+repose sur la manipulation de trois registres bien précis.
 
-00:01:20.500 --> 00:01:23.500
-le mode DMA, ou accès direct à la mémoire.
+00:01:01.300 --> 00:01:04.170
+On a le RD, le registre de données,
 
-00:01:23.500 --> 00:01:27.180
-Le contrôleur DMA est un matériel indépendant à la mémoire
+00:01:04.170 --> 00:01:06.660
+qui stocke juste l'octet à transférer.
 
-00:01:27.180 --> 00:01:29.500
-grâce à ses propres registres d'adresses et compteurs.
+00:01:06.660 --> 00:01:09.200
+Ensuite, le RE, le registre d'état,
 
-00:01:29.500 --> 00:01:33.500
-La différence est flagrante. Une interruption par caractère en asynchronous
+00:01:09.200 --> 00:01:11.710
+qui est une sorte de feu tricolore :
 
-00:01:33.500 --> 00:01:36.500
-contre une seule au total avec le DMA.
+00:01:11.710 --> 00:01:14.560
+à 0 le périphérique bosse, à 1 il a fini.
 
-00:01:36.500 --> 00:01:39.500
-Pour l'initialiser, on charge le registre d'opération RHO,
+00:01:14.560 --> 00:01:17.890
+Et enfin le RC, le registre de contrôle,
 
-00:01:39.500 --> 00:01:41.520
-l'adresse RA et bien sûr,
+00:01:17.890 --> 00:01:19.920
+qui sert littéralement d'interrupteur marche/arrêt.
 
-00:01:41.520 --> 00:01:45.500
-le compteur RC. La magie opère ici.
+00:01:19.920 --> 00:01:23.480
+Donc, pour lancer n'importe quel transfert, on a une règle d'or.
 
-00:01:45.500 --> 00:01:48.180
-La routine RID ne s'exécute qu'une seule fois quand RC
+00:01:23.480 --> 00:01:27.370
+Le logiciel doit activer le périphérique en forçant RC à 1.
 
-00:01:48.180 --> 00:01:50.540
-atteint fin zéro. Mais alors,
+00:01:27.370 --> 00:01:31.800
+Puis il signale que le transfert commence en mettant RE à 0.
 
-00:01:50.540 --> 00:01:54.240
-qui décrémente ce compteur et incrémente l'adresse pendant le transfert
+00:01:31.800 --> 00:01:35.290
+Et après, eh bien, on laisse faire la machine.
 
-00:01:54.240 --> 00:01:56.200
-? Une idée de la réponse ?
+00:01:35.290 --> 00:01:37.680
+C'est le matériel lui-même, et surtout pas notre code,
 
-00:01:56.200 --> 00:02:00.500
-Le piège d'examins. C'est le matériel DMA lui-même qui s'en
+00:01:37.680 --> 00:01:41.400
+qui va gentiment remettre RE à 1 quand l'opération sera terminée.
 
-00:02:00.500 --> 00:02:02.500
-charge. Le processeur est totalement libéré.
+00:01:41.400 --> 00:01:43.550
+Ce qui nous amène à notre deuxième partie :
 
-00:02:02.500 --> 00:02:06.190
-Synthétisons maintenant ce qu'il faut absolument retenir pour exéler à
+00:01:43.550 --> 00:01:45.380
+le mode synchrone et l'attente active.
 
-00:02:06.190 --> 00:02:08.540
-ce fameux examen ISL. Attention,
+00:01:45.380 --> 00:01:47.020
+Voyons comment ça se passe
 
-00:02:08.540 --> 00:02:11.540
-le MMIO consomme des adresses et en sortie synchrone,
+00:01:47.020 --> 00:01:49.570
+dans le contrôle le plus basique qui existe,
 
-00:02:11.540 --> 00:02:14.500
-on charge toujours la donnée avant de lancer l'opération.
+00:01:49.570 --> 00:01:50.860
+le mode synchrone.
 
-00:02:14.500 --> 00:02:17.500
-Ce tableau récapitule l'implication du processeur.
+00:01:50.860 --> 00:01:53.150
+Là, le CPU fait presque tout le boulot.
 
-00:02:17.500 --> 00:02:21.830
-Attente active, interruption multiple, ou une seule interruption magique avec
+00:01:53.150 --> 00:01:56.330
+Regardez bien le pseudo-code du TD pour l'entrée synchrone.
 
-00:02:21.830 --> 00:02:24.500
-le DMA. ULTIME défi pour conclure.
+00:01:56.330 --> 00:01:58.080
+On allume avec RC qui prend 1.
 
-00:02:24.500 --> 00:02:28.210
-Serait-il possible d'écrire le pseudo-cote parfait de la sortie synchrone
+00:01:58.080 --> 00:02:00.860
+On marque le début avec RE qui prend 0.
 
-00:02:28.210 --> 00:02:28.500
-? Là, tout de suite !
+00:02:00.860 --> 00:02:03.040
+Mais regardez la ligne E2.
+
+00:02:03.040 --> 00:02:05.360
+C'est écrit : si RE est égal à 0,
+
+00:02:05.360 --> 00:02:06.970
+alors on retourne à E2.
+
+00:02:06.970 --> 00:02:10.160
+Tant que le registre est à zéro, on boucle.
+
+00:02:10.160 --> 00:02:11.720
+Dès que ça passe à 1, hop !
+
+00:02:11.720 --> 00:02:14.680
+On récupère la donnée de RD et on la met en mémoire.
+
+00:02:14.680 --> 00:02:18.860
+C'est exactement ce qu'on appelle l'attente active ou le busy waiting.
+
+00:02:18.860 --> 00:02:20.760
+Le processeur va tourner dans le vide,
+
+00:02:20.760 --> 00:02:23.280
+exécutant ce GOTO E2 des millions de fois
+
+00:02:23.280 --> 00:02:24.470
+juste pour attendre un périphérique
+
+00:02:24.470 --> 00:02:25.920
+qui avance à la vitesse d'un escargot.
+
+00:02:25.920 --> 00:02:28.970
+C'est une perte d'énergie et de cycles d'horloge monumentale.
+
+00:02:28.970 --> 00:02:30.920
+Du coup, avec cette méthode,
+
+00:02:30.920 --> 00:02:33.820
+le processeur est occupé à 100 % par le transfert.
+
+00:02:33.820 --> 00:02:35.620
+Ça bloque absolument tout le reste.
+
+00:02:35.620 --> 00:02:37.820
+C'est pour ça que ce mode est impensable
+
+00:02:37.820 --> 00:02:38.880
+dans nos systèmes modernes
+
+00:02:38.880 --> 00:02:42.280
+et qu'on le réserve uniquement pour de la monoprogrammation pure et dure,
+
+00:02:42.280 --> 00:02:44.640
+là où personne d'autre n'attend pour tourner.
+
+00:02:44.640 --> 00:02:46.240
+On passe à la troisième partie :
+
+00:02:46.240 --> 00:02:48.670
+le mode asynchrone avec ses interruptions.
+
+00:02:48.670 --> 00:02:50.920
+Pour régler ce problème d'attente insupportable,
+
+00:02:50.920 --> 00:02:53.040
+on utilise les interruptions matérielles.
+
+00:02:53.040 --> 00:02:55.710
+En mode asynchrone, quand on fait une demande,
+
+00:02:55.710 --> 00:02:58.670
+l'appel superviseur vient bloquer le processus actif.
+
+00:02:58.670 --> 00:03:01.270
+On l'ajoute direct dans la file des bloqués
+
+00:03:01.270 --> 00:03:04.200
+avec un bon vieux Enfiler(Fpb, P_Actif).
+
+00:03:04.200 --> 00:03:07.560
+Ensuite, la routine Init lance la machine.
+
+00:03:07.560 --> 00:03:11.280
+Mais la vraie révolution, c'est l'instruction LPSW(Scheduler).
+
+00:03:11.280 --> 00:03:13.640
+On force un changement de contexte.
+
+00:03:13.640 --> 00:03:16.160
+Le CPU est refilé à l'ordonnanceur
+
+00:03:16.160 --> 00:03:18.400
+pour faire tourner un autre programme pendant que le périphérique galère.
+
+00:03:18.400 --> 00:03:20.880
+Du coup, notre pilote est coupé en deux.
+
+00:03:20.880 --> 00:03:23.800
+D'abord, on a l'entrée asynchrone Init
+
+00:03:23.800 --> 00:03:25.850
+qui s'exécute une seule fois au début.
+
+00:03:25.850 --> 00:03:27.640
+Elle check : est-ce que RE vaut 1 ?
+
+00:03:27.640 --> 00:03:30.290
+Si oui, le périphérique est libre.
+
+00:03:30.290 --> 00:03:31.940
+Super, on lance le premier caractère.
+
+00:03:31.940 --> 00:03:33.990
+Sinon, c'est qu'il est déjà occupé.
+
+00:03:33.990 --> 00:03:35.480
+Et là, on met la demande en attente
+
+00:03:35.480 --> 00:03:38.980
+dans la file du périphérique avec Enfiler(Fs, d).
+
+00:03:38.980 --> 00:03:44.500
+Et de l'autre côté, il y a la Rit, la fameuse routine d'interruption.
+
+00:03:44.500 --> 00:03:48.180
+À chaque fois qu'un transfert se termine, claque, une interruption.
+
+00:03:48.180 --> 00:03:51.460
+La Rit se réveille, range le caractère de RD en mémoire,
+
+00:03:51.460 --> 00:03:52.500
+diminue la variable N
+
+00:03:52.500 --> 00:03:54.450
+et relance direct la suite en mettant RE à zéro.
+
+00:03:54.450 --> 00:03:57.430
+Dès que N tombe à zéro, c'est terminé.
+
+00:03:57.430 --> 00:04:00.190
+La Rit défile le processus des bloqués pour le réveiller
+
+00:04:00.190 --> 00:04:01.720
+et le remettre dans les prêts.
+
+00:04:01.720 --> 00:04:03.500
+Mais bon, ce n'est pas non plus parfait.
+
+00:04:03.500 --> 00:04:05.320
+On a un nouveau problème majeur sur les bras :
+
+00:04:05.320 --> 00:04:06.680
+le nombre d'interruptions.
+
+00:04:06.680 --> 00:04:10.090
+Parce que là, un caractère égale une interruption.
+
+00:04:10.090 --> 00:04:14.220
+Si on veut transférer 1000 caractères, bam, 1000 interruptions d'affilée.
+
+00:04:14.220 --> 00:04:15.940
+Tous ces changements de contexte à répétition,
+
+00:04:15.940 --> 00:04:18.960
+ça finit par complètement flinguer le temps de réponse du système.
+
+00:04:18.960 --> 00:04:21.400
+Quatrième partie : on sort l'artillerie lourde
+
+00:04:21.400 --> 00:04:24.140
+avec le mode DMA, l'accès direct en mémoire.
+
+00:04:24.140 --> 00:04:26.600
+Pour soulager enfin le processeur,
+
+00:04:26.600 --> 00:04:28.710
+on a rajouté une merveille d'ingénierie :
+
+00:04:28.710 --> 00:04:29.390
+le contrôleur DMA.
+
+00:04:29.390 --> 00:04:31.000
+C'est un composant autonome
+
+00:04:31.000 --> 00:04:31.950
+qui possède ses propres registres
+
+00:04:31.950 --> 00:04:34.090
+pour gérer le flux sans déranger personne.
+
+00:04:34.090 --> 00:04:38.000
+Il a un RCPT, un registre compteur pour le nombre de données,
+
+00:04:38.000 --> 00:04:39.960
+et un RADR, un registre d'adresse.
+
+00:04:39.960 --> 00:04:41.300
+Et ce qu'il faut absolument retenir,
+
+00:04:41.300 --> 00:04:42.740
+c'est que c'est le matériel DMA lui-même
+
+00:04:42.740 --> 00:04:43.820
+qui s'amuse à décrémenter le compteur
+
+00:04:43.820 --> 00:04:45.970
+et à incrémenter l'adresse tout seul comme un grand.
+
+00:04:45.970 --> 00:04:48.490
+Si on regarde le pseudo-code pour le DMA,
+
+00:04:48.490 --> 00:04:50.920
+l'Init est un peu différente.
+
+00:04:50.920 --> 00:04:53.460
+Avant d'allumer le périphérique avec RC à 1,
+
+00:04:53.460 --> 00:04:56.220
+le CPU doit préparer le terrain.
+
+00:04:56.220 --> 00:04:59.950
+Il programme le DMA en donnant la taille N au RCPT
+
+00:04:59.950 --> 00:05:02.100
+et l'adresse de base au RADR.
+
+00:05:02.100 --> 00:05:04.670
+Ensuite, il lance le transfert et il se taille.
+
+00:05:04.670 --> 00:05:06.030
+Le CPU part faire autre chose
+
+00:05:06.030 --> 00:05:08.700
+pendant que le DMA bosse en direct avec la mémoire,
+
+00:05:08.700 --> 00:05:11.090
+et le gain de performance est bluffant.
+
+00:05:11.090 --> 00:05:14.240
+On passe d'une routine Read appelée N fois classique
+
+00:05:14.240 --> 00:05:16.340
+à une seule et unique interruption en mode DMA.
+
+00:05:16.340 --> 00:05:18.530
+Le DMA ne déclenche l'alarme
+
+00:05:18.530 --> 00:05:19.630
+que quand son RCPT tombe à zéro.
+
+00:05:19.630 --> 00:05:22.840
+C'est-à-dire à la toute fin du gros bloc de données.
+
+00:05:22.840 --> 00:05:24.860
+La routine Read réveille le processus
+
+00:05:24.860 --> 00:05:27.440
+et bam, un énorme soulagement pour le processeur !
+
+00:05:27.440 --> 00:05:29.480
+Allez, on arrive à la dernière partie :
+
+00:05:29.480 --> 00:05:31.760
+l'essentiel pour cartonner à l'examen.
+
+00:05:31.760 --> 00:05:34.360
+Ce petit tableau, c'est vraiment la synthèse qu'il faut avoir en tête.
+
+00:05:34.360 --> 00:05:37.550
+Le synchrone monopolise totalement le CPU
+
+00:05:37.550 --> 00:05:40.010
+avec zéro interruption à cause de l'attente active,
+
+00:05:40.010 --> 00:05:41.320
+et c'est le pilote qui bouge la donnée.
+
+00:05:41.320 --> 00:05:43.710
+L'asynchrone libère un peu le CPU,
+
+00:05:43.710 --> 00:05:47.440
+mais l'assomme avec N interruptions gérées par la Rit,
+
+00:05:47.440 --> 00:05:50.800
+et le DMA, le grand gagnant, libère totalement le processeur.
+
+00:05:50.800 --> 00:05:52.950
+Une seule petite interruption à la fin,
+
+00:05:52.950 --> 00:05:55.520
+avec le contrôleur matériel qui déplace la donnée tout seul.
+
+00:05:55.520 --> 00:05:59.120
+Petit focus sur un piège monumental du professeur Zeban,
+
+00:05:59.120 --> 00:06:01.560
+la question qui tombe à tous les coups :
+
+00:06:01.560 --> 00:06:03.500
+qui décrémente le RCPT en mode DMA ?
+
+00:06:03.500 --> 00:06:05.560
+Sur le coup, on pourrait très vite penser
+
+00:06:05.560 --> 00:06:06.920
+à la routine ou au CPU.
+
+00:06:06.920 --> 00:06:08.340
+Eh bien, pas du tout.
+
+00:06:08.340 --> 00:06:12.200
+C'est le contrôleur matériel DMA lui-même qui s'en charge.
+
+00:06:12.200 --> 00:06:13.880
+Autre point à bien encadrer dans vos notes :
+
+00:06:13.880 --> 00:06:18.200
+le SVC asynchrone finit toujours par un LPSW vers le scheduler.
+
+00:06:18.200 --> 00:06:18.740
+Pourquoi ?
+
+00:06:18.740 --> 00:06:21.450
+Parce que le processus vient d'être bloqué.
+
+00:06:21.450 --> 00:06:23.250
+Donc, on ne peut surtout pas restaurer son contexte.
+
+00:06:23.250 --> 00:06:25.540
+Il faut absolument passer la main à un autre.
+
+00:06:25.540 --> 00:06:26.990
+Et enfin, l'attente active,
+
+00:06:26.990 --> 00:06:29.890
+c'est toujours la fameuse boucle : si RE = 0.
+
+00:06:29.890 --> 00:06:31.960
+Et on va se laisser là-dessus.
+
+00:06:31.960 --> 00:06:35.760
+Si on a d'un côté le CPU et de l'autre le DMA,
+
+00:06:35.760 --> 00:06:37.190
+et que ces deux-là veulent lire et écrire
+
+00:06:37.190 --> 00:06:39.000
+dans la mémoire principale en même temps,
+
+00:06:39.000 --> 00:06:41.150
+c'est le conflit assuré sur le bus.
+
+00:06:41.150 --> 00:06:43.460
+Comment le système fait-il pour arbitrer tout ça
+
+00:06:43.460 --> 00:06:45.090
+à la microseconde près ?
+
+00:06:45.090 --> 00:06:46.430
+C'est le point de départ idéal
+
+00:06:46.430 --> 00:06:47.920
+pour notre prochaine session d'architecture.
+
+00:06:47.920 --> 00:06:50.700
+Sur ce, excellente révision d'ici là à tous.
+
+00:06:50.700 --> 00:06:51.360
+On se retrouve très vite.

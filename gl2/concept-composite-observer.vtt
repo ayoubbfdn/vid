@@ -1,0 +1,598 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.200
+Allez, on s'y met.
+
+00:00:02.200 --> 00:00:04.230
+Bienvenue dans cette session de révision ultra ciblée
+
+00:00:04.230 --> 00:00:07.160
+pour notre fameux examen de GL2 en L3-IL.
+
+00:00:07.160 --> 00:00:09.510
+L'objectif d'aujourd'hui, il est simple et direct.
+
+00:00:09.510 --> 00:00:12.320
+On va décortiquer uniquement,
+
+00:00:12.320 --> 00:00:13.720
+et j'insiste, absolument uniquement,
+
+00:00:13.720 --> 00:00:16.640
+les exigences exactes du cours du professeur Aberbourg.
+
+00:00:16.640 --> 00:00:18.440
+Pas de fioriture, pas de place au hasard,
+
+00:00:18.440 --> 00:00:19.240
+on va droit au but.
+
+00:00:19.240 --> 00:00:20.910
+Voici notre plan d'attaque.
+
+00:00:20.910 --> 00:00:23.460
+On commence par les attentes spécifiques de l'examen
+
+00:00:23.460 --> 00:00:24.570
+sur les patrons du GoF.
+
+00:00:24.570 --> 00:00:26.990
+On fera ensuite un gros plan sur le patron Composite,
+
+00:00:26.990 --> 00:00:29.240
+puis on passera à l'Observateur.
+
+00:00:29.240 --> 00:00:30.480
+On verra aussi les astuces clés
+
+00:00:30.480 --> 00:00:31.820
+pour les reconnaître dans un énoncé.
+
+00:00:31.820 --> 00:00:33.770
+Et enfin, on bouclera le tout
+
+00:00:33.770 --> 00:00:36.440
+avec un bon résumé stratégique.
+
+00:00:36.440 --> 00:00:38.550
+Première étape donc : les patrons du GoF à l'examen.
+
+00:00:38.550 --> 00:00:40.860
+Connaître les véritables attentes du cours,
+
+00:00:40.860 --> 00:00:43.340
+c'est littéralement la base pour ne pas se planter.
+
+00:00:43.340 --> 00:00:44.910
+Alors, voici la règle d'or
+
+00:00:44.910 --> 00:00:47.680
+extraite directement des supports officiels.
+
+00:00:47.680 --> 00:00:48.950
+Elle est super claire, écoutez bien :
+
+00:00:48.950 --> 00:00:51.100
+Identifier le patron à partir d'un texte,
+
+00:00:51.100 --> 00:00:53.740
+modéliser son diagramme de classes
+
+00:00:53.740 --> 00:00:55.300
+et écrire son code Java.
+
+00:00:55.300 --> 00:00:56.670
+C'est notre trio gagnant.
+
+00:00:56.670 --> 00:00:58.980
+Ce sont vraiment les trois compétences
+
+00:00:58.980 --> 00:01:00.600
+absolument non négociables pour rafler les points.
+
+00:01:00.600 --> 00:01:02.660
+Rien de plus, rien de moins.
+
+00:01:02.660 --> 00:01:04.910
+Mais attention : avant même de coder,
+
+00:01:04.910 --> 00:01:07.240
+il faut piger ce qu'on manipule.
+
+00:01:07.240 --> 00:01:09.230
+On a affaire à deux grandes familles ici.
+
+00:01:09.230 --> 00:01:11.890
+D'un côté, on a le patron Composite
+
+00:01:11.890 --> 00:01:13.280
+qui gère l'assemblage structurel,
+
+00:01:13.280 --> 00:01:15.400
+donc vraiment l'architecture physique de nos objets.
+
+00:01:15.400 --> 00:01:17.800
+De l'autre, on a l'Observateur,
+
+00:01:17.800 --> 00:01:19.640
+et lui, son truc, c'est le comportement,
+
+00:01:19.640 --> 00:01:22.640
+c'est-à-dire la manière dont tout ce petit monde communique.
+
+00:01:22.640 --> 00:01:25.880
+C'est super important de bien faire cette distinction d'emblée.
+
+00:01:25.880 --> 00:01:28.600
+Ce qui nous amène tout naturellement à notre deuxième point :
+
+00:01:28.600 --> 00:01:30.320
+le patron Composite,
+
+00:01:30.320 --> 00:01:33.920
+ou l'art de traiter uniformément les parties et le tout.
+
+00:01:33.920 --> 00:01:34.960
+Pour faire simple,
+
+00:01:34.960 --> 00:01:37.000
+c'est un patron qui résout le casse-tête
+
+00:01:37.000 --> 00:01:38.800
+de l'arbre partie-tout.
+
+00:01:38.800 --> 00:01:40.060
+L'idée de génie,
+
+00:01:40.060 --> 00:01:41.720
+c'est de traiter un élément isolé
+
+00:01:41.720 --> 00:01:42.990
+ou un groupe d'éléments
+
+00:01:42.990 --> 00:01:44.960
+de la façon la plus identique possible.
+
+00:01:44.960 --> 00:01:46.480
+Dans notre contexte d'examen
+
+00:01:46.480 --> 00:01:47.700
+et en se basant sur le TD,
+
+00:01:47.700 --> 00:01:50.520
+l'application stricte, c'est la restauration.
+
+00:01:50.520 --> 00:01:52.720
+Imaginez qu'on veuille calculer un prix total.
+
+00:01:52.720 --> 00:01:54.090
+On veut que le code soit le même,
+
+00:01:54.090 --> 00:01:56.200
+qu'on ait affaire à un simple plat individuel
+
+00:01:56.200 --> 00:01:57.030
+ou à un menu complet
+
+00:01:57.030 --> 00:01:58.920
+qui contient lui-même des sous-menus.
+
+00:01:58.920 --> 00:02:01.040
+Bref, aucune différence de traitement.
+
+00:02:01.040 --> 00:02:02.880
+Si on traduit ça en logique UML,
+
+00:02:02.880 --> 00:02:04.480
+ça se construit pas à pas.
+
+00:02:04.480 --> 00:02:07.040
+Tout en haut, on a le composant abstrait
+
+00:02:07.040 --> 00:02:09.320
+qui représente un élément global de la carte.
+
+00:02:09.320 --> 00:02:10.110
+À partir de là,
+
+00:02:10.110 --> 00:02:12.160
+notre arbre se sépare en deux branches.
+
+00:02:12.160 --> 00:02:14.600
+D'un côté, la feuille, qui est le plat simple.
+
+00:02:14.600 --> 00:02:17.240
+De l'autre, le groupe, le fameux menu complet,
+
+00:02:17.240 --> 00:02:18.650
+qui a la particularité d'agréger
+
+00:02:18.650 --> 00:02:20.600
+toute une liste de ces mêmes composants.
+
+00:02:20.600 --> 00:02:22.360
+C'est un peu comme des boîtes géantes
+
+00:02:22.360 --> 00:02:23.920
+qui contiennent d'autres boîtes,
+
+00:02:23.920 --> 00:02:25.680
+et c'est là que la magie opère en Java.
+
+00:02:25.680 --> 00:02:26.960
+L'éclat absolu de ce patron
+
+00:02:26.960 --> 00:02:28.720
+se cache dans la classe Groupe.
+
+00:02:28.720 --> 00:02:30.130
+Tout se joue dans la petite boucle
+
+00:02:30.130 --> 00:02:31.280
+qui va additionner le résultat
+
+00:02:31.280 --> 00:02:33.480
+de la méthode de coût de chaque enfant
+
+00:02:33.480 --> 00:02:35.440
+de façon purement récursive.
+
+00:02:35.440 --> 00:02:36.400
+Le truc dingue,
+
+00:02:36.400 --> 00:02:38.240
+c'est que le code se fiche complètement
+
+00:02:38.240 --> 00:02:40.080
+de savoir si l'enfant est une simple feuille,
+
+00:02:40.080 --> 00:02:40.880
+donc un plat,
+
+00:02:40.880 --> 00:02:43.610
+ou un autre groupe, c'est-à-dire un sous-menu.
+
+00:02:43.610 --> 00:02:45.760
+Ça délègue et ça calcule.
+
+00:02:45.760 --> 00:02:47.320
+Petite alerte rouge ici,
+
+00:02:47.320 --> 00:02:48.630
+car la fiche de synthèse du cours
+
+00:02:48.630 --> 00:02:50.720
+insiste lourdement sur deux variantes.
+
+00:02:50.720 --> 00:02:53.680
+D'un côté, on a la sécurité, favorisée dans le cours,
+
+00:02:53.680 --> 00:02:55.090
+qui empêche d'ajouter un élément
+
+00:02:55.090 --> 00:02:56.600
+à une simple feuille par erreur.
+
+00:02:56.600 --> 00:02:59.600
+De l'autre, on a la transparence, le standard du GoF,
+
+00:02:59.600 --> 00:03:01.760
+qui traite vraiment tout le monde à la même enseigne,
+
+00:03:01.760 --> 00:03:04.080
+quitte à ce qu'une feuille doive rejeter des ajouts,
+
+00:03:04.080 --> 00:03:05.290
+ce qui crée une tension évidente
+
+00:03:05.290 --> 00:03:08.200
+avec le fameux principe de substitution de Liskov.
+
+00:03:08.200 --> 00:03:10.610
+Ce compromis précis entre sécurité et transparence,
+
+00:03:10.610 --> 00:03:11.590
+c'est le candidat idéal
+
+00:03:11.590 --> 00:03:13.130
+pour une question de réflexion corsée
+
+00:03:13.130 --> 00:03:14.870
+le jour de l'examen.
+
+00:03:14.870 --> 00:03:17.240
+Passons maintenant à la troisième partie de notre session :
+
+00:03:17.240 --> 00:03:19.510
+le patron Observateur.
+
+00:03:19.510 --> 00:03:21.590
+Là, on plonge au cœur du comportement
+
+00:03:21.590 --> 00:03:23.760
+avec des notifications automatiques
+
+00:03:23.760 --> 00:03:25.920
+et un très faible couplage.
+
+00:03:25.920 --> 00:03:28.080
+L'Observateur, c'est littéralement la solution par excellence
+
+00:03:28.080 --> 00:03:29.640
+pour les scénarios de mise à jour
+
+00:03:29.640 --> 00:03:30.960
+qu'on a vus en TD.
+
+00:03:30.960 --> 00:03:33.790
+Le but, c'est d'informer plusieurs objets automatiquement
+
+00:03:33.790 --> 00:03:35.800
+à la seconde où un sujet change d'état,
+
+00:03:35.800 --> 00:03:37.720
+sans aucune dépendance forte.
+
+00:03:37.720 --> 00:03:38.990
+Prenez l'exemple du cours :
+
+00:03:38.990 --> 00:03:40.790
+mettre à jour l'affichage d'une caisse
+
+00:03:40.790 --> 00:03:42.550
+ou lancer une alerte de réapprovisionnement
+
+00:03:42.550 --> 00:03:44.020
+dès que le stock bouge.
+
+00:03:44.020 --> 00:03:46.760
+Tout ça sans jamais coder les observateurs en dur
+
+00:03:46.760 --> 00:03:48.690
+dans la logique du stock.
+
+00:03:48.690 --> 00:03:52.130
+Mécaniquement parlant, si on respecte le cours à la lettre,
+
+00:03:52.130 --> 00:03:54.490
+on a notre sujet, disons notre stock,
+
+00:03:54.490 --> 00:03:56.600
+qui maintient gentiment sa petite liste d'observateurs
+
+00:03:56.600 --> 00:03:59.650
+via des méthodes pour attacher ou détacher.
+
+00:03:59.650 --> 00:04:01.350
+Et paf, un changement survient !
+
+00:04:01.350 --> 00:04:04.140
+Le stock appelle alors sa méthode notifier,
+
+00:04:04.140 --> 00:04:05.440
+parcourt sa liste
+
+00:04:05.440 --> 00:04:07.180
+et va déclencher l'action actualiser
+
+00:04:07.180 --> 00:04:09.470
+chez la caisse ou l'alerte.
+
+00:04:09.470 --> 00:04:12.040
+Ces quelques lignes de Java sont absolument fondamentales.
+
+00:04:12.040 --> 00:04:13.040
+On y voit très clairement
+
+00:04:13.040 --> 00:04:14.660
+comment la méthode notifier
+
+00:04:14.660 --> 00:04:15.740
+boucle de manière aveugle
+
+00:04:15.740 --> 00:04:17.340
+sur la liste des dépendances,
+
+00:04:17.340 --> 00:04:19.630
+et en face, chaque observateur va faire sa propre sauce
+
+00:04:19.630 --> 00:04:22.840
+pour s'actualiser de façon totalement indépendante,
+
+00:04:22.840 --> 00:04:24.300
+simplement pour réagir à l'état du stock.
+
+00:04:24.300 --> 00:04:26.560
+C'est l'essence même du faible couplage.
+
+00:04:26.560 --> 00:04:28.240
+Une distinction critique
+
+00:04:28.240 --> 00:04:30.520
+tirée tout droit de la fiche de synthèse
+
+00:04:30.520 --> 00:04:31.980
+s'impose ici.
+
+00:04:31.980 --> 00:04:34.920
+Le professeur oppose deux modes : le pull et le push.
+
+00:04:34.920 --> 00:04:38.560
+En mode pull, l'observateur vient piocher l'information lui-même.
+
+00:04:38.560 --> 00:04:39.360
+En mode push, c'est l'inverse.
+
+00:04:39.360 --> 00:04:41.370
+On lui balance la donnée directement en paramètre
+
+00:04:41.370 --> 00:04:42.680
+de sa méthode de mise à jour,
+
+00:04:42.680 --> 00:04:43.720
+ce qui fait qu'il n'a même plus besoin
+
+00:04:43.720 --> 00:04:45.520
+de garder une référence vers le sujet.
+
+00:04:45.520 --> 00:04:47.880
+Ça change totalement l'architecture.
+
+00:04:47.880 --> 00:04:50.680
+On arrive à l'avant-dernière étape, la section 4 :
+
+00:04:50.680 --> 00:04:52.140
+savoir reconnaître les patrons
+
+00:04:52.140 --> 00:04:54.400
+et décrypter l'énoncé de l'examen.
+
+00:04:54.400 --> 00:04:56.350
+Parce qu'identifier le patron caché dans le texte,
+
+00:04:56.350 --> 00:04:58.280
+c'est vraiment la moitié du boulot.
+
+00:04:58.280 --> 00:05:00.120
+Le cours propose une matrice de mots-clés
+
+00:05:00.120 --> 00:05:02.320
+et, très franchement, il faut la mémoriser par cœur.
+
+00:05:02.320 --> 00:05:04.160
+C'est une tactique redoutable.
+
+00:05:04.160 --> 00:05:07.480
+Si vous lisez des expressions comme « contient des sous-machins »,
+
+00:05:07.480 --> 00:05:09.680
+« hiérarchie » ou « total d'un groupe »,
+
+00:05:09.680 --> 00:05:12.500
+bim, ça doit faire tilt : Composite !
+
+00:05:12.500 --> 00:05:15.000
+À l'inverse, si vous voyez « s'abonner »,
+
+00:05:15.000 --> 00:05:17.380
+« être informé » ou « mettre à jour automatiquement »,
+
+00:05:17.380 --> 00:05:18.700
+là, c'est un feu vert géant
+
+00:05:18.700 --> 00:05:20.320
+pour le patron Observateur.
+
+00:05:20.320 --> 00:05:22.930
+Ces mots sont vos meilleurs alliés.
+
+00:05:22.930 --> 00:05:25.340
+Enfin, section 5 : le résumé de l'examen.
+
+00:05:25.340 --> 00:05:27.620
+On va voir comment lier intelligemment ces patrons
+
+00:05:27.620 --> 00:05:29.240
+aux principes de conception
+
+00:05:29.240 --> 00:05:30.960
+pour maximiser les points.
+
+00:05:30.960 --> 00:05:34.230
+Ces correspondances entre patrons et principes de conception
+
+00:05:34.230 --> 00:05:35.800
+sont une véritable mine d'or.
+
+00:05:35.800 --> 00:05:36.800
+C'est la réponse parfaite
+
+00:05:36.800 --> 00:05:39.470
+à l'une des questions les plus classiques de l'épreuve :
+
+00:05:39.470 --> 00:05:41.810
+justifier l'usage des patrons.
+
+00:05:41.810 --> 00:05:43.360
+Le Composite, c'est l'incarnation
+
+00:05:43.360 --> 00:05:45.950
+du principe Ouvert/Fermé et du polymorphisme.
+
+00:05:45.950 --> 00:05:47.630
+L'Observateur, lui, illustre avec brio
+
+00:05:47.630 --> 00:05:49.820
+l'inversion des dépendances
+
+00:05:49.820 --> 00:05:52.140
+et ce sacré faible couplage de GRASP.
+
+00:05:52.140 --> 00:05:54.630
+Maîtriser ça, c'est s'assurer une note en béton.
+
+00:05:54.630 --> 00:05:56.120
+Avant de foncer réviser,
+
+00:05:56.120 --> 00:05:58.160
+gardons en tête ces conseils d'ingénieur pragmatique.
+
+00:05:58.160 --> 00:06:00.560
+On part toujours, toujours du problème,
+
+00:06:00.560 --> 00:06:02.380
+jamais de la solution.
+
+00:06:02.380 --> 00:06:03.710
+Les patrons rajoutent des classes,
+
+00:06:03.710 --> 00:06:05.680
+donc on ne les sort que si le besoin est réel.
+
+00:06:05.680 --> 00:06:07.500
+Et surtout, sur la copie,
+
+00:06:07.500 --> 00:06:11.120
+utilisez scrupuleusement le vocabulaire officiel du cours :
+
+00:06:11.120 --> 00:06:14.600
+Sujet, Observateur, Composant, Feuille, Groupe.
+
+00:06:14.600 --> 00:06:17.480
+Pas d'improvisation, on colle aux définitions du prof.
+
+00:06:17.480 --> 00:06:19.630
+Avec cet arsenal théorique et pratique bien en main,
+
+00:06:19.630 --> 00:06:21.020
+refaire les exercices du TD
+
+00:06:21.020 --> 00:06:22.760
+ou se frotter aux futurs énoncés
+
+00:06:22.760 --> 00:06:24.880
+devient d'une logique implacable.
+
+00:06:24.880 --> 00:06:27.240
+Il ne reste qu'une question à se poser face au sujet :
+
+00:06:27.240 --> 00:06:29.370
+saurez-vous voir au premier coup d'œil
+
+00:06:29.370 --> 00:06:30.860
+si le véritable défi réside
+
+00:06:30.860 --> 00:06:32.760
+dans la structure même des objets
+
+00:06:32.760 --> 00:06:32.760
+en appelant le Composite,
+
+00:06:32.760 --> 00:06:35.160
+ou s'il s'agit d'orchestrer des réactions en chaîne
+
+00:06:35.160 --> 00:06:36.200
+avec l'Observateur ?
+
+00:06:36.200 --> 00:06:37.360
+Bonnes révisions !

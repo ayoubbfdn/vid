@@ -1,0 +1,544 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:02.230
+Allez, c'est parti pour un décryptage intensif.
+
+00:00:02.230 --> 00:00:04.880
+On s'attaque aujourd'hui à un énorme morceau,
+
+00:00:04.880 --> 00:00:07.080
+l'exercice d'ordonnancement du CPU.
+
+00:00:07.080 --> 00:00:09.090
+C'est le fameux exercice à 12 points,
+
+00:00:09.090 --> 00:00:10.500
+le passage absolument obligé
+
+00:00:10.500 --> 00:00:14.120
+pour valider l'examen de SYS02 en L3 ISIL.
+
+00:00:14.120 --> 00:00:15.920
+On ne va pas juste survoler la théorie,
+
+00:00:15.920 --> 00:00:18.680
+on va vraiment décortiquer la méthode pas à pas
+
+00:00:18.680 --> 00:00:21.260
+en collant scrupuleusement au cours du prof.
+
+00:00:21.260 --> 00:00:21.840
+L'objectif ?
+
+00:00:21.840 --> 00:00:23.650
+Transformer ce concept de files multiniveaux
+
+00:00:23.650 --> 00:00:24.910
+en un vrai jeu d'enfant
+
+00:00:24.910 --> 00:00:26.850
+et s'assurer de rafler tous les points.
+
+00:00:26.850 --> 00:00:29.330
+Face à un examen avec un tel enjeu,
+
+00:00:29.330 --> 00:00:31.750
+c'est simple, il n'y a pas de place pour l'improvisation.
+
+00:00:31.750 --> 00:00:34.420
+Cet exercice demande de tracer un diagramme de Gantt complet
+
+00:00:34.420 --> 00:00:36.490
+et de calculer des temps de rotation.
+
+00:00:36.490 --> 00:00:38.720
+Ça représente plus de la moitié de la note finale.
+
+00:00:38.720 --> 00:00:40.100
+Une petite erreur d'inattention,
+
+00:00:40.100 --> 00:00:42.850
+une règle de priorité zappée et c'est la catastrophe.
+
+00:00:42.850 --> 00:00:46.370
+Donc l'idée, c'est que chaque détail devienne un automatisme total.
+
+00:00:46.370 --> 00:00:47.880
+On plonge direct dans le vif du sujet
+
+00:00:47.880 --> 00:00:49.620
+pour poser des bases en béton.
+
+00:00:49.620 --> 00:00:50.740
+Les fondations.
+
+00:00:50.740 --> 00:00:54.020
+On va commencer par bien maîtriser les paramètres du cours.
+
+00:00:54.020 --> 00:00:55.850
+Avant même de poser le stylo sur le brouillon,
+
+00:00:55.850 --> 00:00:57.940
+il faut comprendre le terrain de jeu.
+
+00:00:57.940 --> 00:01:00.130
+Le système d'exploitation ne fait pas n'importe quoi.
+
+00:01:00.130 --> 00:01:02.230
+Selon le cours, toute politique multiniveau
+
+00:01:02.230 --> 00:01:04.400
+est définie par quatre paramètres absolus
+
+00:01:04.400 --> 00:01:07.090
+qu'il faut repérer direct dans l'énoncé.
+
+00:01:07.090 --> 00:01:09.040
+D'abord le nombre de files,
+
+00:01:09.040 --> 00:01:11.490
+ensuite l'algorithme spécifique à chaque file
+
+00:01:11.490 --> 00:01:15.500
+comme le fameux Round Robin ou le First-Come, First-Served.
+
+00:01:15.500 --> 00:01:16.670
+Troisièmement la file d'arrivée,
+
+00:01:16.670 --> 00:01:19.260
+donc là où chaque nouveau processus atterrit.
+
+00:01:19.260 --> 00:01:20.940
+Et enfin la règle de transition
+
+00:01:20.940 --> 00:01:22.620
+qui explique comment un processus monte
+
+00:01:22.620 --> 00:01:24.220
+ou descend d'une file à l'autre.
+
+00:01:24.220 --> 00:01:26.900
+Sans ces quatre infos, impossible de démarrer.
+
+00:01:26.900 --> 00:01:30.060
+Il faut aussi bien faire la différence entre deux grandes architectures.
+
+00:01:30.060 --> 00:01:32.210
+D'un côté, on a les files indépendantes.
+
+00:01:32.210 --> 00:01:33.420
+Ça, c'est super rigide.
+
+00:01:33.420 --> 00:01:37.080
+Un processus né avec une étiquette genre batch ou interactif
+
+00:01:37.080 --> 00:01:39.280
+et il reste bloqué dans sa file jusqu'à la fin.
+
+00:01:39.280 --> 00:01:41.710
+De l'autre côté, on a les files dépendantes.
+
+00:01:41.710 --> 00:01:43.090
+Là, c'est beaucoup plus dynamique.
+
+00:01:43.090 --> 00:01:45.940
+Tout le monde entre par la même porte, la toute première file.
+
+00:01:45.940 --> 00:01:46.840
+Puis pendant l'exécution,
+
+00:01:46.840 --> 00:01:49.340
+les processus peuvent migrer d'une file à l'autre.
+
+00:01:49.340 --> 00:01:52.160
+C'est l'astuce du système pour ajuster les priorités en temps réel
+
+00:01:52.160 --> 00:01:55.740
+et éviter qu'un très gros processus ne monopolise le processeur.
+
+00:01:55.740 --> 00:01:57.660
+On passe à la section 2,
+
+00:01:57.660 --> 00:02:01.900
+l'algorithme mental avec la méthode de résolution infaillible.
+
+00:02:01.900 --> 00:02:03.820
+Pour affronter l'examen sans trembler,
+
+00:02:03.820 --> 00:02:07.470
+le cours donne une routine ultra stricte en cinq étapes.
+
+00:02:07.470 --> 00:02:09.970
+Étape 1 : on liste les rafales,
+
+00:02:09.970 --> 00:02:13.890
+c'est-à-dire les temps d'exécution et les temps d'entrées-sorties.
+
+00:02:13.890 --> 00:02:16.240
+Étape 2, la règle d'or :
+
+00:02:16.240 --> 00:02:17.720
+on n'anticipe jamais.
+
+00:02:17.720 --> 00:02:21.290
+On avance vraiment instant par instant à chaque événement.
+
+00:02:21.290 --> 00:02:25.080
+Étape 3 : on applique les règles du prof dans l'ordre.
+
+00:02:25.080 --> 00:02:28.810
+Étape 4 : on trace le diagramme de Gantt sur deux lignes,
+
+00:02:28.810 --> 00:02:31.740
+CPU et entrées-sorties.
+
+00:02:31.740 --> 00:02:33.430
+Et étape 5 : on valide tout ça
+
+00:02:33.430 --> 00:02:36.370
+avec les calculs de performance et le pseudo-code.
+
+00:02:36.370 --> 00:02:39.850
+Brûler une seule de ces étapes, c'est foncer droit dans le mur.
+
+00:02:39.850 --> 00:02:41.540
+Ce qui nous amène à la section 3,
+
+00:02:41.540 --> 00:02:43.370
+le traçage pas à pas,
+
+00:02:43.370 --> 00:02:45.350
+c'est vraiment le cœur de l'exercice.
+
+00:02:45.350 --> 00:02:47.470
+On va prendre l'exemple exact tiré du cours
+
+00:02:47.470 --> 00:02:49.800
+sur les files dépendantes.
+
+00:02:49.800 --> 00:02:51.240
+On a trois files.
+
+00:02:51.240 --> 00:02:54.120
+La file 0 (F0) qui tourne en Round Robin
+
+00:02:54.120 --> 00:02:57.100
+avec un petit quantum de 8 millisecondes.
+
+00:02:57.100 --> 00:02:59.420
+La file 1 (F1) toujours en Round Robin
+
+00:02:59.420 --> 00:03:02.990
+mais avec un quantum plus large de 16 millisecondes
+
+00:03:02.990 --> 00:03:06.570
+et la file 2 (F2) qui ramasse le reste en First-Come, First-Served,
+
+00:03:06.570 --> 00:03:07.940
+donc sans limite de temps.
+
+00:03:07.940 --> 00:03:11.420
+Le truc à retenir à tout prix, c'est la priorité stricte.
+
+00:03:11.420 --> 00:03:14.610
+L'ordonnanceur ne jettera jamais un œil à F1
+
+00:03:14.610 --> 00:03:17.160
+si un seul processus attend dans F0,
+
+00:03:17.160 --> 00:03:20.970
+et F2 ne s'active que si F0 et F1 sont complètement désertes.
+
+00:03:20.970 --> 00:03:21.870
+C'est la règle absolue
+
+00:03:21.870 --> 00:03:23.360
+et c'est là que le traçage commence.
+
+00:03:23.360 --> 00:03:24.030
+Pour ce module,
+
+00:03:24.030 --> 00:03:25.520
+un bon diagramme de Gantt,
+
+00:03:25.520 --> 00:03:26.940
+ce n'est pas juste un trait.
+
+00:03:26.940 --> 00:03:28.820
+Il faut gérer deux lignes en parallèle.
+
+00:03:28.820 --> 00:03:31.700
+Une ligne pour le CPU qui montre qui bosse en ce moment
+
+00:03:31.700 --> 00:03:35.230
+et une ligne pour les entrées-sorties.
+
+00:03:35.230 --> 00:03:37.580
+Par exemple, à T = 0, un processus arrive.
+
+00:03:37.580 --> 00:03:38.490
+Ensuite, à T = 8, on a une fin de quantum.
+
+00:03:38.490 --> 00:03:40.600
+Il faut tout le temps surveiller les deux lignes
+
+00:03:40.600 --> 00:03:44.850
+parce qu'une fin d'entrée-sortie peut réveiller un processus très prioritaire
+
+00:03:44.850 --> 00:03:46.670
+qui va venir piquer la place sur le CPU.
+
+00:03:46.670 --> 00:03:49.180
+L'astuce imparable pour ne jamais se perdre,
+
+00:03:49.180 --> 00:03:51.040
+c'est de littéralement figer le temps.
+
+00:03:51.040 --> 00:03:53.600
+À chaque nouvel événement sur le diagramme,
+
+00:03:53.600 --> 00:03:55.780
+on prend une sorte de photo mentale du système.
+
+00:03:55.780 --> 00:04:00.010
+On met à jour la file des prêts, la fameuse FP,
+
+00:04:00.010 --> 00:04:01.400
+et la file des bloqués, la FPB.
+
+00:04:01.400 --> 00:04:04.480
+Si un processus demande une entrée-sortie, hop,
+
+00:04:04.480 --> 00:04:07.040
+on le sort de FP et on le bascule dans FPB.
+
+00:04:07.040 --> 00:04:09.120
+C'est lui qui libère le processeur volontairement.
+
+00:04:09.120 --> 00:04:11.320
+Et quand son entrée-sortie est terminée,
+
+00:04:11.320 --> 00:04:12.440
+il quitte la file des bloqués
+
+00:04:12.440 --> 00:04:14.150
+pour retourner dans la file des prêts,
+
+00:04:14.150 --> 00:04:18.710
+prêt à se battre pour récupérer le processeur selon sa priorité.
+
+00:04:18.710 --> 00:04:19.780
+Attention, alerte rouge.
+
+00:04:19.780 --> 00:04:23.720
+Ça, c'est le grand classique, le piège qui détruit des notes.
+
+00:04:23.720 --> 00:04:26.180
+La règle d'égalité du Round Robin.
+
+00:04:26.180 --> 00:04:28.400
+Imaginez, on est à l'instant exact T,
+
+00:04:28.400 --> 00:04:31.370
+le quantum du processus sur le CPU s'épuise
+
+00:04:31.370 --> 00:04:33.520
+et pile à la même milliseconde,
+
+00:04:33.520 --> 00:04:35.450
+un tout nouveau processus débarque
+
+00:04:35.450 --> 00:04:38.120
+qui passe devant l'autre dans la file.
+
+00:04:38.120 --> 00:04:39.730
+Le cours est intraitable là-dessus.
+
+00:04:39.730 --> 00:04:42.280
+Le nouveau venu passe toujours en premier.
+
+00:04:42.280 --> 00:04:45.260
+Celui qui vient de se faire préempter pour fin de quantum
+
+00:04:45.260 --> 00:04:46.350
+se place derrière lui.
+
+00:04:46.350 --> 00:04:48.830
+Si on inverse ça, tout le reste du tableau est faux.
+
+00:04:48.830 --> 00:04:51.660
+Voyons. À quoi ressemble cette fameuse cascade ?
+
+00:04:51.660 --> 00:04:52.650
+Tout le monde commence en F0.
+
+00:04:52.650 --> 00:04:56.520
+Si un processus ne termine pas son boulot en 8 millisecondes,
+
+00:04:56.520 --> 00:04:59.430
+il est éjecté et tombe dans F1.
+
+00:04:59.430 --> 00:05:01.330
+Ensuite, si à l'instant T = 16,
+
+00:05:01.330 --> 00:05:02.040
+on constate que F0 est vide,
+
+00:05:02.040 --> 00:05:06.210
+l'ordonnanceur va enfin lancer le processus qui poirote en F1.
+
+00:05:06.210 --> 00:05:09.270
+S'il crame ses 16 millisecondes sans avoir fini,
+
+00:05:09.270 --> 00:05:13.840
+il dégringole dans la dernière file, la F2, en First-Come, First-Served.
+
+00:05:13.840 --> 00:05:16.460
+Concrètement, les longs processus s'entassent tout en bas
+
+00:05:16.460 --> 00:05:17.910
+et le CPU reste super réactif
+
+00:05:17.910 --> 00:05:22.110
+pour les petits processus qui débarquent tout en haut dans la F0.
+
+00:05:22.110 --> 00:05:23.650
+On arrive à la section 4,
+
+00:05:23.650 --> 00:05:26.090
+la validation avec les formules et les calculs clés.
+
+00:05:26.090 --> 00:05:28.360
+Une fois que le beau diagramme de Gantt est bouclé,
+
+00:05:28.360 --> 00:05:32.460
+il faut sécuriser les derniers points avec les calculs de performance.
+
+00:05:32.460 --> 00:05:34.180
+On commence par le TR, le temps de réponse.
+
+00:05:34.180 --> 00:05:35.800
+C'est tout le temps qui s'est écoulé
+
+00:05:35.800 --> 00:05:38.220
+depuis que le processus est arrivé en mémoire
+
+00:05:38.220 --> 00:05:41.090
+jusqu'à sa fin totale en comptant la moindre seconde d'attente.
+
+00:05:41.090 --> 00:05:42.450
+La formule est bête comme chou.
+
+00:05:42.450 --> 00:05:45.100
+On prend la date de fin sur le diagramme
+
+00:05:45.100 --> 00:05:47.540
+et on soustrait la date d'arrivée.
+
+00:05:47.540 --> 00:05:48.740
+Ensuite, il y a le temps perdu
+
+00:05:48.740 --> 00:05:50.300
+à ne rien faire dans les files.
+
+00:05:50.300 --> 00:05:52.440
+Pour le calculer, on prend le temps de réponse,
+
+00:05:52.440 --> 00:05:54.170
+le fameux TR qu'on vient de trouver,
+
+00:05:54.170 --> 00:05:56.640
+et on lui enlève le temps réel passé sur le CPU.
+
+00:05:56.640 --> 00:05:58.990
+Petite subtilité cruciale pour l'examen,
+
+00:05:58.990 --> 00:06:00.500
+si le processus a fait des entrées-sorties,
+
+00:06:00.500 --> 00:06:02.430
+il faut aussi déduire ce temps-là,
+
+00:06:02.430 --> 00:06:04.970
+sauf si l'énoncé dit clairement le contraire.
+
+00:06:04.970 --> 00:06:08.150
+Et pour finir, section 5, l'essentiel à retenir.
+
+00:06:08.150 --> 00:06:11.010
+Les règles d'or juste avant l'épreuve.
+
+00:06:11.010 --> 00:06:14.820
+Petit récapitulatif mental, la checklist à valider.
+
+00:06:14.820 --> 00:06:19.820
+On respecte aveuglément les priorités strictes entre F0, F1 et F2.
+
+00:06:19.820 --> 00:06:21.800
+Attention au piège de l'égalité Round Robin.
+
+00:06:21.800 --> 00:06:24.980
+On rappelle que le nouveau venu grille la priorité.
+
+00:06:24.980 --> 00:06:26.820
+On fige bien le temps à chaque événement
+
+00:06:26.820 --> 00:06:28.190
+pour mettre à jour les files des prêts
+
+00:06:28.190 --> 00:06:30.970
+et des bloqués sans s'emmêler les pinceaux.
+
+00:06:30.970 --> 00:06:32.610
+Une demande d'entrée-sortie,
+
+00:06:32.610 --> 00:06:34.840
+c'est une libération volontaire du CPU.
+
+00:06:34.840 --> 00:06:37.520
+Le processus cède sa place de lui-même.
+
+00:06:37.520 --> 00:06:40.280
+Finalement, ces histoires d'ordonnancement à plusieurs files,
+
+00:06:40.280 --> 00:06:41.480
+ce n'est pas de la magie noire,
+
+00:06:41.480 --> 00:06:43.230
+c'est juste de la grosse logique
+
+00:06:43.230 --> 00:06:45.130
+et des règles en béton armé.
+
+00:06:45.130 --> 00:06:46.780
+En traçant proprement ces deux lignes
+
+00:06:46.780 --> 00:06:48.790
+et en appliquant l'algorithme pas à pas,
+
+00:06:48.790 --> 00:06:51.440
+les 12 points sont largement garantis.
+
+00:06:51.440 --> 00:06:53.950
+Mais pour finir sur une petite réflexion,
+
+00:06:53.950 --> 00:06:55.680
+que se passerait-il si au milieu
+
+00:06:55.680 --> 00:06:57.620
+de cette belle cascade bien huilée
+
+00:06:57.620 --> 00:07:02.270
+on forçait l'introduction de processus en temps réel pur ultra critique ?
+
+00:07:02.270 --> 00:07:04.300
+Est-ce que tout le système s'effondrerait ?
+
+00:07:04.300 --> 00:07:06.720
+Ça, c'est une sacrée question à garder en tête.
+
+00:07:06.720 --> 00:07:07.830
+Allez, bon courage pour l'examen
+
+00:07:07.830 --> 00:07:09.440
+et à très vite pour un nouveau décryptage.

@@ -1,127 +1,559 @@
 WEBVTT
 
-00:00:00.260 --> 00:00:03.080
-Allez, on plonge direct dans la branche fonctionnelle du processus
+00:00:00.240 --> 00:00:02.320
+Allez, on plonge directement dans le vif du sujet.
 
-00:00:03.080 --> 00:00:06.200
-100Y. Objectif, cartonner à l'exercice 1.
+00:00:02.320 --> 00:00:05.340
+Aujourd'hui, on s'attaque à un objectif ultra précis :
 
-00:00:06.200 --> 00:00:07.800
-Le plan d'attaque est simple.
+00:00:05.340 --> 00:00:07.290
+réussir haut la main l'exercice 1
 
-00:00:07.800 --> 00:00:11.710
-Étude préliminaire, catégorie, puis on enchaîne avec les modèles statiques
+00:00:07.290 --> 00:00:08.780
+de l'examen de génie logiciel 2.
 
-00:00:11.710 --> 00:00:14.900
-et dynamiques. En TD, la toute première étape,
+00:00:08.780 --> 00:00:12.420
+Ce décryptage est fait sur mesure pour le niveau L3 ISIL.
 
-00:00:14.900 --> 00:00:19.100
-c'est d'identifier absolument chaque entité qui interagit avec le système.
+00:00:12.420 --> 00:00:14.240
+L'idée, c'est de suivre à la lettre
 
-00:00:19.100 --> 00:00:21.710
-Attention au piège classique, les systèmes externes,
+00:00:14.240 --> 00:00:16.880
+la méthodologie du professeur Rima Aberbourg.
 
-00:00:21.710 --> 00:00:23.200
-comme progrès ou les paiements,
+00:00:16.880 --> 00:00:19.880
+Pas de blabla, on va se concentrer uniquement sur les concepts,
 
-00:00:23.200 --> 00:00:25.840
-comptent exactement comme des acteurs humains.
+00:00:19.880 --> 00:00:21.250
+les règles et la précision
 
-00:00:25.840 --> 00:00:28.850
-Le système tronocentre, autour, on place les acteurs avec leur
+00:00:21.250 --> 00:00:23.000
+qu'on attend de voir sur la copie.
 
-00:00:28.850 --> 00:00:32.200
-multiplicité précise, genre 0 ou 1.
+00:00:23.000 --> 00:00:25.280
+D'abord, l'approche globale de l'exercice,
 
-00:00:32.200 --> 00:00:34.600
-Ensuite, on regroupe les classes candidates.
+00:00:25.280 --> 00:00:29.630
+puis l'étude préliminaire, les catégories, le modèle statique,
 
-00:00:34.600 --> 00:00:38.600
-Le but, former trois ou quatre pactages métiers bien spécifiques.
+00:00:29.630 --> 00:00:33.680
+le modèle dynamique et enfin l'essentiel à retenir pour l'examen.
 
-00:00:38.600 --> 00:00:40.710
-C'est quoi la règle d'or d'une catégorie ?
+00:00:33.680 --> 00:00:36.160
+Première partie donc : l'approche de l'exercice 1
 
-00:00:40.710 --> 00:00:44.500
-Une forte cohésion interne et presque aucun lien externe.
+00:00:36.160 --> 00:00:38.680
+pour démystifier la méthodologie globale.
 
-00:00:44.500 --> 00:00:48.240
-Logique ? Il faut absolument utiliser la notation from catégorie
+00:00:38.680 --> 00:00:40.400
+Ce qu'il faut absolument garder en tête ici,
 
-00:00:48.240 --> 00:00:52.140
-pour les classes empruntées. Faut zéro cycle de dépendance.
+00:00:40.400 --> 00:00:43.160
+c'est qu'il n'y a aucune place pour l'improvisation.
 
-00:00:52.140 --> 00:00:55.600
-Bon, voyons les transformations exactes pour affiner ce modèle statique
+00:00:43.160 --> 00:00:46.840
+La démarche de la méthode 2TUP, elle est stricte et séquentielle.
 
-00:00:55.600 --> 00:00:58.100
-et rafler un maximum de points à l'examen.
+00:00:46.840 --> 00:00:49.010
+En fait, chaque étape repose directement
 
-00:00:58.100 --> 00:01:00.000
-On vire les associations redondantes,
+00:00:49.010 --> 00:00:50.520
+sur ce qui a été validé juste avant.
 
-00:01:00.000 --> 00:01:01.920
-on crée les classes d'associations,
+00:00:50.520 --> 00:00:51.800
+C'est comme un château de cartes.
 
-00:01:01.920 --> 00:01:04.400
-et on n'oublie surtout pas les attributs dérivés.
+00:00:51.800 --> 00:00:53.940
+Impossible de modéliser l'état d'un objet
 
-00:01:04.400 --> 00:01:07.430
-C'est super important de voir comment les qualificatifs imposent les
+00:00:53.940 --> 00:00:55.400
+si le modèle statique est bancal,
 
-00:01:07.430 --> 00:01:11.100
-multiplicités, tout en gérant contraintes et généralisations.
+00:00:55.400 --> 00:00:58.160
+et logiquement impossible d'avoir un bon modèle statique
 
-00:01:11.100 --> 00:01:12.800
-Le grand classique de l'examen,
+00:00:58.160 --> 00:01:01.080
+si on a complètement bâclé l'étude préliminaire au départ.
 
-00:01:12.800 --> 00:01:14.820
-la contrainte add only. En gros,
+00:01:01.080 --> 00:01:03.560
+C'est vraiment un travail de construction logique.
 
-00:01:14.820 --> 00:01:17.320
-on ajoute, mais on modifie jamais.
+00:01:03.560 --> 00:01:05.280
+Ce qui nous amène à la deuxième partie :
 
-00:01:17.320 --> 00:01:19.690
-Maintenant, on passe au comportement du système,
+00:01:05.280 --> 00:01:07.560
+l'étape 1, l'étude préliminaire,
 
-00:01:19.690 --> 00:01:22.400
-avec tous ces cas d'utilisation et cycles de vie.
+00:01:07.560 --> 00:01:09.680
+où l'on valide les branches fonctionnelles.
 
-00:01:22.400 --> 00:01:25.200
-Faut impérativement inclure ces quatre scénarios.
+00:01:09.680 --> 00:01:11.020
+Alors, bien avant de commencer
 
-00:01:25.200 --> 00:01:28.280
-Nominal, alternatif, limite et, bien sûr,
+00:01:11.020 --> 00:01:13.120
+à dessiner la moindre classe sur un diagramme,
 
-00:01:28.280 --> 00:01:32.320
-le scénario d'erreur. Le diagramme de séquence montre le temps
+00:01:13.120 --> 00:01:16.720
+c'est indispensable de valider rigoureusement les cas d'utilisation.
 
-00:01:32.320 --> 00:01:35.600
-qui passe alors que la machine a état détail l'objet.
+00:01:16.720 --> 00:01:19.560
+Pour ça, il faut se poser quelques questions fondamentales.
 
-00:01:35.600 --> 00:01:38.670
-Allez, on résume la checklist ultime pour décrocher la note
+00:01:19.560 --> 00:01:22.060
+Est-ce que les frontières du système sont bien définies ?
 
-00:01:38.670 --> 00:01:40.400
-parfaite sur la copie finale.
+00:01:22.060 --> 00:01:24.880
+Est-ce que tous les acteurs sans exception sont inclus ?
 
-00:01:40.400 --> 00:01:43.650
-Qu'est-ce que les correcteurs traquent exactement sur les diagrammes pour
+00:01:24.880 --> 00:01:27.540
+Et surtout, est-ce que chaque cas d'utilisation
 
-00:01:43.650 --> 00:01:45.100
-donner un maximum de points ?
+00:01:27.540 --> 00:01:29.250
+est bien déclenché par un acteur ?
 
-00:01:45.100 --> 00:01:48.500
-Système externe, barre oblique pour les attributs dérivés,
+00:01:29.250 --> 00:01:32.280
+Ah, et attention au niveau d'abstraction.
 
-00:01:48.500 --> 00:01:50.600
-et de belles contraintes UAMEL bien précises.
+00:01:32.280 --> 00:01:34.000
+S'il n'est pas homogène dès maintenant,
 
-00:01:50.600 --> 00:01:55.120
-Le cocktail parfait. 2TUP sépare bien métier et technique,
+00:01:34.000 --> 00:01:37.000
+c'est toute la suite de l'analyse qui va être déséquilibrée.
 
-00:01:55.120 --> 00:01:58.520
-mais cette architecture de rêve survivra-t-elle à l'épreuve du vrai
+00:01:37.000 --> 00:01:38.560
+Et pour prouver toute cette rigueur,
 
-00:01:58.520 --> 00:01:58.800
-code ?
+00:01:38.560 --> 00:01:40.410
+on utilise un outil redoutable :
+
+00:01:40.410 --> 00:01:42.200
+la matrice de traçabilité.
+
+00:01:42.200 --> 00:01:44.480
+Concrètement, c'est la pièce maîtresse exigée
+
+00:01:44.480 --> 00:01:47.200
+pour montrer que chaque petite fonctionnalité du cahier des charges
+
+00:01:47.200 --> 00:01:49.400
+a bien été prise en compte et intégrée.
+
+00:01:49.400 --> 00:01:51.240
+Franchement, c'est la meilleure assurance anti-oubli
+
+00:01:51.240 --> 00:01:52.560
+qu'on puisse avoir sur sa copie.
+
+00:01:52.560 --> 00:01:54.250
+On passe à la troisième partie :
+
+00:01:54.250 --> 00:01:58.860
+l'étape 2, les catégories pour diviser le système de façon logique.
+
+00:01:58.860 --> 00:02:01.900
+Là, on va reprendre exactement la citation en or du cours :
+
+00:02:01.900 --> 00:02:04.980
+« Une catégorie consiste en un regroupement logique de classes
+
+00:02:04.980 --> 00:02:07.600
+à forte cohérence interne et faible couplage externe. »
+
+00:02:07.600 --> 00:02:09.160
+C'est vraiment la règle absolue :
+
+00:02:09.160 --> 00:02:10.270
+les classes qui interagissent tout le temps
+
+00:02:10.270 --> 00:02:12.400
+doivent être groupées dans la même catégorie.
+
+00:02:12.400 --> 00:02:15.400
+À l'inverse, les dépendances entre des catégories différentes,
+
+00:02:15.400 --> 00:02:17.680
+eh bien, on doit les réduire au strict minimum
+
+00:02:17.680 --> 00:02:18.120
+pour éviter le chaos.
+
+00:02:18.120 --> 00:02:22.800
+Quatrième partie : l'étape 3, le fameux modèle statique.
+
+00:02:22.800 --> 00:02:26.840
+C'est le moment de raffiner les classes, les attributs et les associations.
+
+00:02:26.840 --> 00:02:28.880
+C'est souvent là qu'on tombe dans les pièges classiques,
+
+00:02:28.880 --> 00:02:30.690
+comme on l'a vu avec l'étude de cas C-VEX.
+
+00:02:30.690 --> 00:02:32.720
+Le but du jeu, c'est de traquer
+
+00:02:32.720 --> 00:02:34.520
+et d'éliminer les fausses classes.
+
+00:02:34.520 --> 00:02:36.360
+Prenez les classes redondantes, par exemple.
+
+00:02:36.360 --> 00:02:38.860
+« Véhicule » et « camion » désignent le même concept,
+
+00:02:38.860 --> 00:02:40.040
+donc on les fusionne.
+
+00:02:40.040 --> 00:02:42.080
+Il faut aussi faire le ménage dans les concepts vagues,
+
+00:02:42.080 --> 00:02:44.160
+ou pire, les concepts quantifiables.
+
+00:02:44.160 --> 00:02:45.970
+Le poids d'un colis n'est pas une classe,
+
+00:02:45.970 --> 00:02:47.440
+c'est juste un attribut.
+
+00:02:47.440 --> 00:02:50.360
+Et méfiez-vous des rôles comme « agence principale ».
+
+00:02:50.360 --> 00:02:51.800
+Ça ne mérite pas une classe dédiée,
+
+00:02:51.800 --> 00:02:54.040
+c'est simplement le rôle d'une association.
+
+00:02:54.040 --> 00:02:55.200
+Puisqu'on parle des attributs,
+
+00:02:55.200 --> 00:02:56.790
+il y a une distinction fondamentale à faire
+
+00:02:56.790 --> 00:02:59.960
+entre un attribut simple qu'on stocke directement
+
+00:02:59.960 --> 00:03:01.320
+et un attribut dérivé.
+
+00:03:01.320 --> 00:03:02.570
+L'exemple parfait vu en cours,
+
+00:03:02.570 --> 00:03:03.920
+c'est l'âge d'un chauffeur.
+
+00:03:03.920 --> 00:03:05.490
+Eh bien, on ne stocke jamais l'âge en base,
+
+00:03:05.490 --> 00:03:07.590
+parce que logiquement, ça change tous les ans.
+
+00:03:07.590 --> 00:03:09.960
+On va plutôt stocker sa date de naissance,
+
+00:03:09.960 --> 00:03:11.920
+et l'âge devient cet attribut dérivé,
+
+00:03:11.920 --> 00:03:13.840
+calculé grâce à une contrainte.
+
+00:03:13.840 --> 00:03:15.360
+L'écrire correctement sur le diagramme,
+
+00:03:15.360 --> 00:03:18.320
+ça montre tout de suite au correcteur qu'on maîtrise l'analyse.
+
+00:03:18.320 --> 00:03:20.560
+Et pour structurer tout ça encore plus finement,
+
+00:03:20.560 --> 00:03:22.120
+parlons des qualificateurs.
+
+00:03:22.120 --> 00:03:23.920
+La définition académique est très claire :
+
+00:03:23.920 --> 00:03:25.280
+c'est un attribut d'association
+
+00:03:25.280 --> 00:03:27.590
+qui va partitionner la liste des objets reliés.
+
+00:03:27.590 --> 00:03:30.050
+Concrètement, si une agence possède plein de quais,
+
+00:03:30.050 --> 00:03:33.240
+le numéro de quai, c'est notre qualificateur.
+
+00:03:33.240 --> 00:03:33.240
+Pourquoi ?
+
+00:03:33.240 --> 00:03:35.600
+Parce qu'il permet d'identifier de manière unique
+
+00:03:35.600 --> 00:03:38.240
+un quai bien précis pour cette agence-là.
+
+00:03:38.240 --> 00:03:40.950
+C'est un super outil pour affiner la navigation dans le modèle.
+
+00:03:40.950 --> 00:03:43.200
+Toujours dans ce modèle statique,
+
+00:03:43.200 --> 00:03:44.640
+on doit traduire les règles de gestion
+
+00:03:44.640 --> 00:03:48.570
+avec des contraintes UML strictes à écrire entre accolades.
+
+00:03:48.570 --> 00:03:50.880
+Imaginons qu'on gère des incidents sur une mission.
+
+00:03:50.880 --> 00:03:52.640
+Une fois créés, ces liens d'incidents
+
+00:03:52.640 --> 00:03:54.920
+ne peuvent plus être modifiés ni détruits.
+
+00:03:54.920 --> 00:03:56.840
+Ils peuvent seulement être ajoutés.
+
+00:03:56.840 --> 00:03:59.520
+C'est exactement là qu'on utilise les contraintes {frozen}
+
+00:03:59.520 --> 00:04:00.270
+pour un lien gelé,
+
+00:04:00.270 --> 00:04:02.830
+et {addOnly} pour un lien en ajout.
+
+00:04:02.830 --> 00:04:04.830
+C'est ce niveau de détail hyper précis
+
+00:04:04.830 --> 00:04:07.970
+qui va propulser une copie moyenne vers une excellente note.
+
+00:04:07.970 --> 00:04:12.120
+Cinquième partie : l'étape 4, le modèle dynamique,
+
+00:04:12.120 --> 00:04:14.060
+là où on donne enfin vie au système.
+
+00:04:14.060 --> 00:04:16.830
+Tout démarre avec l'identification des scénarios.
+
+00:04:16.830 --> 00:04:18.520
+L'idée, c'est de faire la part des choses
+
+00:04:18.520 --> 00:04:19.990
+entre le scénario nominal,
+
+00:04:19.990 --> 00:04:23.040
+c'est-à-dire l'exécution parfaite, normale, qui mène au succès,
+
+00:04:23.040 --> 00:04:25.560
+et les scénarios d'exception.
+
+00:04:25.560 --> 00:04:26.470
+Si on reprend notre cas C-VEX,
+
+00:04:26.470 --> 00:04:28.680
+le scénario nominal, ce serait la création
+
+00:04:28.680 --> 00:04:30.830
+et la validation d'une mission sans encombre.
+
+00:04:30.830 --> 00:04:34.290
+Le scénario d'exception, lui, interviendrait si cette création échouait,
+
+00:04:34.290 --> 00:04:36.750
+disons, à cause d'un camion qui dépasse le tonnage autorisé.
+
+00:04:36.750 --> 00:04:38.480
+Ces scénarios vont nous guider
+
+00:04:38.480 --> 00:04:40.750
+pour construire les diagrammes d'états-transitions
+
+00:04:40.750 --> 00:04:43.130
+qui s'appuient sur ce qu'on appelle un automate à états finis.
+
+00:04:43.130 --> 00:04:45.570
+Alors attention, la définition est importante :
+
+00:04:45.570 --> 00:04:47.920
+cet automate décrit le comportement interne
+
+00:04:47.920 --> 00:04:49.360
+d'un seul objet à la fois.
+
+00:04:49.360 --> 00:04:51.040
+C'est vraiment une vue locale.
+
+00:04:51.040 --> 00:04:53.130
+On regarde la vie de cet objet isolément,
+
+00:04:53.130 --> 00:04:55.240
+en fonction de son état actuel, de son passé,
+
+00:04:55.240 --> 00:04:58.130
+et de la façon dont il réagit à des événements précis.
+
+00:04:58.130 --> 00:05:00.770
+On fait totalement abstraction du reste du système à ce moment-là.
+
+00:05:00.770 --> 00:05:01.880
+Et pour tout ça,
+
+00:05:01.880 --> 00:05:05.090
+la syntaxe UML 2.5 est évaluée très, très strictly.
+
+00:05:05.090 --> 00:05:06.860
+Il y a quatre types d'événements
+
+00:05:06.860 --> 00:05:08.140
+qu'il faut connaître sur le bout des doigts.
+
+00:05:08.140 --> 00:05:10.940
+L'événement d'appel, qu'on note avec le nom de l'opération
+
+00:05:10.940 --> 00:05:12.100
+suivi de parenthèses.
+
+00:05:12.100 --> 00:05:14.670
+L'événement de changement, avec le mot-clé « when »
+
+00:05:14.670 --> 00:05:17.220
+suivi de la condition entre parenthèses.
+
+00:05:17.220 --> 00:05:20.900
+Le signal asynchrone, noté avec le nom du signal et ses parenthèses.
+
+00:05:20.900 --> 00:05:23.600
+Et enfin, l'événement temporel, avec le mot-clé « after »
+
+00:05:23.600 --> 00:05:24.560
+suivi de la durée.
+
+00:05:24.560 --> 00:05:28.170
+Oublier cette syntaxe, c'est littéralement jeter des points par les fenêtres.
+
+00:05:28.170 --> 00:05:30.440
+Alors soyez intraitable là-dessus.
+
+00:05:30.440 --> 00:05:31.620
+Autre mécanique subtile :
+
+00:05:31.620 --> 00:05:35.300
+la différence entre une transition interne et une transition d'achèvement.
+
+00:05:35.300 --> 00:05:38.430
+Une transition interne, ça utilise des petits mots-clés prédéfinis
+
+00:05:38.430 --> 00:05:39.410
+comme entry, do ou exit.
+
+00:05:39.410 --> 00:05:42.400
+Et surtout, l'état actif ne change pas.
+
+00:05:42.400 --> 00:05:43.910
+On reste dans le même état.
+
+00:05:43.910 --> 00:05:46.160
+Par contre, la transition d'achèvement,
+
+00:05:46.160 --> 00:05:48.440
+elle n'a même pas de déclencheur explicite.
+
+00:05:48.440 --> 00:05:50.120
+Elle se déclenche toute seule mécaniquement
+
+00:05:50.120 --> 00:05:52.950
+dès que l'activité interne de l'état source est terminée.
+
+00:05:52.950 --> 00:05:55.310
+On arrive à la sixième et dernière partie :
+
+00:05:55.310 --> 00:05:56.980
+l'essentiel pour l'examen.
+
+00:05:56.980 --> 00:05:59.250
+Voyez ça comme l'ultime antisèche mentale.
+
+00:05:59.250 --> 00:06:01.260
+Alors, voici la petite checklist
+
+00:06:01.260 --> 00:06:03.390
+pour éviter les erreurs bêtes le jour J.
+
+00:06:03.390 --> 00:06:06.980
+Un : on respecte à la lettre le vocabulaire strict UML 2.5
+
+00:06:06.980 --> 00:06:09.390
+vu avec le professeur Aberbourg.
+
+00:06:09.390 --> 00:06:11.800
+Deux : on nettoie bien ses diagrammes de classes.
+
+00:06:11.800 --> 00:06:13.830
+On vire toutes les associations non structurelles,
+
+00:06:13.830 --> 00:06:16.300
+c'est-à-dire les relations qui sont purement dynamiques.
+
+00:06:16.300 --> 00:06:19.140
+Trois : on n'invente jamais de règle ou de notation
+
+00:06:19.140 --> 00:06:20.260
+qui sort de nulle part.
+
+00:06:20.260 --> 00:06:23.600
+Et quatre : on vérifie deux fois la syntaxe de ses contraintes
+
+00:06:23.600 --> 00:06:24.590
+comme {frozen} et {addOnly},
+
+00:06:24.590 --> 00:06:26.480
+et de ses qualificateurs.
+
+00:06:26.480 --> 00:06:27.800
+Et pour clore cette explication,
+
+00:06:27.800 --> 00:06:30.040
+voici la question qui doit résonner dans votre tête
+
+00:06:30.040 --> 00:06:31.920
+juste avant de rendre la copie :
+
+00:06:31.920 --> 00:06:34.400
+Est-ce que les relations entre les concepts du modèle statique
+
+00:06:34.400 --> 00:06:36.940
+et ceux du modèle dynamique sont parfaitement cohérentes ?
+
+00:06:36.940 --> 00:06:39.120
+Typiquement, est-ce qu'un événement sur une transition
+
+00:06:39.120 --> 00:06:40.880
+correspond bien à une opération définie
+
+00:06:40.880 --> 00:06:42.860
+dans la classe de votre modèle statique ?
+
+00:06:42.860 --> 00:06:46.120
+Cette synchronisation absolue entre le statique et le dynamique,
+
+00:06:46.120 --> 00:06:48.640
+c'est la signature d'un vrai travail d'ingénierie.
+
+00:06:48.640 --> 00:06:49.920
+C'est ce qui fait la différence.
+
+00:06:49.920 --> 00:06:51.960
+Alors, parviendrez-vous à relever le défi
+
+00:06:51.960 --> 00:06:52.960
+et à lier ces deux mondes
+
+00:06:52.960 --> 00:06:54.360
+sans la moindre faille lors de l'examen ?
