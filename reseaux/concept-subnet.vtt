@@ -438,9 +438,6 @@ Ensuite, on n'oublie pas l'adresse de boucle locale.
 00:06:24.200 --> 00:06:28.380
 Le 127.0.0.1. Il faut aussi avoir bien en tête le
 
-00:06:24.390 --> 00:06:29.040
-pour l'examen.
-
 00:06:28.380 --> 00:06:32.000
 rôle du TTL. Ce champ est décrémenté par chaque routeur.
 
@@ -503,3 +500,6 @@ l'étape suivante ? Sur ce,
 
 00:07:16.460 --> 00:07:20.500
 d'excellentes révisions et à très bientôt pour continuer d'explorer l'architecture
+
+00:07:20.500 --> 00:07:24.000
+des réseaux.
