@@ -1,0 +1,490 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.150
+Allez, on y va.
+
+00:00:01.150 --> 00:00:03.720
+Ce décryptage, c'est un peu le cours accéléré de la dernière chance
+
+00:00:03.720 --> 00:00:07.200
+taillé sur mesure pour la L3 ISIL B en génie logiciel.
+
+00:00:07.200 --> 00:00:08.940
+On est en pleine ligne droite avant le TD et
+
+00:00:08.940 --> 00:00:11.120
+l'examen du docteur Rimabourg. En fait,
+
+00:00:11.120 --> 00:00:14.220
+on va laisser tomber tout le blabla et aller droit à l'essentiel.
+
+00:00:14.220 --> 00:00:17.840
+L'idée, c'est de coller à 100 % au cours. Même définition,
+
+00:00:17.840 --> 00:00:21.490
+même schéma et surtout le vocabulaire exact qu'on attend sur la copie.
+
+00:00:21.490 --> 00:00:24.410
+C'est vraiment la méthode la plus redoutable pour consolider ses acquis
+
+00:00:24.410 --> 00:00:26.690
+et gratter tous les points possibles le jour J.
+
+00:00:26.690 --> 00:00:29.780
+Bon, au menu d'aujourd'hui, cinq petites étapes bien denses.
+
+00:00:29.780 --> 00:00:34.600
+L'enjeu de l'examen, le fameux patron Singleton, le patron Stratégie,
+
+00:00:34.600 --> 00:00:37.200
+le lien avec les principes SOLID et GRASP et pour
+
+00:00:37.200 --> 00:00:40.660
+finir les mots-clés à repérer absolument. On esquive tout le superflu,
+
+00:00:40.660 --> 00:00:42.720
+on reste concentré à fond sur le code et les
+
+00:00:42.720 --> 00:00:44.300
+termes du prof. Section 1,
+
+00:00:44.300 --> 00:00:47.230
+l'enjeu de l'examen et les fameux patrons du Gang of
+
+00:00:47.230 --> 00:00:49.080
+Four ou GoF pour les intimes.
+
+00:00:49.080 --> 00:00:52.890
+Posons tout de suite les bases pour assurer sur l'exercice
+
+00:00:52.890 --> 00:00:52.890
+3 de l'EMD.
+
+00:00:52.890 --> 00:00:57.710
+Alors, la définition officielle, celle qu'il faut absolument recracher telle quelle,
+
+00:00:57.710 --> 00:01:00.200
+c'est qu'un patron de conception,
+
+00:01:00.200 --> 00:01:05.000
+c'est une solution nommée et éprouvée à un problème de conception récurrent.
+
+00:01:05.000 --> 00:01:07.700
+Mémorisons bien ça. Nommée et éprouvée.
+
+00:01:07.700 --> 00:01:09.760
+En gros, c'est une recette qui marche à tous les coups,
+
+00:01:09.760 --> 00:01:11.900
+peu importe le langage de programmation,
+
+00:01:11.900 --> 00:01:13.870
+tirée du célèbre catalogue de la bande des 4.
+
+00:01:13.870 --> 00:01:17.900
+Et concrètement, ce qu'on demande, c'est d'être capable de les identifier,
+
+00:01:17.900 --> 00:01:20.080
+de tracer le bon diagramme de classes et de pondre
+
+00:01:20.080 --> 00:01:21.460
+le code Java qui va avec.
+
+00:01:21.460 --> 00:01:23.210
+Et pourquoi on insiste autant là-dessus ?
+
+00:01:23.210 --> 00:01:25.940
+Eh bien parce que l'exercice 3 de l'EMD pèse quand
+
+00:01:25.940 --> 00:01:28.430
+même entre 3 et 4 points sur la note finale.
+
+00:01:28.430 --> 00:01:30.720
+Maîtriser ces patrons sur le bout des doigts,
+
+00:01:30.720 --> 00:01:33.900
+c'est la garantie d'empocher ces points sans transpirer.
+
+00:01:33.900 --> 00:01:34.890
+En fait, la mécanique est simple.
+
+00:01:34.890 --> 00:01:36.460
+On capte l'indice dans le texte,
+
+00:01:36.460 --> 00:01:39.920
+on dessine le diagramme et on écrit le code. C'est tout.
+
+00:01:39.920 --> 00:01:42.470
+Ce qui nous amène directement à la section 2,
+
+00:01:42.470 --> 00:01:47.300
+le patron Singleton qui est, disons-le, la superstar des patrons créationnels.
+
+00:01:47.300 --> 00:01:51.240
+Le Singleton, c'est une réponse très spécifique à un problème bien précis.
+
+00:01:51.240 --> 00:01:53.200
+D'un côté, on a ce besoin impératif
+
+00:01:53.200 --> 00:01:55.600
+de n'avoir qu'une seule et unique instance d'une classe
+
+00:01:55.600 --> 00:01:57.960
+accessible par tout le monde comme un journal partagé ou
+
+00:01:57.960 --> 00:01:59.600
+un gestionnaire centralisé.
+
+00:01:59.600 --> 00:02:03.300
+Et la parade architecturale pour y arriver, elle tient en trois éléments.
+
+00:02:03.300 --> 00:02:05.270
+Un constructeur rendu privé,
+
+00:02:05.270 --> 00:02:09.000
+un attribut lui aussi privé mais statique pour stocker la bête.
+
+00:02:09.000 --> 00:02:13.200
+Et enfin, une méthode publique et statique. On l'appelle en général getInstance.
+
+00:02:13.200 --> 00:02:14.700
+En fait, on force la centralisation
+
+00:02:14.700 --> 00:02:18.340
+en verrouillant complètement la possibilité de créer des objets n'importe comment.
+
+00:02:18.340 --> 00:02:19.970
+Regardons un peu ce bout de code Java.
+
+00:02:19.970 --> 00:02:22.400
+C'est le grand classique, la classe Journal.
+
+00:02:22.400 --> 00:02:26.900
+On y voit très clairement notre fameux attribut private static Journal instance.
+
+00:02:26.900 --> 00:02:28.180
+Mais attention, la vraie magie,
+
+00:02:28.180 --> 00:02:30.380
+elle est juste en dessous avec le fameux private Journal()
+
+00:02:30.380 --> 00:02:32.000
+suivi de parenthèses vides.
+
+00:02:32.000 --> 00:02:34.800
+Ce constructeur privé, c'est la clé de voûte de tout le système.
+
+00:02:34.800 --> 00:02:39.000
+Il bloque littéralement l'utilisation du mot-clé new partout ailleurs dans l'application.
+
+00:02:39.000 --> 00:02:42.180
+Ensuite, on a notre méthode getInstance, c'est plutôt malin.
+
+00:02:42.180 --> 00:02:44.540
+Elle vérifie d'abord si l'instance existe déjà.
+
+00:02:44.540 --> 00:02:48.410
+Si c'est null, elle la crée. On appelle ça l'instanciation paresseuse.
+
+00:02:48.410 --> 00:02:50.850
+Sinon, elle renvoie directement l'instance existante.
+
+00:02:50.850 --> 00:02:53.160
+C'est exactement le bout de code qu'il faut recracher le
+
+00:02:53.160 --> 00:02:55.720
+jour du TD. Bon, maîtriser le code, c'est bien,
+
+00:02:55.720 --> 00:02:57.400
+mais il faut surtout pas faire l'impasse sur les limites
+
+00:02:57.400 --> 00:02:58.440
+qu'on a vues en cours.
+
+00:02:58.440 --> 00:03:01.900
+Ce sont typiquement les petites questions théoriques qui tombent à l'examen.
+
+00:03:01.900 --> 00:03:03.000
+Déjà, le Singleton,
+
+00:03:03.000 --> 00:03:07.160
+beaucoup le considèrent comme une simple variable globale avec un masque. Ensuite,
+
+00:03:07.160 --> 00:03:11.320
+c'est un vrai cauchemar à simuler ou moquer dans les tests automatisés.
+
+00:03:11.320 --> 00:03:15.100
+Autre gros point noir. Ça entre en conflit avec le principe DIP,
+
+00:03:15.100 --> 00:03:16.440
+l'inversion des dépendances de SOLID
+
+00:03:16.440 --> 00:03:20.440
+tout simplement parce que getInstance appelle une classe très concrète.
+
+00:03:20.440 --> 00:03:22.700
+Et pour finir, attention piège classique.
+
+00:03:22.700 --> 00:03:25.600
+La version basique qu'on vient de voir n'est pas thread-safe.
+
+00:03:25.600 --> 00:03:27.860
+Ça veut dire que deux fils d'exécution pourraient très bien
+
+00:03:27.860 --> 00:03:30.800
+créer deux instances en simultané, ce qui casse tout.
+
+00:03:30.800 --> 00:03:32.330
+L'astuce pour parer à ça,
+
+00:03:32.330 --> 00:03:37.320
+c'est d'ajouter le mot-clé synchronized à la déclaration de la méthode getInstance.
+
+00:03:37.320 --> 00:03:37.440
+Allez,
+
+00:03:37.440 --> 00:03:41.140
+on enchaîne avec la section 3 et on s'attaque au patron Stratégie.
+
+00:03:41.140 --> 00:03:43.890
+Là, on rentre dans la famille des patrons comportementaux.
+
+00:03:43.890 --> 00:03:46.840
+L'outil de référence pour gérer les algorithmes.
+
+00:03:46.840 --> 00:03:49.840
+Ce patron est vraiment génial pour dompter la complexité.
+
+00:03:49.840 --> 00:03:52.000
+En fait, le souci de base est super commun.
+
+00:03:52.000 --> 00:03:55.240
+On a plusieurs manières, plusieurs algorithmes pour accomplir une même tâche
+
+00:03:55.240 --> 00:03:58.920
+et on veut pouvoir jongler entre eux en plein milieu de l'exécution.
+
+00:03:58.920 --> 00:04:00.620
+La réponse à ça est plutôt élégante.
+
+00:04:00.620 --> 00:04:03.080
+On crée une interface qu'on va appeler Stratégie.
+
+00:04:03.080 --> 00:04:05.950
+On code une classe concrète pour chaque variante de l'algorithme
+
+00:04:05.950 --> 00:04:08.210
+et on confie tout ça à un contexte.
+
+00:04:08.210 --> 00:04:10.970
+Ce contexte garde précieusement une référence vers l'interface
+
+00:04:10.970 --> 00:04:11.790
+et dès qu'il y a du boulot,
+
+00:04:11.790 --> 00:04:14.970
+il le délègue simplement à l'algorithme qui est actif à ce moment-là.
+
+00:04:14.970 --> 00:04:17.390
+Et pour rendre ça bien concret par rapport au cours,
+
+00:04:17.390 --> 00:04:20.670
+reprenons le grand classique du TD, le calcul des primes.
+
+00:04:20.670 --> 00:04:26.560
+Dans cet exercice, notre contexte générique, c'est la classe CalculateurPrime.
+
+00:04:26.560 --> 00:04:30.600
+L'interface, c'est StrategiePrime. Et pour ce qui est des stratégies concrètes,
+
+00:04:30.600 --> 00:04:32.300
+eh bien ce sont nos différentes primes.
+
+00:04:32.300 --> 00:04:36.010
+Prime fixe, prime ancienneté et prime performance.
+
+00:04:36.010 --> 00:04:38.150
+Placer ces noms exacts-là sur la copie,
+
+00:04:38.150 --> 00:04:40.240
+c'est clairement prouver qu'on a bossé son TD à fond.
+
+00:04:40.240 --> 00:04:43.470
+Côté code, ça ressemble à un joli puzzle bien organisé.
+
+00:04:43.470 --> 00:04:47.490
+On commence avec l'interface StrategiePrime qui impose une méthode calculer.
+
+00:04:47.490 --> 00:04:52.160
+Ensuite, on branche nos implémentations, disons PrimeFixe et PrimePerformance.
+
+00:04:52.160 --> 00:04:55.650
+Le chef d'orchestre, c'est le CalculateurPrime, notre contexte.
+
+00:04:55.650 --> 00:04:59.310
+Il a un attribut qui pointe vers l'interface et surtout
+
+00:04:59.310 --> 00:05:00.500
+une méthode setStrategie.
+
+00:05:00.500 --> 00:05:03.400
+C'est elle qui permet de changer de calcul à la volée.
+
+00:05:03.400 --> 00:05:05.900
+Quand on appelle exécuter sur le contexte,
+
+00:05:05.900 --> 00:05:09.750
+il sous-traite directement le boulot en faisant un petit appel à strategie.calculer.
+
+00:05:09.750 --> 00:05:11.510
+Ce qui est hyper important à comprendre ici,
+
+00:05:11.510 --> 00:05:15.900
+c'est qu'on respecte le fameux principe OCP, le Ouvert/Fermé de SOLID.
+
+00:05:15.900 --> 00:05:17.950
+Si demain on veut ajouter une prime de Noël,
+
+00:05:17.950 --> 00:05:19.440
+on ajoute juste une classe.
+
+00:05:19.440 --> 00:05:22.020
+On ne touche pas une seule ligne du contexte.
+
+00:05:22.020 --> 00:05:24.240
+Bon, évidemment, la Stratégie n'est pas parfaite non plus.
+
+00:05:24.240 --> 00:05:25.280
+Comme on l'a vu en amphi,
+
+00:05:25.280 --> 00:05:26.720
+il y a deux gros bémols à garder en tête
+
+00:05:26.720 --> 00:05:29.340
+pour cartonner aux questions de théorie. Le premier,
+
+00:05:29.340 --> 00:05:32.090
+c'est que ça fait exploser le nombre de classes dans le projet
+
+00:05:32.090 --> 00:05:33.910
+et le second, celui qui utilise le code,
+
+00:05:33.910 --> 00:05:37.100
+doit forcément savoir que ces différentes stratégies existent et comprendre
+
+00:05:37.100 --> 00:05:38.090
+ce qu'elles font. Sinon,
+
+00:05:38.090 --> 00:05:41.600
+impossible de faire le bon choix au moment de configurer le contexte.
+
+00:05:41.600 --> 00:05:44.000
+Section 4, et là, on touche un truc vital,
+
+00:05:44.000 --> 00:05:46.870
+le croisement entre nos patrons et les principes SOLID et GRASP.
+
+00:05:46.870 --> 00:05:50.100
+Préparez-vous, ça tombe à chaque fois à l'examen.
+
+00:05:50.100 --> 00:05:52.130
+Alors, ce petit tableau de synthèse, c'est de l'or en barre.
+
+00:05:52.130 --> 00:05:55.290
+C'est la réponse toute prête à la question quel principe
+
+00:05:55.290 --> 00:05:56.800
+ce patron applique-t-il ?
+
+00:05:56.800 --> 00:05:59.400
+Si on regarde le Singleton, on le disait tout à l'heure,
+
+00:05:59.400 --> 00:06:01.140
+il est un peu fâché avec le DIP,
+
+00:06:01.140 --> 00:06:02.900
+l'inversion des dépendances de SOLID.
+
+00:06:02.900 --> 00:06:05.500
+Par contre, la Stratégie, c'est le premier de la classe.
+
+00:06:05.500 --> 00:06:08.630
+Côté SOLID, elle coche fièrement les cases OCP et DIP.
+
+00:06:08.630 --> 00:06:09.700
+Et du côté de GRASP,
+
+00:06:09.700 --> 00:06:13.100
+elle gère le polymorphisme et la protection des variations.
+
+00:06:13.100 --> 00:06:14.060
+Honnêtement, mémoriser ce tableau,
+
+00:06:14.060 --> 00:06:17.000
+c'est s'assurer des points gratuits le jour de l'épreuve.
+
+00:06:17.000 --> 00:06:21.000
+Et on arrive enfin à la section 5, la fameuse stratégie d'examen.
+
+00:06:21.000 --> 00:06:23.670
+Comment flairer les indices cachés dans le texte de l'EMD ?
+
+00:06:23.670 --> 00:06:26.600
+Là, c'est de la mécanique de précision.
+
+00:06:26.600 --> 00:06:29.230
+L'énoncé est truffé de mots déclencheurs.
+
+00:06:29.230 --> 00:06:31.600
+Si on tombe sur des termes comme unique, un seul,
+
+00:06:31.600 --> 00:06:36.800
+centralisé ou encore accès global, bingo, pas besoin de chercher plus loin,
+
+00:06:36.800 --> 00:06:40.080
+on dégaine directement le diagramme du Singleton. Par contre,
+
+00:06:40.080 --> 00:06:42.400
+si on lit plusieurs façons de calculer selon le type
+
+00:06:42.400 --> 00:06:47.000
+ou changer d'algorithme, on fonce tête baissée sur le patron Stratégie.
+
+00:06:47.000 --> 00:06:48.160
+Repérer ces petites expressions,
+
+00:06:48.160 --> 00:06:49.560
+c'est vraiment comme lire dans les pensées du prof.
+
+00:06:49.560 --> 00:06:52.130
+Ça permet de livrer instantanément le bon schéma et le
+
+00:06:52.130 --> 00:06:55.030
+bon squelette de code. Pour boucler la boucle, voici un petit défi.
+
+00:06:55.030 --> 00:06:57.740
+Histoire de s me rassurer que l'essentiel est bien ancré.
+
+00:06:57.740 --> 00:07:00.740
+Question toute bête : pourquoi le constructeur du Singleton est-il privé ?
+
+00:07:00.740 --> 00:07:02.800
+La réponse doit fuser comme un réflexe.
+
+00:07:02.800 --> 00:07:04.840
+C'est pour empêcher formellement toute autre classe de faire un
+
+00:07:04.840 --> 00:07:07.100
+new et de créer une deuxième instance.
+
+00:07:07.100 --> 00:07:09.300
+C'est tout bête mais c'est la base de tout.
+
+00:07:09.300 --> 00:07:10.800
+Garder cette logique bien en tête,
+
+00:07:10.800 --> 00:07:12.500
+c'est la clé du succès pour l'examen.
+
+00:07:12.500 --> 00:07:15.800
+Sur ce, excellente révision et à la prochaine pour un nouveau décryptage.
