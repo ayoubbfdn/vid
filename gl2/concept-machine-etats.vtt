@@ -1,0 +1,478 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:03.130
+Décortiquer la méthode du professeur pour passer d'un simple texte
+
+00:00:03.130 --> 00:00:07.440
+à un diagramme d'état-transition UML 2.5 irréprochable,
+
+00:00:07.440 --> 00:00:08.550
+c'est exactement l'objectif de cette analyse.
+
+00:00:08.550 --> 00:00:11.570
+Fini les approximations, on vise le sans-faute absolu
+
+00:00:11.570 --> 00:00:13.720
+pour maîtriser le TD et l'examen en L3 ISIL.
+
+00:00:13.720 --> 00:00:14.240
+C'est parti.
+
+00:00:14.240 --> 00:00:16.650
+Au programme de cette synthèse :
+
+00:00:16.650 --> 00:00:19.490
+Premièrement, les concepts de base.
+
+00:00:19.490 --> 00:00:22.760
+Deuxièmement, la méthode pas à pas.
+
+00:00:22.760 --> 00:00:25.300
+Troisièmement, les concepts avancés.
+
+00:00:25.300 --> 00:00:29.500
+Quatrièmement, une application complète sur un distributeur automatique.
+
+00:00:29.500 --> 00:00:32.670
+Et cinquièmement, le fameux kit de survie pour l'examen.
+
+00:00:32.670 --> 00:00:35.400
+Première étape : les concepts de base.
+
+00:00:35.400 --> 00:00:37.640
+Les véritables briques fondamentales de l'UML.
+
+00:00:37.640 --> 00:00:40.200
+Alors, pour commencer, un état, c'est quoi exactement ?
+
+00:00:40.200 --> 00:00:42.860
+Concrètement, c'est une période bien précise
+
+00:00:42.860 --> 00:00:43.820
+dans la vie d'un objet.
+
+00:00:43.820 --> 00:00:46.200
+À un instant t, c'est la conjonction exacte
+
+00:00:46.200 --> 00:00:47.820
+des valeurs de ses attributs et de ses liens.
+
+00:00:47.820 --> 00:00:50.340
+Bref, l'objet attend patiemment qu'il se passe quelque chose,
+
+00:00:50.340 --> 00:00:52.380
+ou bien il est en train d'exécuter une action.
+
+00:00:52.380 --> 00:00:55.880
+C'est un peu comme une photographie du système à un moment donné.
+
+00:00:55.880 --> 00:00:59.650
+Et forcément, pour sortir de cet état, il faut un déclencheur.
+
+00:00:59.650 --> 00:01:00.830
+C'est là qu'intervient l'événement.
+
+00:01:00.830 --> 00:01:02.190
+Attention, c'est instantané.
+
+00:01:02.190 --> 00:01:04.480
+Ça a une durée littéralement nulle.
+
+00:01:04.480 --> 00:01:06.620
+Le cours en retient quatre types essentiels.
+
+00:01:06.620 --> 00:01:10.200
+D'abord, le signal pour tout ce qui est communication asynchrone.
+
+00:01:10.200 --> 00:01:12.720
+Ensuite, l'appel quand on invoque une opération.
+
+00:01:12.720 --> 00:01:14.120
+Puis, le changement déclenché
+
+00:01:14.120 --> 00:01:16.320
+quand une condition booléenne devient vraie.
+
+00:01:16.320 --> 00:01:17.370
+Et enfin, l'événement temporel
+
+00:01:17.370 --> 00:01:20.140
+tout simplement basé sur l'écoulement du temps.
+
+00:01:20.140 --> 00:01:23.440
+Et c'est ici qu'il faut être d'une précision chirurgicale.
+
+00:01:23.440 --> 00:01:25.950
+La syntaxe d'une transition, c'est sacré.
+
+00:01:25.950 --> 00:01:27.320
+On a le nom de l'événement,
+
+00:01:27.320 --> 00:01:30.350
+suivi de la condition de garde entre crochets,
+
+00:01:30.350 --> 00:01:31.360
+un slash, puis l'action.
+
+00:01:31.360 --> 00:01:33.650
+Le secret réside vraiment dans cette fameuse garde.
+
+00:01:33.650 --> 00:01:36.160
+C'est une condition booléenne qui ne sera évaluée
+
+00:01:36.160 --> 00:01:37.600
+— et c'est très important de le retenir —
+
+00:01:37.600 --> 00:01:40.840
+que si l'événement déclencheur se produit, pas avant.
+
+00:01:40.840 --> 00:01:43.180
+Deuxième partie : la méthode pas à pas,
+
+00:01:43.180 --> 00:01:46.350
+ou comment passer d'un texte brut au diagramme final.
+
+00:01:46.350 --> 00:01:48.440
+Lorsqu'on se retrouve face à un énoncé de TD,
+
+00:01:48.440 --> 00:01:50.850
+il faut une méthode d'extraction implacable.
+
+00:01:50.850 --> 00:01:53.580
+C'est littéralement une recette en quatre étapes.
+
+00:01:53.580 --> 00:01:57.400
+Étape 1 : lister absolument tous les états évoqués.
+
+00:01:57.400 --> 00:01:59.920
+Étape 2 : identifier les événements déclencheurs,
+
+00:01:59.920 --> 00:02:02.960
+qu'ils soient temporels, signaux ou appels.
+
+00:02:02.960 --> 00:02:04.580
+Étape 3 : tracer les transitions
+
+00:02:04.580 --> 00:02:08.000
+en y ajoutant rigoureusement les gardes et les actions.
+
+00:02:08.000 --> 00:02:10.200
+Et enfin, étape 4 : bien définir les limites du système
+
+00:02:10.200 --> 00:02:12.920
+avec les états initiaux et finaux, c'est systématique.
+
+00:02:12.920 --> 00:02:14.580
+D'ailleurs, parlons-en de ces limites,
+
+00:02:14.580 --> 00:02:16.970
+car il ne faut surtout pas les confondre.
+
+00:02:16.970 --> 00:02:19.190
+Le pseudo-état initial a une durée nulle.
+
+00:02:19.190 --> 00:02:21.650
+Il sert juste à pointer vers le premier état actif
+
+00:02:21.650 --> 00:02:22.930
+par défaut, sans jamais avoir besoin
+
+00:02:22.930 --> 00:02:24.600
+d'un événement pour se déclencher.
+
+00:02:24.600 --> 00:02:27.640
+À l'autre extrême, l'état final marque la fin absolue.
+
+00:02:27.640 --> 00:02:30.000
+Quand on l'atteint, l'activation de la région englobante
+
+00:02:30.000 --> 00:02:32.620
+est complètement terminée. Plus rien ne bouge.
+
+00:02:32.620 --> 00:02:34.760
+Troisième partie : les concepts avancés.
+
+00:02:34.760 --> 00:02:36.210
+On entre dans le vif du sujet
+
+00:02:36.210 --> 00:02:39.010
+avec les états composites et l'historique.
+
+00:02:39.010 --> 00:02:40.310
+Dans les systèmes complexes,
+
+00:02:40.310 --> 00:02:42.870
+toutes les transitions ne se valent pas.
+
+00:02:42.870 --> 00:02:45.770
+Une transition externe, c'est la base, cela modifie l'état actif.
+
+00:02:45.770 --> 00:02:47.740
+Mais attention à la transition interne :
+
+00:02:47.740 --> 00:02:50.510
+l'état reste exactement le même, on ne le quitte pas.
+
+00:02:50.510 --> 00:02:52.630
+Mais on utilise les mots-clés spécifiques :
+
+00:02:52.630 --> 00:02:53.610
+entry, exit et do.
+
+00:02:53.610 --> 00:02:55.850
+Et pour finir, la transition d'achèvement.
+
+00:02:55.850 --> 00:02:57.120
+Celle-là est redoutable.
+
+00:02:57.120 --> 00:02:59.360
+Elle se déclenche toute seule automatiquement
+
+00:02:59.360 --> 00:03:00.660
+à la toute fin de l'activité do,
+
+00:03:00.660 --> 00:03:02.400
+sans qu'aucun événement ne soit nécessaire.
+
+00:03:02.400 --> 00:03:06.680
+Et cela illustre brillamment une fonctionnalité incroyable en UML :
+
+00:03:06.680 --> 00:03:07.960
+les pseudo-états d'historique.
+
+00:03:07.960 --> 00:03:11.000
+Imaginons un processus qui se fait soudainement interrompre.
+
+00:03:11.000 --> 00:03:13.210
+L'historique plat, noté avec un simple H,
+
+00:03:13.210 --> 00:03:15.750
+va mémoriser uniquement le dernier état actif
+
+00:03:15.750 --> 00:03:17.360
+au même niveau d'imbrication.
+
+00:03:17.360 --> 00:03:18.980
+Mais l'historique profond, le fameux H*,
+
+00:03:18.980 --> 00:03:20.490
+va beaucoup plus loin.
+
+00:03:20.490 --> 00:03:22.210
+Il se souvient du dernier état actif,
+
+00:03:22.210 --> 00:03:24.360
+peu importe son niveau de profondeur dans les sous-états.
+
+00:03:24.360 --> 00:03:26.150
+C'est exactement le genre de nuance
+
+00:03:26.150 --> 00:03:27.960
+qui fait toute la différence dans une copie.
+
+00:03:27.960 --> 00:03:30.060
+Comment gérer plusieurs choses qui se passent en même temps ?
+
+00:03:30.060 --> 00:03:31.760
+C'est tout le rôle de la concurrence
+
+00:03:31.760 --> 00:03:34.090
+avec les états composites à multiples régions.
+
+00:03:34.090 --> 00:03:36.280
+Graphiquement, ces régions sont séparées
+
+00:03:36.280 --> 00:03:38.440
+par des lignes horizontales en pointillés.
+
+00:03:38.440 --> 00:03:39.990
+Ça représente des flots d'exécution
+
+00:03:39.990 --> 00:03:42.680
+qui tournent en parallèle de façon totalement orthogonale.
+
+00:03:42.680 --> 00:03:46.010
+Et la règle d'or du professeur est indiscutable :
+
+00:03:46.010 --> 00:03:49.160
+toutes les régions doivent impérativement atteindre leur état final
+
+00:03:49.160 --> 00:03:51.570
+pour que l'état composite global puisse se terminer.
+
+00:03:51.570 --> 00:03:54.730
+Toute la machine doit s'arrêter ensemble, sans exception.
+
+00:03:54.730 --> 00:03:56.610
+Quatrième partie : on passe à la pratique.
+
+00:03:56.610 --> 00:04:01.150
+Modélisons ensemble un distributeur automatique de billets,
+
+00:04:01.150 --> 00:04:01.940
+le fameux DAB.
+
+00:04:01.940 --> 00:04:05.550
+En appliquant la méthode d'extraction sur l'énoncé du distributeur,
+
+00:04:05.550 --> 00:04:07.560
+on isole très vite les états principaux.
+
+00:04:07.560 --> 00:04:08.320
+On a l'état d'attente,
+
+00:04:08.320 --> 00:04:10.610
+la carte insérée et la vérification PIN.
+
+00:04:10.610 --> 00:04:12.950
+Du côté des événements,
+
+00:04:12.950 --> 00:04:14.940
+ce sont purement les actions de l'utilisateur
+
+00:04:14.940 --> 00:04:16.620
+qui font réagir le système.
+
+00:04:16.620 --> 00:04:17.720
+Insérer la carte, saisir le code
+
+00:04:17.720 --> 00:04:20.060
+ou tout simplement annuler l'opération.
+
+00:04:20.060 --> 00:04:21.360
+Prenons un cas très concret :
+
+00:04:21.360 --> 00:04:22.990
+la saisie d'un mauvais code.
+
+00:04:22.990 --> 00:04:26.460
+La transition s'écrit avec l'événement saisirCode.
+
+00:04:26.460 --> 00:04:29.350
+Ensuite, la condition de garde entre crochets
+
+00:04:29.350 --> 00:04:31.320
+vérifie l'anomalie avec codeErroné.
+
+00:04:31.320 --> 00:04:32.670
+Si c'est le cas, l'action exécutée
+
+00:04:32.670 --> 00:04:36.030
+juste après le slash sera d'incrémenter le compteur d'essais :
+
+00:04:36.030 --> 00:04:37.480
+/ nb_essais = nb_essais + 1.
+
+00:04:37.480 --> 00:04:39.500
+C'est d'une logique implacable.
+
+00:04:39.500 --> 00:04:44.570
+Si on déroule la chronologie, voilà ce que ça donne :
+
+00:04:44.570 --> 00:04:48.710
+Premièrement, l'événement insérerCarte sort le système de son repos.
+
+00:04:48.710 --> 00:04:52.850
+Deuxièmement, on passe dans l'état carteInsérée
+
+00:04:52.850 --> 00:04:56.110
+où l'activité interne do / lirePuce se met au travail.
+
+00:04:56.110 --> 00:04:59.250
+Troisièmement, une fois la puce lue,
+
+00:04:59.250 --> 00:05:02.560
+le système attend patiemment l'événement saisirCode.
+
+00:05:02.560 --> 00:05:06.270
+Et quatrièmement, on bascule enfin dans l'état vérificationPIN.
+
+00:05:06.270 --> 00:05:07.960
+Tout s'enchaîne de façon ultra fluide,
+
+00:05:07.960 --> 00:05:09.990
+comme une mécanique bien huilée.
+
+00:05:09.990 --> 00:05:11.950
+Cinquième et dernière partie :
+
+00:05:11.950 --> 00:05:13.960
+le kit de survie pour l'examen.
+
+00:05:13.960 --> 00:05:16.590
+Les bonnes et surtout les mauvaises pratiques.
+
+00:05:16.590 --> 00:05:18.850
+C'est le moment de la checklist finale,
+
+00:05:18.850 --> 00:05:21.620
+le résumé strict des attentes.
+
+00:05:21.620 --> 00:05:23.450
+Ce qu'il faut absolument faire :
+
+00:05:23.450 --> 00:05:26.600
+utiliser la syntaxe exacte avec l'événement,
+
+00:05:26.600 --> 00:05:28.900
+la garde entre crochets, le slash et l'action.
+
+00:05:28.900 --> 00:05:32.140
+Garantir que chaque région orthogonale a bien son état final
+
+00:05:32.140 --> 00:05:33.490
+et utiliser le H ou H
+
+00:05:33.490 --> 00:05:36.450
+pour reprendre intelligemment un état interrompu.
+
+00:05:36.450 --> 00:05:39.540
+À l'inverse, ce qu'il ne faut jamais au grand jamais faire :
+
+00:05:39.540 --> 00:05:42.410
+inventer de nouvelles notations UML graphiques,
+
+00:05:42.410 --> 00:05:45.610
+oublier de placer le pseudo-état initial au démarrage
+
+00:05:45.610 --> 00:05:48.230
+ou encore confondre allègrement les transitions internes et externes.
+
+00:05:48.230 --> 00:05:49.970
+Respecter les conventions à la lettre,
+
+00:05:49.970 --> 00:05:51.490
+c'est la clé de la réussite.
+
+00:05:51.490 --> 00:05:53.470
+Alors, juste avant de rendre la copie,
+
+00:05:53.470 --> 00:05:55.810
+une question vitale doit résonner en tête :
+
+00:05:55.810 --> 00:05:58.060
+Est-ce que toutes les régions orthogonales du système
+
+00:05:58.060 --> 00:05:59.470
+ont bien atteint leur état final ?
+
+00:05:59.470 --> 00:06:01.310
+Si ce n'est pas le cas, attention,
+
+00:06:01.310 --> 00:06:02.640
+le travail n'est pas terminé.
+
+00:06:02.640 --> 00:06:04.470
+C'est cette rigueur théorique implacable
+
+00:06:04.470 --> 00:06:05.890
+qui fera toute la différence
+
+00:06:05.890 --> 00:06:07.270
+entre un simple schéma brouillon
+
+00:06:07.270 --> 00:06:09.210
+et une architecture logicielle robuste,
+
+00:06:09.210 --> 00:06:10.200
+prête pour le monde réel.

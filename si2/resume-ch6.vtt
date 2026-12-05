@@ -1,0 +1,556 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:02.560
+Salut à toute la promo de L3 ISIL.
+
+00:00:02.560 --> 00:00:04.960
+Bienvenue dans cette session de révision intensive,
+
+00:00:04.960 --> 00:00:06.670
+une vraie masterclass conçue sur mesure
+
+00:00:06.670 --> 00:00:08.760
+pour cartonner à l'examen du professeur Gbali.
+
+00:00:08.760 --> 00:00:11.300
+Aujourd'hui, on va décortiquer un truc précis :
+
+00:00:11.300 --> 00:00:13.320
+la validation du modèle conceptuel des données
+
+00:00:13.320 --> 00:00:14.600
+par les modèles externes.
+
+00:00:14.600 --> 00:00:16.740
+Honnêtement, c'est l'exercice le plus mécanique
+
+00:00:16.740 --> 00:00:17.300
+de toute l'épreuve.
+
+00:00:17.300 --> 00:00:18.860
+Si on maîtrise bien cette méthode,
+
+00:00:18.860 --> 00:00:21.080
+c'est 5,5 points dans la poche sans forcer.
+
+00:00:21.080 --> 00:00:22.590
+Alors, on prend de quoi noter
+
+00:00:22.590 --> 00:00:24.700
+et on plonge directement dans le vif du sujet.
+
+00:00:24.700 --> 00:00:29.420
+Voici notre plan d'attaque du jour :
+
+00:00:29.420 --> 00:00:31.220
+1. Pourquoi valider le MCD ?
+
+00:00:31.220 --> 00:00:32.890
+2. La distinction entre consultation et mise à jour.
+
+00:00:32.890 --> 00:00:35.970
+3. La fameuse procédure en cinq étapes.
+
+00:00:35.970 --> 00:00:38.080
+4. On va se faire un exemple concret
+
+00:00:38.080 --> 00:00:39.240
+avec un relevé de notes.
+
+00:00:39.240 --> 00:00:42.520
+Et 5. L'essentiel pour sécuriser tous nos points le jour J.
+
+00:00:42.520 --> 00:00:45.350
+On attaque tout de suite avec la première partie :
+
+00:00:45.350 --> 00:00:46.600
+pourquoi valider le MCD
+
+00:00:46.600 --> 00:00:49.880
+et l'importance de se confronter à la réalité organisationnelle.
+
+00:00:49.880 --> 00:00:51.610
+Franchement, on pourrait se demander :
+
+00:00:51.610 --> 00:00:54.320
+pourquoi est-ce qu'on s'embête à faire cette validation ?
+
+00:00:54.320 --> 00:00:57.060
+Eh bien, il faut se rappeler qu'un MCD, à la base,
+
+00:00:57.060 --> 00:00:59.870
+ça se construit souvent à partir d'un texte narratif,
+
+00:00:59.870 --> 00:01:01.080
+d'un cahier des charges.
+
+00:01:01.080 --> 00:01:02.760
+Du coup, le risque énorme,
+
+00:01:02.760 --> 00:01:04.920
+c'est d'oublier des flux en cours de route
+
+00:01:04.920 --> 00:01:06.960
+ou pire de se planter sur les cardinalités.
+
+00:01:06.960 --> 00:01:08.230
+Cette étape de validation,
+
+00:01:08.230 --> 00:01:10.720
+c'est vraiment notre crash test face au monde réel.
+
+00:01:10.720 --> 00:01:13.160
+Et là, il y a une règle d'or absolue :
+
+00:01:13.160 --> 00:01:16.190
+chaque document réel qui circule dans l'organisation,
+
+00:01:16.190 --> 00:01:18.320
+que ce soit une facture, une fiche client
+
+00:01:18.320 --> 00:01:19.490
+ou un relevé de notes,
+
+00:01:19.490 --> 00:01:22.610
+doit impérativement pouvoir être produit ou enregistré
+
+00:01:22.610 --> 00:01:24.320
+grâce à notre MCD.
+
+00:01:24.320 --> 00:01:25.270
+C'est simple :
+
+00:01:25.270 --> 00:01:26.840
+si le système d'information ne peut pas
+
+00:01:26.840 --> 00:01:28.230
+gérer les documents du quotidien,
+
+00:01:28.230 --> 00:01:30.400
+c'est que le modèle est bancal ou incomplet.
+
+00:01:30.400 --> 00:01:32.640
+C'est le test de vérité.
+
+00:01:32.640 --> 00:01:34.980
+Deuxième partie : consultation et mise à jour.
+
+00:01:34.980 --> 00:01:37.720
+On va voir les deux types de modèles externes.
+
+00:01:37.720 --> 00:01:39.020
+En fait, dans la vraie vie,
+
+00:01:39.020 --> 00:01:41.480
+on croise exactement deux grandes familles de documents
+
+00:01:41.480 --> 00:01:42.640
+et donc de modèles externes.
+
+00:01:42.640 --> 00:01:45.600
+D'un côté, on a le modèle de consultation.
+
+00:01:45.600 --> 00:01:47.270
+Ça, c'est de la lecture seule.
+
+00:01:47.270 --> 00:01:48.130
+C'est une sortie du SI,
+
+00:01:48.130 --> 00:01:50.320
+comme une liste d'étudiants par exemple.
+
+00:01:50.320 --> 00:01:52.420
+Les données doivent juste être trouvables
+
+00:01:52.420 --> 00:01:53.790
+et lisibles dans le MCD.
+
+00:01:53.790 --> 00:01:56.860
+De l'autre côté, on a le modèle de mise à jour.
+
+00:01:56.860 --> 00:01:58.630
+Pensez à un formulaire d'inscription,
+
+00:01:58.630 --> 00:01:59.560
+c'est une entrée.
+
+00:01:59.560 --> 00:02:01.670
+Là, les informations doivent absolument
+
+00:02:01.670 --> 00:02:03.190
+pouvoir être enregistrées dans la base.
+
+00:02:03.190 --> 00:02:06.060
+Garder cette différence en tête, c'est super important,
+
+00:02:06.060 --> 00:02:06.990
+parce que ça va dicter
+
+00:02:06.990 --> 00:02:09.160
+le rôle de nos propriétés juste après.
+
+00:02:09.160 --> 00:02:10.830
+On passe à la troisième partie :
+
+00:02:10.830 --> 00:02:12.480
+la procédure en cinq étapes.
+
+00:02:12.480 --> 00:02:15.290
+La méthode stricte de validation attendue en TD.
+
+00:02:15.290 --> 00:02:18.160
+Cette séquence, il faut la connaître par cœur
+
+00:02:18.160 --> 00:02:20.680
+et la dérouler de façon quasi automatique.
+
+00:02:20.680 --> 00:02:23.080
+Étape 1 : on dessine le petit modèle externe
+
+00:02:23.080 --> 00:02:25.050
+du document tel qu'il est.
+
+00:02:25.050 --> 00:02:27.920
+Étape 2 : on prend notre gros MCD global
+
+00:02:27.920 --> 00:02:29.960
+et on entoure la partie qui nous intéresse.
+
+00:02:29.960 --> 00:02:33.280
+Étape 3 : on construit le fameux tableau des propriétés.
+
+00:02:33.280 --> 00:02:36.230
+Étape 4 : on enchaîne avec le tableau des relations.
+
+00:02:36.230 --> 00:02:38.600
+Et enfin, étape 5 : on rédige la conclusion.
+
+00:02:38.600 --> 00:02:40.470
+Bref, une mécanique ultra-précise
+
+00:02:40.470 --> 00:02:42.890
+qui ne laisse aucune place au hasard.
+
+00:02:42.890 --> 00:02:45.320
+Alors là, attention, alerte rouge !
+
+00:02:45.320 --> 00:02:47.960
+Voici le piège numéro 1 de l'examen :
+
+00:02:47.960 --> 00:02:49.740
+la fameuse propriété calculable.
+
+00:02:49.740 --> 00:02:51.960
+Imaginez qu'on voie une moyenne trimestrielle
+
+00:02:51.960 --> 00:02:53.940
+ou un total de facture sur notre document.
+
+00:02:53.940 --> 00:02:55.280
+La règle est intraitable :
+
+00:02:55.280 --> 00:02:58.060
+cette valeur ne doit jamais, au grand jamais,
+
+00:02:58.060 --> 00:02:59.040
+être stockée dans le MCD.
+
+00:02:59.040 --> 00:03:01.140
+Sur la copie, on écrit simplement
+
+00:03:01.140 --> 00:03:02.780
+le mot « calculable » dans le tableau.
+
+00:03:02.780 --> 00:03:03.190
+Pourquoi ?
+
+00:03:03.190 --> 00:03:04.690
+Parce que la machine s'occupera
+
+00:03:04.690 --> 00:03:06.550
+de faire le calcul toute seule au moment opportun.
+
+00:03:06.550 --> 00:03:09.760
+Et pour l'étape 4, concernant les relations,
+
+00:03:09.760 --> 00:03:11.990
+la condition de validation est hyper-stricte.
+
+00:03:11.990 --> 00:03:14.450
+Non seulement la relation doit exister dans notre MCD,
+
+00:03:14.450 --> 00:03:17.260
+mais surtout, les cardinalités du document externe
+
+00:03:17.260 --> 00:03:19.550
+doivent être soit parfaitement égales,
+
+00:03:19.550 --> 00:03:21.760
+soit incluses dans celles du MCD.
+
+00:03:21.760 --> 00:03:23.270
+Pour vous donner un exemple,
+
+00:03:23.270 --> 00:03:24.500
+si le document exige du 1,1
+
+00:03:24.500 --> 00:03:26.150
+et que le MCD permet du 1,N,
+
+00:03:26.150 --> 00:03:29.360
+pas de problème, c'est inclus, ça passe.
+
+00:03:29.360 --> 00:03:31.650
+Par contre, si le document demande du 0,1
+
+00:03:31.650 --> 00:03:33.910
+et que le MCD bloque à 1,1,
+
+00:03:33.910 --> 00:03:34.840
+là, ça coince.
+
+00:03:34.840 --> 00:03:37.080
+Le modèle n'est pas valide et il faudra le corriger.
+
+00:03:37.080 --> 00:03:40.480
+Quatrième partie : on va appliquer tout ça pas à pas
+
+00:03:40.480 --> 00:03:42.000
+avec un grand classique du cours,
+
+00:03:42.000 --> 00:03:43.670
+l'exemple du relevé de notes.
+
+00:03:43.670 --> 00:03:46.770
+Bon, regardons le début de notre tableau des propriétés.
+
+00:03:46.770 --> 00:03:48.240
+On procède ligne par ligne.
+
+00:03:48.240 --> 00:03:50.440
+D'abord, on prend ce qu'on lit sur le document,
+
+00:03:50.440 --> 00:03:51.550
+par exemple le matricule,
+
+00:03:51.550 --> 00:03:53.550
+et on cherche où ça se trouve dans le conceptuel.
+
+00:03:53.550 --> 00:03:55.570
+Entité externe : l'étudiant.
+
+00:03:55.570 --> 00:03:58.400
+Entité conceptuelle correspondante : toujours l'étudiant.
+
+00:03:58.400 --> 00:04:01.250
+Ensuite, le rôle, ça c'est crucial :
+
+00:04:01.250 --> 00:04:03.000
+ici, le matricule, c'est l'identifiant.
+
+00:04:03.000 --> 00:04:05.040
+Puis on passe au nom et au prénom.
+
+00:04:05.040 --> 00:04:06.830
+Leur rôle, c'est « à consulter ».
+
+00:04:06.830 --> 00:04:08.800
+L'observation finale valide que oui,
+
+00:04:08.800 --> 00:04:10.550
+ces données existent bien et sont trouvables.
+
+00:04:10.550 --> 00:04:11.520
+Tout va bien.
+
+00:04:11.520 --> 00:04:13.240
+On continue de scanner notre relevé.
+
+00:04:13.240 --> 00:04:15.480
+La section qu'on voit sur la feuille,
+
+00:04:15.480 --> 00:04:17.530
+ça correspond à la propriété « spécialité »
+
+00:04:17.530 --> 00:04:19.660
+de l'entité « section » dans notre MCD.
+
+00:04:19.660 --> 00:04:21.720
+Le rôle est toujours « à consulter ».
+
+00:04:21.720 --> 00:04:23.410
+Mais attention au détail qui tue :
+
+00:04:23.410 --> 00:04:25.190
+on note dans l'observation qu'on y accède
+
+00:04:25.190 --> 00:04:27.340
+en passant par l'association « appartient ».
+
+00:04:27.340 --> 00:04:30.680
+Et pour la note, eh bien, l'entité conceptuelle ici,
+
+00:04:30.680 --> 00:04:32.640
+ce n'est pas un rectangle classique,
+
+00:04:32.640 --> 00:04:34.360
+c'est carrément l'association « obtient »
+
+00:04:34.360 --> 00:04:35.840
+qui est porteuse de données.
+
+00:04:35.840 --> 00:04:37.220
+On voit bien qu'il faut cartographier
+
+00:04:37.220 --> 00:04:39.140
+chaque élément de façon chirurgicale.
+
+00:04:39.140 --> 00:04:41.690
+Et là, on arrive sur le terrain miné du correcteur.
+
+00:04:41.690 --> 00:04:43.240
+Tout en bas du relevé,
+
+00:04:43.240 --> 00:04:44.720
+on a la moyenne et la décision.
+
+00:04:44.720 --> 00:04:46.650
+Si on regarde les colonnes côté conceptuel,
+
+00:04:46.650 --> 00:04:48.760
+elles sont totalement vides.
+
+00:04:48.760 --> 00:04:49.240
+Et c'est normal,
+
+00:04:49.240 --> 00:04:51.390
+leur rôle est qualifié de « calculable ».
+
+00:04:51.390 --> 00:04:52.730
+On sait que la moyenne se calcule
+
+00:04:52.730 --> 00:04:54.390
+avec les notes et les coefficients,
+
+00:04:54.390 --> 00:04:57.000
+et la décision est juste une conséquence de cette moyenne.
+
+00:04:57.000 --> 00:04:59.690
+L'observation doit donc clairement indiquer « non stocké ».
+
+00:04:59.690 --> 00:05:01.940
+C'est là-dessus qu'on marque vraiment les points d'expertise.
+
+00:05:01.940 --> 00:05:03.840
+Cinquième et dernière partie :
+
+00:05:03.840 --> 00:05:06.120
+le petit récapitulatif pour être sûr de bien sécuriser
+
+00:05:06.120 --> 00:05:07.450
+ces fameux 5,5 points.
+
+00:05:07.450 --> 00:05:09.740
+Le jour J, on doit avoir cette checklist
+
+00:05:09.740 --> 00:05:10.940
+gravée dans la tête.
+
+00:05:10.940 --> 00:05:12.520
+Est-ce que le petit modèle externe
+
+00:05:12.520 --> 00:05:14.490
+est dessiné sur la copie ? Check.
+
+00:05:14.490 --> 00:05:17.000
+La bonne partie du MCD est entourée. Check.
+
+00:05:17.000 --> 00:05:18.720
+Le tableau des propriétés a-t-il bien
+
+00:05:18.720 --> 00:05:20.480
+sa colonne rôle remplie ? Oui.
+
+00:05:20.480 --> 00:05:22.670
+Le tableau des relations affiche-t-il bien
+
+00:05:22.670 --> 00:05:25.340
+les cardinalités pour valider l'inclusion ? C'est fait.
+
+00:05:25.340 --> 00:05:26.760
+Et enfin, la conclusion.
+
+00:05:26.760 --> 00:05:29.820
+Et on insiste lourdement sur cette conclusion.
+
+00:05:29.820 --> 00:05:31.390
+C'est le truc le plus bête,
+
+00:05:31.390 --> 00:05:33.120
+mais tellement d'étudiants se font avoir.
+
+00:05:33.120 --> 00:05:34.960
+Oublier de rédiger une phrase de conclusion
+
+00:05:34.960 --> 00:05:37.280
+sous les tableaux entraîne une pénalité directe.
+
+00:05:37.280 --> 00:05:39.240
+Même si toute l'analyse est géniale,
+
+00:05:39.240 --> 00:05:41.150
+même si les cardinalités sont parfaites,
+
+00:05:41.150 --> 00:05:42.840
+il faut écrire noir sur blanc :
+
+00:05:42.840 --> 00:05:44.070
+« Le MCD est valide. »
+
+00:05:44.070 --> 00:05:45.840
+Ou bien : « Le MCD n'est pas valide,
+
+00:05:45.840 --> 00:05:47.460
+il faut ajouter telle propriété. »
+
+00:05:47.460 --> 00:05:49.200
+C'est l'aboutissement de tout le travail.
+
+00:05:49.200 --> 00:05:51.270
+Il ne faut surtout pas le zapper.
+
+00:05:51.270 --> 00:05:53.000
+Voilà, on a complètement décortiqué
+
+00:05:53.000 --> 00:05:55.010
+cette fameuse méthode du professeur Gbali.
+
+00:05:55.010 --> 00:05:56.340
+C'est strict, c'est logique,
+
+00:05:56.340 --> 00:05:58.560
+et du coup, ça devient super-prévisible pour l'examen.
+
+00:05:58.560 --> 00:06:00.340
+Maintenant, face au sujet,
+
+00:06:00.340 --> 00:06:02.120
+le défi sera d'être assez vif
+
+00:06:02.120 --> 00:06:03.870
+pour repérer les propriétés calculables
+
+00:06:03.870 --> 00:06:04.920
+et dérouler la procédure
+
+00:06:04.920 --> 00:06:06.760
+sans laisser aucun point en route.
+
+00:06:06.760 --> 00:06:09.170
+Avec cette préparation, la masterclass est terminée
+
+00:06:09.170 --> 00:06:10.500
+et il n'y a plus qu'à briller.
+
+00:06:10.500 --> 00:06:11.640
+Excellente révision à tous !
