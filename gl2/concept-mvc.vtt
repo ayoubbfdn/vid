@@ -19,7 +19,7 @@ pour maîtriser le patron d'architecture MVC.
 On va se baser strictement sur le cours
 
 00:00:12.310 --> 00:00:13.840
-du professeur Rimabourg.
+du professeur Aberbour.
 
 00:00:13.840 --> 00:00:15.890
 L'idée étant de s'assurer ces trois ou quatre points
@@ -40,7 +40,7 @@ On commence par le problème de départ et les différents rôles.
 Ensuite, on verra le cycle d'une action,
 
 00:00:25.510 --> 00:00:29.140
-suivi du MVC couplé au patron observateur.
+suivi du MVC couplé au patron Observateur.
 
 00:00:29.140 --> 00:00:31.400
 On enchaînera avec un exemple concret de bout en bout
@@ -166,7 +166,7 @@ Ce flux, dans cet ordre très précis,
 c'est le cœur de l'architecture.
 
 00:02:02.840 --> 00:02:05.810
-Le MVC avec le patron observateur
+Le MVC avec le patron Observateur
 
 00:02:05.810 --> 00:02:07.760
 selon la version exacte du cours.
@@ -181,7 +181,7 @@ de se mettre à jour
 alors qu'il n'est même pas censé savoir qu'elle existe ?
 
 00:02:13.290 --> 00:02:16.520
-La solution, c'est d'intégrer le fameux patron observateur.
+La solution, c'est d'intégrer le fameux patron Observateur.
 
 00:02:16.520 --> 00:02:17.950
 Dans cette configuration,
@@ -406,7 +406,7 @@ En maintenant une séparation stricte des rôles
 et en maîtrisant cette mécanique d'abonnement
 
 00:05:01.680 --> 00:05:02.490
-via l'observateur,
+via l'Observateur,
 
 00:05:02.490 --> 00:05:05.320
 la structure restera toujours solide.

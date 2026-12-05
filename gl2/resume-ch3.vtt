@@ -1,0 +1,364 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:02.530
+Allez, c'est parti pour une synthèse express,
+
+00:00:02.530 --> 00:00:06.780
+mais ultra complète, sur le fameux patron d'architecture MVC.
+
+00:00:06.780 --> 00:00:09.750
+On est là pour préparer sérieusement l'ETD et surtout le
+
+00:00:09.750 --> 00:00:12.460
+MD de L3-ICIL. L'idée c'est d'aller droit au but,
+
+00:00:12.460 --> 00:00:14.850
+en reprenant très exactement le cours et les concepts du
+
+00:00:14.850 --> 00:00:18.700
+professeur. Au menu aujourd'hui, on commence par le problème de
+
+00:00:18.700 --> 00:00:22.000
+départ, suivi des trois piliers du MVC.
+
+00:00:22.000 --> 00:00:23.960
+Ensuite, on verra comment tout ça tourne ensemble avec le
+
+00:00:23.960 --> 00:00:27.150
+cycle, avant de s'attaquer à la touche spéciale du cours,
+
+00:00:27.150 --> 00:00:29.510
+le MVC avec observateur. Et bien sûr,
+
+00:00:29.510 --> 00:00:32.760
+on finit sur l'indispensable pour cartonner à l'examen.
+
+00:00:32.760 --> 00:00:34.760
+On attaque tout de suite avec la première partie,
+
+00:00:34.760 --> 00:00:37.140
+le problème initial. Autrement dit,
+
+00:00:37.140 --> 00:00:39.710
+pourquoi s'embêter à séparer notre code ?
+
+00:00:39.710 --> 00:00:43.030
+Eh bien, imaginons qu'on mette absolument tout dans le même
+
+00:00:43.030 --> 00:00:46.190
+sac. L'affichage, les réactions au clic de souris et les
+
+00:00:46.190 --> 00:00:49.800
+règles métiers complexes, tout ça joyeusement mélangé dans une seule
+
+00:00:49.800 --> 00:00:53.180
+et énorme classe. C'est la catastrophe annoncée.
+
+00:00:53.180 --> 00:00:54.570
+Si on veut juste modifier la couleur d'un bouton sur
+
+00:00:54.570 --> 00:00:57.310
+l'écran, on risque de casser une règle métier hyper importante
+
+00:00:57.310 --> 00:00:59.170
+sans même s'en rendre compte.
+
+00:00:59.170 --> 00:01:01.540
+Simplement parce que les codes sont complètement emmêlés.
+
+00:01:01.540 --> 00:01:04.200
+Et pire encore, il devient techniquement impossible d'afficher les mêmes
+
+00:01:04.200 --> 00:01:06.170
+données, disons sous forme de liste et sous forme de
+
+00:01:06.170 --> 00:01:08.540
+graphique, sans avoir à tout copier-coller.
+
+00:01:08.540 --> 00:01:10.980
+Bref, c'est un véritable cauchemar à maintenir.
+
+00:01:10.980 --> 00:01:12.170
+Du coup, on passe à la partie 2,
+
+00:01:12.170 --> 00:01:15.700
+la solution, avec les trois fameuses parties du MVC,
+
+00:01:15.700 --> 00:01:19.200
+modèle, vue et contrôleur. Le principe central ici,
+
+00:01:19.200 --> 00:01:22.040
+c'est une séparation stricte des rôles.
+
+00:01:22.040 --> 00:01:23.270
+Chacun son boulot, et surtout,
+
+00:01:23.270 --> 00:01:26.680
+chacun ce qu'il ne doit absolument pas faire.
+
+00:01:26.680 --> 00:01:28.980
+Prenons l'exemple de la bibliothèque qu'on a vue en cours.
+
+00:01:28.980 --> 00:01:31.460
+Le modèle, c'est le cerveau de l'opération.
+
+00:01:31.460 --> 00:01:33.280
+Il gère les données et les règles métiers pures,
+
+00:01:33.280 --> 00:01:35.420
+comme la limite des trois emprunts.
+
+00:01:35.420 --> 00:01:38.600
+Mais attention, il ne connaît absolument rien de l'écran.
+
+00:01:38.600 --> 00:01:39.940
+C'est crucial. La vue, elle,
+
+00:01:39.940 --> 00:01:43.760
+c'est juste l'affichage visuel et la capture des clics.
+
+00:01:43.760 --> 00:01:44.680
+Elle ne doit jamais, au grand jamais,
+
+00:01:44.680 --> 00:01:48.090
+modifier les données directement. Et le contrôleur dans tout ça,
+
+00:01:48.090 --> 00:01:51.780
+c'est le chef d'orchestre. Il capte l'action de l'utilisateur,
+
+00:01:51.780 --> 00:01:53.920
+prévient le modèle, mais attention,
+
+00:01:53.920 --> 00:01:56.520
+il ne contient aucune règle métier.
+
+00:01:56.520 --> 00:01:58.420
+Cette séparation, c'est vraiment la clé de voûte de toute
+
+00:01:58.420 --> 00:02:03.360
+l'architecture. Le cycle MVC. Voyons exactement comment tout ça interagit
+
+00:02:03.360 --> 00:02:07.980
+de façon dynamique. C'est la véritable chorégraphie du système.
+
+00:02:07.980 --> 00:02:10.040
+Reprenons notre histoire de bibliothèque.
+
+00:02:10.040 --> 00:02:12.980
+Étape 1. L'utilisateur clique sur le bouton emprunter au niveau
+
+00:02:12.980 --> 00:02:14.420
+de la vue. Étape 2.
+
+00:02:14.420 --> 00:02:16.050
+La vue, qui est un peu bête et ne sait
+
+00:02:16.050 --> 00:02:17.740
+pas quoi faire de ce clic,
+
+00:02:17.740 --> 00:02:19.820
+balance l'événement au contrôleur. Étape 3.
+
+00:02:19.820 --> 00:02:24.120
+Le contrôleur, lui, appelle la méthode correspondante dans le modèle.
+
+00:02:24.120 --> 00:02:25.600
+C'est là que la magie opère.
+
+00:02:25.600 --> 00:02:26.180
+Le modèle fait son job,
+
+00:02:26.180 --> 00:02:28.600
+vérifie sa règle des trois emprunts maximum,
+
+00:02:28.600 --> 00:02:30.740
+et met à jour son état si c'est bon.
+
+00:02:30.740 --> 00:02:32.790
+Enfin, étape 4. Le modèle prévient la vue pour qu'elle
+
+00:02:32.790 --> 00:02:35.330
+se rafraîchisse. C'est un flux à sens unique,
+
+00:02:35.330 --> 00:02:37.580
+fluide et super précis. Allez,
+
+00:02:37.580 --> 00:02:39.620
+on monte d'un cran avec la partie 4.
+
+00:02:39.620 --> 00:02:42.220
+Le MVC couplé au patron observateur.
+
+00:02:42.220 --> 00:02:46.120
+C'est exactement l'implémentation avancée exigée par le Dr Haberbourg.
+
+00:02:46.120 --> 00:02:48.620
+On fait face à un gros paradoxe architectural ici.
+
+00:02:48.620 --> 00:02:49.190
+La question à se poser,
+
+00:02:49.190 --> 00:02:51.600
+c'est comment est-ce que la vue devine que le modèle
+
+00:02:51.600 --> 00:02:53.300
+a changé si on a dit tout à l'heure que
+
+00:02:53.300 --> 00:02:55.180
+le modèle ne devait pas connaître la vue ?
+
+00:02:55.180 --> 00:02:57.270
+Et oui, si le modèle commence à parler directement à
+
+00:02:57.270 --> 00:03:00.600
+des fenêtres spécifiques, on détruit tout l'intérêt du MVC.
+
+00:03:00.600 --> 00:03:02.820
+Alors, comment on résout ce casse-tête ?
+
+00:03:02.820 --> 00:03:06.380
+La solution magique, c'est le patron observateur.
+
+00:03:06.380 --> 00:03:09.740
+Le modèle va tout simplement jouer le rôle du sujet.
+
+00:03:09.740 --> 00:03:11.480
+Quand son état change, il se contente de crier à
+
+00:03:11.480 --> 00:03:13.730
+la cantonade « Hé, j'ai changé !
+
+00:03:13.730 --> 00:03:16.400
+» en déclenchant sa méthode notifiée.
+
+00:03:16.400 --> 00:03:19.260
+C'est tout, il ne s'occupe de rien d'autre.
+
+00:03:19.260 --> 00:03:22.560
+En face, les vues jouent le rôle des observateurs,
+
+00:03:22.560 --> 00:03:25.380
+à travers une interface abstraite iObservateur.
+
+00:03:25.380 --> 00:03:28.100
+Elles s'abonnent au sujet, et quand ça crie,
+
+00:03:28.100 --> 00:03:30.700
+elles exécutent toutes seules leur méthode actualisée.
+
+00:03:30.700 --> 00:03:33.340
+L'astuce géniale, c'est que le modèle ne connaît que l'interface
+
+00:03:33.340 --> 00:03:37.480
+abstraite. Il est totalement aveugle aux vues réelles qu'on utilise.
+
+00:03:37.480 --> 00:03:39.990
+Concrètement, en Java, ça donne des bouts de code très
+
+00:03:39.990 --> 00:03:42.680
+spécifiques, qu'il faut absolument maîtriser.
+
+00:03:42.680 --> 00:03:45.650
+D'un côté, on a « classPubliotechExtendSujet »,
+
+00:03:45.650 --> 00:03:48.740
+c'est notre modèle, et dès qu'on ajoute un livre,
+
+00:03:48.740 --> 00:03:51.500
+boum, on lance la méthode notifiée.
+
+00:03:51.500 --> 00:03:54.910
+De l'autre côté, on a « classViewListImplementsObservateur »,
+
+00:03:54.910 --> 00:03:57.640
+c'est notre vue, elle s'abonne au modèle,
+
+00:03:57.640 --> 00:04:00.880
+et possède sa propre méthode actualisée pour se redessiner.
+
+00:04:00.880 --> 00:04:02.140
+Ce petit lien par interface,
+
+00:04:02.140 --> 00:04:04.610
+c'est la preuve parfaite qu'on maîtrise ce fameux couplage faible
+
+00:04:04.610 --> 00:04:07.440
+attendu par le prof. On arrive à la dernière partie,
+
+00:04:07.440 --> 00:04:10.340
+la partie 5, l'essentiel pour l'examen,
+
+00:04:10.340 --> 00:04:13.760
+les attentes concrètes pour le TD01 et le MD.
+
+00:04:13.760 --> 00:04:16.200
+C'est ici qu'on gagne ou qu'on perd ses points.
+
+00:04:16.200 --> 00:04:18.460
+Le correcteur va chercher trois choses bien nettes.
+
+00:04:18.460 --> 00:04:20.440
+Est-ce que les trois classes distinctes sont là ?
+
+00:04:20.440 --> 00:04:22.220
+Est-ce que le sens des appels est correct,
+
+00:04:22.220 --> 00:04:23.440
+de la vue vers le contrôleur,
+
+00:04:23.440 --> 00:04:24.400
+puis vers le modèle ?
+
+00:04:24.400 --> 00:04:27.150
+Et est-ce que le patron observateur est bien en place
+
+00:04:27.150 --> 00:04:30.070
+? Mais attention, alerte rouge sur le piège classique de
+
+00:04:30.070 --> 00:04:33.160
+l'examen. Le piège mortel, c'est de placer des règles métiers
+
+00:04:33.160 --> 00:04:35.080
+dans le contrôleur ou dans la vue.
+
+00:04:35.080 --> 00:04:37.360
+Le contrôleur est un simple passeur de plat.
+
+00:04:37.360 --> 00:04:39.400
+Si on met la moindre logique métier dedans,
+
+00:04:39.400 --> 00:04:41.300
+c'est la perte de points assurée.
+
+00:04:41.300 --> 00:04:43.320
+Et pour conclure, on termine avec un petit test rapide
+
+00:04:43.320 --> 00:04:46.020
+de réflexion, tiré directement du cours.
+
+00:04:46.020 --> 00:04:48.550
+À quel endroit précis du code doit-on placer la règle
+
+00:04:48.550 --> 00:04:51.730
+qui dit « un utilisateur ne peut pas emprunter plus
+
+00:04:51.730 --> 00:04:52.400
+de 3 livres » ?
+
+00:04:52.400 --> 00:04:55.240
+Si la logique de séparation des rôles est bien assimilée,
+
+00:04:55.240 --> 00:04:57.560
+la réponse doit sonner comme une évidence absolue.
+
+00:04:57.560 --> 00:05:01.620
+C'est uniquement et strictement dans le modèle.
+
+00:05:01.620 --> 00:05:03.100
+Gardons bien cette certitude en tête.
+
+00:05:03.100 --> 00:05:05.170
+C'est le meilleur moyen d'aborder cet EMD avec une confiance
+
+00:05:05.170 --> 00:05:07.240
+totale. Bonne révision à tous.

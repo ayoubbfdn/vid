@@ -4,7 +4,7 @@ WEBVTT
 Décortiquer la méthode du professeur pour passer d'un simple texte
 
 00:00:03.130 --> 00:00:07.440
-à un diagramme d'état-transition UML 2.5 irréprochable,
+à un diagramme d'états-transitions UML 2.5 irréprochable,
 
 00:00:07.440 --> 00:00:08.550
 c'est exactement l'objectif de cette analyse.
@@ -421,7 +421,7 @@ la garde entre crochets, le slash et l'action.
 Garantir que chaque région orthogonale a bien son état final
 
 00:05:32.140 --> 00:05:33.490
-et utiliser le H ou H
+et utiliser le H ou H*
 
 00:05:33.490 --> 00:05:36.450
 pour reprendre intelligemment un état interrompu.

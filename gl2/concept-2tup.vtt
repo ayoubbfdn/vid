@@ -1,559 +1,493 @@
 WEBVTT
 
-00:00:00.240 --> 00:00:02.320
+00:00:00.210 --> 00:00:02.480
 Allez, on plonge directement dans le vif du sujet.
 
-00:00:02.320 --> 00:00:05.340
-Aujourd'hui, on s'attaque à un objectif ultra précis :
+00:00:02.480 --> 00:00:05.560
+Aujourd'hui, on s'attaque à un objectif ultra précis,
 
-00:00:05.340 --> 00:00:07.290
-réussir haut la main l'exercice 1
+00:00:05.560 --> 00:00:08.060
+réussir haut la main l'exercice 1 de l'examen de génie
 
-00:00:07.290 --> 00:00:08.780
-de l'examen de génie logiciel 2.
+00:00:08.060 --> 00:00:10.810
+logiciel 2. Ce décryptage est fait sur mesure pour le
 
-00:00:08.780 --> 00:00:12.420
-Ce décryptage est fait sur mesure pour le niveau L3 ISIL.
+00:00:10.810 --> 00:00:13.780
+niveau L3 ISIL. L'idée, c'est de suivre à la lettre
 
-00:00:12.420 --> 00:00:14.240
-L'idée, c'est de suivre à la lettre
+00:00:13.780 --> 00:00:17.080
+la méthodologie du professeur Rima Haberbourg.
 
-00:00:14.240 --> 00:00:16.880
-la méthodologie du professeur Rima Aberbourg.
+00:00:17.080 --> 00:00:19.560
+Pas de blabla, on va se concentrer uniquement sur les
 
-00:00:16.880 --> 00:00:19.880
-Pas de blabla, on va se concentrer uniquement sur les concepts,
+00:00:19.560 --> 00:00:21.660
+concepts, les règles et la précision qu'on attend de voir
 
-00:00:19.880 --> 00:00:21.250
-les règles et la précision
+00:00:21.660 --> 00:00:25.460
+sur la copie. D'abord, l'approche globale de l'exercice,
 
-00:00:21.250 --> 00:00:23.000
-qu'on attend de voir sur la copie.
+00:00:25.460 --> 00:00:28.340
+puis l'étude préliminaire, les catégories,
 
-00:00:23.000 --> 00:00:25.280
-D'abord, l'approche globale de l'exercice,
+00:00:28.340 --> 00:00:31.140
+le modèle statique, le modèle dynamique et enfin,
 
-00:00:25.280 --> 00:00:29.630
-puis l'étude préliminaire, les catégories, le modèle statique,
+00:00:31.140 --> 00:00:33.720
+l'essentiel à retenir pour l'examen.
 
-00:00:29.630 --> 00:00:33.680
-le modèle dynamique et enfin l'essentiel à retenir pour l'examen.
+00:00:33.720 --> 00:00:36.360
+Première partie donc, l'approche de l'exercice 1,
 
-00:00:33.680 --> 00:00:36.160
-Première partie donc : l'approche de l'exercice 1
-
-00:00:36.160 --> 00:00:38.680
+00:00:36.360 --> 00:00:38.920
 pour démystifier la méthodologie globale.
 
-00:00:38.680 --> 00:00:40.400
+00:00:38.920 --> 00:00:40.880
 Ce qu'il faut absolument garder en tête ici,
 
-00:00:40.400 --> 00:00:43.160
+00:00:40.880 --> 00:00:43.340
 c'est qu'il n'y a aucune place pour l'improvisation.
 
-00:00:43.160 --> 00:00:46.840
-La démarche de la méthode 2TUP, elle est stricte et séquentielle.
+00:00:43.340 --> 00:00:44.980
+La démarche de la méthode 2TUP,
 
-00:00:46.840 --> 00:00:49.010
-En fait, chaque étape repose directement
+00:00:44.980 --> 00:00:47.040
+elle est stricte et séquentielle.
 
-00:00:49.010 --> 00:00:50.520
-sur ce qui a été validé juste avant.
+00:00:47.040 --> 00:00:48.850
+En fait, chaque étape repose directement sur ce qui a
 
-00:00:50.520 --> 00:00:51.800
-C'est comme un château de cartes.
+00:00:48.850 --> 00:00:52.020
+été validé juste avant. C'est comme un château de cartes.
 
-00:00:51.800 --> 00:00:53.940
-Impossible de modéliser l'état d'un objet
+00:00:52.020 --> 00:00:54.520
+Impossible de modéliser l'état d'un objet si le modèle statique
 
-00:00:53.940 --> 00:00:55.400
-si le modèle statique est bancal,
+00:00:54.520 --> 00:00:57.980
+est bancal. Et logiquement, impossible d'avoir un bon modèle statique
 
-00:00:55.400 --> 00:00:58.160
-et logiquement impossible d'avoir un bon modèle statique
+00:00:57.980 --> 00:00:59.380
+si on a complètement bâclé,
 
-00:00:58.160 --> 00:01:01.080
-si on a complètement bâclé l'étude préliminaire au départ.
+00:00:59.380 --> 00:01:02.340
+l'étude préliminaire au départ. C'est vraiment un travail de construction
 
-00:01:01.080 --> 00:01:03.560
-C'est vraiment un travail de construction logique.
+00:01:02.340 --> 00:01:05.400
+logique. Ce qui nous amène à la deuxième partie,
 
-00:01:03.560 --> 00:01:05.280
-Ce qui nous amène à la deuxième partie :
+00:01:05.400 --> 00:01:09.840
+l'étape 1, l'étude préliminaire où l'on valide les branches fonctionnelles.
 
-00:01:05.280 --> 00:01:07.560
-l'étape 1, l'étude préliminaire,
+00:01:09.840 --> 00:01:12.320
+Alors, bien avant de commencer à dessiner la moindre classe
 
-00:01:07.560 --> 00:01:09.680
-où l'on valide les branches fonctionnelles.
+00:01:12.320 --> 00:01:15.440
+sur un prognon, c'est indispensable de valider rigoureusement les cas
 
-00:01:09.680 --> 00:01:11.020
-Alors, bien avant de commencer
+00:01:15.440 --> 00:01:19.700
+d'utilisation. Pour ça, il faut se poser quelques questions fondamentales.
 
-00:01:11.020 --> 00:01:13.120
-à dessiner la moindre classe sur un diagramme,
-
-00:01:13.120 --> 00:01:16.720
-c'est indispensable de valider rigoureusement les cas d'utilisation.
-
-00:01:16.720 --> 00:01:19.560
-Pour ça, il faut se poser quelques questions fondamentales.
-
-00:01:19.560 --> 00:01:22.060
+00:01:19.700 --> 00:01:21.370
 Est-ce que les frontières du système sont bien définies ?
 
-00:01:22.060 --> 00:01:24.880
+00:01:21.370 --> 00:01:24.590
 Est-ce que tous les acteurs sans exception sont inclus ?
 
-00:01:24.880 --> 00:01:27.540
-Et surtout, est-ce que chaque cas d'utilisation
+00:01:24.590 --> 00:01:28.200
+Et surtout, est-ce que chaque cas d'utilisation est bien déclenché
 
-00:01:27.540 --> 00:01:29.250
-est bien déclenché par un acteur ?
+00:01:28.200 --> 00:01:29.840
+par un acteur ? Ah,
 
-00:01:29.250 --> 00:01:32.280
-Ah, et attention au niveau d'abstraction.
+00:01:29.840 --> 00:01:32.240
+et attention au niveau d'abstraction.
 
-00:01:32.280 --> 00:01:34.000
+00:01:32.240 --> 00:01:33.940
 S'il n'est pas homogène dès maintenant,
 
-00:01:34.000 --> 00:01:37.000
+00:01:33.940 --> 00:01:36.940
 c'est toute la suite de l'analyse qui va être déséquilibrée.
 
-00:01:37.000 --> 00:01:38.560
+00:01:36.940 --> 00:01:38.430
 Et pour prouver toute cette rigueur,
 
-00:01:38.560 --> 00:01:40.410
+00:01:38.430 --> 00:01:39.850
 on utilise un outil redoutable :
 
-00:01:40.410 --> 00:01:42.200
-la matrice de traçabilité.
+00:01:39.850 --> 00:01:42.610
+la matrice de traçabilité. Concrètement,
 
-00:01:42.200 --> 00:01:44.480
-Concrètement, c'est la pièce maîtresse exigée
+00:01:42.610 --> 00:01:45.560
+c'est la pièce maîtresse exigée pour montrer que chaque petite
 
-00:01:44.480 --> 00:01:47.200
-pour montrer que chaque petite fonctionnalité du cahier des charges
+00:01:45.560 --> 00:01:47.850
+fonctionnalité du cahier des charges a bien été prise en
 
-00:01:47.200 --> 00:01:49.400
-a bien été prise en compte et intégrée.
+00:01:47.850 --> 00:01:51.330
+compte et intégrée. Franchement, c'est la meilleure assurance anti-oubli qu'on
 
-00:01:49.400 --> 00:01:51.240
-Franchement, c'est la meilleure assurance anti-oubli
+00:01:51.330 --> 00:01:53.040
+puisse avoir sur sa copie.
 
-00:01:51.240 --> 00:01:52.560
-qu'on puisse avoir sur sa copie.
+00:01:53.040 --> 00:01:54.440
+On passe à la troisième partie,
 
-00:01:52.560 --> 00:01:54.250
-On passe à la troisième partie :
+00:01:54.440 --> 00:01:57.980
+l'étape 2, les catégories, pour diviser le système de façon
 
-00:01:54.250 --> 00:01:58.860
-l'étape 2, les catégories pour diviser le système de façon logique.
+00:01:57.980 --> 00:02:01.540
+logique. Là, on va reprendre exactement la citation en hors
 
-00:01:58.860 --> 00:02:01.900
-Là, on va reprendre exactement la citation en or du cours :
+00:02:01.540 --> 00:02:04.780
+du cours. Une catégorie consiste en un regroupement logique de
 
-00:02:01.900 --> 00:02:04.980
-« Une catégorie consiste en un regroupement logique de classes
+00:02:04.780 --> 00:02:07.280
+classes à forte cohérence interne et faible couplage externe.
 
-00:02:04.980 --> 00:02:07.600
-à forte cohérence interne et faible couplage externe. »
+00:02:07.280 --> 00:02:09.280
+C'est vraiment la règle absolue.
 
-00:02:07.600 --> 00:02:09.160
-C'est vraiment la règle absolue :
+00:02:09.280 --> 00:02:11.720
+Les classes qui interagissent tout le temps doivent être groupées
 
-00:02:09.160 --> 00:02:10.270
-les classes qui interagissent tout le temps
+00:02:11.720 --> 00:02:13.180
+dans la même catégorie. À l'inverse,
 
-00:02:10.270 --> 00:02:12.400
-doivent être groupées dans la même catégorie.
+00:02:13.180 --> 00:02:15.280
+les dépendances entre des catégories différentes,
 
-00:02:12.400 --> 00:02:15.400
-À l'inverse, les dépendances entre des catégories différentes,
+00:02:15.280 --> 00:02:17.780
+on doit les réduire au strict minimum pour éviter le
 
-00:02:15.400 --> 00:02:17.680
-eh bien, on doit les réduire au strict minimum
+00:02:17.780 --> 00:02:20.180
+chaos. Quatrième partie, l'étape 3,
 
-00:02:17.680 --> 00:02:18.120
-pour éviter le chaos.
+00:02:20.180 --> 00:02:23.620
+le fameux modèle statique. C'est le moment de raffiner les
 
-00:02:18.120 --> 00:02:22.800
-Quatrième partie : l'étape 3, le fameux modèle statique.
+00:02:23.620 --> 00:02:26.280
+classes, les attributs et les associations.
 
-00:02:22.800 --> 00:02:26.840
-C'est le moment de raffiner les classes, les attributs et les associations.
+00:02:26.280 --> 00:02:29.260
+C'est souvent là qu'on tombe dans les pièges classiques.
 
-00:02:26.840 --> 00:02:28.880
-C'est souvent là qu'on tombe dans les pièges classiques,
+00:02:29.260 --> 00:02:31.220
+On l'a vu avec l'étude de Cassivex.
 
-00:02:28.880 --> 00:02:30.690
-comme on l'a vu avec l'étude de cas C-VEX.
+00:02:31.220 --> 00:02:33.170
+Le but du jeu, c'est de traquer et d'éliminer les
 
-00:02:30.690 --> 00:02:32.720
-Le but du jeu, c'est de traquer
+00:02:33.170 --> 00:02:35.470
+fausses classes. Prenez les classes redondantes,
 
-00:02:32.720 --> 00:02:34.520
-et d'éliminer les fausses classes.
+00:02:35.470 --> 00:02:38.120
+par exemple. Véhicule et camion désignent le même concept,
 
-00:02:34.520 --> 00:02:36.360
-Prenez les classes redondantes, par exemple.
+00:02:38.120 --> 00:02:40.680
+donc on les fusionne. Il faut aussi faire le ménage
 
-00:02:36.360 --> 00:02:38.860
-« Véhicule » et « camion » désignent le même concept,
+00:02:40.680 --> 00:02:42.560
+dans les concepts vagues. Ou pire,
 
-00:02:38.860 --> 00:02:40.040
-donc on les fusionne.
+00:02:42.560 --> 00:02:45.610
+les concepts quantifiables. Le poids d'un colis n'est pas une
 
-00:02:40.040 --> 00:02:42.080
-Il faut aussi faire le ménage dans les concepts vagues,
+00:02:45.610 --> 00:02:47.220
+classe, c'est juste un attribut.
 
-00:02:42.080 --> 00:02:44.160
-ou pire, les concepts quantifiables.
+00:02:47.220 --> 00:02:50.220
+Et méfiez-vous des rôles, comme agence principale.
 
-00:02:44.160 --> 00:02:45.970
-Le poids d'un colis n'est pas une classe,
-
-00:02:45.970 --> 00:02:47.440
-c'est juste un attribut.
-
-00:02:47.440 --> 00:02:50.360
-Et méfiez-vous des rôles comme « agence principale ».
-
-00:02:50.360 --> 00:02:51.800
+00:02:50.220 --> 00:02:52.120
 Ça ne mérite pas une classe dédiée,
 
-00:02:51.800 --> 00:02:54.040
+00:02:52.120 --> 00:02:53.220
 c'est simplement le rôle d'une association.
 
-00:02:54.040 --> 00:02:55.200
-Puisqu'on parle des attributs,
+00:02:53.220 --> 00:02:56.770
+Puisqu'on parle des attributs, il y a une distinction fondamentale
 
-00:02:55.200 --> 00:02:56.790
-il y a une distinction fondamentale à faire
+00:02:56.770 --> 00:02:57.930
+à faire entre un attribut simple,
 
-00:02:56.790 --> 00:02:59.960
-entre un attribut simple qu'on stocke directement
+00:02:57.930 --> 00:03:01.200
+qu'on stoppe directement, et un attribut dérivé.
 
-00:02:59.960 --> 00:03:01.320
-et un attribut dérivé.
-
-00:03:01.320 --> 00:03:02.570
+00:03:01.200 --> 00:03:03.100
 L'exemple parfait vu en cours,
 
-00:03:02.570 --> 00:03:03.920
-c'est l'âge d'un chauffeur.
+00:03:03.100 --> 00:03:04.540
+c'est l'âge d'un chauffeur. Eh bien,
 
-00:03:03.920 --> 00:03:05.490
-Eh bien, on ne stocke jamais l'âge en base,
+00:03:04.540 --> 00:03:06.700
+on ne stocke jamais l'âge en base,
 
-00:03:05.490 --> 00:03:07.590
+00:03:06.700 --> 00:03:08.200
 parce que logiquement, ça change tous les ans.
 
-00:03:07.590 --> 00:03:09.960
-On va plutôt stocker sa date de naissance,
+00:03:08.200 --> 00:03:10.200
+On va plutôt stocker sa date de naissance.
 
-00:03:09.960 --> 00:03:11.920
-et l'âge devient cet attribut dérivé,
+00:03:10.200 --> 00:03:12.100
+Et l'âge devient cet attribut dérivé,
 
-00:03:11.920 --> 00:03:13.840
+00:03:12.100 --> 00:03:13.200
 calculé grâce à une contrainte.
 
-00:03:13.840 --> 00:03:15.360
+00:03:13.200 --> 00:03:15.200
 L'écrire correctement sur le diagramme,
 
-00:03:15.360 --> 00:03:18.320
+00:03:15.200 --> 00:03:18.200
 ça montre tout de suite au correcteur qu'on maîtrise l'analyse.
 
-00:03:18.320 --> 00:03:20.560
+00:03:18.200 --> 00:03:20.100
 Et pour structurer tout ça encore plus finement,
 
-00:03:20.560 --> 00:03:22.120
-parlons des qualificateurs.
+00:03:20.100 --> 00:03:24.200
+parlons des qualificateurs. La définition académique est très claire.
 
-00:03:22.120 --> 00:03:23.920
-La définition académique est très claire :
+00:03:24.200 --> 00:03:26.710
+C'est un attribut d'association qui va partitionner la liste des
 
-00:03:23.920 --> 00:03:25.280
-c'est un attribut d'association
+00:03:26.710 --> 00:03:30.240
+objets reliés. Concrètement, si une agence possède plein de quais,
 
-00:03:25.280 --> 00:03:27.590
-qui va partitionner la liste des objets reliés.
-
-00:03:27.590 --> 00:03:30.050
-Concrètement, si une agence possède plein de quais,
-
-00:03:30.050 --> 00:03:33.240
+00:03:30.240 --> 00:03:32.240
 le numéro de quai, c'est notre qualificateur.
 
-00:03:33.240 --> 00:03:33.240
-Pourquoi ?
+00:03:32.240 --> 00:03:35.280
+Pourquoi ? Parce qu'il permet d'identifier de manière unique un
 
-00:03:33.240 --> 00:03:35.600
-Parce qu'il permet d'identifier de manière unique
+00:03:35.280 --> 00:03:37.240
+quai bien précis pour cette agence-là.
 
-00:03:35.600 --> 00:03:38.240
-un quai bien précis pour cette agence-là.
+00:03:37.240 --> 00:03:39.740
+C'est un super outil pour affiner la navigation dans le
 
-00:03:38.240 --> 00:03:40.950
-C'est un super outil pour affiner la navigation dans le modèle.
+00:03:39.740 --> 00:03:42.140
+modèle. Toujours dans ce modèle statique,
 
-00:03:40.950 --> 00:03:43.200
-Toujours dans ce modèle statique,
+00:03:42.140 --> 00:03:45.190
+on doit traduire les règles de gestion avec des contraintes
 
-00:03:43.200 --> 00:03:44.640
-on doit traduire les règles de gestion
+00:03:45.190 --> 00:03:47.240
+UML strictes à écrire en tracolade.
 
-00:03:44.640 --> 00:03:48.570
-avec des contraintes UML strictes à écrire entre accolades.
-
-00:03:48.570 --> 00:03:50.880
+00:03:47.240 --> 00:03:50.240
 Imaginons qu'on gère des incidents sur une mission.
 
-00:03:50.880 --> 00:03:52.640
-Une fois créés, ces liens d'incidents
+00:03:50.240 --> 00:03:53.300
+Une fois créés, ces liens d'incident ne peuvent plus être
 
-00:03:52.640 --> 00:03:54.920
-ne peuvent plus être modifiés ni détruits.
+00:03:53.300 --> 00:03:56.240
+modifiés ni détruits. Ils peuvent seulement être ajoutés.
 
-00:03:54.920 --> 00:03:56.840
-Ils peuvent seulement être ajoutés.
+00:03:56.240 --> 00:04:00.080
+C'est essentiel. C'est exactement là qu'on utilise les contraintes Frozen
 
-00:03:56.840 --> 00:03:59.520
-C'est exactement là qu'on utilise les contraintes {frozen}
+00:04:00.080 --> 00:04:01.770
+pour un lien gelé et Add Only pour un lien
 
-00:03:59.520 --> 00:04:00.270
-pour un lien gelé,
+00:04:01.770 --> 00:04:05.180
+en ajout seul. C'est ce niveau de détail hyper précis
 
-00:04:00.270 --> 00:04:02.830
-et {addOnly} pour un lien en ajout.
-
-00:04:02.830 --> 00:04:04.830
-C'est ce niveau de détail hyper précis
-
-00:04:04.830 --> 00:04:07.970
+00:04:05.180 --> 00:04:08.180
 qui va propulser une copie moyenne vers une excellente note.
 
-00:04:07.970 --> 00:04:12.120
-Cinquième partie : l'étape 4, le modèle dynamique,
+00:04:08.180 --> 00:04:09.970
+Cinquième partie, l'étape 4 :
 
-00:04:12.120 --> 00:04:14.060
-là où on donne enfin vie au système.
+00:04:09.970 --> 00:04:13.390
+le modèle dynamique. Là où on donne enfin vie au
 
-00:04:14.060 --> 00:04:16.830
-Tout démarre avec l'identification des scénarios.
+00:04:13.390 --> 00:04:17.180
+système. Tout démarre avec l'identification des scénarios.
 
-00:04:16.830 --> 00:04:18.520
-L'idée, c'est de faire la part des choses
+00:04:17.180 --> 00:04:19.390
+L'idée, c'est de faire la part des choses entre le
 
-00:04:18.520 --> 00:04:19.990
-entre le scénario nominal,
+00:04:19.390 --> 00:04:21.560
+scénario nominal, c'est-à-dire l'exécution parfaite,
 
-00:04:19.990 --> 00:04:23.040
-c'est-à-dire l'exécution parfaite, normale, qui mène au succès,
+00:04:21.560 --> 00:04:23.180
+normale, qui mène au succès,
 
-00:04:23.040 --> 00:04:25.560
-et les scénarios d'exception.
+00:04:23.180 --> 00:04:27.120
+et les scénarios d'exception. Si on reprend notre cas Systex,
 
-00:04:25.560 --> 00:04:26.470
-Si on reprend notre cas C-VEX,
+00:04:27.120 --> 00:04:30.050
+le scénario nominal, ce serait la création et la validation
 
-00:04:26.470 --> 00:04:28.680
-le scénario nominal, ce serait la création
+00:04:30.050 --> 00:04:32.540
+d'une mission sans encombre. Le scénario d'exception,
 
-00:04:28.680 --> 00:04:30.830
-et la validation d'une mission sans encombre.
+00:04:32.540 --> 00:04:35.040
+lui, interviendrait si cette création échouait,
 
-00:04:30.830 --> 00:04:34.290
-Le scénario d'exception, lui, interviendrait si cette création échouait,
+00:04:35.040 --> 00:04:38.040
+disons à cause d'un camion qui dépasse le tonnage autorisé.
 
-00:04:34.290 --> 00:04:36.750
-disons, à cause d'un camion qui dépasse le tonnage autorisé.
+00:04:38.040 --> 00:04:40.570
+Ces scénarios vont nous guider pour construire les diagrammes d'état
 
-00:04:36.750 --> 00:04:38.480
-Ces scénarios vont nous guider
+00:04:40.570 --> 00:04:43.230
+transition, qui s'appuient sur ce qu'on appelle un automate à
 
-00:04:38.480 --> 00:04:40.750
-pour construire les diagrammes d'états-transitions
+00:04:43.230 --> 00:04:46.040
+état fini. Alors, attention, la définition est importante.
 
-00:04:40.750 --> 00:04:43.130
-qui s'appuient sur ce qu'on appelle un automate à états finis.
+00:04:46.040 --> 00:04:49.200
+Cet automate décrit le comportement interne d'un seul objet à
 
-00:04:43.130 --> 00:04:45.570
-Alors attention, la définition est importante :
+00:04:49.200 --> 00:04:52.040
+la fois. C'est vraiment une vue locale.
 
-00:04:45.570 --> 00:04:47.920
-cet automate décrit le comportement interne
-
-00:04:47.920 --> 00:04:49.360
-d'un seul objet à la fois.
-
-00:04:49.360 --> 00:04:51.040
-C'est vraiment une vue locale.
-
-00:04:51.040 --> 00:04:53.130
+00:04:52.040 --> 00:04:54.040
 On regarde la vie de cet objet isolément,
 
-00:04:53.130 --> 00:04:55.240
-en fonction de son état actuel, de son passé,
+00:04:54.040 --> 00:04:54.940
+en fonction de son état actuel,
 
-00:04:55.240 --> 00:04:58.130
-et de la façon dont il réagit à des événements précis.
+00:04:54.940 --> 00:04:59.060
+de son passé, et réagit à des événements précis.
 
-00:04:58.130 --> 00:05:00.770
-On fait totalement abstraction du reste du système à ce moment-là.
+00:04:59.060 --> 00:05:01.560
+On fait totalement abstraction du reste du système à ce
 
-00:05:00.770 --> 00:05:01.880
-Et pour tout ça,
+00:05:01.560 --> 00:05:02.960
+moment-là. Et pour tout ça,
 
-00:05:01.880 --> 00:05:05.090
-la syntaxe UML 2.5 est évaluée très, très strictly.
+00:05:02.960 --> 00:05:06.060
+la syntaxe UML 2.5 est évaluée très très strictement.
 
-00:05:05.090 --> 00:05:06.860
-Il y a quatre types d'événements
+00:05:06.060 --> 00:05:08.520
+Il y a quatre types d'événements qu'il faut connaître sur
 
-00:05:06.860 --> 00:05:08.140
-qu'il faut connaître sur le bout des doigts.
+00:05:08.520 --> 00:05:10.960
+le bout des doigts. L'événement d'appel,
 
-00:05:08.140 --> 00:05:10.940
-L'événement d'appel, qu'on note avec le nom de l'opération
+00:05:10.960 --> 00:05:12.060
+qu'on note avec le nom de l'opération,
 
-00:05:10.940 --> 00:05:12.100
-suivi de parenthèses.
+00:05:12.060 --> 00:05:15.960
+suivi de parenthèses. L'événement de changement,
 
-00:05:12.100 --> 00:05:14.670
-L'événement de changement, avec le mot-clé « when »
+00:05:15.960 --> 00:05:18.060
+avec le mot-clé "when", suivi de la condition entre parenthèses.
 
-00:05:14.670 --> 00:05:17.220
-suivi de la condition entre parenthèses.
+00:05:18.060 --> 00:05:21.060
+Le signal asynchrone, noté avec le nom du signal et
 
-00:05:17.220 --> 00:05:20.900
-Le signal asynchrone, noté avec le nom du signal et ses parenthèses.
+00:05:21.060 --> 00:05:24.040
+ses parenthèses. Et enfin, l'événement temporel,
 
-00:05:20.900 --> 00:05:23.600
-Et enfin, l'événement temporel, avec le mot-clé « after »
+00:05:24.040 --> 00:05:27.060
+avec le mot-clé "after", suivi de la durée.
 
-00:05:23.600 --> 00:05:24.560
-suivi de la durée.
+00:05:27.060 --> 00:05:29.060
+C'est littéralement jeter des points par les fenêtres,
 
-00:05:24.560 --> 00:05:28.170
-Oublier cette syntaxe, c'est littéralement jeter des points par les fenêtres.
+00:05:29.060 --> 00:05:33.060
+alors soyez intraitables là-dessus. Autre mécanique subtile,
 
-00:05:28.170 --> 00:05:30.440
-Alors soyez intraitable là-dessus.
-
-00:05:30.440 --> 00:05:31.620
-Autre mécanique subtile :
-
-00:05:31.620 --> 00:05:35.300
+00:05:33.060 --> 00:05:36.060
 la différence entre une transition interne et une transition d'achèvement.
 
-00:05:35.300 --> 00:05:38.430
-Une transition interne, ça utilise des petits mots-clés prédéfinis
+00:05:36.060 --> 00:05:39.060
+Une transition interne, ça utilise des petits mots-clés prédéfinis,
 
-00:05:38.430 --> 00:05:39.410
-comme entry, do ou exit.
+00:05:39.060 --> 00:05:41.060
+comme "entry", "do" ou "exit".
 
-00:05:39.410 --> 00:05:42.400
+00:05:41.060 --> 00:05:43.060
 Et surtout, l'état actif ne change pas.
 
-00:05:42.400 --> 00:05:43.910
+00:05:43.060 --> 00:05:45.060
 On reste dans le même état.
 
-00:05:43.910 --> 00:05:46.160
+00:05:45.060 --> 00:05:46.610
 Par contre, la transition d'achèvement,
 
-00:05:46.160 --> 00:05:48.440
-elle n'a même pas de déclencheur explicite.
+00:05:46.610 --> 00:05:49.060
+elle, n'a même pas de déclencheur explicite.
 
-00:05:48.440 --> 00:05:50.120
-Elle se déclenche toute seule mécaniquement
+00:05:49.060 --> 00:05:50.200
+Elle se déclenche toute seule,
 
-00:05:50.120 --> 00:05:52.950
-dès que l'activité interne de l'état source est terminée.
+00:05:50.200 --> 00:05:54.060
+mécaniquement, dès que l'activité interne de l'état source est terminée.
 
-00:05:52.950 --> 00:05:55.310
-On arrive à la sixième et dernière partie :
+00:05:54.060 --> 00:05:57.000
+On arrive à la sixième et dernière partie,
 
-00:05:55.310 --> 00:05:56.980
-l'essentiel pour l'examen.
+00:05:57.000 --> 00:06:00.100
+pour l'examen. Voyez ça comme l'ultime anti-sèche mentale.
 
-00:05:56.980 --> 00:05:59.250
-Voyez ça comme l'ultime antisèche mentale.
+00:06:00.100 --> 00:06:03.380
+Alors voici la petite check-list pour éviter les erreurs bêtes
 
-00:05:59.250 --> 00:06:01.260
-Alors, voici la petite checklist
+00:06:03.380 --> 00:06:05.790
+le jour J. 1. On respecte à la lettre le
 
-00:06:01.260 --> 00:06:03.390
-pour éviter les erreurs bêtes le jour J.
+00:06:05.790 --> 00:06:10.100
+vocabulaire strict UML 2.5, vu avec le professeur Aberbourg.
 
-00:06:03.390 --> 00:06:06.980
-Un : on respecte à la lettre le vocabulaire strict UML 2.5
+00:06:10.100 --> 00:06:12.100
+2. On nettoie bien ses diagrammes de classe,
 
-00:06:06.980 --> 00:06:09.390
-vu avec le professeur Aberbourg.
+00:06:12.100 --> 00:06:14.100
+on vire toutes les assocations non-structurelles,
 
-00:06:09.390 --> 00:06:11.800
-Deux : on nettoie bien ses diagrammes de classes.
-
-00:06:11.800 --> 00:06:13.830
-On vire toutes les associations non structurelles,
-
-00:06:13.830 --> 00:06:16.300
+00:06:14.100 --> 00:06:16.100
 c'est-à-dire les relations qui sont purement dynamiques.
 
-00:06:16.300 --> 00:06:19.140
-Trois : on n'invente jamais de règle ou de notation
+00:06:16.100 --> 00:06:18.610
+3. On n'invente jamais de règles ou de notation qui
 
-00:06:19.140 --> 00:06:20.260
-qui sort de nulle part.
+00:06:18.610 --> 00:06:20.350
+sortent de nulle part. 4.
 
-00:06:20.260 --> 00:06:23.600
-Et quatre : on vérifie deux fois la syntaxe de ses contraintes
+00:06:20.350 --> 00:06:23.100
+On vérifie deux fois la syntaxe de ses contraintes,
 
-00:06:23.600 --> 00:06:24.590
-comme {frozen} et {addOnly},
+00:06:23.100 --> 00:06:26.000
+comme "frozen", et de ses qualificateurs.
 
-00:06:24.590 --> 00:06:26.480
-et de ses qualificateurs.
+00:06:26.000 --> 00:06:27.030
+Et pour clore cette liste,
 
-00:06:26.480 --> 00:06:27.800
-Et pour clore cette explication,
+00:06:27.030 --> 00:06:30.090
+voici la question qui doit résonner dans votre tête juste
 
-00:06:27.800 --> 00:06:30.040
-voici la question qui doit résonner dans votre tête
+00:06:30.090 --> 00:06:31.840
+avant de rendre la copie.
 
-00:06:30.040 --> 00:06:31.920
-juste avant de rendre la copie :
-
-00:06:31.920 --> 00:06:34.400
+00:06:31.840 --> 00:06:33.840
 Est-ce que les relations entre les concepts du modèle statique
 
-00:06:34.400 --> 00:06:36.940
+00:06:33.840 --> 00:06:36.490
 et ceux du modèle dynamique sont parfaitement cohérentes ?
 
-00:06:36.940 --> 00:06:39.120
-Typiquement, est-ce qu'un événement sur une transition
+00:06:36.490 --> 00:06:39.280
+Typiquement, est-ce qu'un événement sur une transition correspond bien à
 
-00:06:39.120 --> 00:06:40.880
-correspond bien à une opération définie
+00:06:39.280 --> 00:06:42.550
+une opération définie dans la classe de votre modèle statique
 
-00:06:40.880 --> 00:06:42.860
-dans la classe de votre modèle statique ?
+00:06:42.550 --> 00:06:45.840
+? Cette synchronisation absolue entre le statique et le dynamique,
 
-00:06:42.860 --> 00:06:46.120
-Cette synchronisation absolue entre le statique et le dynamique,
-
-00:06:46.120 --> 00:06:48.640
+00:06:45.840 --> 00:06:47.840
 c'est la signature d'un vrai travail d'ingénierie.
 
-00:06:48.640 --> 00:06:49.920
+00:06:47.840 --> 00:06:49.840
 C'est ce qui fait la différence.
 
-00:06:49.920 --> 00:06:51.960
-Alors, parviendrez-vous à relever le défi
+00:06:49.840 --> 00:06:52.230
+Alors, parviendrez-vous à relever le défi et à lier ces
 
-00:06:51.960 --> 00:06:52.960
-et à lier ces deux mondes
+00:06:52.230 --> 00:06:54.520
+deux mondes sans la moindre faille lors de l'examen ?
 
-00:06:52.960 --> 00:06:54.360
-sans la moindre faille lors de l'examen ?
+00:06:54.520 --> 00:07:26.880
+Sous-titrage Société Radio-Canada

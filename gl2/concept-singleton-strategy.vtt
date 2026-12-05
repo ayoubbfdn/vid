@@ -13,7 +13,7 @@ taillé sur mesure pour la L3 ISIL B en génie logiciel.
 On est en pleine ligne droite avant le TD et
 
 00:00:08.940 --> 00:00:11.120
-l'examen du docteur Rimabourg. En fait,
+l'examen du docteur Aberbour. En fait,
 
 00:00:11.120 --> 00:00:14.220
 on va laisser tomber tout le blabla et aller droit à l'essentiel.
@@ -79,7 +79,7 @@ En gros, c'est une recette qui marche à tous les coups,
 peu importe le langage de programmation,
 
 00:01:11.900 --> 00:01:13.870
-tirée du célèbre catalogue de la bande des 4.
+tirée du célèbre catalogue de la Bande des Quatre.
 
 00:01:13.870 --> 00:01:17.900
 Et concrètement, ce qu'on demande, c'est d'être capable de les identifier,
@@ -340,7 +340,7 @@ il sous-traite directement le boulot en faisant un petit appel à strategie.calc
 Ce qui est hyper important à comprendre ici,
 
 00:05:11.510 --> 00:05:15.900
-c'est qu'on respecte le fameux principe OCP, le Ouvert/Fermé de SOLID.
+c'est qu'on respecte le fameux principe OCP, l'Ouvert/fermé de SOLID.
 
 00:05:15.900 --> 00:05:17.950
 Si demain on veut ajouter une prime de Noël,
@@ -415,7 +415,7 @@ Côté SOLID, elle coche fièrement les cases OCP et DIP.
 Et du côté de GRASP,
 
 00:06:09.700 --> 00:06:13.100
-elle gère le polymorphisme et la protection des variations.
+elle gère le Polymorphisme et la Protection des variations.
 
 00:06:13.100 --> 00:06:14.060
 Honnêtement, mémoriser ce tableau,
@@ -463,7 +463,7 @@ c'est vraiment comme lire dans les pensées du prof.
 bon squelette de code. Pour boucler la boucle, voici un petit défi.
 
 00:06:55.030 --> 00:06:57.740
-Histoire de s me rassurer que l'essentiel est bien ancré.
+Histoire de s'assurer que l'essentiel est bien ancré.
 
 00:06:57.740 --> 00:07:00.740
 Question toute bête : pourquoi le constructeur du Singleton est-il privé ?

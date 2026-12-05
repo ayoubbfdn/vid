@@ -1,0 +1,478 @@
+WEBVTT
+
+00:00:00.260 --> 00:00:02.550
+Allez, c'est parti pour un décryptage intensif,
+
+00:00:02.550 --> 00:00:05.760
+spécialement pensé pour tout exploser à l'examen de génie logiciel
+
+00:00:05.760 --> 00:00:08.940
+L3-ICIL. Aujourd'hui, l'objectif est ultra clair.
+
+00:00:08.940 --> 00:00:12.180
+On décode la conception détaillée et les 9 fameux patrons
+
+00:00:12.180 --> 00:00:14.550
+GRASP. Et on va coller à 100% au matériel de
+
+00:00:14.550 --> 00:00:17.540
+cours du professeur Aberbourg, donc pas de hors-sujet.
+
+00:00:17.540 --> 00:00:20.090
+C'est vraiment le résumé idéal pour structurer les révisions,
+
+00:00:20.090 --> 00:00:22.580
+cartonner au TD et arriver au contrôle continu avec une
+
+00:00:22.580 --> 00:00:25.730
+confiance totale. Un petit coup d'œil rapide au sommaire pour
+
+00:00:25.730 --> 00:00:28.860
+commencer. On attaque avec les responsabilités,
+
+00:00:28.860 --> 00:00:30.870
+on enchaîne avec les patrons de base,
+
+00:00:30.870 --> 00:00:33.360
+puis la cohésion et le couplage.
+
+00:00:33.360 --> 00:00:35.240
+On monte en puissance avec les patrons avancés et on
+
+00:00:35.240 --> 00:00:39.140
+termine sur la matrice de réussite absolue pour l'examen.
+
+00:00:39.140 --> 00:00:41.450
+Première section, l'introduction aux responsabilités,
+
+00:00:41.450 --> 00:00:44.040
+le concept fondamental. En fait,
+
+00:00:44.040 --> 00:00:47.110
+en conception détaillée, absolument tout repose sur une seule et
+
+00:00:47.110 --> 00:00:49.500
+unique idée de base. Et le point crucial,
+
+00:00:49.500 --> 00:00:52.010
+c'est d'être capable de répondre à la question de loin
+
+00:00:52.010 --> 00:00:54.490
+la plus difficile de toute la conception.
+
+00:00:54.490 --> 00:00:55.770
+Une question qui a l'air bête,
+
+00:00:55.770 --> 00:00:59.050
+mais qui change tout. Quelle classe doit faire ceci ?
+
+00:00:59.050 --> 00:01:01.760
+Face à chaque problème, il faut savoir exactement à qui
+
+00:01:01.760 --> 00:01:04.770
+confier l'action. Et c'est là que les patrons GRASP débarquent
+
+00:01:04.770 --> 00:01:07.080
+comme une boussole magique. Mais bon,
+
+00:01:07.080 --> 00:01:10.590
+avant d'aller plus loin, c'est quoi exactement une responsabilité selon
+
+00:01:10.590 --> 00:01:12.380
+le cours ? C'est super simple.
+
+00:01:12.380 --> 00:01:14.420
+C'est tout ce qu'un objet doit connaître sur lui-même,
+
+00:01:14.420 --> 00:01:17.150
+genre ses propres données, ou bien ce qu'il doit faire,
+
+00:01:17.150 --> 00:01:19.930
+comme calculer un truc, créer d'autres objets ou réagir à
+
+00:01:19.930 --> 00:01:22.290
+des événements. Une conception au top,
+
+00:01:22.290 --> 00:01:24.040
+c'est juste de ranger tout ça,
+
+00:01:24.040 --> 00:01:26.300
+de manière ultra logique. Pour que ce ne soit pas
+
+00:01:26.300 --> 00:01:27.960
+juste de la théorie en l'air,
+
+00:01:27.960 --> 00:01:29.840
+on va garder le même fil rouge narratif que celui
+
+00:01:29.840 --> 00:01:32.900
+vu en classe. Le fameux jeu du Monopoly.
+
+00:01:32.900 --> 00:01:34.180
+On a donc nos classes principales,
+
+00:01:34.180 --> 00:01:38.540
+le plateau, la case, le joueur et le dé.
+
+00:01:38.540 --> 00:01:40.800
+C'est sur ce socle exact qu'on va tout ancrer.
+
+00:01:40.800 --> 00:01:42.690
+Du coup, ça va matcher parfaitement avec les exercices de
+
+00:01:42.690 --> 00:01:46.140
+TD. Section 2, les patrons de base.
+
+00:01:46.140 --> 00:01:49.280
+L'expert, le créateur et le contrôleur.
+
+00:01:49.280 --> 00:01:51.580
+Observons attentivement cette première série qui va nous sauver la
+
+00:01:51.580 --> 00:01:53.720
+vie sur la majorité des problèmes.
+
+00:01:53.720 --> 00:01:55.720
+Le tout premier et clairement le plus fréquent,
+
+00:01:55.720 --> 00:01:59.660
+c'est l'expert en information. Dès qu'il faut implémenter une fonctionnalité,
+
+00:01:59.660 --> 00:02:01.730
+le réflexe immédiat, ça doit être qui possède les données
+
+00:02:01.730 --> 00:02:03.780
+requises pour accomplir le boulot.
+
+00:02:03.780 --> 00:02:08.180
+C'est cette classe-là, l'expert, qui récupère automatiquement la responsabilité.
+
+00:02:08.180 --> 00:02:10.060
+Au Monopoly, c'est l'exemple parfait.
+
+00:02:10.060 --> 00:02:12.000
+Si on veut trouver une case grâce à son nom,
+
+00:02:12.000 --> 00:02:13.320
+qui connaît toutes les cases ?
+
+00:02:13.320 --> 00:02:14.570
+C'est le plateau. Par conséquent,
+
+00:02:14.570 --> 00:02:17.280
+c'est le plateau qui gère la méthode de recherche.
+
+00:02:17.280 --> 00:02:19.360
+Le joueur n'a carrément pas à fouiller là-dedans.
+
+00:02:19.360 --> 00:02:20.220
+Ce n'est pas son problème.
+
+00:02:20.220 --> 00:02:22.360
+Il fait juste la demande et c'est tout.
+
+00:02:22.360 --> 00:02:23.400
+Ensuite, on a le créateur.
+
+00:02:23.400 --> 00:02:26.600
+Le créateur. Ça, c'est pour répondre à une question classique.
+
+00:02:26.600 --> 00:02:29.150
+Qui est en charge de fabriquer les nouveaux objets ?
+
+00:02:29.150 --> 00:02:31.790
+La règle veut que ça revienne logiquement à la classe
+
+00:02:31.790 --> 00:02:34.270
+qui agit comme conteneur ou qui possède déjà toutes les
+
+00:02:34.270 --> 00:02:37.340
+données pour l'initialisation de cet objet.
+
+00:02:37.340 --> 00:02:39.580
+Et l'application de cette règle est implacable.
+
+00:02:39.580 --> 00:02:42.130
+Vu que le plateau contient et est composé physiquement des
+
+00:02:42.130 --> 00:02:45.190
+40 cases du jeu, c'est lui qui prend l'entière responsabilité
+
+00:02:45.190 --> 00:02:47.460
+de les créer directement dans son constructeur.
+
+00:02:47.460 --> 00:02:49.730
+C'est isolé, c'est propre. Aucune autre classe n'a besoin de
+
+00:02:49.730 --> 00:02:51.800
+savoir comment on fabrique une case.
+
+00:02:51.800 --> 00:02:53.240
+On avance un petit peu.
+
+00:02:53.240 --> 00:02:56.660
+Pour voir, le contrôleur, visualisé étape par étape.
+
+00:02:56.660 --> 00:02:59.380
+En fait, c'est un peu le vigile à l'entrée.
+
+00:02:59.380 --> 00:03:01.280
+C'est une barrière vitale entre le monde extérieur,
+
+00:03:01.280 --> 00:03:05.440
+donc l'interface utilisateur, et notre modèle de données métier.
+
+00:03:05.440 --> 00:03:07.000
+L'interface envoie un événement système,
+
+00:03:07.000 --> 00:03:10.290
+comme lancer les dés. Le contrôleur intercepte ça en première
+
+00:03:10.290 --> 00:03:13.250
+ligne. Et ensuite, il délègue intelligemment le travail au modèle
+
+00:03:13.250 --> 00:03:17.860
+concerné. Section 3. Cohésion et couplage.
+
+00:03:17.860 --> 00:03:20.800
+Ou comment mesurer la qualité de la conception.
+
+00:03:20.800 --> 00:03:22.880
+Ces deux concepts jumeaux agissent comme des concepts jumeaux.
+
+00:03:22.880 --> 00:03:22.960
+Ces deux concepts jumeaux agissent comme des concepts jumeaux.
+
+00:03:22.960 --> 00:03:23.080
+Ces deux concepts jumeaux agissent comme des concepts jumeaux.
+
+00:03:23.080 --> 00:03:24.590
+Ce sont des filtres super stricts pour trancher quand on
+
+00:03:24.590 --> 00:03:27.940
+hésite entre plusieurs solutions. Regardons ça de plus près pour
+
+00:03:27.940 --> 00:03:31.740
+voir pourquoi la solution du professeur est infiniment supérieure.
+
+00:03:31.740 --> 00:03:34.100
+À gauche, une conception un peu médiocre.
+
+00:03:34.100 --> 00:03:35.730
+Le joueur demande la case au plateau et fait son
+
+00:03:35.730 --> 00:03:39.980
+propre déplacement. Ça crée une dépendance énorme et inutile.
+
+00:03:39.980 --> 00:03:40.950
+À droite, la vraie solution,
+
+00:03:40.950 --> 00:03:43.740
+c'est le plateau qui déplace le joueur.
+
+00:03:43.740 --> 00:03:45.290
+Du coup, le joueur n'a même plus besoin de connaître
+
+00:03:45.290 --> 00:03:48.060
+le plateau. On maintient des dépendances hyper basses.
+
+00:03:48.060 --> 00:03:50.280
+C'est le fameux faible couplage.
+
+00:03:50.280 --> 00:03:52.160
+De l'autre côté, il y a la forte cohésion.
+
+00:03:52.160 --> 00:03:52.800
+L'idée, c'est qu'une fois que le joueur a fait sa
+
+00:03:52.800 --> 00:03:55.900
+décision, une classe doit absolument garder un rôle super ciblé.
+
+00:03:55.900 --> 00:03:59.240
+L'indicateur présenté en cours est une règle d'or sans appel.
+
+00:03:59.240 --> 00:04:00.540
+Si on ne peut pas décrire une classe en une
+
+00:04:00.540 --> 00:04:02.720
+seule petite phrase, c'est qu'elle fait trop de trucs qui
+
+00:04:02.720 --> 00:04:03.780
+n'ont rien à voir. Et là,
+
+00:04:03.780 --> 00:04:06.980
+c'est radical, il faut impérativement la scinder en deux.
+
+00:04:06.980 --> 00:04:09.880
+Section 4, les patrons graspes avancés.
+
+00:04:09.880 --> 00:04:14.340
+Polymorphisme, fabrication pure, indirection et variation protégée.
+
+00:04:14.340 --> 00:04:16.470
+Là, on sort l'artillerie lourde pour les obstacles un peu
+
+00:04:16.470 --> 00:04:18.900
+plus épineux de la deuxième partie du TD.
+
+00:04:18.900 --> 00:04:21.020
+Le polymorphisme, c'est vraiment le truc pour éviter le code
+
+00:04:21.020 --> 00:04:24.180
+spaghetti. Dans le polymorphisme, certaines cases font des trucs très
+
+00:04:24.180 --> 00:04:27.750
+spéciaux. L'erreur classique, ce serait d'empiler des énormes blocs IF,
+
+00:04:27.750 --> 00:04:29.780
+ELSE ou SWITCH pour vérifier si on est sur la
+
+00:04:29.780 --> 00:04:31.620
+case départ ou la prison.
+
+00:04:31.620 --> 00:04:33.640
+Le bon réflexe, c'est d'utiliser le passage de messages sur
+
+00:04:33.640 --> 00:04:35.920
+des sous-classes dédiées. Comme ça,
+
+00:04:35.920 --> 00:04:38.510
+chaque type de case élère son propre comportement de manière
+
+00:04:38.510 --> 00:04:42.660
+autonome. Après, il y a la fabrication pure.
+
+00:04:42.660 --> 00:04:45.270
+Parfois, aucune classe métier ne fait l'affaire sans bousiller notre
+
+00:04:45.270 --> 00:04:47.400
+belle cohésion. La solution ?
+
+00:04:47.400 --> 00:04:50.320
+On invente littéralement une classe technique.
+
+00:04:50.320 --> 00:04:52.840
+Un truc qui n'existe pas dans la vraie vie.
+
+00:04:52.840 --> 00:04:54.120
+Un exemple typique du cours,
+
+00:04:54.120 --> 00:04:56.200
+c'est la création d'une classe gobelet pour manipuler un lancé
+
+00:04:56.200 --> 00:04:59.040
+de plusieurs dés. Ça évite de polluer inutilement le joueur
+
+00:04:59.040 --> 00:05:01.100
+ou le plateau. Pour clore cette série,
+
+00:05:01.100 --> 00:05:03.960
+voici deux patrons qui agissent plutôt comme des mécanismes de
+
+00:05:03.960 --> 00:05:08.610
+défense. L'indirection rajoute délibérément un intermédiaire pour éviter qu'un composant
+
+00:05:08.610 --> 00:05:10.640
+ne soit couplé directement à un autre.
+
+00:05:10.640 --> 00:05:13.560
+Et les variations protégées utilisent carrément des interfaces pour cacher
+
+00:05:13.560 --> 00:05:16.060
+des éléments instables derrière un mur protecteur.
+
+00:05:16.060 --> 00:05:18.020
+Un peu comme une interface carte au Monopoly,
+
+00:05:18.020 --> 00:05:20.040
+qui anticipe le fait qu'on va sûrement ajouter de nouvelles
+
+00:05:20.040 --> 00:05:22.760
+cartes au fil du temps.
+
+00:05:22.760 --> 00:05:26.060
+Réflexe pour l'examen, la matrice de réussite.
+
+00:05:26.060 --> 00:05:28.170
+C'est très certainement la partie la plus critique de ce
+
+00:05:28.170 --> 00:05:31.080
+résumé. Les réflexes mentaux exacts pour plier le TD sans
+
+00:05:31.080 --> 00:05:35.200
+faire la moindre erreur et aller chercher la note maximale.
+
+00:05:35.200 --> 00:05:37.220
+Cette matrice, elle reproduit à la virgule près les attentes
+
+00:05:37.220 --> 00:05:39.380
+du professeur. Pour avoir tous les points,
+
+00:05:39.380 --> 00:05:41.160
+chaque réponse doit donner la classe,
+
+00:05:41.160 --> 00:05:43.380
+le patron utilisé et la raison.
+
+00:05:43.380 --> 00:05:44.860
+La logique est super mécanique.
+
+00:05:44.860 --> 00:05:47.040
+L'énoncé demande de trouver qui calcule un truc.
+
+00:05:47.040 --> 00:05:50.080
+Bim, expert. Une création, créateur.
+
+00:05:50.080 --> 00:05:52.680
+Des événements système arrivent, contrôleur.
+
+00:05:52.680 --> 00:05:53.950
+Au switch sur un type de données,
+
+00:05:53.950 --> 00:05:56.850
+c'est du polymorphisme. Et si l'énoncé parle d'envoyer un email
+
+00:05:56.850 --> 00:05:59.360
+ou de générer un PDLF dans une classe métier,
+
+00:05:59.360 --> 00:06:02.220
+on extrait direct ça dans une fabrication pure.
+
+00:06:02.220 --> 00:06:04.800
+Pour terminer en beauté, petite question de vérification tout droit
+
+00:06:04.800 --> 00:06:06.680
+sortie du cours pour s'exercer.
+
+00:06:06.680 --> 00:06:08.360
+Si on a un système et où il faut exporter
+
+00:06:08.360 --> 00:06:12.140
+le catalogue vers Excel, on met cette fonctionnalité où ?
+
+00:06:12.140 --> 00:06:14.630
+Eh bien, vu qu'il s'agit d'une tâche purement technique,
+
+00:06:14.630 --> 00:06:16.780
+sans lien direct avec la logique métier,
+
+00:06:16.780 --> 00:06:18.480
+la réponse, c'est une fabrication pure,
+
+00:06:18.480 --> 00:06:21.260
+comme un export service. Avoir cette gymnastique d'esprit,
+
+00:06:21.260 --> 00:06:23.500
+c'est s'assurer la réussite. Mais,
+
+00:06:23.500 --> 00:06:26.410
+au-delà du prochain examen, si le simple fait d'inventer une
+
+00:06:26.410 --> 00:06:29.520
+classe technique peut sauver toute l'architecture d'un projet,
+
+00:06:29.520 --> 00:06:31.820
+quelles autres optimisations invisibles tournent en ce moment même dans
+
+00:06:31.820 --> 00:06:33.200
+nos applications préférées ?

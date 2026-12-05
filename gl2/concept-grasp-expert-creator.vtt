@@ -13,7 +13,7 @@ et les TD de L3 ISIL en Génie Logiciel 2.
 Cette synthèse se concentre strictement, et j'insiste absolument strictement,
 
 00:00:11.240 --> 00:00:12.880
-sur la maîtrise du cours du professeur Aberbourg.
+sur la maîtrise du cours du professeur Aberbour.
 
 00:00:12.880 --> 00:00:15.840
 L'objectif d'aujourd'hui est clair comme de l'eau de roche.
@@ -28,13 +28,13 @@ et assimiler une bonne fois pour toutes les fameux patrons GRASP.
 Au menu de cette explication, on a six étapes.
 
 00:00:25.040 --> 00:00:29.080
-1, le défi des responsabilités. 2, l'expert en information.
+1, le défi des responsabilités. 2, l'Expert en information.
 
 00:00:29.080 --> 00:00:32.040
-3, le créateur. 4, la mesure du faible couplage.
+3, le Créateur. 4, la mesure du faible couplage.
 
 00:00:32.040 --> 00:00:35.040
-5, l'isolation avec le contrôleur. Et pour finir, le point 6,
+5, l'isolation avec le Contrôleur. Et pour finir, le point 6,
 
 00:00:35.040 --> 00:00:37.840
 les réflexes indispensables pour cartonner à l'examen.
@@ -112,7 +112,7 @@ En respectant cette règle à la lettre,
 on garantit instantanément l'encapsulation et la cohésion de notre système.
 
 00:01:44.800 --> 00:01:47.890
-Passons au point numéro 2, l'expert en information,
+Passons au point numéro 2, l'Expert en information,
 
 00:01:47.890 --> 00:01:50.120
 ou pour faire simple : qui possède l'info ?
@@ -157,10 +157,10 @@ qui nous évite de créer ces horribles classes dieux
 qui font tout à la place des autres.
 
 00:02:28.840 --> 00:02:31.920
-Ce qui nous amène à la troisième partie, le créateur :
+Ce qui nous amène à la troisième partie, le Créateur :
 
 00:02:31.920 --> 00:02:34.600
-qui a le droit de créer ses instances ?
+qui a le droit de créer ces instances ?
 
 00:02:34.600 --> 00:02:37.390
 Bon, maintenant que notre système sait calculer des totaux,
@@ -199,7 +199,7 @@ la réponse saute aux yeux.
 La classe Commande est purement composée de LigneCommande. Elle l'agrège complètement.
 
 00:03:06.920 --> 00:03:09.370
-Par conséquent, selon le patron créateur,
+Par conséquent, selon le patron Créateur,
 
 00:03:09.370 --> 00:03:13.410
 c'est bel et bien la Commande qui doit instancier LigneCommande.
@@ -214,7 +214,7 @@ c'est qu'absolument aucune autre classe dans le système
 n'aura besoin de connaître les détails de construction d'une LigneCommande.
 
 00:03:19.880 --> 00:03:23.570
-Le reste de notre code est totalement protégé. Un vrai gilet par-balles.
+Le reste de notre code est totalement protégé. Un vrai gilet pare-balles.
 
 00:03:23.570 --> 00:03:25.640
 Allez, on enchaîne avec le point 4 :
@@ -298,7 +298,7 @@ mais alors vraiment besoin de connaître celui-là ?
 Partie numéro 5 : on reste dans l'isolation du modèle
 
 00:04:36.770 --> 00:04:39.020
-avec un concept central, le contrôleur.
+avec un concept central, le Contrôleur.
 
 00:04:39.020 --> 00:04:41.960
 Notre système métier, c'est un peu un sanctuaire.
@@ -310,7 +310,7 @@ Il doit forcément interagir avec le monde extérieur
 mais sans jamais briser sa logique interne.
 
 00:04:46.780 --> 00:04:48.380
-Et c'est là qu'entre en scène le patron contrôleur.
+Et c'est là qu'entre en scène le patron Contrôleur.
 
 00:04:48.380 --> 00:04:52.330
 Concrètement, c'est un objet dont l'unique rôle est de servir d'amortisseur.
@@ -367,7 +367,7 @@ Si la question est par exemple : quelle classe calcule ceci ?
 La réponse parfaite, celle que le prof attend, c'est :
 
 00:05:44.070 --> 00:05:46.980
-la classe X par le patron expert en information
+la classe X par le patron Expert en information
 
 00:05:46.980 --> 00:05:50.800
 car elle possède les données nécessaires. Bam ! Trois éléments,
@@ -376,7 +376,7 @@ car elle possède les données nécessaires. Bam ! Trois éléments,
 c'est un vrai réflexe automatique de survie à acquérir.
 
 00:05:53.580 --> 00:05:58.300
-Alors bien sûr, l'expert, le créateur, le faible couplage et le contrôleur
+Alors bien sûr, l'Expert, le Créateur, le Faible couplage et le Contrôleur
 
 00:05:58.300 --> 00:06:00.640
 forment un socle en béton armé. On vient de le voir.
@@ -400,7 +400,7 @@ comment est-ce qu'on va faire pour protéger l'intégrité de notre système ?
 Eh bien, il faudra faire appel aux autres patrons de l'arsenal GRASP
 
 00:06:14.040 --> 00:06:17.890
-comme le polymorphisme, la fabrication pure ou encore les variations protégées.
+comme le Polymorphisme, la Fabrication pure ou encore les Variations protégées.
 
 00:06:17.890 --> 00:06:19.840
 Maîtriser l'intégralité de ces principes,

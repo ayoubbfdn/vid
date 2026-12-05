@@ -1,532 +1,559 @@
 WEBVTT
 
-00:00:00.240 --> 00:00:02.400
+00:00:00.230 --> 00:00:02.520
 Allez, on plonge directement dans le vif du sujet.
 
-00:00:02.400 --> 00:00:05.760
-Aujourd'hui, place à une grosse session de révision spécialement taillée
+00:00:02.520 --> 00:00:05.060
+Aujourd'hui, place à une grosse session de révision,
 
-00:00:05.760 --> 00:00:07.580
-pour le cours de génie logiciel 2,
+00:00:05.060 --> 00:00:07.610
+spécialement taillée pour le cours de Génie Logiciel 2,
 
-00:00:07.580 --> 00:00:10.640
-niveau L3 Isil. L'objectif est super simple,
+00:00:07.610 --> 00:00:10.600
+niveau L3 EASY. L'objectif, il est super simple,
 
-00:00:10.640 --> 00:00:13.170
+00:00:10.600 --> 00:00:12.990
 on va décortiquer le chapitre 1 sur les stratégies et
 
-00:00:13.170 --> 00:00:15.340
+00:00:12.990 --> 00:00:14.940
 méthodes de conception. Pas de blabla,
 
-00:00:15.340 --> 00:00:17.780
-on va droit au but avec le vocabulaire exact du
+00:00:14.940 --> 00:00:16.200
+on va droit au but,
 
-00:00:17.780 --> 00:00:20.940
-professeur pour que tout soit prêt pour l'examen et l'étd.
+00:00:16.200 --> 00:00:19.150
+avec le vocabulaire exact du professeur pour que tout soit
 
-00:00:20.940 --> 00:00:23.760
+00:00:19.150 --> 00:00:20.980
+prêt pour l'examen et les TD.
+
+00:00:20.980 --> 00:00:24.420
 On est parti ? On commence par situer la conception,
 
-00:00:23.760 --> 00:00:27.060
-puis on s'attaque aux 3 poils lourds que sont SADT,
+00:00:24.420 --> 00:00:26.970
+puis on s'attaque aux trois poids lourds que sont SADT,
 
-00:00:27.060 --> 00:00:30.790
-Merize et UML. On fera ensuite une petite comparaison stratégique
+00:00:26.970 --> 00:00:30.480
+Meurise et UML. On fera ensuite une petite comparaison stratégique
 
-00:00:30.790 --> 00:00:33.220
+00:00:30.480 --> 00:00:32.760
 et on terminera par les points vitaux à retenir pour
 
-00:00:33.220 --> 00:00:35.250
+00:00:32.760 --> 00:00:34.820
 de jour J. Le tout illustré par un seul et
 
-00:00:35.250 --> 00:00:36.860
+00:00:34.820 --> 00:00:37.420
 même exemple en fil rouge.
 
-00:00:36.860 --> 00:00:39.740
+00:00:37.420 --> 00:00:40.520
 Première partie, le cycle de vie du logiciel.
 
-00:00:39.740 --> 00:00:41.840
+00:00:40.520 --> 00:00:41.870
 Avant de dessiner le moindre schéma,
 
-00:00:41.840 --> 00:00:44.580
+00:00:41.870 --> 00:00:44.920
 il faut absolument savoir où on met les pieds.
 
-00:00:44.580 --> 00:00:47.260
+00:00:44.920 --> 00:00:47.780
 Tout projet de développement suit une chronologie bien précise.
 
-00:00:47.260 --> 00:00:49.500
+00:00:47.780 --> 00:00:49.130
 En gros, on commence par les exigences,
 
-00:00:49.500 --> 00:00:51.900
-c'est-à-dire ce que le système doit faire,
+00:00:49.130 --> 00:00:51.860
+c'est-à-dire ce que le système doit faire.
 
-00:00:51.900 --> 00:00:54.140
-ensuite l'analyse vient modéliser le problème.
+00:00:51.860 --> 00:00:54.640
+Ensuite, l'analyse vient modéliser le problème.
 
-00:00:54.140 --> 00:00:56.130
+00:00:54.640 --> 00:00:56.030
 Et c'est là qu'intervient notre sujet du jour,
 
-00:00:56.130 --> 00:00:58.450
+00:00:56.030 --> 00:00:58.640
 la conception. En fait, la conception,
 
-00:00:58.450 --> 00:01:01.600
-c'est la bascule. On prend le quoi de l'analyse et
+00:00:58.640 --> 00:01:00.780
+c'est la bascule. On prend le « quoi » de
 
-00:01:01.600 --> 00:01:03.980
-on le transforme en un comment hyper structuré.
+00:01:00.780 --> 00:01:02.950
+l'analyse et on le transforme en un « comment »
 
-00:01:03.980 --> 00:01:07.420
-C'est l'architecture du logiciel, juste avant qu'on se mette à
+00:01:02.950 --> 00:01:06.180
+hyper structuré. C'est l'architecture du logiciel,
 
-00:01:07.420 --> 00:01:10.330
-taper des lignes de code pendant l'implémentation et qu'on finisse
+00:01:06.180 --> 00:01:07.710
+juste avant qu'on ne se mette à taper des lignes
 
-00:01:10.330 --> 00:01:12.570
-par les tests. Et pour que tout ça reste bien
+00:01:07.710 --> 00:01:11.380
+de code pendant l'implémentation et qu'on finisse par les tests.
 
-00:01:12.570 --> 00:01:15.000
-concret, on va garder un fil rouge de bout en
+00:01:11.380 --> 00:01:12.800
+Et pour que tout ça reste bien concret,
 
-00:01:15.000 --> 00:01:17.620
-bout, la création d'une application de gestion bibliothèque.
+00:01:12.800 --> 00:01:15.320
+on va garder un fil rouge de bout en bout.
 
-00:01:17.620 --> 00:01:19.660
-Les exigences de base sont classiques,
+00:01:15.320 --> 00:01:18.180
+La création d'une application de gestion bibliothèque.
 
-00:01:19.660 --> 00:01:20.980
-on doit gérer des livres,
+00:01:18.180 --> 00:01:19.880
+Les exigences de base sont classiques.
 
-00:01:20.980 --> 00:01:23.660
-gérer des utilisateurs, s'occuper des emprunts et bien sûr,
+00:01:19.880 --> 00:01:20.770
+On doit gérer des livres,
 
-00:01:23.660 --> 00:01:26.310
-pouvoir rechercher un bouquin. Gardons bien ce petit projet en
+00:01:20.770 --> 00:01:23.780
+gérer des utilisateurs, s'occuper des emprunts et bien sûr pouvoir
 
-00:01:26.310 --> 00:01:28.200
-tête car on va le passer à la moulinette de
+00:01:23.780 --> 00:01:27.020
+rechercher un bouquin. Gardons bien ce petit projet en tête,
 
-00:01:28.200 --> 00:01:29.540
-nos trois stratégies de conception.
+00:01:27.020 --> 00:01:28.160
+car on va le passer à la moulinette de nos
 
-00:01:29.540 --> 00:01:31.310
-Deuxième partie de notre plan,
+00:01:28.160 --> 00:01:31.740
+trois stratégies de conception. Deuxième partie de notre plan,
 
-00:01:31.310 --> 00:01:34.340
+00:01:31.740 --> 00:01:33.690
 on attaque la toute première méthode historique,
 
-00:01:34.340 --> 00:01:37.260
+00:01:33.690 --> 00:01:38.060
 SADT, c'est-à-dire la conception orientée fonction.
 
-00:01:37.260 --> 00:01:39.010
+00:01:38.060 --> 00:01:39.820
 La philosophie de base de SADT,
 
-00:01:39.010 --> 00:01:42.400
+00:01:39.820 --> 00:01:42.400
 c'est de voir le système exclusivement comme un grand ensemble
 
-00:01:42.400 --> 00:01:43.700
+00:01:42.400 --> 00:01:44.260
 de fonctions ou de processus.
 
-00:01:43.700 --> 00:01:45.610
-C'est une approche qu'on appelle top-down,
+00:01:44.260 --> 00:01:45.610
+C'est une approche qu'on appelle « top-down »,
 
-00:01:45.610 --> 00:01:48.840
-donc purement descendante. Imaginez des poupées russes,
+00:01:45.610 --> 00:01:49.100
+donc purement descendante. Imaginez des poupées russes.
 
-00:01:48.840 --> 00:01:52.260
-on part d'une fonction globale énorme et on la décompose
+00:01:49.100 --> 00:01:50.480
+On part d'une fonction globale,
 
-00:01:52.260 --> 00:01:54.800
-étape par étape en sous-fonction de plus en plus fine,
+00:01:50.480 --> 00:01:53.320
+énorme, et on la décompose étape par étape en sous-fonctions
 
-00:01:54.800 --> 00:01:56.820
-jusqu'à obtenir des actions supers simples.
+00:01:53.320 --> 00:01:54.780
+de plus en plus fines,
 
-00:01:56.820 --> 00:01:59.540
+00:01:54.780 --> 00:01:57.220
+jusqu'à obtenir des actions super simples.
+
+00:01:57.220 --> 00:01:59.340
 Alors ça, c'est un grand classique de l'examen,
 
-00:01:59.540 --> 00:02:01.620
+00:01:59.340 --> 00:02:01.440
 le formalisme visuel. En SADT,
 
-00:02:01.620 --> 00:02:04.690
-tout est une boîte et chaque boîte a exactement quatre
+00:02:01.440 --> 00:02:04.720
+tout est une boîte, et chaque boîte a exactement quatre
 
-00:02:04.690 --> 00:02:07.180
+00:02:04.720 --> 00:02:07.040
 flèches. À gauche, c'est l'entrée,
 
-00:02:07.180 --> 00:02:09.050
-les données brut, à droite,
+00:02:07.040 --> 00:02:09.050
+les données brutes. À droite,
 
-00:02:09.050 --> 00:02:11.800
-c'est la sortie, le résultat de l'action,
+00:02:09.050 --> 00:02:12.140
+c'est la sortie, le résultat de l'action.
 
-00:02:11.800 --> 00:02:13.210
-en haut, on a le contrôle,
+00:02:12.140 --> 00:02:12.870
+En haut, on a le contrôle,
 
-00:02:13.210 --> 00:02:16.540
-ce sont les règles ou les conditions à respecter et
+00:02:12.870 --> 00:02:16.220
+ce sont les règles ou les conditions à respecter.
 
-00:02:16.540 --> 00:02:18.210
-tout en bas, c'est le mécanisme,
+00:02:16.220 --> 00:02:17.900
+Et tout en bas, c'est le mécanisme,
 
-00:02:18.210 --> 00:02:20.620
+00:02:17.900 --> 00:02:20.520
 c'est-à-dire qui ou quoi exécute la tâche,
 
-00:02:20.620 --> 00:02:23.500
+00:02:20.520 --> 00:02:24.420
 par exemple le bibliothécaire ou le système informatique.
 
-00:02:23.500 --> 00:02:26.690
-Cette méthode impose des niveaux très strictes,
+00:02:24.420 --> 00:02:26.420
+Cette méthode impose des niveaux très stricts.
 
-00:02:26.690 --> 00:02:28.310
-on a d'abord le niveau A0,
+00:02:26.420 --> 00:02:26.420
+On a d'abord le système de l'action.
 
-00:02:28.310 --> 00:02:30.800
-c'est le niveau 0, la vision globale,
+00:02:26.420 --> 00:02:26.540
+On a d'abord le système de l'action.
 
-00:02:30.800 --> 00:02:33.820
-le système entier est juste une seule grosse boîte.
+00:02:26.540 --> 00:02:26.620
+On a d'abord le système de l'action.
 
-00:02:33.820 --> 00:02:37.080
+00:02:26.620 --> 00:02:28.660
+On a d'abord le niveau A0.
+
+00:02:28.660 --> 00:02:31.120
+C'est le niveau 0, la vision globale.
+
+00:02:31.120 --> 00:02:34.200
+Le système entier est juste une seule grosse boîte.
+
+00:02:34.200 --> 00:02:37.460
 Ensuite, au niveau A-1, on ouvre cette boîte et on
 
-00:02:37.080 --> 00:02:40.600
+00:02:37.460 --> 00:02:40.320
 trouve les fonctions principales, comme gérer les livres d'un côté
 
-00:02:40.600 --> 00:02:42.290
+00:02:40.320 --> 00:02:42.840
 et gérer les emprunts de l'autre.
 
-00:02:42.290 --> 00:02:45.330
-Et si on descend au niveau A-2 pour la fonction
+00:02:42.840 --> 00:02:44.190
+Et si on descend au niveau A-2,
 
-00:02:45.330 --> 00:02:48.900
-emprunter un livre, on va la découper en petites étapes,
+00:02:44.190 --> 00:02:46.980
+pour la fonction emprunter un livre,
 
-00:02:48.900 --> 00:02:51.520
-identifier la personne, vérifier si le livre est là,
+00:02:46.980 --> 00:02:49.140
+on va la découper en petites étapes.
 
-00:02:51.520 --> 00:02:54.500
+00:02:49.140 --> 00:02:51.460
+Identifier la personne, vérifier si le livre est là,
+
+00:02:51.460 --> 00:02:55.180
 enregistrer le prêt. C'est une vraie mécanique de précision.
 
-00:02:54.500 --> 00:02:57.960
-Le bilan de SADT, eh bien c'est extrêmement intuitif pour
+00:02:55.180 --> 00:02:56.050
+Le bilan de SADT ?
 
-00:02:57.960 --> 00:03:02.340
-modéliser des processus industriels ou des procédures métiers très séquentiels.
+00:02:56.050 --> 00:03:00.340
+Eh bien, c'est extrêmement intuitif pour modéliser des processus industriels
 
-00:03:02.340 --> 00:03:03.660
+00:03:00.340 --> 00:03:02.840
+ou des procédures métiers très séquentielles.
+
+00:03:02.840 --> 00:03:04.220
 Mais son énorme point noir,
 
-00:03:03.660 --> 00:03:06.820
-c'est que les données passent complètement au second plan,
+00:03:04.220 --> 00:03:06.800
+c'est que les données passent complètement au second plan.
 
-00:03:06.820 --> 00:03:08.780
-elles sont éparpillées partout entre les fonctions.
+00:03:06.800 --> 00:03:09.020
+Elles sont éparpillées partout entre les fonctions.
 
-00:03:08.780 --> 00:03:10.350
+00:03:09.020 --> 00:03:10.760
 Du coup, si on modifie une fonction,
 
-00:03:10.350 --> 00:03:12.340
-tout le château de carte peut s'effondrer.
+00:03:10.760 --> 00:03:13.000
+tout le château de cartes peut s'effondrer.
 
-00:03:12.340 --> 00:03:14.160
+00:03:13.000 --> 00:03:14.110
 C'est pour ça que ce n'est plus trop adapté pour
 
-00:03:14.160 --> 00:03:17.060
+00:03:14.110 --> 00:03:17.080
 les gros logiciels modernes. Ce qui nous amène logiquement à
 
-00:03:17.060 --> 00:03:20.540
+00:03:17.080 --> 00:03:20.470
 inverser complètement la réflexion. Troisième partie,
 
-00:03:20.540 --> 00:03:23.260
-Meriz, la conception orientée donnée.
+00:03:20.470 --> 00:03:24.260
+Meurisse, la conception orientée données.
 
-00:03:23.260 --> 00:03:25.860
-Avec Meriz, on change de monde.
+00:03:24.260 --> 00:03:26.180
+Avec Meurisse, on change de monde.
 
-00:03:25.860 --> 00:03:27.970
-Le postulate bas ici, c'est de se dire que dans
+00:03:26.180 --> 00:03:27.080
+Le postulat de base ici,
 
-00:03:27.970 --> 00:03:29.940
-une entreprise, les données restent,
+00:03:27.080 --> 00:03:28.980
+c'est de se dire que dans une entreprise,
 
-00:03:29.940 --> 00:03:32.290
-mais les processus changent. Les données sont vues comme la
+00:03:28.980 --> 00:03:31.440
+les données restent, mais les processus changent.
 
-00:03:32.290 --> 00:03:33.900
-partie la plus stable du système.
+00:03:31.440 --> 00:03:33.120
+Les données sont vues comme la partie la plus stable
 
-00:03:33.900 --> 00:03:37.580
-La priorité absolue, c'est donc de sculpter ces données d'abord,
+00:03:33.120 --> 00:03:34.880
+du système. La priorité absolue,
 
-00:03:37.580 --> 00:03:40.280
+00:03:34.880 --> 00:03:37.520
+c'est donc de sculpter ces données d'abord,
+
+00:03:37.520 --> 00:03:40.300
 et seulement après, on viendra greffer les traitements fonctionnels par-dessus
 
-00:03:40.280 --> 00:03:41.260
+00:03:40.300 --> 00:03:42.380
 cette base en béton armé.
 
-00:03:41.260 --> 00:03:44.980
-La méthode Meriz suit trois grandes étapes incontournables.
+00:03:42.380 --> 00:03:45.540
+La méthode Meurisse suit trois grandes étapes incontournables.
 
-00:03:44.980 --> 00:03:48.900
+00:03:45.540 --> 00:03:49.140
 D'abord, le MCD, le modèle conceptuel de données.
 
-00:03:48.900 --> 00:03:50.700
+00:03:49.140 --> 00:03:50.640
 C'est là qu'on identifie les entités.
 
-00:03:50.700 --> 00:03:54.660
+00:03:50.640 --> 00:03:54.660
 Pour notre bibliothèque, ce seraient les entités livres et utilisateurs,
 
-00:03:54.660 --> 00:03:57.020
-reliées par l'association empruntées. Ensuite,
+00:03:54.660 --> 00:03:56.950
+reliées par l'association empruntée. Ensuite,
 
-00:03:57.020 --> 00:04:00.430
+00:03:56.950 --> 00:04:00.360
 on passe au MLD, le modèle logique de données,
 
-00:04:00.430 --> 00:04:02.160
+00:04:00.360 --> 00:04:01.830
 où tout ça se transforme en table avec des clés
 
-00:04:02.160 --> 00:04:04.060
+00:04:01.830 --> 00:04:04.000
 primaires et étrangères. Et enfin,
 
-00:04:04.060 --> 00:04:06.330
+00:04:04.000 --> 00:04:06.280
 le MPD, le modèle physique,
 
-00:04:06.330 --> 00:04:08.780
+00:04:06.280 --> 00:04:09.040
 qui est la création concrète dans la base de données.
 
-00:04:08.780 --> 00:04:11.920
+00:04:09.040 --> 00:04:11.590
 C'est l'outil ultime pour concevoir des bases de données ultra
 
-00:04:11.920 --> 00:04:14.430
+00:04:11.590 --> 00:04:14.020
 cohérentes, sans aucune redondance. Par contre,
 
-00:04:14.430 --> 00:04:17.090
+00:04:14.020 --> 00:04:16.860
 le point faible, c'est que les traitements et comportements logiciels
 
-00:04:17.090 --> 00:04:18.180
+00:04:16.860 --> 00:04:18.920
 sont complètement mis de côté.
 
-00:04:18.180 --> 00:04:21.090
-Meriz n'a jamais été pensé pour coder le comportement interne
+00:04:18.920 --> 00:04:21.340
+Meurisse n'a jamais été pensée pour coder le comportement interne
 
-00:04:21.090 --> 00:04:24.530
+00:04:21.340 --> 00:04:24.390
 d'un logiciel vraiment complexe. Et c'est là qu'intervient la solution
 
-00:04:24.530 --> 00:04:27.940
-moderne. Quatrième partie, UML est le monde de la conception
+00:04:24.390 --> 00:04:28.250
+moderne. Quatrième partie, UML et le monde de la conception
 
-00:04:27.940 --> 00:04:32.220
-orientée-objet. L'orientée-objet, c'est un peu le meilleur des deux mondes.
+00:04:28.250 --> 00:04:31.290
+orientée objet. L'orientée objet, c'est un peu le meilleur des
 
-00:04:32.220 --> 00:04:34.850
-Ça réunit ce que SADT et Meriz avaient séparé.
+00:04:31.290 --> 00:04:34.020
+deux mondes. Ça réunit ce que SADT et Meurisse avaient
 
-00:04:34.850 --> 00:04:38.220
-Ici, le système est vu comme une grande communauté d'objets.
+00:04:34.020 --> 00:04:37.080
+séparé. Ici, le système est vu comme une grande communauté
 
-00:04:38.220 --> 00:04:40.660
-La magie, c'est que chaque objet embarque à la fois
+00:04:37.080 --> 00:04:40.150
+d'objets. La magie, c'est que chaque objet embarque à la
 
-00:04:40.660 --> 00:04:42.800
-ses propres données, qu'on appelle les attributs,
+00:04:40.150 --> 00:04:42.660
+fois ses propres données, qu'on appelle les attributs,
 
-00:04:42.800 --> 00:04:44.940
+00:04:42.660 --> 00:04:45.760
 et ses propres comportements, les méthodes.
 
-00:04:44.940 --> 00:04:47.780
+00:04:45.760 --> 00:04:48.500
 Ces objets papotent entre eux en s'envoyant des messages.
 
-00:04:47.780 --> 00:04:52.190
+00:04:48.500 --> 00:04:52.100
 Dans notre bibliothèque, la classe livre possède par exemple l'attribut
 
-00:04:52.190 --> 00:04:54.100
+00:04:52.100 --> 00:04:54.380
 disponible et la méthode empruntée.
 
-00:04:54.100 --> 00:04:56.360
+00:04:54.380 --> 00:04:56.610
 Tout est regroupé. Attention, ça,
 
-00:04:56.360 --> 00:04:58.060
-c'est vital pour le partiel,
+00:04:56.610 --> 00:04:58.720
+c'est vital pour le partiel.
 
-00:04:58.060 --> 00:05:00.710
-les quatre piliers de l'orientée-objet.
+00:04:58.720 --> 00:05:01.160
+Les quatre piliers de l'orientée objet.
 
-00:05:00.710 --> 00:05:04.660
-Un, l'abstraction, on ne modélise que ce qui est utile,
+00:05:01.160 --> 00:05:05.160
+1. L'abstraction. On ne modélise que ce qui est utile.
 
-00:05:04.660 --> 00:05:06.650
-un livre à un titre et un ISBN,
+00:05:05.160 --> 00:05:06.660
+Un livre a un titre et un ISBN,
 
-00:05:06.650 --> 00:05:08.580
+00:05:06.660 --> 00:05:09.300
 mais on se fiche de son poids physique.
 
-00:05:08.580 --> 00:05:12.540
-Deux, l'encapsulation, les données sont cachées.
+00:05:09.300 --> 00:05:12.880
+2. L'encapsulation. Les données sont cachées.
 
-00:05:12.540 --> 00:05:15.200
+00:05:12.880 --> 00:05:15.560
 On ne modifie la disponibilité d'un livre qu'en utilisant la
 
-00:05:15.200 --> 00:05:18.220
+00:05:15.560 --> 00:05:18.440
 méthode officielle empruntée, pas autrement.
 
-00:05:18.220 --> 00:05:21.410
-Trois, l'héritage, on recycle le code,
+00:05:18.440 --> 00:05:21.600
+3. L'héritage. On recycle le code.
 
-00:05:21.410 --> 00:05:24.940
-un livre papier et un livre numérique héritent tous les
+00:05:21.600 --> 00:05:24.580
+Un livre papier et un livre numérique héritent tous les
 
-00:05:24.940 --> 00:05:26.640
-deux de la classe générale document.
+00:05:24.580 --> 00:05:25.680
+deux de la classe générale.
 
-00:05:26.640 --> 00:05:30.510
-Et quatre, le polymorphisme, un même message peut déclencher des
+00:05:25.680 --> 00:05:31.190
+Et 4. Le polymorphisme. Un même message peut déclencher des
 
-00:05:30.510 --> 00:05:34.250
-réactions différentes. La méthode « calculer pénalité » ne fera
+00:05:31.190 --> 00:05:35.070
+réactions différentes. La méthode calculer pénalité ne fera pas du
 
-00:05:34.250 --> 00:05:36.820
-pas du tout le même calcul pour un livre hortard
+00:05:35.070 --> 00:05:36.610
+tout le même calcul pour un livre en retard que
 
-00:05:36.820 --> 00:05:40.260
-que pour un DVD. Les avantages du ML sont énormes.
+00:05:36.610 --> 00:05:40.660
+pour un DVD. Les avantages du ML sont énormes.
 
-00:05:40.260 --> 00:05:42.840
+00:05:40.660 --> 00:05:43.060
 C'est fait sur mesure pour les logiciels complexes,
 
-00:05:42.840 --> 00:05:45.840
+00:05:43.060 --> 00:05:45.880
 ça booste la réutilisation du code et ça ressemble beaucoup
 
-00:05:45.840 --> 00:05:47.900
+00:05:45.880 --> 00:05:48.180
 à la façon dont on perçoit le monde réel.
 
-00:05:47.900 --> 00:05:50.450
+00:05:48.180 --> 00:05:50.860
 Le seul bémol, c'est que sur de très gros systèmes,
 
-00:05:50.450 --> 00:05:52.140
+00:05:50.860 --> 00:05:52.620
 ça devient un vrai labyrinthe.
 
-00:05:52.140 --> 00:05:54.580
+00:05:52.620 --> 00:05:54.490
 Trouver les bonnes classes et les bonnes relations demande pas
 
-00:05:54.580 --> 00:05:57.280
-mal d'expérience. Cinquième partie, l'heure du bilan,
+00:05:54.490 --> 00:05:58.020
+mal d'expérience. 5. L'heure du bilan.
 
-00:05:57.280 --> 00:05:59.540
-il est temps de mettre ses trois géants face à
+00:05:58.020 --> 00:05:59.450
+Il est temps de mettre ces 3 géants face à
 
-00:05:59.540 --> 00:06:02.420
+00:05:59.450 --> 00:06:02.680
 face. Voici le tableau récapitulatif,
 
-00:06:02.420 --> 00:06:06.240
-parfait pour se repérer. SADT se focalise sur les fonctions,
+00:06:02.680 --> 00:06:06.900
+parfait pour se repérer. SADT se focalise sur les fonctions.
 
-00:06:06.240 --> 00:06:09.900
-c'est génial pour l'industrie mais nul pour les logiciels complexes.
+00:06:06.900 --> 00:06:10.680
+C'est génial pour l'industrie, mais nul pour les logiciels complexes.
 
-00:06:09.900 --> 00:06:12.010
-Merise met les données au centre,
+00:06:10.680 --> 00:06:12.700
+Meurisse met les données au centre.
 
-00:06:12.010 --> 00:06:14.500
-c'est le top pour les bases de données,
+00:06:12.700 --> 00:06:14.280
+C'est le top pour les bases de données,
 
-00:06:14.500 --> 00:06:16.700
+00:06:14.280 --> 00:06:17.060
 mais ça ne gère pas bien le dynamisme du code.
 
-00:06:16.700 --> 00:06:18.850
-Et UML, lui, se concentre sur les objets,
+00:06:17.060 --> 00:06:19.740
+Et UML, lui, se concentre sur les objets.
 
-00:06:18.850 --> 00:06:21.460
-ils fusionnent les données et les comportements.
+00:06:19.740 --> 00:06:21.860
+Il fusionne les données et les comportements.
 
-00:06:21.460 --> 00:06:24.320
+00:06:21.860 --> 00:06:24.400
 C'est le standard de l'industrie pour créer des logiciels modernes,
 
-00:06:24.320 --> 00:06:26.220
-même s'ils demandent un bon temps d'apprentissage.
+00:06:24.400 --> 00:06:25.220
+même s'ils demandent un bon rapport.
 
-00:06:26.220 --> 00:06:28.590
-On arrive à la sixième et dernière partie,
+00:06:25.220 --> 00:06:27.470
+Un bon temps d'apprentissage. On arrive à la sixième et
 
-00:06:28.590 --> 00:06:30.090
-c'est le moment de vérité,
+00:06:27.470 --> 00:06:30.540
+dernière partie. C'est le moment de vérité,
 
-00:06:30.090 --> 00:06:32.180
+00:06:30.540 --> 00:06:32.960
 ce qu'il faut retenir par cœur pour l'examen.
 
-00:06:32.180 --> 00:06:34.660
-Petite astrapide pour réveiller la mémoire.
+00:06:32.960 --> 00:06:35.100
+Petit test rapide pour réveiller la mémoire.
 
-00:06:34.660 --> 00:06:38.340
-Première question, dans SADT, que font exactement la flèche du
+00:06:35.100 --> 00:06:38.290
+Première question. Dans SADT, que font exactement la flèche du
 
-00:06:38.340 --> 00:06:39.680
+00:06:38.290 --> 00:06:39.040
 haut et celle du bas ?
 
-00:06:39.680 --> 00:06:42.140
-Deuxième question, c'est quoi le niveau A0 ?
+00:06:39.040 --> 00:06:41.910
+Deuxième question. C'est quoi le niveau A0 ?
 
-00:06:42.140 --> 00:06:45.870
-Et enfin, quelles sont les quatre principes magiques de l'orienté-objet
+00:06:41.910 --> 00:06:46.090
+Et enfin, quels sont les 4 principes magiques de l'orienté
 
-00:06:45.870 --> 00:06:47.740
-? On prend deux secondes pour y penser.
+00:06:46.090 --> 00:06:49.080
+objet ? On prend 2 secondes pour y penser.
 
-00:06:47.740 --> 00:06:51.000
-Et voici les réponses avec les termes exacts du cours
+00:06:49.080 --> 00:06:51.640
+Et voici les réponses, avec les termes exacts du cours
 
-00:06:51.000 --> 00:06:53.150
+00:06:51.640 --> 00:06:53.340
 qu'il faut utiliser sur la copie.
 
-00:06:53.150 --> 00:06:54.890
-Un, le haut, c'est le contrôle,
+00:06:53.340 --> 00:06:55.220
+1. Le haut, c'est le contrôle,
 
-00:06:54.890 --> 00:06:56.660
+00:06:55.220 --> 00:06:57.160
 le bas, c'est le mécanisme.
 
-00:06:56.660 --> 00:07:00.490
-Deux, le niveau A0, c'est le système entier représenté dans
+00:06:57.160 --> 00:07:00.800
+2. Le niveau A0, c'est le système entier représenté dans
 
-00:07:00.490 --> 00:07:02.980
-une seule boîte, avec ses connexions avec l'extérieur.
+00:07:00.800 --> 00:07:03.240
+une seule boîte avec ses connexions avec l'extérieur.
 
-00:07:02.980 --> 00:07:05.000
-Et trois, les quatre piliers de l'objet,
+00:07:03.240 --> 00:07:05.220
+Et 3. Les 4 piliers de l'objet,
 
-00:07:05.000 --> 00:07:08.900
-c'est l'abstraction, l'encapsulation, l'héritage et le polymorphisme,
+00:07:05.220 --> 00:07:09.380
+c'est l'abstraction, l'encapsulation, l'héritage et le polymorphisme.
 
-00:07:08.900 --> 00:07:10.420
-à connaître sur le bout des doigts.
+00:07:09.380 --> 00:07:11.300
+A connaître sur le bout des doigts.
 
-00:07:10.420 --> 00:07:13.720
+00:07:11.300 --> 00:07:13.840
 Pour conclure, s'il ne fallait retenir qu'une seule et unique
 
-00:07:13.720 --> 00:07:16.540
-chose de tous chapitres, c'est cette équation très simple.
+00:07:13.840 --> 00:07:15.340
+chose de tout ce chapitre,
 
-00:07:16.540 --> 00:07:19.530
+00:07:15.340 --> 00:07:17.200
+c'est cette équation très simple.
+
+00:07:17.200 --> 00:07:20.140
 SADT, c'est la méthode orientée fonction.
 
-00:07:19.530 --> 00:07:23.220
-Meurise, c'est la méthode orientée donnée.
+00:07:20.140 --> 00:07:22.980
+Meurisse, c'est la méthode orientée données.
 
-00:07:23.220 --> 00:07:24.570
-Et UML, ce sont les objets,
+00:07:22.980 --> 00:07:25.280
+Et UML, ce sont les objets.
 
-00:07:24.570 --> 00:07:27.820
-c'est-à-dire l'alliance parfaite des données et du comportement.
+00:07:25.280 --> 00:07:28.500
+C'est-à-dire l'alliance parfaite des données et du comportement.
 
-00:07:27.820 --> 00:07:29.670
+00:07:28.500 --> 00:07:30.260
 Avoir ça en tête, c'est la clé pour toute la
 
-00:07:29.670 --> 00:07:31.620
+00:07:30.260 --> 00:07:32.500
 suite de ce parcours en génie logiciel.
 
-00:07:31.620 --> 00:07:35.060
+00:07:32.500 --> 00:07:35.170
 La vraie question maintenant, c'est de savoir identifier quelle sera
 
-00:07:35.060 --> 00:07:37.230
+00:07:35.170 --> 00:07:37.120
 la méthode la plus judicieuse pour le prochain projet qui
 
-00:07:37.230 --> 00:07:37.820
+00:07:37.120 --> 00:07:37.760
 se présentera.
